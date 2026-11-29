@@ -5,12 +5,15 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Figma 옵션 화면의 알약 모양 ON/OFF 토글 겉모습. uGUI <see cref="Toggle"/>의 기본 체크박스 대신
-/// 배경색·손잡이 위치·글자를 직접 갈아끼운다.
+/// 배경 그림·손잡이 위치·글자를 직접 갈아끼운다.
 ///
-/// 켜짐: 배경 보라(#948EEB), 손잡이 오른쪽, 글자 "ON"이 왼쪽.
-/// 꺼짐: 배경 회색(#CFCFCF), 손잡이 왼쪽, 글자 "OFF"가 오른쪽.
+/// 켜짐: 진한 초록 알약, 손잡이 오른쪽, 글자 "ON"이 왼쪽.
+/// 꺼짐: 옅은 초록 알약, 손잡이 왼쪽, 글자 "OFF"가 오른쪽.
 ///
-/// 배경색과 글자 내용은 즉시 바뀌고, 손잡이와 글자 상자는 <see cref="_slideDuration"/>에 걸쳐
+/// 배경은 색을 칠하지 않고 켜짐·꺼짐 그림을 바꿔 낀다. 알약은 테두리 색까지 상태마다 달라서
+/// 흰 그림 하나에 색을 입히는 것으로는 Figma 모양이 나오지 않는다.
+///
+/// 배경 그림과 글자 내용은 즉시 바뀌고, 손잡이와 글자 상자는 <see cref="_slideDuration"/>에 걸쳐
 /// 나란히 미끄러진다. 글자는 정렬을 바꾸지 않고 상자째 옮기므로 움직임이 끊기지 않는다.
 /// 글자 상자의 정렬은 프리팹에서 가운데로 두고, 상자는 알약 가운데에 앵커를 둔 것을 전제로 한다.
 /// 손잡이는 알약 폭을 숫자로 알지 못한다 — 여백 하나(<see cref="_knobPadding"/>)만 들고, 가장자리는 앵커가 정한다.
@@ -28,15 +31,15 @@ public sealed class SettingsPillToggle : MonoBehaviour
     [SerializeField] private RectTransform _knob;
     [SerializeField] private TMP_Text _label;
 
-    [Tooltip("손잡이와 알약 가장자리 사이의 여백(양쪽 같음). Figma 기준 5.56.")]
-    [SerializeField, Min(0f)] private float _knobPadding = 5.56f;
+    [Tooltip("손잡이와 알약 가장자리 사이의 여백(양쪽 같음). Figma 기준 6.")]
+    [SerializeField, Min(0f)] private float _knobPadding = 6f;
 
     [Tooltip("손잡이와 글자가 반대편까지 미끄러지는 데 걸리는 시간(초). 0이면 즉시 이동.")]
     [SerializeField] private float _slideDuration = 0.12f;
 
-    [Tooltip("배경 알약의 색. 기본값은 Figma 기준 — 켜짐 #948EEB, 꺼짐 #CFCFCF.")]
-    [SerializeField] private Color _onBackgroundColor = new(0.580f, 0.557f, 0.922f);
-    [SerializeField] private Color _offBackgroundColor = new(0.812f, 0.812f, 0.812f);
+    [Tooltip("켜짐·꺼짐일 때 배경 알약에 끼울 그림.")]
+    [SerializeField] private Sprite _onBackgroundSprite;
+    [SerializeField] private Sprite _offBackgroundSprite;
 
     // 모든 언어에서 같은 기호라 번역하지 않는다. 언어 폰트를 따라가면 폰트마다 글자 크기가 달라 보여서,
     // 폰트도 프리팹 것을 그대로 둔다.
@@ -63,7 +66,7 @@ public sealed class SettingsPillToggle : MonoBehaviour
 
     private void OnToggled(bool on)
     {
-        ApplyColorAndText(on);
+        ApplyBackgroundAndText(on);
 
         // 숨어 있는 탭 안에서는 코루틴을 시작할 수 없어 바로 옮긴다.
         if (_slideDuration <= 0f || !isActiveAndEnabled)
@@ -94,13 +97,13 @@ public sealed class SettingsPillToggle : MonoBehaviour
     /// <summary>애니메이션 없이 현재 값 그대로 그린다.</summary>
     private void Redraw(bool on)
     {
-        ApplyColorAndText(on);
+        ApplyBackgroundAndText(on);
         SetProgress(on ? 1f : 0f);
     }
 
-    private void ApplyColorAndText(bool on)
+    private void ApplyBackgroundAndText(bool on)
     {
-        if (_background != null) _background.color = on ? _onBackgroundColor : _offBackgroundColor;
+        if (_background != null) _background.sprite = on ? _onBackgroundSprite : _offBackgroundSprite;
         if (_label != null) _label.text = on ? OnText : OffText;
     }
 

@@ -263,7 +263,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 262, y: -20}
-  m_SizeDelta: {x: 560, y: 80}
+  m_SizeDelta: {x: 544, y: 114}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3609255213189122906
 CanvasRenderer:
@@ -283,7 +283,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -293,8 +293,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: 607a4abc6a74df44191e86f71fc2cc87, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -1012,7 +1012,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -300, y: -20}
-  m_SizeDelta: {x: 560, y: 80}
+  m_SizeDelta: {x: 544, y: 114}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1082907759702520617
 CanvasRenderer:
@@ -1032,7 +1032,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1042,8 +1042,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: 6bf42c6a601769d48aed4f2a7cd075fc, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -1441,6 +1441,8 @@ MonoBehaviour:
   _backgroundTab: {fileID: 4342491206627605495}
   _decorationTabImage: {fileID: 7567036379633037610}
   _backgroundTabImage: {fileID: 3460668826006443258}
+  _activeTabSprite: {fileID: 21300000, guid: 6bf42c6a601769d48aed4f2a7cd075fc, type: 3}
+  _inactiveTabSprite: {fileID: 21300000, guid: 607a4abc6a74df44191e86f71fc2cc87, type: 3}
 --- !u!224 &8082941946510997045 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 720830970228027634, guid: 869541cdd23e6e54fb0b35c140057d34, type: 3}

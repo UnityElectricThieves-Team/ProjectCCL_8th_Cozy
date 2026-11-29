@@ -37,13 +37,17 @@ public sealed class ShopPanelContentController : MonoBehaviour
     [Header("탭 버튼")]
     [SerializeField] private Button _decorationTab;
     [SerializeField] private Button _backgroundTab;
-    [Tooltip("활성/비활성 색을 칠할 탭 배경 이미지.")]
+    [Tooltip("활성/비활성 그림을 바꿔 낄 탭 배경 이미지. 탭 글자는 이 이미지의 자식에서 찾는다.")]
     [SerializeField] private Image _decorationTabImage;
     [SerializeField] private Image _backgroundTabImage;
+    [Tooltip("켜진 탭 그림과 꺼진 탭 그림(꺼짐은 Figma의 반투명을 패널 바탕에 미리 섞어 불투명하게 받은 것).")]
+    [SerializeField] private Sprite _activeTabSprite;
+    [SerializeField] private Sprite _inactiveTabSprite;
 
-    // Figma: 활성 탭=시안(#39C9E6), 비활성=회색(#D9D9D9).
-    private static readonly Color ActiveTab = new(0.224f, 0.788f, 0.902f);
-    private static readonly Color InactiveTab = new(0.851f, 0.851f, 0.851f);
+    // Figma 탭 글자색: 켜짐 흰색, 꺼짐은 흰색 70% 투명.
+    // 반투명은 빌드에서 바탕화면이 비치므로, 꺼진 탭 그림(#AE9A6A)에 미리 섞은 불투명 색(#E7E1D2)을 쓴다.
+    private static readonly Color ActiveTabText = Color.white;
+    private static readonly Color InactiveTabText = new Color32(0xE7, 0xE1, 0xD2, 0xFF);
 
     private readonly List<ShopItemRow> _decorationRows = new();
     private readonly List<BackgroundItemRow> _backgroundRows = new();
@@ -227,8 +231,17 @@ public sealed class ShopPanelContentController : MonoBehaviour
 
     private void UpdateTabVisuals()
     {
-        if (_decorationTabImage != null) _decorationTabImage.color = _mode == ShopMode.Decoration ? ActiveTab : InactiveTab;
-        if (_backgroundTabImage != null) _backgroundTabImage.color = _mode == ShopMode.Background ? ActiveTab : InactiveTab;
+        ApplyTabVisual(_decorationTabImage, _mode == ShopMode.Decoration);
+        ApplyTabVisual(_backgroundTabImage, _mode == ShopMode.Background);
+    }
+
+    // 탭을 바꿀 때만 불리므로 글자를 그때 찾는다(매 프레임이 아님).
+    private void ApplyTabVisual(Image tab, bool active)
+    {
+        if (tab == null) return;
+        tab.sprite = active ? _activeTabSprite : _inactiveTabSprite;
+        var label = tab.GetComponentInChildren<TMPro.TMP_Text>(true);
+        if (label != null) label.color = active ? ActiveTabText : InactiveTabText;
     }
 
     private void OnHeartsChanged(int _) => Refresh();

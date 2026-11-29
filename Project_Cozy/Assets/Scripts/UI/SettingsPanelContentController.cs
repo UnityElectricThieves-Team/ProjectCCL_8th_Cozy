@@ -28,10 +28,13 @@ public sealed class SettingsPanelContentController : MonoBehaviour
     private const string DemoLockedMessageId = "UIDemo.locked_notice";
 
     [Header("탭 배경 이미지")]
-    [Tooltip("활성/비활성 색을 칠할 탭 배경 이미지.")]
+    [Tooltip("활성/비활성 그림을 바꿔 낄 탭 배경 이미지. 탭 글자는 이 이미지의 자식에서 찾는다.")]
     [SerializeField] private Image _generalTabImage;
     [SerializeField] private Image _graphicsTabImage;
     [SerializeField] private Image _soundTabImage;
+    [Tooltip("켜진 탭 그림(아래 테두리가 열려 본문 칸과 이어짐)과 꺼진 탭 그림.")]
+    [SerializeField] private Sprite _activeTabSprite;
+    [SerializeField] private Sprite _inactiveTabSprite;
 
     [Header("탭별 내용 루트")]
     [SerializeField] private GameObject _generalRoot;
@@ -64,9 +67,10 @@ public sealed class SettingsPanelContentController : MonoBehaviour
     [Tooltip("배경음악 드롭다운의 옵션을 채울 곡 목록. 시작할 때 이 목록의 순서·이름으로 옵션을 만든다.")]
     [SerializeField] private BgmCatalog _bgmCatalog;
 
-    // Figma: 활성 탭=시안(#39C9E6), 비활성=회색(#D9D9D9). 상점 탭과 같은 값.
-    private static readonly Color ActiveTab = new(0.224f, 0.788f, 0.902f);
-    private static readonly Color InactiveTab = new(0.851f, 0.851f, 0.851f);
+    // Figma 탭 글자색: 켜짐 #624315, 꺼짐은 같은 색의 50% 투명.
+    // 반투명은 빌드에서 바탕화면이 비치므로, 꺼진 탭 바탕(#F9F2C0)에 미리 섞은 불투명 색(#AE9A6A)을 쓴다.
+    private static readonly Color ActiveTabText = new Color32(0x62, 0x43, 0x15, 0xFF);
+    private static readonly Color InactiveTabText = new Color32(0xAE, 0x9A, 0x6A, 0xFF);
 
     // 카운트 표기 드롭다운의 옵션 문구. CountVisibility 순서와 같아야 한다.
     private static readonly string[] CountVisibilityOptionIds =
@@ -303,8 +307,17 @@ public sealed class SettingsPanelContentController : MonoBehaviour
 
     private void UpdateTabVisuals()
     {
-        if (_generalTabImage != null) _generalTabImage.color = _tab == SettingsTab.General ? ActiveTab : InactiveTab;
-        if (_graphicsTabImage != null) _graphicsTabImage.color = _tab == SettingsTab.Graphics ? ActiveTab : InactiveTab;
-        if (_soundTabImage != null) _soundTabImage.color = _tab == SettingsTab.Sound ? ActiveTab : InactiveTab;
+        ApplyTabVisual(_generalTabImage, _tab == SettingsTab.General);
+        ApplyTabVisual(_graphicsTabImage, _tab == SettingsTab.Graphics);
+        ApplyTabVisual(_soundTabImage, _tab == SettingsTab.Sound);
+    }
+
+    // 탭을 바꿀 때만 불리므로 글자를 그때 찾는다(매 프레임이 아님).
+    private void ApplyTabVisual(Image tab, bool active)
+    {
+        if (tab == null) return;
+        tab.sprite = active ? _activeTabSprite : _inactiveTabSprite;
+        var label = tab.GetComponentInChildren<TMP_Text>(true);
+        if (label != null) label.color = active ? ActiveTabText : InactiveTabText;
     }
 }
