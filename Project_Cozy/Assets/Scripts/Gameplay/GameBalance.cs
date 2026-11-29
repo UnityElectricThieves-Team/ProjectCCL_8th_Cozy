@@ -54,9 +54,9 @@ public static class GameBalance
     public const float IdleSecondsMin = UsesTestValues ? 5f : 10f;
     public const float IdleSecondsMax = UsesTestValues ? 6f : 12f;
 
-    /// <summary>캐릭터를 좌클릭한 채 이 시간(초)이 지나면 잡힌다. 그 전에 떼면 쓰담으로 끝난다. 기획 2초.
-    /// 테스트는 잡기까지가 답답하지 않게 줄였다. 2초가 맞는지는 기획에 다시 묻는 중이다(2026-11-08).</summary>
-    public const float GrabHoldSeconds = UsesTestValues ? 0.25f : 2f;
+    /// <summary>캐릭터를 좌클릭한 채 이 시간(초)이 지나면 잡힌다. 그 전에 떼면 쓰담으로 끝난다.
+    /// 처음 기획은 2초였는데, 테스트 값으로 써 보던 0.25초로 기획과 합의해 바꿨다(2026-11-30). 테스트도 같은 값이다.</summary>
+    public const float GrabHoldSeconds = 0.25f;
 
     /// <summary>이 시간(초) 동안 아무 입력이 없으면 잠든다. 기획 30분. 테스트는 30분을 기다려서는 수면을 시험할 수 없어
     /// 1분으로 줄였다 — 대가로 에디터에서 1분만 손을 떼도 캐릭터가 잠든다.</summary>

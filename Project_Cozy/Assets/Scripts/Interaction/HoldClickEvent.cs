@@ -17,8 +17,8 @@ using UnityEngine.InputSystem;
 [DisallowMultipleComponent]
 public sealed class HoldClickEvent : MonoBehaviour
 {
-    // 홀드로 판정하는 시간은 인스펙터가 아니라 GameBalance.GrabHoldSeconds에 있다 — 출시 빌드(기획 2초)와
-    // 테스트 빌드의 값이 다르다. 그 전에 떼면 On Press Start만 발생한 채로 끝난다.
+    // 홀드로 판정하는 시간은 인스펙터가 아니라 GameBalance.GrabHoldSeconds에 있다.
+    // 그 전에 떼면 On Press Start만 발생한 채로 끝난다.
 
     [Tooltip("알파 검사를 맡길 컴포넌트. 지정하면 불투명 픽셀 위에서 누른 것만 인정한다.\n" +
              "비우면 같은 GameObject에서 자동 탐색하고, 그래도 없으면 콜라이더 안이기만 하면 인정한다.")]

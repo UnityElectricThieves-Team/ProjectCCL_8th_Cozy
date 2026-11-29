@@ -42,7 +42,7 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
     // 거주 영역과 같은 방식이다 — 캐릭터는 이 값이 유저 설정에서 왔다는 것을 모른다.
     private bool _girlTransformBanned;
 
-    // 잡기(2초 홀드) 막기. 밖에서 SetGrabBlocked로 주입한다(기본은 허용). 튜토리얼이 쓰담 장면 동안 건다 —
+    // 잡기(꾹 누르기) 막기. 밖에서 SetGrabBlocked로 주입한다(기본은 허용). 튜토리얼이 쓰담 장면 동안 건다 —
     // 쓰담하다 잡히면 낙하가 되어 우클릭 변신이 거부되기 때문이다. 쓰담은 막지 않는다.
     private bool _grabBlocked;
 
@@ -366,7 +366,7 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
         }
     }
 
-    /// <summary>잡기(2초 홀드)를 막거나 푼다. 쓰담은 그대로 받는다. 튜토리얼이 건다.</summary>
+    /// <summary>잡기(꾹 누르기)를 막거나 푼다. 쓰담은 그대로 받는다. 튜토리얼이 건다.</summary>
     public void SetGrabBlocked(bool blocked) => _grabBlocked = blocked;
 
     /// <summary>튜토리얼 전용. 변신 조건을 채워 다음 우클릭에 바로 변신할 수 있게 한다. 누적 친밀도는 바뀌지 않는다.</summary>
