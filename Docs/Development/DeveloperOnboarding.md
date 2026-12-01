@@ -8,6 +8,7 @@ Project Cozy에 처음 합류한 개발자가 거쳐야 할 환경 셋업 단계
 - Git 2.30+
 - Git LFS
 - 코드 에디터: Visual Studio 또는 Rider
+- .NET SDK 9 이상 — C# 포매터 CSharpier를 돌리는 데 필요 (5절)
 
 ## 2. 저장소 클론
 
@@ -57,7 +58,23 @@ git config merge.unityyamlmerge.driver '<Unity 설치 경로/Contents/Tools/Unit
 git config merge.unityyamlmerge.recursive binary
 ```
 
-## 5. 작동 확인
+## 5. C# 포맷 검사 훅 설정 (필수)
+
+C# 코드 모양은 포매터 CSharpier가 정하고, 커밋할 때 git 훅이 모양을 검사해 맞지 않으면 커밋을 막습니다. 이유는 [.claude/rules/git.md](../../.claude/rules/git.md)의 "커밋 전 셀프 체크"에 있습니다. 훅은 **Windows(Git Bash) 기준**입니다.
+
+3절(`git lfs install`) 뒤에, 저장소 최상위에서 각 머신 1회만:
+
+```bash
+dotnet tool restore
+git config core.hooksPath .githooks
+```
+
+- `dotnet tool restore`는 `.config/dotnet-tools.json`에 고정한 버전의 CSharpier를 설치합니다.
+- `core.hooksPath`를 켜면 `.git/hooks`에 있던 훅(Git LFS 훅 등)은 더는 돌지 않고 `.githooks/`의 훅만 돕니다. 그래서 이 설정은 `git lfs install`보다 뒤에 합니다.
+- 커밋이 막히면 안내된 파일을 `dotnet csharpier format <파일>`로 맞춘 뒤 다시 스테이징합니다.
+- VS Code를 쓰면 CSharpier 확장을 깔고 저장할 때 포맷되게 해 두면 편합니다(개인 설정).
+
+## 6. 작동 확인
 
 - Unity에서 SampleScene 정상 로드 확인
 - 작은 변경 후 `git diff`에 CRLF 노이즈 없는지 확인

@@ -57,6 +57,8 @@ Claude 세션을 여러 개 동시에 돌릴 때는 **세션마다 워크트리�
 - Unity Console에 에러 없는지 확인.
 - `git status`에서 의도치 않은 `.meta`나 `Project_Cozy/ProjectSettings/*` 변경이 묻어오지 않았는지 확인.
 - 큰 바이너리(임시 빌드 산출물 등)가 섞이지 않았는지 확인.
+- C# 코드 모양은 git 훅(`.githooks/pre-commit`)이 CSharpier로 검사해, 맞지 않으면 커밋을 막아요. 그러면 `dotnet csharpier format <파일>`로 맞춘 뒤 다시 스테이징하면 돼요. `Editor/` 스크립트도 검사해요(범위는 훅 스크립트에 있어요). 훅은 파일을 고치지 않고 검사만 해요 — 파일 일부만 골라 커밋할 때 훅이 고치면 고르지 않은 부분까지 섞이기 때문이에요. 사람이 고치든 AI가 고치든 같은 결과가 나오게 하려고, AI 도구의 훅이 아니라 git 훅에 걸었어요. 설치(PC마다 한 번)는 [DeveloperOnboarding.md](../../Docs/Development/DeveloperOnboarding.md) 5절.
+- 워크트리는 자기 체크아웃의 `.githooks/`를 써서, 훅이 들어오기 전에 갈라진 워크트리에서는 검사가 돌지 않아요. 그런 브랜치는 `develop`에 머지할 때(`pre-merge-commit`) 검사돼요.
 
 ## 커밋 메시지 컨벤션
 
