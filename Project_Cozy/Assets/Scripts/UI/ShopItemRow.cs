@@ -16,7 +16,8 @@ using UnityEngine.UI;
 public sealed class ShopItemRow : MonoBehaviour
 {
     [Tooltip("이 행이 담을 수 있는 슬롯(상품) 최대 개수. Figma 기준 3.")]
-    [SerializeField, Min(1)] private int _capacity = 3;
+    [SerializeField, Min(1)]
+    private int _capacity = 3;
 
     private readonly List<ShopItemSlot> _slots = new();
 
@@ -29,8 +30,12 @@ public sealed class ShopItemRow : MonoBehaviour
     /// 상품이 <see cref="Capacity"/>보다 적은 마지막 행은 남는 칸을 보이지 않는 빈 슬롯으로 메워
     /// 항상 <see cref="Capacity"/>칸을 유지한다 — 그래야 상품이 왼쪽 열부터 어긋나지 않게 정렬된다.
     /// </summary>
-    public int Populate(IReadOnlyList<ShopItemDefinition> items, int start,
-                        ShopItemSlot slotPrefab, Action<ShopItemDefinition> onBuy)
+    public int Populate(
+        IReadOnlyList<ShopItemDefinition> items,
+        int start,
+        ShopItemSlot slotPrefab,
+        Action<ShopItemDefinition> onBuy
+    )
     {
         int count = Mathf.Min(_capacity, items.Count - start);
         for (int k = 0; k < count; k++)

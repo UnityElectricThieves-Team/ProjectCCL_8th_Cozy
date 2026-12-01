@@ -48,22 +48,23 @@ public class BaseSpaceCameraFitter : MonoBehaviour
     /// </summary>
     public Rect BaseRectToWorld(RectInt basePx, Vector2Int baseSpaceSize)
     {
-        float baseLeft   = _masterCanvasBottomRight.x - baseSpaceSize.x / PIXELS_PER_UNIT;
+        float baseLeft = _masterCanvasBottomRight.x - baseSpaceSize.x / PIXELS_PER_UNIT;
         float baseBottom = _masterCanvasBottomRight.y;
         return new Rect(
-            baseLeft   + basePx.x / PIXELS_PER_UNIT,
+            baseLeft + basePx.x / PIXELS_PER_UNIT,
             baseBottom + basePx.y / PIXELS_PER_UNIT,
-            basePx.width  / PIXELS_PER_UNIT,
-            basePx.height / PIXELS_PER_UNIT);
+            basePx.width / PIXELS_PER_UNIT,
+            basePx.height / PIXELS_PER_UNIT
+        );
     }
 
     /// <summary>베이스 공간 px의 가로 위치 하나를 월드 x로 바꾼다. <see cref="BaseRectToWorld"/>와 같은 앵커 식.</summary>
-    public float BaseXToWorldX(float baseX, Vector2Int baseSpaceSize)
-        => _masterCanvasBottomRight.x - baseSpaceSize.x / PIXELS_PER_UNIT + baseX / PIXELS_PER_UNIT;
+    public float BaseXToWorldX(float baseX, Vector2Int baseSpaceSize) =>
+        _masterCanvasBottomRight.x - baseSpaceSize.x / PIXELS_PER_UNIT + baseX / PIXELS_PER_UNIT;
 
     /// <summary>월드 x를 베이스 공간 px의 가로 위치로 바꾼다. <see cref="BaseXToWorldX"/>의 역변환 — 저장할 값을 만들 때 쓴다.</summary>
-    public float WorldXToBaseX(float worldX, Vector2Int baseSpaceSize)
-        => (worldX - (_masterCanvasBottomRight.x - baseSpaceSize.x / PIXELS_PER_UNIT)) * PIXELS_PER_UNIT;
+    public float WorldXToBaseX(float worldX, Vector2Int baseSpaceSize) =>
+        (worldX - (_masterCanvasBottomRight.x - baseSpaceSize.x / PIXELS_PER_UNIT)) * PIXELS_PER_UNIT;
 
     /// <summary>
     /// 베이스 공간 내 픽셀 rect(원점=베이스 공간 좌하단, Y 위 방향)를 화면에 꽉 차게 프레이밍.
@@ -71,7 +72,8 @@ public class BaseSpaceCameraFitter : MonoBehaviour
     /// </summary>
     public void Frame(RectInt viewportPx, Vector2Int baseSpaceSize)
     {
-        if (_camera == null) _camera = GetComponent<Camera>();
+        if (_camera == null)
+            _camera = GetComponent<Camera>();
 
         if (!_camera.orthographic)
         {
@@ -86,13 +88,13 @@ public class BaseSpaceCameraFitter : MonoBehaviour
         }
 
         // 베이스 공간은 마스터 캔버스 우하단 크롭 → 좌하단 월드 좌표는 앵커에서 모니터 폭만큼 왼쪽.
-        float baseLeft   = _masterCanvasBottomRight.x - baseSpaceSize.x / PIXELS_PER_UNIT;
+        float baseLeft = _masterCanvasBottomRight.x - baseSpaceSize.x / PIXELS_PER_UNIT;
         float baseBottom = _masterCanvasBottomRight.y;
 
         _camera.orthographicSize = viewportPx.height / PIXELS_PER_UNIT * 0.5f;
 
         var pos = transform.position;
-        pos.x = baseLeft   + (viewportPx.x + viewportPx.width  * 0.5f) / PIXELS_PER_UNIT;
+        pos.x = baseLeft + (viewportPx.x + viewportPx.width * 0.5f) / PIXELS_PER_UNIT;
         pos.y = baseBottom + (viewportPx.y + viewportPx.height * 0.5f) / PIXELS_PER_UNIT;
         transform.position = pos;
     }

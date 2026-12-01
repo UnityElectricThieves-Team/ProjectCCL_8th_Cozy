@@ -15,23 +15,36 @@ using UnityEngine.UI;
 /// </summary>
 public sealed class BackgroundItemSlot : MonoBehaviour
 {
-    [SerializeField] private Image _preview;
-    [SerializeField] private TMP_Text _nameText;
-    [SerializeField] private Button _button;
-    [SerializeField] private Image _buttonImage;
-    [SerializeField] private TMP_Text _buttonLabel;
+    [SerializeField]
+    private Image _preview;
+
+    [SerializeField]
+    private TMP_Text _nameText;
+
+    [SerializeField]
+    private Button _button;
+
+    [SerializeField]
+    private Image _buttonImage;
+
+    [SerializeField]
+    private TMP_Text _buttonLabel;
 
     [Tooltip("구매 상태에서만 보이는 하트 아이콘(사용/사용취소 때는 숨김).")]
-    [SerializeField] private GameObject _heartIcon;
+    [SerializeField]
+    private GameObject _heartIcon;
 
     [Tooltip("살 수 있을 때 버튼 배경 스프라이트.")]
-    [SerializeField] private Sprite _buyableSprite;
+    [SerializeField]
+    private Sprite _buyableSprite;
 
     [Tooltip("잔액이 모자랄 때 버튼 배경 스프라이트.")]
-    [SerializeField] private Sprite _notBuyableSprite;
+    [SerializeField]
+    private Sprite _notBuyableSprite;
 
     [Tooltip("사용 중일 때([사용 취소]) 버튼 배경 스프라이트.")]
-    [SerializeField] private Sprite _inUseSprite;
+    [SerializeField]
+    private Sprite _inUseSprite;
 
     // Figma 버튼 글자: 연두(#EAFFDC). 살 수 없을 때와 [사용 취소]는 같은 색 70%인데, 반투명은 빌드에서
     // 바탕화면이 비치므로 각 버튼 바탕(꺼진 초록 #A8C47C, 노랑 #D1913F)에 미리 섞은 불투명 색을 쓴다.
@@ -60,12 +73,14 @@ public sealed class BackgroundItemSlot : MonoBehaviour
         }
 
         _localization = LocalizationManager.Instance;
-        if (_localization != null) _localization.LanguageChanged += OnLanguageChanged;
+        if (_localization != null)
+            _localization.LanguageChanged += OnLanguageChanged;
     }
 
     private void OnDestroy()
     {
-        if (_localization != null) _localization.LanguageChanged -= OnLanguageChanged;
+        if (_localization != null)
+            _localization.LanguageChanged -= OnLanguageChanged;
     }
 
     private void OnLanguageChanged()
@@ -79,7 +94,8 @@ public sealed class BackgroundItemSlot : MonoBehaviour
     {
         _item = item;
         RefreshName();
-        if (_preview != null && item.icon != null) _preview.sprite = item.icon;
+        if (_preview != null && item.icon != null)
+            _preview.sprite = item.icon;
 
         if (_button != null)
         {
@@ -92,7 +108,8 @@ public sealed class BackgroundItemSlot : MonoBehaviour
     /// <summary>보유·사용·잔액 상태에 맞춰 버튼 라벨/스프라이트/하트 표시를 갱신한다.</summary>
     public void RefreshState()
     {
-        if (_item == null) return;
+        if (_item == null)
+            return;
         var bg = BackgroundSystem.Instance;
         int hearts = HeartSystem.Instance != null ? HeartSystem.Instance.CurrentHearts : 0;
 
@@ -104,28 +121,36 @@ public sealed class BackgroundItemSlot : MonoBehaviour
             bool affordable = hearts >= _item.price;
             SetLabel(_item.price.ToString(), affordable ? AffordableColor : UnaffordableColor);
             PlaceLabel(besideHeart: true);
-            if (_heartIcon != null) _heartIcon.SetActive(true);
+            if (_heartIcon != null)
+                _heartIcon.SetActive(true);
             if (_buttonImage != null && (_buyableSprite != null || _notBuyableSprite != null))
                 _buttonImage.sprite = affordable ? _buyableSprite : _notBuyableSprite;
         }
         else
         {
-            SetLabel(LocalizationManager.Localize(active ? "UIShop.button.unuse" : "UIShop.button.use"), active ? InUseColor : AffordableColor);
+            SetLabel(
+                LocalizationManager.Localize(active ? "UIShop.button.unuse" : "UIShop.button.use"),
+                active ? InUseColor : AffordableColor
+            );
             PlaceLabel(besideHeart: false);
-            if (_heartIcon != null) _heartIcon.SetActive(false);
+            if (_heartIcon != null)
+                _heartIcon.SetActive(false);
             var sprite = active ? _inUseSprite : _buyableSprite;
-            if (_buttonImage != null && sprite != null) _buttonImage.sprite = sprite;
+            if (_buttonImage != null && sprite != null)
+                _buttonImage.sprite = sprite;
         }
     }
 
     private void RefreshName()
     {
-        if (_nameText != null && _item != null) LocalizationManager.SetText(_nameText, _item.NameKey);
+        if (_nameText != null && _item != null)
+            LocalizationManager.SetText(_nameText, _item.NameKey);
     }
 
     private void PlaceLabel(bool besideHeart)
     {
-        if (_buttonLabel == null || _buttonImage == null) return;
+        if (_buttonLabel == null || _buttonImage == null)
+            return;
         var rt = _buttonLabel.rectTransform;
         if (besideHeart)
         {
@@ -143,7 +168,8 @@ public sealed class BackgroundItemSlot : MonoBehaviour
 
     private void SetLabel(string text, Color color)
     {
-        if (_buttonLabel == null) return;
+        if (_buttonLabel == null)
+            return;
         // 같은 라벨이 가격과 "사용" 문구를 오가므로, 가격일 때도 언어 폰트에 맞춰 둔다.
         LocalizationManager.ApplyFont(_buttonLabel);
         _buttonLabel.text = text;
@@ -154,18 +180,25 @@ public sealed class BackgroundItemSlot : MonoBehaviour
     private void OnButtonClicked()
     {
         var bg = BackgroundSystem.Instance;
-        if (bg == null || _item == null) return;
+        if (bg == null || _item == null)
+            return;
 
-        if (!bg.IsOwned(_item.id)) bg.TryBuy(_item);
-        else if (!bg.IsActive(_item.id)) bg.Use(_item.id);
-        else bg.CancelUse(_item.id);
+        if (!bg.IsOwned(_item.id))
+            bg.TryBuy(_item);
+        else if (!bg.IsActive(_item.id))
+            bg.Use(_item.id);
+        else
+            bg.CancelUse(_item.id);
     }
 
 #if UNITY_EDITOR
     private void OnValidate()
     {
         if (_preview == null || _nameText == null || _button == null || _buttonLabel == null)
-            Debug.LogWarning($"[{nameof(BackgroundItemSlot)}] 참조(_preview/_nameText/_button/_buttonLabel)가 비어 있음.", this);
+            Debug.LogWarning(
+                $"[{nameof(BackgroundItemSlot)}] 참조(_preview/_nameText/_button/_buttonLabel)가 비어 있음.",
+                this
+            );
     }
 #endif
 }

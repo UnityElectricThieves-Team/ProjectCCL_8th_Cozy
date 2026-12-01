@@ -36,7 +36,8 @@ public static class WorldInputLock
         get
         {
             foreach (var pair in _owners)
-                if (!pair.Value.HasAllowed) return true;
+                if (!pair.Value.HasAllowed)
+                    return true;
             return false;
         }
     }
@@ -48,9 +49,11 @@ public static class WorldInputLock
         foreach (var pair in _owners)
         {
             var entry = pair.Value;
-            if (!entry.HasAllowed) return true;
+            if (!entry.HasAllowed)
+                return true;
             // 허용 대상이 파괴됐으면 아무것도 허용하지 않는 것으로 본다(IsChildOf는 파괴된 대상에서 예외를 낸다).
-            if (target == null || entry.Allowed == null || !target.IsChildOf(entry.Allowed)) return true;
+            if (target == null || entry.Allowed == null || !target.IsChildOf(entry.Allowed))
+                return true;
         }
         return false;
     }
@@ -58,14 +61,16 @@ public static class WorldInputLock
     /// <summary>owner 이름으로 전체 잠금을 건다. 보통 호출하는 컴포넌트 자신(this)을 넘긴다.</summary>
     public static void Acquire(object owner)
     {
-        if (!_owners.ContainsKey(owner)) _owners.Add(owner, new Entry());
+        if (!_owners.ContainsKey(owner))
+            _owners.Add(owner, new Entry());
     }
 
     /// <summary>owner 이름으로 allowed(와 그 자식)만 허용하는 잠금을 건다.
     /// 같은 owner가 이미 걸었으면 무시된다 — 조건을 바꾸려면 먼저 <see cref="Release"/>한다.</summary>
     public static void AcquireAllowing(object owner, Transform allowed)
     {
-        if (!_owners.ContainsKey(owner)) _owners.Add(owner, new Entry { HasAllowed = true, Allowed = allowed });
+        if (!_owners.ContainsKey(owner))
+            _owners.Add(owner, new Entry { HasAllowed = true, Allowed = allowed });
     }
 
     /// <summary>owner가 건 잠금을 푼다. 다른 소유자가 남아 있으면 잠금은 유지된다.</summary>

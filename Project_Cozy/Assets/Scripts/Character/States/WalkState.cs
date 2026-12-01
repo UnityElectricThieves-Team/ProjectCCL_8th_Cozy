@@ -65,8 +65,6 @@ public class WalkState : BaseCharacterState
             return (x - min) >= (max - x) ? min : max;
 
         float roll = Random.Range(0f, leftSpan + rightSpan);
-        return roll < leftSpan
-            ? min + roll
-            : x + gap + (roll - leftSpan);
+        return roll < leftSpan ? min + roll : x + gap + (roll - leftSpan);
     }
 }

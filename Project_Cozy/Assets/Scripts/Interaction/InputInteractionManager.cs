@@ -13,27 +13,43 @@
 // WorldInputLock의 전체 잠금이 걸려 있어도 같은 방식으로 건너뛴다. 일부만 허용하는 잠금이면
 // 후보를 고를 때 잠긴 후보를 건너뛰고 다음 후보를 고른다.
 // ============================================================
-using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.EventSystems;
 using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 public class InputInteractionManager : MonoBehaviour
 {
-    [SerializeField] private Camera targetCamera;
-    [SerializeField] private LayerMask interactableLayerMask = ~0;
-    [SerializeField] private int maxOverlapHits = 5;
-    [Tooltip("When enabled, skips Physics2D overlap while the mouse pixel position is unchanged and no mouse button was pressed this frame. Turn off if interactables can move under a stationary cursor.")]
-    [SerializeField] private bool _skipRescanWhenPointerUnchanged = true;
-    [Tooltip("호버 좌표 소스. 빌드의 투명 클릭-통과 창에선 Mouse.current가 freeze되므로 OS 커서 기반 좌표를 쓴다. 비우면 Awake에서 자동 탐색, 없으면 Mouse.current 폴백.")]
-    [SerializeField] private WindowsCursorToUnityScreen _cursorSource;
+    [SerializeField]
+    private Camera targetCamera;
+
+    [SerializeField]
+    private LayerMask interactableLayerMask = ~0;
+
+    [SerializeField]
+    private int maxOverlapHits = 5;
+
+    [Tooltip(
+        "When enabled, skips Physics2D overlap while the mouse pixel position is unchanged and no mouse button was pressed this frame. Turn off if interactables can move under a stationary cursor."
+    )]
+    [SerializeField]
+    private bool _skipRescanWhenPointerUnchanged = true;
+
+    [Tooltip(
+        "호버 좌표 소스. 빌드의 투명 클릭-통과 창에선 Mouse.current가 freeze되므로 OS 커서 기반 좌표를 쓴다. 비우면 Awake에서 자동 탐색, 없으면 Mouse.current 폴백."
+    )]
+    [SerializeField]
+    private WindowsCursorToUnityScreen _cursorSource;
 
     private Collider2D[] hitBuffer;
     private IHoverable currentHover;
     private IClickable currentClickable;
     private IShiftRightClickable currentShiftRightClickable;
     private IRightClickable currentRightClickable;
-    private readonly Dictionary<Collider2D, CachedInteractable> interactableCache = new Dictionary<Collider2D, CachedInteractable>(256);
+    private readonly Dictionary<Collider2D, CachedInteractable> interactableCache = new Dictionary<
+        Collider2D,
+        CachedInteractable
+    >(256);
 
     private Vector2Int _lastPointerPixel;
     private bool _hasLastPointerPixel;
@@ -59,7 +75,8 @@ public class InputInteractionManager : MonoBehaviour
         maxOverlapHits = Mathf.Max(1, maxOverlapHits);
         hitBuffer = new Collider2D[maxOverlapHits];
 
-        if (_cursorSource == null) _cursorSource = FindFirstObjectByType<WindowsCursorToUnityScreen>();
+        if (_cursorSource == null)
+            _cursorSource = FindFirstObjectByType<WindowsCursorToUnityScreen>();
     }
 
     private void OnDisable()
@@ -82,8 +99,10 @@ public class InputInteractionManager : MonoBehaviour
         // 월드 입력 전체 잠금(뷰포트 편집 등) 중에도 같은 처리 — 잠금이 풀리는 프레임에 커서가 멈춰 있어도 다시 스캔된다.
         // 일부만 허용하는 잠금(튜토리얼)은 여기서 쉬지 않고 아래 후보 고르기에서 거른다. 튜토리얼은 전체 잠금과 일부 허용을
         // 번갈아 걸므로, 일부 허용으로 바뀌는 프레임에는 이 분기가 _hasLastPointerPixel을 비워 둔 덕에 다시 스캔된다.
-        if (WorldInputLock.IsFullyLocked
-            || (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()))
+        if (
+            WorldInputLock.IsFullyLocked
+            || (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+        )
         {
             currentHover?.OnHoverExit();
             currentHover = null;
@@ -125,7 +144,7 @@ public class InputInteractionManager : MonoBehaviour
             {
                 useLayerMask = true,
                 layerMask = interactableLayerMask,
-                useTriggers = Physics2D.queriesHitTriggers
+                useTriggers = Physics2D.queriesHitTriggers,
             };
             var hitCount = Physics2D.OverlapPoint(point2D, filter, hitBuffer);
             nextHover = null;
@@ -154,7 +173,12 @@ public class InputInteractionManager : MonoBehaviour
                 var candidateClickable = cached.clickable;
                 var candidateShiftRightClickable = cached.shiftRightClickable;
                 var candidateRightClickable = cached.rightClickable;
-                if (candidateHover == null && candidateClickable == null && candidateShiftRightClickable == null && candidateRightClickable == null)
+                if (
+                    candidateHover == null
+                    && candidateClickable == null
+                    && candidateShiftRightClickable == null
+                    && candidateRightClickable == null
+                )
                 {
                     continue;
                 }
@@ -162,8 +186,11 @@ public class InputInteractionManager : MonoBehaviour
                 var candidateSortingOrder = cached.sortingOrder;
                 var candidateSortingLayerValue = cached.sortingLayerValue;
 
-                var isBetter = candidateSortingLayerValue > bestSortingLayerValue
-                               || (candidateSortingLayerValue == bestSortingLayerValue && candidateSortingOrder > bestSortingOrder);
+                var isBetter =
+                    candidateSortingLayerValue > bestSortingLayerValue
+                    || (
+                        candidateSortingLayerValue == bestSortingLayerValue && candidateSortingOrder > bestSortingOrder
+                    );
 
                 if (!isBetter)
                 {
@@ -210,7 +237,8 @@ public class InputInteractionManager : MonoBehaviour
     // OS 커서 기반(WindowsCursorToUnityScreen)을 우선 사용. 없거나 에디터면 Mouse.current로 폴백.
     private Vector2 ReadMouseScreenPosition(Mouse mouse)
     {
-        if (_cursorSource != null) return _cursorSource.UnityScreenPosition;
+        if (_cursorSource != null)
+            return _cursorSource.UnityScreenPosition;
         return mouse != null ? mouse.position.ReadValue() : Vector2.zero;
     }
 
@@ -230,7 +258,7 @@ public class InputInteractionManager : MonoBehaviour
             rightClickable = collider.GetComponent<IRightClickable>(),
             renderer = renderer,
             sortingOrder = renderer != null ? renderer.sortingOrder : 0,
-            sortingLayerValue = renderer != null ? SortingLayer.GetLayerValueFromID(renderer.sortingLayerID) : 0
+            sortingLayerValue = renderer != null ? SortingLayer.GetLayerValueFromID(renderer.sortingLayerID) : 0,
         };
 
         interactableCache[collider] = cached;

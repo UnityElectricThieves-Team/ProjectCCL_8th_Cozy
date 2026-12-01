@@ -27,7 +27,8 @@ public class CharacterManager : MonoBehaviour
     public static CharacterManager Instance { get; private set; }
 
     [Tooltip("맵에 동시 존재 가능한 최대 캐릭터 수(prefab 무관 총량). 파괴되면 슬롯이 빈다.")]
-    [SerializeField, Min(1)] private int _maxCount = 10;
+    [SerializeField, Min(1)]
+    private int _maxCount = 10;
 
     private readonly List<GameObject> _alive = new List<GameObject>();
     private SettingsManager _settings;
@@ -36,12 +37,26 @@ public class CharacterManager : MonoBehaviour
     private bool _girlTransformBanSuspended;
 
     /// <summary>현재 살아있는 캐릭터 수.</summary>
-    public int AliveCount { get { Prune(); return _alive.Count; } }
+    public int AliveCount
+    {
+        get
+        {
+            Prune();
+            return _alive.Count;
+        }
+    }
 
     /// <summary>살아있는 캐릭터 목록(읽기 전용). 파괴된 항목을 걸러낸 뒤 돌려준다.
     /// 내부 리스트를 그대로 노출하므로 순회에 할당이 생기지 않는다 — 받는 쪽은 읽기만 할 것.
     /// "살아있는 모두에게 같은 규칙을 건다"는 작업(뷰포트 거주 영역 등)의 진입점이다.</summary>
-    public IReadOnlyList<GameObject> Alive { get { Prune(); return _alive; } }
+    public IReadOnlyList<GameObject> Alive
+    {
+        get
+        {
+            Prune();
+            return _alive;
+        }
+    }
 
     /// <summary>캐릭터가 추적 목록에 등록된 직후 발행(스폰·씬 배치 both). 살아있는 캐릭터 전체에 거는
     /// 규칙을 새 캐릭터에도 즉시 걸기 위한 지점이다 — 뷰포트 같은 전역 상태는 등록 시점에 다시
@@ -56,7 +71,14 @@ public class CharacterManager : MonoBehaviour
     }
 
     /// <summary>지금 스폰 가능한가(캡 미만).</summary>
-    public bool CanSpawn { get { Prune(); return _alive.Count < _maxCount; } }
+    public bool CanSpawn
+    {
+        get
+        {
+            Prune();
+            return _alive.Count < _maxCount;
+        }
+    }
 
     private void Awake()
     {
@@ -83,7 +105,8 @@ public class CharacterManager : MonoBehaviour
         // 빠뜨리면 "살아있는 캐릭터 전부에 거는 규칙"(뷰포트 거주 영역 등)이 그 캐릭터만 비껴가고,
         // 증상은 "그 캐릭터만 제한이 안 걸린다"로 나타난다. 동시 존재 캡도 그만큼 헐거워진다.
         var placed = FindObjectsByType<BaseCharacterController>(FindObjectsSortMode.None);
-        for (int i = 0; i < placed.Length; i++) Register(placed[i].gameObject);
+        for (int i = 0; i < placed.Length; i++)
+            Register(placed[i].gameObject);
     }
 
     private void OnDestroy()
@@ -93,16 +116,19 @@ public class CharacterManager : MonoBehaviour
             _settings.Changed -= ApplyUserSettingsToAll;
             _settings.GraphicsChanged -= ApplyUserSettingsToAll;
         }
-        if (Instance == this) Instance = null;
+        if (Instance == this)
+            Instance = null;
     }
 
     /// <summary>추적 목록에 등록하고 <see cref="Registered"/>를 발행한다. 이미 있으면 아무 일도 하지 않는다.
     /// 스폰 경로와 씬 배치 캐릭터가 같은 문을 쓰게 해서, 등록 신호를 놓치는 경로가 생기지 않게 한다.</summary>
     public void Register(GameObject character)
     {
-        if (character == null) return;
+        if (character == null)
+            return;
         Prune();
-        if (_alive.Contains(character)) return;
+        if (_alive.Contains(character))
+            return;
 
         _alive.Add(character);
         ApplyUserSettings(character);
@@ -113,7 +139,8 @@ public class CharacterManager : MonoBehaviour
     /// 다시 부르면 된다 — 그때 유저 설정과 거주 영역(<see cref="Registered"/>)이 다시 걸려 숨어 있는 동안 바뀐 것을 따라잡는다.</summary>
     public void Unregister(GameObject character)
     {
-        if (character == null) return;
+        if (character == null)
+            return;
         _alive.Remove(character);
     }
 
@@ -124,7 +151,8 @@ public class CharacterManager : MonoBehaviour
     /// </summary>
     public void SetGirlTransformBanSuspended(bool suspended)
     {
-        if (_girlTransformBanSuspended == suspended) return;
+        if (_girlTransformBanSuspended == suspended)
+            return;
         _girlTransformBanSuspended = suspended;
         ApplyUserSettingsToAll();
     }
@@ -134,16 +162,19 @@ public class CharacterManager : MonoBehaviour
     private void ApplyUserSettingsToAll()
     {
         var alive = Alive;
-        for (int i = 0; i < alive.Count; i++) ApplyUserSettings(alive[i]);
+        for (int i = 0; i < alive.Count; i++)
+            ApplyUserSettings(alive[i]);
     }
 
     /// <summary>캐릭터 하나에 유저 설정을 건다. 캐릭터는 설정을 모르므로 여기서 값을 읽어 밀어넣는다.</summary>
     private void ApplyUserSettings(GameObject character)
     {
         var settings = SettingsManager.Instance;
-        if (settings == null) return;
+        if (settings == null)
+            return;
         var controller = character.GetComponent<BaseCharacterController>();
-        if (controller == null) return;
+        if (controller == null)
+            return;
         controller.SetGirlTransformBanned(settings.GirlTransformBanned && !_girlTransformBanSuspended);
         controller.SetUserScale(GraphicsScaleSteps.Character.ToScale(settings.CharacterScaleStep));
     }
@@ -154,9 +185,11 @@ public class CharacterManager : MonoBehaviour
     /// </summary>
     public GameObject Spawn(GameObject prefab, Vector3 position, Transform parent = null)
     {
-        if (prefab == null) return null;
+        if (prefab == null)
+            return null;
         Prune();
-        if (_alive.Count >= _maxCount) return null;
+        if (_alive.Count >= _maxCount)
+            return null;
 
         var instance = Instantiate(prefab, position, Quaternion.identity, parent);
         Register(instance);
@@ -167,6 +200,7 @@ public class CharacterManager : MonoBehaviour
     private void Prune()
     {
         for (int i = _alive.Count - 1; i >= 0; i--)
-            if (_alive[i] == null) _alive.RemoveAt(i);
+            if (_alive[i] == null)
+                _alive.RemoveAt(i);
     }
 }

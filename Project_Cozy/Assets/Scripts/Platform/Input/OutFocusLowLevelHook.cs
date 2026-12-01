@@ -27,17 +27,21 @@ public abstract class OutFocusLowLevelHook : MonoBehaviour
     delegate IntPtr LowLevelHookProc(int nCode, IntPtr wParam, IntPtr lParam);
 
     [StructLayout(LayoutKind.Sequential)]
-    struct POINT { public int x, y; }
+    struct POINT
+    {
+        public int x,
+            y;
+    }
 
     [StructLayout(LayoutKind.Sequential)]
     struct MSG
     {
         public IntPtr hwnd;
-        public uint   message;
+        public uint message;
         public IntPtr wParam;
         public IntPtr lParam;
-        public uint   time;
-        public POINT  pt;
+        public uint time;
+        public POINT pt;
     }
 
     [DllImport("user32.dll", SetLastError = true)]
@@ -53,11 +57,20 @@ public abstract class OutFocusLowLevelHook : MonoBehaviour
     static extern IntPtr GetModuleHandle(string lpModuleName);
 
     // 전용 스레드의 메시지 루프 + 종료 신호용.
-    [DllImport("user32.dll")] static extern int    GetMessage(out MSG lpMsg, IntPtr hWnd, uint min, uint max);
-    [DllImport("user32.dll")] static extern bool   TranslateMessage(ref MSG lpMsg);
-    [DllImport("user32.dll")] static extern IntPtr DispatchMessage(ref MSG lpMsg);
-    [DllImport("user32.dll")] static extern bool   PostThreadMessage(uint idThread, uint msg, IntPtr wParam, IntPtr lParam);
-    [DllImport("kernel32.dll")] static extern uint GetCurrentThreadId();
+    [DllImport("user32.dll")]
+    static extern int GetMessage(out MSG lpMsg, IntPtr hWnd, uint min, uint max);
+
+    [DllImport("user32.dll")]
+    static extern bool TranslateMessage(ref MSG lpMsg);
+
+    [DllImport("user32.dll")]
+    static extern IntPtr DispatchMessage(ref MSG lpMsg);
+
+    [DllImport("user32.dll")]
+    static extern bool PostThreadMessage(uint idThread, uint msg, IntPtr wParam, IntPtr lParam);
+
+    [DllImport("kernel32.dll")]
+    static extern uint GetCurrentThreadId();
 
     // OS에 함수 포인터로 넘기는 콜백 — GC 수거를 막으려면 보관해야 한다.
     // *인스턴스* 필드인 이유: 이 베이스를 키/마우스 두 서브클래스가 상속하므로 static이면 두 서브클래스가
@@ -72,7 +85,7 @@ public abstract class OutFocusLowLevelHook : MonoBehaviour
 #if !UNITY_EDITOR
     // 훅을 설치·구동하는 전용 스레드.
     Thread _hookThread;
-    uint   _hookThreadId;
+    uint _hookThreadId;
 #endif
 
     /// <summary>설치할 LL 훅 ID (<c>WH_KEYBOARD_LL</c> / <c>WH_MOUSE_LL</c>).</summary>

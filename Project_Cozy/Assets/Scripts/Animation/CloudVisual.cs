@@ -21,17 +21,25 @@ public sealed class CloudVisual : MonoBehaviour
 
     [Header("둥둥")]
     [Tooltip("위아래로 움직이는 폭(한쪽). 마스터 캔버스 px.")]
-    [SerializeField, Min(0f)] private float _bobAmplitudePx = 8f;
+    [SerializeField, Min(0f)]
+    private float _bobAmplitudePx = 8f;
+
     [Tooltip("한 번 오르내리는 데 걸리는 시간(초).")]
-    [SerializeField, Min(0.1f)] private float _bobPeriodSeconds = 3f;
+    [SerializeField, Min(0.1f)]
+    private float _bobPeriodSeconds = 3f;
 
     [Header("반짝임")]
     [Tooltip("같은 그림을 조금 키워 구름 뒤에 노랗게 그리는 자식 SpriteRenderer. 정렬 순서는 이 그림보다 하나 아래.")]
-    [SerializeField] private SpriteRenderer _shine;
+    [SerializeField]
+    private SpriteRenderer _shine;
+
     [Tooltip("한 번 밝아졌다 돌아오는 데 걸리는 시간(초).")]
-    [SerializeField, Min(0.1f)] private float _shinePeriodSeconds = 0.5f;
+    [SerializeField, Min(0.1f)]
+    private float _shinePeriodSeconds = 0.5f;
+
     [Tooltip("가장 밝을 때 빛 테두리의 알파.")]
-    [SerializeField, Range(0f, 1f)] private float _shinePeakAlpha = 0.7f;
+    [SerializeField, Range(0f, 1f)]
+    private float _shinePeakAlpha = 0.7f;
 
     private Vector3 _restLocalPosition;
     private float _bobPhase;
@@ -52,7 +60,8 @@ public sealed class CloudVisual : MonoBehaviour
     private void Awake()
     {
         _restLocalPosition = transform.localPosition;
-        if (_shine != null) _shine.enabled = false;
+        if (_shine != null)
+            _shine.enabled = false;
     }
 
     /// <summary>해금할 수 있는 상태인가. 켜면 반짝임이 0부터 차오르고, 끄면 덧그림을 끈다.</summary>
@@ -60,24 +69,29 @@ public sealed class CloudVisual : MonoBehaviour
     {
         _activated = activated;
         _shineTime = 0f;
-        if (_shine == null) return;
+        if (_shine == null)
+            return;
         _shine.enabled = activated;
-        if (activated) SetShineAlpha(0f);
+        if (activated)
+            SetShineAlpha(0f);
     }
 
     [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void Update()
     {
         UpdateBob();
-        if (_activated && _shine != null) UpdateShine();
+        if (_activated && _shine != null)
+            UpdateShine();
     }
 
     private void UpdateBob()
     {
-        if (!Paused) _bobPhase = Mathf.Repeat(_bobPhase + Time.deltaTime / _bobPeriodSeconds, 1f);
+        if (!Paused)
+            _bobPhase = Mathf.Repeat(_bobPhase + Time.deltaTime / _bobPeriodSeconds, 1f);
 
         int px = Mathf.RoundToInt(Mathf.Sin(_bobPhase * 2f * Mathf.PI) * _bobAmplitudePx);
-        if (px == _bobPx) return;
+        if (px == _bobPx)
+            return;
 
         _bobPx = px;
         transform.localPosition = _restLocalPosition + new Vector3(0f, px / PixelsPerUnit, 0f);

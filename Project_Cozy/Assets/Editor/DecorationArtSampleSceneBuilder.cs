@@ -18,7 +18,8 @@ public static class DecorationArtSampleSceneBuilder
     [MenuItem("Cozy/Art/장식 전체 나열 Sample Scene 만들기")]
     public static void CreateScene()
     {
-        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            return;
 
         List<string> paths = FindDecorationPaths();
         if (paths.Count == 0)
@@ -43,7 +44,8 @@ public static class DecorationArtSampleSceneBuilder
         foreach (string guid in AssetDatabase.FindAssets("t:Prefab", new[] { DecorationRoot }))
         {
             string path = AssetDatabase.GUIDToAssetPath(guid);
-            if (Path.GetFileName(path) == "decoration.prefab") paths.Add(path);
+            if (Path.GetFileName(path) == "decoration.prefab")
+                paths.Add(path);
         }
         paths.Sort(StringComparer.Ordinal);
         return paths;
@@ -72,12 +74,16 @@ public static class DecorationArtSampleSceneBuilder
         bool found = false;
         foreach (SpriteRenderer renderer in instance.GetComponentsInChildren<SpriteRenderer>())
         {
-            if (!renderer.enabled || renderer.sprite == null || !renderer.gameObject.activeInHierarchy) continue;
-            if (!found) bounds = renderer.bounds;
-            else bounds.Encapsulate(renderer.bounds);
+            if (!renderer.enabled || renderer.sprite == null || !renderer.gameObject.activeInHierarchy)
+                continue;
+            if (!found)
+                bounds = renderer.bounds;
+            else
+                bounds.Encapsulate(renderer.bounds);
             found = true;
         }
-        if (!found) throw new InvalidOperationException("표시할 스프라이트가 없습니다: " + instance.name);
+        if (!found)
+            throw new InvalidOperationException("표시할 스프라이트가 없습니다: " + instance.name);
         return bounds;
     }
 
@@ -111,7 +117,8 @@ public static class DecorationArtSampleSceneBuilder
 
     private static void EnsureFolder(string path)
     {
-        if (AssetDatabase.IsValidFolder(path)) return;
+        if (AssetDatabase.IsValidFolder(path))
+            return;
         string parent = Path.GetDirectoryName(path).Replace('\\', '/');
         EnsureFolder(parent);
         AssetDatabase.CreateFolder(parent, Path.GetFileName(path));
@@ -120,7 +127,8 @@ public static class DecorationArtSampleSceneBuilder
     private static void FrameSceneView(Camera camera)
     {
         SceneView view = SceneView.lastActiveSceneView;
-        if (view == null) return;
+        if (view == null)
+            return;
         view.in2DMode = true;
         Vector3 center = camera.transform.position;
         center.z = 0;

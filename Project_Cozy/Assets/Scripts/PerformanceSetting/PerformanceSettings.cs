@@ -3,11 +3,15 @@ using UnityEngine;
 public class PerformanceSettings : MonoBehaviour
 {
     [Header("General")]
-    [SerializeField] private bool _disableVSync = true;
+    [SerializeField]
+    private bool _disableVSync = true;
 
     [Header("Frame Rate")]
-    [SerializeField] private int _foregroundTargetFps = 60;
-    [SerializeField] private int _backgroundTargetFps = 30;
+    [SerializeField]
+    private int _foregroundTargetFps = 60;
+
+    [SerializeField]
+    private int _backgroundTargetFps = 30;
 
     private void Awake()
     {

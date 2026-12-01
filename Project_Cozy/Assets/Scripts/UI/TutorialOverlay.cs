@@ -25,17 +25,30 @@ using UnityEngine.UI;
 public sealed class TutorialOverlay : MonoBehaviour
 {
     [Tooltip("화면 전체를 덮는 투명 버튼. 프리팹에는 꺼 둔다. OnClick → OnScreenClicked.")]
-    [SerializeField] private GameObject _clickCatcher;
+    [SerializeField]
+    private GameObject _clickCatcher;
+
     [Tooltip("대사 글자.")]
-    [SerializeField] private TMP_Text _lineText;
+    [SerializeField]
+    private TMP_Text _lineText;
+
     [Tooltip("초상화.")]
-    [SerializeField] private Image _portrait;
-    [SerializeField] private Sprite _shockFace;
-    [SerializeField] private Sprite _happyFace;
+    [SerializeField]
+    private Image _portrait;
+
+    [SerializeField]
+    private Sprite _shockFace;
+
+    [SerializeField]
+    private Sprite _happyFace;
+
     [Tooltip("메뉴 바를 덮는 딤. Awake에서 메뉴 바 아래로 옮겨 붙는다. 프리팹에는 꺼 둔다.")]
-    [SerializeField] private GameObject _menuBarDim;
+    [SerializeField]
+    private GameObject _menuBarDim;
+
     [Tooltip("씬의 메뉴 바. 씬 인스턴스에서 연결한다.")]
-    [SerializeField] private RectTransform _menuBar;
+    [SerializeField]
+    private RectTransform _menuBar;
 
     /// <summary>대사 장면에서 화면 어디든 눌렀다 뗐을 때 울린다.</summary>
     public event Action ScreenClicked;
@@ -59,14 +72,16 @@ public sealed class TutorialOverlay : MonoBehaviour
             }
             _menuBarDim.SetActive(false);
         }
-        if (_clickCatcher != null) _clickCatcher.SetActive(false);
+        if (_clickCatcher != null)
+            _clickCatcher.SetActive(false);
         Hide();
     }
 
     private void Start()
     {
         _localization = LocalizationManager.Instance;
-        if (_localization != null) _localization.LanguageChanged += RedrawLine;
+        if (_localization != null)
+            _localization.LanguageChanged += RedrawLine;
     }
 
     private void OnDisable()
@@ -77,7 +92,8 @@ public sealed class TutorialOverlay : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (_localization != null) _localization.LanguageChanged -= RedrawLine;
+        if (_localization != null)
+            _localization.LanguageChanged -= RedrawLine;
     }
 
     public void Show() => SetVisible(true);
@@ -92,13 +108,15 @@ public sealed class TutorialOverlay : MonoBehaviour
     /// <summary>화면 전체를 덮는 클릭 판을 켜고 끈다. 대사 장면에만 켠다.</summary>
     public void SetClickCatcher(bool on)
     {
-        if (_clickCatcher != null) _clickCatcher.SetActive(on);
+        if (_clickCatcher != null)
+            _clickCatcher.SetActive(on);
     }
 
     /// <summary>메뉴 바를 덮는 딤을 켜고 끈다. 메뉴 버튼 클릭도 막는다.</summary>
     public void SetMenuBarDim(bool on)
     {
-        if (_menuBarDim != null) _menuBarDim.SetActive(on);
+        if (_menuBarDim != null)
+            _menuBarDim.SetActive(on);
     }
 
     /// <summary>대사 한 줄과 표정을 보인다. 언어가 바뀌면 같은 줄을 다시 채운다.</summary>
@@ -109,7 +127,8 @@ public sealed class TutorialOverlay : MonoBehaviour
         if (_portrait != null)
         {
             var sprite = face == TutorialFace.Happy ? _happyFace : _shockFace;
-            if (sprite != null) _portrait.sprite = sprite;
+            if (sprite != null)
+                _portrait.sprite = sprite;
         }
     }
 
@@ -118,13 +137,15 @@ public sealed class TutorialOverlay : MonoBehaviour
 
     private void RedrawLine()
     {
-        if (_lineText == null || string.IsNullOrEmpty(_lineId)) return;
+        if (_lineText == null || string.IsNullOrEmpty(_lineId))
+            return;
         LocalizationManager.SetText(_lineText, _lineId);
     }
 
     private void SetVisible(bool visible)
     {
-        if (_group == null) return;
+        if (_group == null)
+            return;
         _group.alpha = visible ? 1f : 0f;
         _group.interactable = visible;
         _group.blocksRaycasts = visible;

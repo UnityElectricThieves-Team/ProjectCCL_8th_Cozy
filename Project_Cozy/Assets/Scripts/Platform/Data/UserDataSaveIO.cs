@@ -20,7 +20,8 @@ public static class UserDataSaveIO
 #endif
     }
 
-    public static T Load<T>(string filePath) where T : new()
+    public static T Load<T>(string filePath)
+        where T : new()
     {
 #if UNITY_EDITOR
         return GameDataIO.LoadPlain<T>(filePath);
@@ -31,9 +32,18 @@ public static class UserDataSaveIO
         {
             return GameDataIO.LoadEncrypted<T>(filePath);
         }
-        catch (CryptographicException) { return new T(); }
-        catch (JsonException) { return new T(); }
-        catch (InvalidDataException) { return new T(); }
+        catch (CryptographicException)
+        {
+            return new T();
+        }
+        catch (JsonException)
+        {
+            return new T();
+        }
+        catch (InvalidDataException)
+        {
+            return new T();
+        }
 #endif
     }
 }

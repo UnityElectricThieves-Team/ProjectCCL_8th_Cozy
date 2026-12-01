@@ -20,13 +20,20 @@ using UnityEngine;
 public sealed class TutorialClickHint : MonoBehaviour
 {
     [Tooltip("생선 커서 그림. 좌우 반전의 기준점이다.")]
-    [SerializeField] private SpriteRenderer _cursor;
+    [SerializeField]
+    private SpriteRenderer _cursor;
+
     [Tooltip("빨간 부채꼴(누를 버튼 자리). 프리팹에는 좌클릭 자리에 둔다.")]
-    [SerializeField] private SpriteRenderer _sector;
+    [SerializeField]
+    private SpriteRenderer _sector;
+
     [Tooltip("카운터 글자(월드 TextMeshPro). 처음 SetCounter를 부를 때 보인다.")]
-    [SerializeField] private TMP_Text _counter;
+    [SerializeField]
+    private TMP_Text _counter;
+
     [Tooltip("부채꼴이 켜지고 꺼지는 간격(초).")]
-    [SerializeField, Min(0.05f)] private float _blinkInterval = 0.4f;
+    [SerializeField, Min(0.05f)]
+    private float _blinkInterval = 0.4f;
 
     private bool _initialized;
     private float _sectorLeftX;
@@ -39,9 +46,11 @@ public sealed class TutorialClickHint : MonoBehaviour
     // 프리팹에 저장한 부채꼴 위치(좌클릭)를 기억해 둔다. 우클릭은 커서 그림 기준으로 이 자리를 좌우로 뒤집는다.
     private void Initialize()
     {
-        if (_initialized) return;
+        if (_initialized)
+            return;
         _initialized = true;
-        if (_sector != null) _sectorLeftX = _sector.transform.localPosition.x;
+        if (_sector != null)
+            _sectorLeftX = _sector.transform.localPosition.x;
     }
 
     /// <summary>좌클릭 안내를 보인다. 꺼져 있었으면 켜고 카운터는 숨긴 채 시작한다. 이미 켜져 있으면 모양만 바꾼다.</summary>
@@ -53,10 +62,12 @@ public sealed class TutorialClickHint : MonoBehaviour
     /// <summary>카운터 글자를 채운다. 처음 부르면 카운터가 보인다. 값은 목표에서 자른다. 숫자가 바뀔 때만 글자를 다시 만든다.</summary>
     public void SetCounter(int value, int target)
     {
-        if (_counter == null) return;
+        if (_counter == null)
+            return;
         _counter.enabled = true;
         value = Mathf.Clamp(value, 0, target);
-        if (value == _shownValue && target == _shownTarget) return;
+        if (value == _shownValue && target == _shownTarget)
+            return;
         _shownValue = value;
         _shownTarget = target;
         _counter.text = value + "/" + target;
@@ -71,7 +82,8 @@ public sealed class TutorialClickHint : MonoBehaviour
         if (!gameObject.activeSelf)
         {
             gameObject.SetActive(true);
-            if (_counter != null) _counter.enabled = false;
+            if (_counter != null)
+                _counter.enabled = false;
             _shownValue = -1;
             _shownTarget = -1;
         }
@@ -91,9 +103,11 @@ public sealed class TutorialClickHint : MonoBehaviour
     [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void Update()
     {
-        if (_sector == null) return;
+        if (_sector == null)
+            return;
         _blinkTimer += Time.deltaTime;
-        if (_blinkTimer < _blinkInterval) return;
+        if (_blinkTimer < _blinkInterval)
+            return;
         _blinkTimer -= _blinkInterval;
         _sector.enabled = !_sector.enabled;
     }

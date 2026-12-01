@@ -16,7 +16,8 @@ public class IdleState : BaseCharacterState
 
     public override void Tick(IStateOwner owner, float dt)
     {
-        if (Time.time < _endsAt) return;
+        if (Time.time < _endsAt)
+            return;
 
         owner.ChangeState(owner.RollIdleAction() ? CharacterState.IdleAction : CharacterState.Walk);
     }

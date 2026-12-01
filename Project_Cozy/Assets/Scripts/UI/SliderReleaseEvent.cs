@@ -15,7 +15,8 @@ using UnityEngine.UI;
 [RequireComponent(typeof(Slider))]
 public sealed class SliderReleaseEvent : MonoBehaviour, IPointerUpHandler
 {
-    [SerializeField] private UnityEvent _onReleased = new();
+    [SerializeField]
+    private UnityEvent _onReleased = new();
 
     public void OnPointerUp(PointerEventData eventData) => _onReleased.Invoke();
 }

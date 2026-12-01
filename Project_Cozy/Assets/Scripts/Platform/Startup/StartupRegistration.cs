@@ -24,7 +24,14 @@ public static class StartupRegistration
     private static readonly IntPtr HKEY_CURRENT_USER = new IntPtr(unchecked((int)0x80000001));
 
     [DllImport("advapi32.dll", CharSet = CharSet.Unicode)]
-    private static extern int RegSetKeyValue(IntPtr hKey, string subKey, string valueName, uint type, string data, uint dataBytes);
+    private static extern int RegSetKeyValue(
+        IntPtr hKey,
+        string subKey,
+        string valueName,
+        uint type,
+        string data,
+        uint dataBytes
+    );
 
     [DllImport("advapi32.dll", CharSet = CharSet.Unicode)]
     private static extern int RegDeleteKeyValue(IntPtr hKey, string subKey, string valueName);

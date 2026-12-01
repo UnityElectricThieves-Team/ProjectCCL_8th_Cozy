@@ -34,10 +34,14 @@ public sealed class MonitorApplier : MonoBehaviour
     private void Start()
     {
         _settings = SettingsManager.Instance;
-        if (_viewportSettings == null) _viewportSettings = FindFirstObjectByType<ViewportScreenSettings>();
+        if (_viewportSettings == null)
+            _viewportSettings = FindFirstObjectByType<ViewportScreenSettings>();
         if (_settings == null || _viewportSettings == null)
         {
-            Debug.LogWarning($"[{nameof(MonitorApplier)}] SettingsManager/ViewportScreenSettings 없음 — 모니터 설정을 적용하지 않습니다.", this);
+            Debug.LogWarning(
+                $"[{nameof(MonitorApplier)}] SettingsManager/ViewportScreenSettings 없음 — 모니터 설정을 적용하지 않습니다.",
+                this
+            );
             return;
         }
 
@@ -47,7 +51,8 @@ public sealed class MonitorApplier : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (_settings != null) _settings.GraphicsChanged -= Apply;
+        if (_settings != null)
+            _settings.GraphicsChanged -= Apply;
     }
 
     /// <summary>모니터 목록을 다시 읽고 선택을 다시 찾는다. 모니터·해상도·작업표시줄이 바뀐 뒤 "화면 다시 맞추기"가 부른다.
@@ -56,18 +61,22 @@ public sealed class MonitorApplier : MonoBehaviour
     {
         _monitors = MonitorList.Enumerate();
         MonitorsChanged?.Invoke();
-        if (_settings != null && _viewportSettings != null) Apply();
+        if (_settings != null && _viewportSettings != null)
+            Apply();
     }
 
     /// <summary>선택에 해당하는 모니터의 목록 위치. 못 찾으면 0(주 모니터).</summary>
     public int IndexOf(MonitorSelection selection)
     {
         var monitors = Monitors;
-        if (selection.IsPrimary) return 0;
+        if (selection.IsPrimary)
+            return 0;
         for (int i = 0; i < monitors.Count; i++)
-            if (monitors[i].DeviceName == selection.DeviceName) return i;
+            if (monitors[i].DeviceName == selection.DeviceName)
+                return i;
         for (int i = 0; i < monitors.Count; i++)
-            if (monitors[i].Bounds.Equals(selection.Bounds)) return i;
+            if (monitors[i].Bounds.Equals(selection.Bounds))
+                return i;
         return 0;
     }
 
@@ -76,7 +85,8 @@ public sealed class MonitorApplier : MonoBehaviour
     {
 #if !UNITY_EDITOR
         var monitors = Monitors;
-        if (monitors.Count == 0) return;
+        if (monitors.Count == 0)
+            return;
         _viewportSettings.SetTargetWorkArea(monitors[IndexOf(_settings.Monitor)].WorkArea);
 #endif
     }

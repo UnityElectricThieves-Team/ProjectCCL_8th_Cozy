@@ -44,7 +44,7 @@ public sealed class BackgroundStage : MonoBehaviour
     private Transform _inactiveHolder; // 프리팹을 꺼진 채로 만들기 위한 꺼진 부모
     private GameObject _instance;
 
-    private Rect _area;      // 지금 따르는 뷰포트(적용된 뷰포트 또는 편집 프리뷰)의 월드 사각형 — 마스크와 아래 끝
+    private Rect _area; // 지금 따르는 뷰포트(적용된 뷰포트 또는 편집 프리뷰)의 월드 사각형 — 마스크와 아래 끝
     private float _roomCenterWorldX; // 지금 따르는 방 가운데의 월드 x — 그림의 가로 가운데
     private bool _hasArea;
 
@@ -53,8 +53,12 @@ public sealed class BackgroundStage : MonoBehaviour
         var maskObject = new GameObject("ViewportMask");
         maskObject.transform.SetParent(transform, false);
         _mask = maskObject.AddComponent<SpriteMask>();
-        _mask.sprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, MASK_SPRITE_SIZE, MASK_SPRITE_SIZE),
-            new Vector2(0.5f, 0.5f), MASK_SPRITE_SIZE);
+        _mask.sprite = Sprite.Create(
+            Texture2D.whiteTexture,
+            new Rect(0, 0, MASK_SPRITE_SIZE, MASK_SPRITE_SIZE),
+            new Vector2(0.5f, 0.5f),
+            MASK_SPRITE_SIZE
+        );
         // 범위를 두지 않으면 씬의 모든 VisibleInsideMask 렌더러가 이 마스크를 탄다. 배경의 정렬 범위만 자르게 한다(SetPrefab에서 채움).
         _mask.isCustomRangeActive = true;
         _mask.enabled = false;
@@ -74,7 +78,10 @@ public sealed class BackgroundStage : MonoBehaviour
 
         if (_viewportSettings == null || _cameraFitter == null)
         {
-            Debug.LogWarning($"[{nameof(BackgroundStage)}] ViewportScreenSettings/BaseSpaceCameraFitter 없음 — 배경을 그리지 않습니다.", this);
+            Debug.LogWarning(
+                $"[{nameof(BackgroundStage)}] ViewportScreenSettings/BaseSpaceCameraFitter 없음 — 배경을 그리지 않습니다.",
+                this
+            );
             enabled = false;
             return;
         }
@@ -83,7 +90,8 @@ public sealed class BackgroundStage : MonoBehaviour
         _viewportSettings.PreviewChanged += OnViewportChanged;
 
         // 초기 적용이 이미 끝난 뒤에 이 컴포넌트가 붙었을 수 있다(첫 확정 신호는 이미 지나갔으면 다시 오지 않는다).
-        if (_viewportSettings.IsReady) OnViewportChanged(_viewportSettings.PreviewViewport);
+        if (_viewportSettings.IsReady)
+            OnViewportChanged(_viewportSettings.PreviewViewport);
     }
 
     private void OnDestroy()
@@ -93,13 +101,15 @@ public sealed class BackgroundStage : MonoBehaviour
             _viewportSettings.ViewportConfirmed -= OnViewportChanged;
             _viewportSettings.PreviewChanged -= OnViewportChanged;
         }
-        if (_mask != null) Destroy(_mask.sprite); // 코드로 만든 스프라이트는 씬과 함께 정리되지 않는다
+        if (_mask != null)
+            Destroy(_mask.sprite); // 코드로 만든 스프라이트는 씬과 함께 정리되지 않는다
     }
 
     /// <summary>깔 배경 프리팹을 바꾼다. null이면 배경을 지운다.</summary>
     public void SetPrefab(GameObject prefab)
     {
-        if (_instance != null) Destroy(_instance);
+        if (_instance != null)
+            Destroy(_instance);
         _instance = null;
         _spriteRenderers.Clear();
         _slicedRenderers.Clear();
@@ -113,7 +123,8 @@ public sealed class BackgroundStage : MonoBehaviour
             _instance.transform.SetParent(transform, false);
 
             // 마스크가 배경의 정렬 범위만 자르도록 렌더러들의 Order in Layer 범위를 모은다. 배경은 Default 레이어만 쓴다(background.md).
-            int minOrder = int.MaxValue, maxOrder = int.MinValue;
+            int minOrder = int.MaxValue,
+                maxOrder = int.MinValue;
             var renderers = _instance.GetComponentsInChildren<Renderer>(true);
             for (int i = 0; i < renderers.Length; i++)
             {
@@ -124,7 +135,8 @@ public sealed class BackgroundStage : MonoBehaviour
                 {
                     sprite.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
                     _spriteRenderers.Add(sprite);
-                    if (sprite.drawMode == SpriteDrawMode.Sliced) _slicedRenderers.Add(sprite);
+                    if (sprite.drawMode == SpriteDrawMode.Sliced)
+                        _slicedRenderers.Add(sprite);
                 }
                 else if (renderers[i] is ParticleSystemRenderer particle)
                 {
@@ -143,7 +155,10 @@ public sealed class BackgroundStage : MonoBehaviour
             }
 
             if (_spriteRenderers.Count == 0)
-                Debug.LogWarning($"[{nameof(BackgroundStage)}] 배경 프리팹 '{prefab.name}'에 SpriteRenderer가 없어 바닥을 맞출 수 없습니다.", prefab);
+                Debug.LogWarning(
+                    $"[{nameof(BackgroundStage)}] 배경 프리팹 '{prefab.name}'에 SpriteRenderer가 없어 바닥을 맞출 수 없습니다.",
+                    prefab
+                );
         }
 
         Relayout();
@@ -153,7 +168,10 @@ public sealed class BackgroundStage : MonoBehaviour
     {
         _area = _cameraFitter.BaseRectToWorld(viewportPx, _viewportSettings.BaseSpaceSize);
         // 방 가운데는 위치라 앵커를 거친다. 신호가 울릴 때는 이미 새 값이다(ViewportScreenSettings). 장식 레이어도 같은 속성을 읽는다.
-        _roomCenterWorldX = _cameraFitter.BaseXToWorldX(_viewportSettings.PreviewRoomCenterX, _viewportSettings.BaseSpaceSize);
+        _roomCenterWorldX = _cameraFitter.BaseXToWorldX(
+            _viewportSettings.PreviewRoomCenterX,
+            _viewportSettings.BaseSpaceSize
+        );
         _hasArea = true;
         Relayout();
     }
@@ -164,7 +182,8 @@ public sealed class BackgroundStage : MonoBehaviour
         _mask.enabled = _hasArea && _instance != null;
         if (!_mask.enabled)
         {
-            if (_instance != null) _instance.SetActive(false);
+            if (_instance != null)
+                _instance.SetActive(false);
             return;
         }
 
@@ -178,7 +197,8 @@ public sealed class BackgroundStage : MonoBehaviour
         {
             SpriteRenderer sliced = _slicedRenderers[i];
             float scaleX = Mathf.Abs(sliced.transform.lossyScale.x);
-            if (scaleX <= 0f) continue;
+            if (scaleX <= 0f)
+                continue;
             sliced.size = new Vector2(_area.width / scaleX, sliced.size.y);
         }
 
@@ -189,18 +209,25 @@ public sealed class BackgroundStage : MonoBehaviour
         if (_spriteRenderers.Count > 0)
         {
             bool alignToViewport = _slicedRenderers.Count > 0;
-            float minX = float.MaxValue, maxX = float.MinValue, minY = float.MaxValue;
+            float minX = float.MaxValue,
+                maxX = float.MinValue,
+                minY = float.MaxValue;
             for (int i = 0; i < _spriteRenderers.Count; i++)
             {
                 SpriteRenderer renderer = _spriteRenderers[i];
-                if (renderer.sprite == null) continue;
+                if (renderer.sprite == null)
+                    continue;
                 bool countsForX = !alignToViewport || renderer.drawMode == SpriteDrawMode.Sliced;
 
                 // 층이 돌아가 있으면 min·max 두 점만으로는 범위가 틀리므로 네 모서리를 모두 옮긴다.
                 Rect local = LocalRect(renderer);
                 for (int c = 0; c < 4; c++)
                 {
-                    var corner = new Vector3((c & 1) == 0 ? local.xMin : local.xMax, (c & 2) == 0 ? local.yMin : local.yMax, 0f);
+                    var corner = new Vector3(
+                        (c & 1) == 0 ? local.xMin : local.xMax,
+                        (c & 2) == 0 ? local.yMin : local.yMax,
+                        0f
+                    );
                     Vector3 p = renderer.transform.TransformPoint(corner);
                     if (countsForX)
                     {

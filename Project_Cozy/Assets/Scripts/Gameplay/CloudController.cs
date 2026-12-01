@@ -32,15 +32,26 @@ public sealed class CloudController : MonoBehaviour, IClickable, IRightClickable
     /// <summary>구름을 우클릭했을 때 울린다. 구름 자신은 우클릭에 아무것도 하지 않는다.</summary>
     public event System.Action RightClicked;
 
-    private enum CloudState { Idle = 0, Activated = 1 }
+    private enum CloudState
+    {
+        Idle = 0,
+        Activated = 1,
+    }
 
     [Header("Refs")]
     [Tooltip("스폰 기운 소스(SpawnPointManager). 비우면 Awake에서 같은 GameObject에서 탐색.")]
-    [SerializeField, FormerlySerializedAs("_counter")] private SpawnPointManager _spawnPoint;
-    [Tooltip("뷰포트 안에 넣을 그림(Visual 자식). 비우면 자식에서 처음 찾은 SpriteRenderer — 반짝임 덧그림이 아니라 Visual이 먼저 잡힌다.")]
-    [SerializeField] private SpriteRenderer _renderer;
+    [SerializeField, FormerlySerializedAs("_counter")]
+    private SpawnPointManager _spawnPoint;
+
+    [Tooltip(
+        "뷰포트 안에 넣을 그림(Visual 자식). 비우면 자식에서 처음 찾은 SpriteRenderer — 반짝임 덧그림이 아니라 Visual이 먼저 잡힌다."
+    )]
+    [SerializeField]
+    private SpriteRenderer _renderer;
+
     [Tooltip("그림 연출(Visual 자식의 CloudVisual). 비우면 자식에서 탐색.")]
-    [SerializeField] private CloudVisual _visual;
+    [SerializeField]
+    private CloudVisual _visual;
 
     private CloudState _current;
     private DraggableObject2D _draggable;
@@ -52,10 +63,13 @@ public sealed class CloudController : MonoBehaviour, IClickable, IRightClickable
 
     private void Awake()
     {
-        if (_spawnPoint == null) _spawnPoint = GetComponent<SpawnPointManager>();
+        if (_spawnPoint == null)
+            _spawnPoint = GetComponent<SpawnPointManager>();
         _draggable = GetComponent<DraggableObject2D>();
-        if (_renderer == null) _renderer = GetComponentInChildren<SpriteRenderer>();
-        if (_visual == null) _visual = GetComponentInChildren<CloudVisual>();
+        if (_renderer == null)
+            _renderer = GetComponentInChildren<SpriteRenderer>();
+        if (_visual == null)
+            _visual = GetComponentInChildren<CloudVisual>();
     }
 
     private void Start()
@@ -67,18 +81,23 @@ public sealed class CloudController : MonoBehaviour, IClickable, IRightClickable
         _cameraFitter = FindFirstObjectByType<BaseSpaceCameraFitter>();
         if (_viewportSettings == null || _cameraFitter == null || _renderer == null)
         {
-            Debug.LogWarning($"[{nameof(CloudController)}] ViewportScreenSettings/BaseSpaceCameraFitter/SpriteRenderer 없음 — 구름이 뷰포트 밖에 놓일 수 있습니다.", this);
+            Debug.LogWarning(
+                $"[{nameof(CloudController)}] ViewportScreenSettings/BaseSpaceCameraFitter/SpriteRenderer 없음 — 구름이 뷰포트 밖에 놓일 수 있습니다.",
+                this
+            );
             return;
         }
         _viewportSettings.ViewportConfirmed += OnViewportConfirmed;
 
         // 첫 확정 신호가 이미 지나갔을 수 있다(viewport-coordinates.md의 "뷰포트가 처음 확정되기 전에는").
-        if (_viewportSettings.IsReady) OnViewportConfirmed(_viewportSettings.Viewport);
+        if (_viewportSettings.IsReady)
+            OnViewportConfirmed(_viewportSettings.Viewport);
     }
 
     private void OnDestroy()
     {
-        if (_viewportSettings != null) _viewportSettings.ViewportConfirmed -= OnViewportConfirmed;
+        if (_viewportSettings != null)
+            _viewportSettings.ViewportConfirmed -= OnViewportConfirmed;
     }
 
     // ===== 뷰포트 안에 머물기 =====
@@ -96,7 +115,8 @@ public sealed class CloudController : MonoBehaviour, IClickable, IRightClickable
             transform.position = p;
         }
 
-        if (_draggable != null) _draggable.SetBounds(allowed);
+        if (_draggable != null)
+            _draggable.SetBounds(allowed);
     }
 
     // 그림이 area 안에 온전히 들어가려면 루트(transform.position)가 어디까지 갈 수 있는가.
@@ -117,20 +137,24 @@ public sealed class CloudController : MonoBehaviour, IClickable, IRightClickable
         float xMax = area.xMax - (b.max.x - p.x);
         float yMin = area.yMin + (p.y - spriteMinY);
         float yMax = area.yMax - (spriteMaxY - p.y);
-        if (xMin > xMax) xMin = xMax = (xMin + xMax) * 0.5f;
-        if (yMin > yMax) yMin = yMax = (yMin + yMax) * 0.5f;
+        if (xMin > xMax)
+            xMin = xMax = (xMin + xMax) * 0.5f;
+        if (yMin > yMax)
+            yMin = yMax = (yMin + yMax) * 0.5f;
 
         return Rect.MinMaxRect(xMin, yMin, xMax, yMax);
     }
 
     private void OnEnable()
     {
-        if (_draggable != null) _draggable.PressEnded += OnPressEnded;
+        if (_draggable != null)
+            _draggable.PressEnded += OnPressEnded;
     }
 
     private void OnDisable()
     {
-        if (_draggable != null) _draggable.PressEnded -= OnPressEnded;
+        if (_draggable != null)
+            _draggable.PressEnded -= OnPressEnded;
     }
 
     [Roslyn.Utilities.PerformanceSensitive("per-frame")]
@@ -138,15 +162,21 @@ public sealed class CloudController : MonoBehaviour, IClickable, IRightClickable
     {
         // 잡고 끄는 동안은 둥둥을 멈춘다 — 그림이 커서 아래에서 흔들리지 않게. 놓으면 멈춘 자리에서 이어 간다.
         // CloudVisual과의 Update 순서는 정하지 않았다. 늦어도 1px 한 번이라 눈에 띄지 않는다.
-        if (_visual != null) _visual.Paused = _draggable != null && _draggable.IsDragging;
+        if (_visual != null)
+            _visual.Paused = _draggable != null && _draggable.IsDragging;
 
-        if (_spawnPoint == null) return;
+        if (_spawnPoint == null)
+            return;
         var desired = IsReady() ? CloudState.Activated : CloudState.Idle;
-        if (desired != _current) ApplyState(desired);
+        if (desired != _current)
+            ApplyState(desired);
     }
 
     // 해금 가능(=Activated) 여부. 눌러서 해금하면 다음 단계의 기운이 찰 때까지 Idle로 돌아간다. 묶여 있으면 늘 false.
-    private bool IsReady() => !_forcedIdle && _spawnPoint != null && CharacterOwnership.Instance != null
+    private bool IsReady() =>
+        !_forcedIdle
+        && _spawnPoint != null
+        && CharacterOwnership.Instance != null
         && CharacterOwnership.Instance.HasUnlockable(_spawnPoint.CumulativeEnergy);
 
     /// <summary>
@@ -174,9 +204,11 @@ public sealed class CloudController : MonoBehaviour, IClickable, IRightClickable
 
     private void OnPressEnded(bool wasDrag)
     {
-        if (!_unlockPending) return;
+        if (!_unlockPending)
+            return;
         _unlockPending = false;
-        if (wasDrag) return;
+        if (wasDrag)
+            return;
         ClickReleased?.Invoke();
         RequestUnlock();
     }
@@ -188,14 +220,16 @@ public sealed class CloudController : MonoBehaviour, IClickable, IRightClickable
     /// 해금된 캐릭터는 CharacterOwnership이 뷰포트 안 랜덤 위치에서 떨어뜨린다.</summary>
     private void RequestUnlock()
     {
-        if (_forcedIdle || _spawnPoint == null || CharacterOwnership.Instance == null) return;
+        if (_forcedIdle || _spawnPoint == null || CharacterOwnership.Instance == null)
+            return;
         CharacterOwnership.Instance.TryUnlockNext(_spawnPoint.CumulativeEnergy);
     }
 
     private void ApplyState(CloudState next)
     {
         _current = next;
-        if (_visual != null) _visual.SetActivated(next == CloudState.Activated);
+        if (_visual != null)
+            _visual.SetActivated(next == CloudState.Activated);
     }
 
 #if UNITY_EDITOR
@@ -205,7 +239,10 @@ public sealed class CloudController : MonoBehaviour, IClickable, IRightClickable
             Debug.LogWarning($"[{nameof(CloudController)}] '{name}' needs a Collider2D for clicks to register.", this);
         // 칸을 먼저 본다 — 프리팹 임포트 중에는 자식 탐색이 비어 나와 경고가 거짓으로 뜬다.
         if (_visual == null && GetComponentInChildren<CloudVisual>(true) == null)
-            Debug.LogWarning($"[{nameof(CloudController)}] '{name}' has no CloudVisual — the cloud won't bob or shine.", this);
+            Debug.LogWarning(
+                $"[{nameof(CloudController)}] '{name}' has no CloudVisual — the cloud won't bob or shine.",
+                this
+            );
     }
 #endif
 }

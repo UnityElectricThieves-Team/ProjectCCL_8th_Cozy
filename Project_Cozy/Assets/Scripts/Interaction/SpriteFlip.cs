@@ -10,8 +10,10 @@ public static class SpriteFlip
 {
     public static Vector2 Apply(Vector2 local, bool flipX, bool flipY)
     {
-        if (flipX) local.x = -local.x;
-        if (flipY) local.y = -local.y;
+        if (flipX)
+            local.x = -local.x;
+        if (flipY)
+            local.y = -local.y;
         return local;
     }
 }

@@ -46,7 +46,7 @@ public sealed class DecorationBinder : MonoBehaviour
     private ViewportScreenSettings _viewportSettings;
     private BaseSpaceCameraFitter _cameraFitter;
 
-    private RectInt _savedViewport;   // 회수 판정 중인 새 뷰포트(베이스 공간 px)
+    private RectInt _savedViewport; // 회수 판정 중인 새 뷰포트(베이스 공간 px)
     private Predicate<PlacedDecorationData> _isOutsideSavedViewport;
     private Action<RectInt> _onFirstViewportConfirmed;
 
@@ -63,7 +63,10 @@ public sealed class DecorationBinder : MonoBehaviour
         _system = ShopSystem.Instance;
         if (_system == null)
         {
-            Debug.LogWarning($"[{nameof(DecorationBinder)}] 씬에 {nameof(ShopSystem)}이 없어 장식을 연결하지 못했습니다.", this);
+            Debug.LogWarning(
+                $"[{nameof(DecorationBinder)}] 씬에 {nameof(ShopSystem)}이 없어 장식을 연결하지 못했습니다.",
+                this
+            );
             enabled = false;
             return;
         }
@@ -78,19 +81,25 @@ public sealed class DecorationBinder : MonoBehaviour
         if (_viewportSettings != null)
         {
             // 옛 가로 위치 변환은 뷰포트가 준비된 뒤에만 한다 — 그 전에는 방 가운데가 아직 정해지지 않아 엉뚱한 기준으로 바뀐다.
-            if (_viewportSettings.IsReady) ConvertLegacyX();
-            else _viewportSettings.ViewportConfirmed += _onFirstViewportConfirmed;
+            if (_viewportSettings.IsReady)
+                ConvertLegacyX();
+            else
+                _viewportSettings.ViewportConfirmed += _onFirstViewportConfirmed;
         }
 
         if (_viewportSettings != null && _cameraFitter != null)
             _viewportSettings.Committed += OnViewportCommitted;
         else
-            Debug.LogWarning($"[{nameof(DecorationBinder)}] ViewportScreenSettings/BaseSpaceCameraFitter 없음 — 뷰포트를 줄여도 장식을 회수하지 않습니다.", this);
+            Debug.LogWarning(
+                $"[{nameof(DecorationBinder)}] ViewportScreenSettings/BaseSpaceCameraFitter 없음 — 뷰포트를 줄여도 장식을 회수하지 않습니다.",
+                this
+            );
     }
 
     private void OnDestroy()
     {
-        if (_system != null) _system.OwnedChanged -= Apply;
+        if (_system != null)
+            _system.OwnedChanged -= Apply;
         if (_viewportSettings != null)
         {
             _viewportSettings.Committed -= OnViewportCommitted;
@@ -118,14 +127,17 @@ public sealed class DecorationBinder : MonoBehaviour
     // Committed가 울릴 때 RoomCenterX는 이미 저장한 방이다(ViewportScreenSettings).
     private bool IsOutsideSavedViewport(PlacedDecorationData placed)
     {
-        if (placed.IsLegacyX) return false; // 변환은 뷰포트가 처음 준비될 때 끝나므로 실제로는 오지 않는다
+        if (placed.IsLegacyX)
+            return false; // 변환은 뷰포트가 처음 준비될 때 끝나므로 실제로는 오지 않는다
 
         // 지금 그리지 않는 장식(상점에 없는 id, 빈 프리팹)은 크기를 알 수 없어 그대로 둔다 — 그리는 쪽과 같은 판단.
         ShopItemDefinition item = FindItem(placed.itemId);
-        if (item == null || item.decorationPrefab == null) return false;
+        if (item == null || item.decorationPrefab == null)
+            return false;
 
         SpriteRenderer renderer = item.decorationPrefab.GetComponentInChildren<SpriteRenderer>();
-        if (renderer == null || renderer.sprite == null) return false;
+        if (renderer == null || renderer.sprite == null)
+            return false;
 
         Vector3 size = renderer.sprite.bounds.size;
         Vector3 scale = renderer.transform.lossyScale;
@@ -142,8 +154,8 @@ public sealed class DecorationBinder : MonoBehaviour
 
     // 지면 위 높이를 정리하는 단 한 곳. 바닥 장식은 저장 값과 상관없이 0이다(클래스 주석).
     // 손으로 고친 파일(음수·NaN)은 막지 않는다 — 게임이 그런 값을 쓰지 않는다.
-    private static float ElevationOf(ShopItemDefinition item, PlacedDecorationData placed)
-        => item.placementKind == DecorationPlacementKind.Floor ? 0f : placed.elevation;
+    private static float ElevationOf(ShopItemDefinition item, PlacedDecorationData placed) =>
+        item.placementKind == DecorationPlacementKind.Floor ? 0f : placed.elevation;
 
     private void Apply()
     {
@@ -152,8 +164,10 @@ public sealed class DecorationBinder : MonoBehaviour
         for (int i = 0; i < placed.Count; i++)
         {
             ShopItemDefinition item = FindItem(placed[i].itemId);
-            if (item == null || item.decorationPrefab == null) continue;
-            if (placed[i].IsLegacyX) continue; // 뷰포트가 준비돼 옛 가로 위치를 바꾼 뒤에 그린다(바꾸면 OwnedChanged로 다시 온다)
+            if (item == null || item.decorationPrefab == null)
+                continue;
+            if (placed[i].IsLegacyX)
+                continue; // 뷰포트가 준비돼 옛 가로 위치를 바꾼 뒤에 그린다(바꾸면 OwnedChanged로 다시 온다)
             // 저장 목록의 칸 번호를 함께 싣는다. 건너뛴 칸이 있으면 레이어의 칸 번호와 달라지기 때문이다.
             var spot = new DecorationSpot(placed[i].xFromRoomCenter.Value, ElevationOf(item, placed[i]));
             _buffer.Add(new PlacedDecoration(item.decorationPrefab, spot, item.placementKind, i));
@@ -167,7 +181,8 @@ public sealed class DecorationBinder : MonoBehaviour
         IReadOnlyList<ShopItemDefinition> items = _system.AvailableDecorations;
         for (int i = 0; i < items.Count; i++)
         {
-            if (items[i] != null && items[i].id == id) return items[i];
+            if (items[i] != null && items[i].id == id)
+                return items[i];
         }
         return null;
     }

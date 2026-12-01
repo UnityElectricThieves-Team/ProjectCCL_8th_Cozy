@@ -53,11 +53,13 @@ public class PlacedDecorationData
     public string itemId;
 
     /// <summary>옛 가로 위치(베이스 공간 절대 위치). 변환 전 파일에서만 뜻이 있고, 새 코드는 쓰지 않는다.</summary>
-    [JsonProperty("x")] public float legacyAbsoluteX;
+    [JsonProperty("x")]
+    public float legacyAbsoluteX;
 
     public float? xFromRoomCenter;
     public float elevation;
 
     /// <summary>가로 위치를 아직 방 가운데 기준으로 바꾸지 않은 항목인가. 판정은 이 한 곳에서 한다.</summary>
-    [JsonIgnore] public bool IsLegacyX => xFromRoomCenter == null;
+    [JsonIgnore]
+    public bool IsLegacyX => xFromRoomCenter == null;
 }

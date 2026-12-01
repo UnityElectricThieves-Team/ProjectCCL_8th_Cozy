@@ -33,7 +33,8 @@ public static class GameDataIO
         ReplaceFile(tempPath, filePath);
     }
 
-    public static T LoadPlain<T>(string filePath) where T : new()
+    public static T LoadPlain<T>(string filePath)
+        where T : new()
     {
         if (!File.Exists(filePath))
         {
@@ -69,7 +70,8 @@ public static class GameDataIO
         ReplaceFile(tempPath, filePath);
     }
 
-    public static T LoadEncrypted<T>(string filePath) where T : new()
+    public static T LoadEncrypted<T>(string filePath)
+        where T : new()
     {
         if (!File.Exists(filePath))
         {
@@ -94,7 +96,8 @@ public static class GameDataIO
         if (version != FormatVersion)
         {
             throw new InvalidDataException(
-                $"지원하지 않는 게임 데이터 포맷 버전입니다. version={version}, file={filePath}");
+                $"지원하지 않는 게임 데이터 포맷 버전입니다. version={version}, file={filePath}"
+            );
         }
 
         var headerLength = Magic.Length + 1;

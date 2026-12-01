@@ -11,7 +11,8 @@ using UnityEngine;
 /// </summary>
 public class SaveScheduler : MonoBehaviour
 {
-    [SerializeField] private float saveIntervalSeconds = 300f;
+    [SerializeField]
+    private float saveIntervalSeconds = 300f;
 
     private readonly List<IPeriodicSaveable> saveables = new List<IPeriodicSaveable>();
     private float elapsedSeconds;

@@ -31,15 +31,16 @@ public class OutFocusKeyHook : OutFocusLowLevelHook
 
     protected override void OnDestroy()
     {
-        if (_instance == this) _instance = null;
+        if (_instance == this)
+            _instance = null;
         base.OnDestroy();
     }
 
     const int WH_KEYBOARD_LL = 13;
-    const int WM_KEYDOWN     = 0x0100;
-    const int WM_KEYUP       = 0x0101;
-    const int WM_SYSKEYDOWN  = 0x0104;
-    const int WM_SYSKEYUP    = 0x0105;
+    const int WM_KEYDOWN = 0x0100;
+    const int WM_KEYUP = 0x0101;
+    const int WM_SYSKEYDOWN = 0x0104;
+    const int WM_SYSKEYUP = 0x0105;
 
     // 지금 눌려 있는 가상 키. 훅 전용 스레드(OnHookMessage)에서만 읽고 쓴다.
     // 저수준 훅은 자동 반복 keydown도 매번 받고 반복 표시가 없어서, 눌린 상태를 직접 들고 첫 keydown만 보낸다.
@@ -77,7 +78,8 @@ public class OutFocusKeyHook : OutFocusLowLevelHook
 
         if (wParam == (IntPtr)WM_KEYDOWN || wParam == (IntPtr)WM_SYSKEYDOWN)
         {
-            if (_keyHeld[slot]) return; // 자동 반복
+            if (_keyHeld[slot])
+                return; // 자동 반복
             _keyHeld[slot] = true;
             Enqueue((int)Win32KeyMap.ToKey(vkCode));
         }

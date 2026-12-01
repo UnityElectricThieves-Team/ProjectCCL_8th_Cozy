@@ -22,7 +22,12 @@ using UnityEngine;
 [RequireComponent(typeof(PolygonCollider2D))]
 public sealed class SpritePhysicsShapeSync : MonoBehaviour
 {
-    [SerializeField, Tooltip("외곽선을 가져올 그림. 비우면 같은 GameObject에서 찾는다. 그림이 다른 GameObject(예: 자식 Visual)에 있으면 반드시 연결.")]
+    [
+        SerializeField,
+        Tooltip(
+            "외곽선을 가져올 그림. 비우면 같은 GameObject에서 찾는다. 그림이 다른 GameObject(예: 자식 Visual)에 있으면 반드시 연결."
+        )
+    ]
     private SpriteRenderer _spriteRenderer;
 
     private PolygonCollider2D _collider;
@@ -31,8 +36,8 @@ public sealed class SpritePhysicsShapeSync : MonoBehaviour
     private bool _lastFlipX;
     private bool _lastFlipY;
     private bool _dirty;
-    private bool _rendererIsChild;          // 그림이 다른 GameObject라 평행 이동을 따라가야 하는가
-    private Vector2 _bakedRendererOrigin;   // 외곽선을 담을 때 그림 원점의 콜라이더 로컬 위치
+    private bool _rendererIsChild; // 그림이 다른 GameObject라 평행 이동을 따라가야 하는가
+    private Vector2 _bakedRendererOrigin; // 외곽선을 담을 때 그림 원점의 콜라이더 로컬 위치
 
     private void Awake()
     {
@@ -59,10 +64,12 @@ public sealed class SpritePhysicsShapeSync : MonoBehaviour
     // 담은 뒤 그림이 옮겨 간 만큼을 offset으로. 외곽선을 다시 담지 않으므로 SetPath보다 싸다.
     private void FollowRendererTranslation()
     {
-        if (!_rendererIsChild) return;
+        if (!_rendererIsChild)
+            return;
 
         Vector2 offset = RendererOriginInColliderSpace() - _bakedRendererOrigin;
-        if (offset != _collider.offset) _collider.offset = offset;
+        if (offset != _collider.offset)
+            _collider.offset = offset;
     }
 
     private Vector2 RendererOriginInColliderSpace() =>
@@ -70,12 +77,14 @@ public sealed class SpritePhysicsShapeSync : MonoBehaviour
 
     private void Sync()
     {
-        if (_spriteRenderer == null) return;
+        if (_spriteRenderer == null)
+            return;
 
         Sprite sprite = _spriteRenderer.sprite;
         bool flipX = _spriteRenderer.flipX;
         bool flipY = _spriteRenderer.flipY;
-        if (!_dirty && sprite == _lastSprite && flipX == _lastFlipX && flipY == _lastFlipY) return;
+        if (!_dirty && sprite == _lastSprite && flipX == _lastFlipX && flipY == _lastFlipY)
+            return;
 
         _dirty = false;
         _lastSprite = sprite;
@@ -86,12 +95,14 @@ public sealed class SpritePhysicsShapeSync : MonoBehaviour
         if (_rendererIsChild)
         {
             _bakedRendererOrigin = RendererOriginInColliderSpace();
-            if (_collider.offset != Vector2.zero) _collider.offset = Vector2.zero;
+            if (_collider.offset != Vector2.zero)
+                _collider.offset = Vector2.zero;
         }
 
         int shapeCount = sprite != null ? sprite.GetPhysicsShapeCount() : 0;
         _collider.pathCount = shapeCount;
-        if (shapeCount == 0) return;
+        if (shapeCount == 0)
+            return;
 
         // 외곽선은 그림(렌더러) 로컬 좌표다. 반전을 먼저 적용하고, 콜라이더 로컬로 옮긴다.
         // 같은 GameObject면 단위 행렬이다.
@@ -118,7 +129,8 @@ public sealed class SpritePhysicsShapeSync : MonoBehaviour
         {
             Debug.LogWarning(
                 $"[{nameof(SpritePhysicsShapeSync)}] '{name}' has no SpriteRenderer. Assign _spriteRenderer when the sprite is on another GameObject.",
-                this);
+                this
+            );
         }
     }
 #endif

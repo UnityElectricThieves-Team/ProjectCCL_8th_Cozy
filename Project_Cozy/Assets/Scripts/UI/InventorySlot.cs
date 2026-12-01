@@ -22,11 +22,16 @@ using UnityEngine.UI;
 public sealed class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [Tooltip("장식 그림을 그릴 Image. 프리팹의 ItemThumbnail.")]
-    [SerializeField] private Image _thumbnail;
+    [SerializeField]
+    private Image _thumbnail;
+
     [Tooltip("보유 개수를 적을 텍스트. 프리팹의 ItemCount.")]
-    [SerializeField] private TMP_Text _countText;
+    [SerializeField]
+    private TMP_Text _countText;
+
     [Tooltip("모드 중 호버 색. ItemThumbnail 위에 같은 크기로 덮는 Image(색 #640000, 알파 0.3, Raycast Target 끔).")]
-    [SerializeField] private Image _hoverTint;
+    [SerializeField]
+    private Image _hoverTint;
 
     private ShopItemDefinition _item;
     private Action<ShopItemDefinition> _onClick;
@@ -54,13 +59,15 @@ public sealed class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointe
             _thumbnail.sprite = item.icon;
             _thumbnail.enabled = item.icon != null;
         }
-        if (_hoverTint != null) _hoverTint.sprite = item.icon;
+        if (_hoverTint != null)
+            _hoverTint.sprite = item.icon;
 
         if (_countText != null)
         {
             bool showCount = count > 1;
             _countText.gameObject.SetActive(showCount);
-            if (showCount) _countText.text = count.ToString();
+            if (showCount)
+                _countText.text = count.ToString();
         }
 
         RefreshHover();
@@ -69,7 +76,8 @@ public sealed class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointe
     /// <summary>호버 색을 켜도 되는지 알린다. 모드·입력 정지·들고 다니기가 바뀔 때 <see cref="InventoryModeController"/>가 부른다.</summary>
     public void SetHoverAllowed(bool allowed)
     {
-        if (_hoverAllowed == allowed) return;
+        if (_hoverAllowed == allowed)
+            return;
         _hoverAllowed = allowed;
         RefreshHover();
     }
@@ -77,7 +85,8 @@ public sealed class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointe
     /// <summary>루트 Button의 OnClick()에 인스펙터로 거는 진입점.</summary>
     public void OnClicked()
     {
-        if (_item != null) _onClick?.Invoke(_item);
+        if (_item != null)
+            _onClick?.Invoke(_item);
     }
 
     public void OnPointerEnter(PointerEventData eventData)
@@ -102,7 +111,8 @@ public sealed class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointe
     // 그림이 없는 칸에는 붉은 사각형이 그려지지 않게 그림 유무도 본다.
     private void RefreshHover()
     {
-        if (_hoverTint == null) return;
+        if (_hoverTint == null)
+            return;
         _hoverTint.enabled = _pointerInside && _hoverAllowed && _item != null && _item.icon != null;
     }
 
@@ -110,7 +120,10 @@ public sealed class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointe
     private void OnValidate()
     {
         if (_thumbnail == null || _countText == null || _hoverTint == null)
-            Debug.LogWarning($"[{nameof(InventorySlot)}] 슬롯 참조(_thumbnail/_countText/_hoverTint)가 비어 있음.", this);
+            Debug.LogWarning(
+                $"[{nameof(InventorySlot)}] 슬롯 참조(_thumbnail/_countText/_hoverTint)가 비어 있음.",
+                this
+            );
     }
 #endif
 }

@@ -16,15 +16,21 @@ public static class GameProgressReset
 {
     public static void ResetAll()
     {
-        if (HeartSystem.Instance != null) HeartSystem.Instance.ResetProgress();
+        if (HeartSystem.Instance != null)
+            HeartSystem.Instance.ResetProgress();
 
         // 스폰 포인트는 구름 오브젝트에 붙어 있고 싱글턴이 아니다. 초기화는 드문 일이라 그때 찾는다.
         var spawnPoint = Object.FindFirstObjectByType<SpawnPointManager>();
-        if (spawnPoint != null) spawnPoint.ResetProgress();
+        if (spawnPoint != null)
+            spawnPoint.ResetProgress();
 
-        if (CharacterOwnership.Instance != null) CharacterOwnership.Instance.ResetProgress();
-        if (ShopSystem.Instance != null) ShopSystem.Instance.ResetProgress();
-        if (BackgroundSystem.Instance != null) BackgroundSystem.Instance.ResetProgress();
-        if (TutorialDirector.Instance != null) TutorialDirector.Instance.ResetProgress();
+        if (CharacterOwnership.Instance != null)
+            CharacterOwnership.Instance.ResetProgress();
+        if (ShopSystem.Instance != null)
+            ShopSystem.Instance.ResetProgress();
+        if (BackgroundSystem.Instance != null)
+            BackgroundSystem.Instance.ResetProgress();
+        if (TutorialDirector.Instance != null)
+            TutorialDirector.Instance.ResetProgress();
     }
 }

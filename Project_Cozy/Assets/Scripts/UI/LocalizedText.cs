@@ -15,7 +15,8 @@ using UnityEngine;
 public sealed class LocalizedText : MonoBehaviour
 {
     [Tooltip("번역 표의 stringID. 예: UISettings.tab.general")]
-    [SerializeField] private string _stringId;
+    [SerializeField]
+    private string _stringId;
 
     private TMP_Text _text;
     private LocalizationManager _localization;
@@ -27,7 +28,10 @@ public sealed class LocalizedText : MonoBehaviour
         _localization = LocalizationManager.Instance;
         if (_localization == null)
         {
-            Debug.LogWarning($"[{nameof(LocalizedText)}] LocalizationManager 없음 — '{_stringId}'를 번역하지 못합니다.", this);
+            Debug.LogWarning(
+                $"[{nameof(LocalizedText)}] LocalizationManager 없음 — '{_stringId}'를 번역하지 못합니다.",
+                this
+            );
             return;
         }
         Refresh();
@@ -36,7 +40,8 @@ public sealed class LocalizedText : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (_localization != null) _localization.LanguageChanged -= Refresh;
+        if (_localization != null)
+            _localization.LanguageChanged -= Refresh;
     }
 
     private void Refresh()

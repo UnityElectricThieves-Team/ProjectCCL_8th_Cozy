@@ -15,7 +15,8 @@ public static class PhotoSprite
     /// <summary>사진 하나를 스프라이트로 만든다. 사진이 없거나 데이터가 깨졌으면 null.</summary>
     public static Sprite Create(PhotoData photo)
     {
-        if (photo == null || string.IsNullOrEmpty(photo.PhotoBase64)) return null;
+        if (photo == null || string.IsNullOrEmpty(photo.PhotoBase64))
+            return null;
 
         byte[] bytes;
         try
@@ -43,8 +44,10 @@ public static class PhotoSprite
     /// <summary><see cref="Create"/>가 만든 스프라이트를 텍스처까지 함께 파괴한다.</summary>
     public static void Destroy(Sprite sprite)
     {
-        if (sprite == null) return;
-        if (sprite.texture != null) UnityEngine.Object.Destroy(sprite.texture);
+        if (sprite == null)
+            return;
+        if (sprite.texture != null)
+            UnityEngine.Object.Destroy(sprite.texture);
         UnityEngine.Object.Destroy(sprite);
     }
 }

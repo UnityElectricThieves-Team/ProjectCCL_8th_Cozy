@@ -42,9 +42,18 @@ public static class ShopItemGenerator
         foreach (string guid in AssetDatabase.FindAssets("t:" + nameof(ShopItemDefinition)))
         {
             var item = AssetDatabase.LoadAssetAtPath<ShopItemDefinition>(AssetDatabase.GUIDToAssetPath(guid));
-            if (item == null) continue;
-            if (item.backgroundPrefab != null) { backgrounds.Add(item); usedPrefabs.Add(item.backgroundPrefab); }
-            else if (item.decorationPrefab != null) { decorations.Add(item); usedPrefabs.Add(item.decorationPrefab); }
+            if (item == null)
+                continue;
+            if (item.backgroundPrefab != null)
+            {
+                backgrounds.Add(item);
+                usedPrefabs.Add(item.backgroundPrefab);
+            }
+            else if (item.decorationPrefab != null)
+            {
+                decorations.Add(item);
+                usedPrefabs.Add(item.decorationPrefab);
+            }
         }
 
         int iconsFilled = FillMissingIcons(decorations) + FillMissingIcons(backgrounds);
@@ -54,8 +63,24 @@ public static class ShopItemGenerator
         AssetDatabase.StartAssetEditing();
         try
         {
-            created += CreateMissing(DECORATION_ROOT, "decoration.prefab", "deco_", "Deco_", false, usedPrefabs, decorations);
-            created += CreateMissing(BACKGROUND_ROOT, "background.prefab", "bg_", "Bg_", true, usedPrefabs, backgrounds);
+            created += CreateMissing(
+                DECORATION_ROOT,
+                "decoration.prefab",
+                "deco_",
+                "Deco_",
+                false,
+                usedPrefabs,
+                decorations
+            );
+            created += CreateMissing(
+                BACKGROUND_ROOT,
+                "background.prefab",
+                "bg_",
+                "Bg_",
+                true,
+                usedPrefabs,
+                backgrounds
+            );
         }
         finally
         {
@@ -72,14 +97,18 @@ public static class ShopItemGenerator
 
         bool sceneChanged = AssignToScene<ShopSystem>(catalog) | AssignToScene<BackgroundSystem>(catalog);
 
-        Debug.Log($"[{nameof(ShopItemGenerator)}] 새 상품 {created}개를 만들고, 빈 아이콘 {iconsFilled}개를 채웠습니다. 목록: 장식 {catalog.decorations.Length}개, 배경 {catalog.backgrounds.Length}개." +
-                  (sceneChanged ? " 씬의 시스템에 목록을 걸었습니다 — 씬을 저장하세요." : ""), catalog);
+        Debug.Log(
+            $"[{nameof(ShopItemGenerator)}] 새 상품 {created}개를 만들고, 빈 아이콘 {iconsFilled}개를 채웠습니다. 목록: 장식 {catalog.decorations.Length}개, 배경 {catalog.backgrounds.Length}개."
+                + (sceneChanged ? " 씬의 시스템에 목록을 걸었습니다 — 씬을 저장하세요." : ""),
+            catalog
+        );
     }
 
     private static ShopCatalog LoadOrCreateCatalog()
     {
         var catalog = AssetDatabase.LoadAssetAtPath<ShopCatalog>(CATALOG_PATH);
-        if (catalog != null) return catalog;
+        if (catalog != null)
+            return catalog;
 
         catalog = ScriptableObject.CreateInstance<ShopCatalog>();
         AssetDatabase.CreateAsset(catalog, CATALOG_PATH);
@@ -92,13 +121,17 @@ public static class ShopItemGenerator
         int filled = 0;
         foreach (var item in items)
         {
-            if (item.icon != null) continue;
+            if (item.icon != null)
+                continue;
             GameObject prefab = item.backgroundPrefab != null ? item.backgroundPrefab : item.decorationPrefab;
             string folder = Path.GetDirectoryName(AssetDatabase.GetAssetPath(prefab)).Replace('\\', '/');
             var icon = AssetDatabase.LoadAssetAtPath<Sprite>(folder + "/store_thumbnail.png");
             if (icon == null)
             {
-                Debug.LogWarning($"[{nameof(ShopItemGenerator)}] '{folder}'에 store_thumbnail.png가 없어 '{item.id}'의 아이콘이 비어 있습니다. 아트에 요청하세요.", item);
+                Debug.LogWarning(
+                    $"[{nameof(ShopItemGenerator)}] '{folder}'에 store_thumbnail.png가 없어 '{item.id}'의 아이콘이 비어 있습니다. 아트에 요청하세요.",
+                    item
+                );
                 continue;
             }
 
@@ -110,8 +143,15 @@ public static class ShopItemGenerator
     }
 
     // root 아래 폴더마다 prefabName이 있고 아직 그 프리팹을 가리키는 상품이 없으면 상품을 만든다. 만든 개수를 돌려준다.
-    private static int CreateMissing(string root, string prefabName, string idPrefix, string filePrefix, bool isBackground,
-        HashSet<GameObject> usedPrefabs, List<ShopItemDefinition> results)
+    private static int CreateMissing(
+        string root,
+        string prefabName,
+        string idPrefix,
+        string filePrefix,
+        bool isBackground,
+        HashSet<GameObject> usedPrefabs,
+        List<ShopItemDefinition> results
+    )
     {
         int created = 0;
         foreach (string folder in AssetDatabase.GetSubFolders(root))
@@ -123,26 +163,33 @@ public static class ShopItemGenerator
                 Debug.LogWarning($"[{nameof(ShopItemGenerator)}] '{folder}'에 {prefabName}이 없어 건너뜁니다.");
                 continue;
             }
-            if (usedPrefabs.Contains(prefab)) continue;
+            if (usedPrefabs.Contains(prefab))
+                continue;
 
             // 같은 이름의 상품 파일이 이미 있으면 덮어쓰지 않는다. 덮어쓰면 고쳐 둔 가격·아이콘이 초기화된다.
             string itemPath = ITEM_FOLDER + "/" + filePrefix + folderName + ".asset";
             if (File.Exists(itemPath))
             {
-                Debug.LogWarning($"[{nameof(ShopItemGenerator)}] '{itemPath}'가 이미 있지만 '{folder}'의 프리팹을 가리키지 않아 건너뜁니다. 상품 에셋을 확인하세요.");
+                Debug.LogWarning(
+                    $"[{nameof(ShopItemGenerator)}] '{itemPath}'가 이미 있지만 '{folder}'의 프리팹을 가리키지 않아 건너뜁니다. 상품 에셋을 확인하세요."
+                );
                 continue;
             }
 
             var icon = AssetDatabase.LoadAssetAtPath<Sprite>(folder + "/store_thumbnail.png");
             if (icon == null)
-                Debug.LogWarning($"[{nameof(ShopItemGenerator)}] '{folder}'에 store_thumbnail.png가 없어 아이콘을 비워 둡니다. 아트에 요청하세요.");
+                Debug.LogWarning(
+                    $"[{nameof(ShopItemGenerator)}] '{folder}'에 store_thumbnail.png가 없어 아이콘을 비워 둡니다. 아트에 요청하세요."
+                );
 
             var item = ScriptableObject.CreateInstance<ShopItemDefinition>();
             item.id = idPrefix + folderName.ToLowerInvariant();
             item.icon = icon;
             item.price = TEMP_PRICE;
-            if (isBackground) item.backgroundPrefab = prefab;
-            else item.decorationPrefab = prefab;
+            if (isBackground)
+                item.backgroundPrefab = prefab;
+            else
+                item.decorationPrefab = prefab;
 
             AssetDatabase.CreateAsset(item, itemPath);
             usedPrefabs.Add(prefab);
@@ -157,7 +204,9 @@ public static class ShopItemGenerator
     {
         if (!File.Exists(STRINGS_PATH))
         {
-            Debug.LogWarning($"[{nameof(ShopItemGenerator)}] 번역 표 '{STRINGS_PATH}'가 없어 이름 줄을 확인하지 못했습니다.");
+            Debug.LogWarning(
+                $"[{nameof(ShopItemGenerator)}] 번역 표 '{STRINGS_PATH}'가 없어 이름 줄을 확인하지 못했습니다."
+            );
             return;
         }
 
@@ -171,7 +220,10 @@ public static class ShopItemGenerator
         foreach (var item in items)
         {
             if (!strings.Contains("\"" + item.NameKey + "\""))
-                Debug.LogWarning($"[{nameof(ShopItemGenerator)}] 번역 표에 '{item.NameKey}' 줄이 없습니다. {STRINGS_PATH}에 넣으세요.", item);
+                Debug.LogWarning(
+                    $"[{nameof(ShopItemGenerator)}] 번역 표에 '{item.NameKey}' 줄이 없습니다. {STRINGS_PATH}에 넣으세요.",
+                    item
+                );
         }
     }
 
@@ -182,25 +234,30 @@ public static class ShopItemGenerator
         {
             foreach (var item in existing)
             {
-                if (item != null && !merged.Contains(item)) merged.Add(item);
+                if (item != null && !merged.Contains(item))
+                    merged.Add(item);
             }
         }
         foreach (var item in found)
         {
-            if (!merged.Contains(item)) merged.Add(item);
+            if (!merged.Contains(item))
+                merged.Add(item);
         }
         return merged.ToArray();
     }
 
     // 열린 씬의 시스템에 목록이 비어 있으면 건다. 바꿨으면 true.
-    private static bool AssignToScene<T>(ShopCatalog catalog) where T : MonoBehaviour
+    private static bool AssignToScene<T>(ShopCatalog catalog)
+        where T : MonoBehaviour
     {
         var system = Object.FindFirstObjectByType<T>();
-        if (system == null) return false;
+        if (system == null)
+            return false;
 
         var serialized = new SerializedObject(system);
         SerializedProperty property = serialized.FindProperty("_catalog");
-        if (property == null || property.objectReferenceValue != null) return false;
+        if (property == null || property.objectReferenceValue != null)
+            return false;
 
         property.objectReferenceValue = catalog;
         serialized.ApplyModifiedProperties();

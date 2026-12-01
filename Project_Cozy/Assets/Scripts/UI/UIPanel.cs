@@ -17,11 +17,16 @@ using UnityEngine;
 [RequireComponent(typeof(CanvasGroup))]
 public class UIPanel : MonoBehaviour
 {
-    [SerializeField, Tooltip("켜면 이 패널이 열려 있는 동안 다른 패널을 열 수 없고, 열린 패널도 조작되지 않는다. 확인 팝업용.")]
+    [
+        SerializeField,
+        Tooltip("켜면 이 패널이 열려 있는 동안 다른 패널을 열 수 없고, 열린 패널도 조작되지 않는다. 확인 팝업용.")
+    ]
     private bool _isModal;
 
     [SerializeField]
-    [Tooltip("장식 이동·회수·제거 중에도 보임. 켜면 장식 이동·회수·제거 모드 동안 숨기지 않는다. 그 모드의 입력 대상이 들어 있는 패널(인벤토리, 수량 팝업)만 켠다. 설치 모드와 뷰포트 편집 중에는 그래도 숨는다.")]
+    [Tooltip(
+        "장식 이동·회수·제거 중에도 보임. 켜면 장식 이동·회수·제거 모드 동안 숨기지 않는다. 그 모드의 입력 대상이 들어 있는 패널(인벤토리, 수량 팝업)만 켠다. 설치 모드와 뷰포트 편집 중에는 그래도 숨는다."
+    )]
     private bool _visibleDuringInventoryModes;
 
     private CanvasGroup _group;
@@ -96,7 +101,8 @@ public class UIPanel : MonoBehaviour
 
     private void ApplyVisible()
     {
-        if (_group == null) _group = GetComponent<CanvasGroup>();
+        if (_group == null)
+            _group = GetComponent<CanvasGroup>();
         bool visible = _isOpen && !_isSuspended;
         _group.alpha = visible ? 1f : 0f;
         _group.interactable = visible && !_isBlocked;

@@ -16,9 +16,9 @@
 // 신 Input System 기준 EventSystem(InputSystemUIInputModule)을 코드로 보장한다.
 // ============================================================
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
+using UnityEngine.UI;
 
 public class CharacterSpawner : MonoBehaviour
 {
@@ -29,6 +29,7 @@ public class CharacterSpawner : MonoBehaviour
     [Header("스폰 위치")]
     [SerializeField, Tooltip("스폰 기준 위치(예: 구름 오브젝트). 비우면 이 GameObject 위치.")]
     private Transform _testAnchor;
+
     [SerializeField, Tooltip("매 스폰마다 흩뿌리는 반경 — 겹침 방지")]
     private float spawnSpread = 1.5f;
 
@@ -59,7 +60,8 @@ public class CharacterSpawner : MonoBehaviour
 
     private static void EnsureEventSystem()
     {
-        if (EventSystem.current != null) return;
+        if (EventSystem.current != null)
+            return;
         new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
     }
 

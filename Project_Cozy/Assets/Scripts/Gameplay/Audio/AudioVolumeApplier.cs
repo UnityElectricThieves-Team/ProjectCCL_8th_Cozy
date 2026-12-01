@@ -22,7 +22,8 @@ public sealed class AudioVolumeApplier : MonoBehaviour
     // 음소거·볼륨 0일 때의 dB. 믹서 볼륨의 하한이다.
     private const float SilentDb = -80f;
 
-    [SerializeField] private AudioMixer _mixer;
+    [SerializeField]
+    private AudioMixer _mixer;
 
     private SettingsManager _settings;
     private bool _warnedMixerParam;
@@ -33,7 +34,10 @@ public sealed class AudioVolumeApplier : MonoBehaviour
         _settings = SettingsManager.Instance;
         if (_settings == null || _mixer == null)
         {
-            Debug.LogWarning($"[{nameof(AudioVolumeApplier)}] SettingsManager/AudioMixer 없음 — 볼륨 설정을 적용하지 않습니다.", this);
+            Debug.LogWarning(
+                $"[{nameof(AudioVolumeApplier)}] SettingsManager/AudioMixer 없음 — 볼륨 설정을 적용하지 않습니다.",
+                this
+            );
             return;
         }
 
@@ -44,7 +48,8 @@ public sealed class AudioVolumeApplier : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (_settings == null) return;
+        if (_settings == null)
+            return;
         _settings.VolumeChanged -= ApplyVolumes;
         _settings.Changed -= ApplyVolumes;
     }
@@ -61,8 +66,12 @@ public sealed class AudioVolumeApplier : MonoBehaviour
 
     private void SetDb(string param, float db)
     {
-        if (_mixer.SetFloat(param, db) || _warnedMixerParam) return;
+        if (_mixer.SetFloat(param, db) || _warnedMixerParam)
+            return;
         _warnedMixerParam = true;
-        Debug.LogWarning($"[{nameof(AudioVolumeApplier)}] 믹서에 노출 파라미터 '{param}'가 없습니다 — 믹서의 Exposed Parameters 이름을 확인하세요.", this);
+        Debug.LogWarning(
+            $"[{nameof(AudioVolumeApplier)}] 믹서에 노출 파라미터 '{param}'가 없습니다 — 믹서의 Exposed Parameters 이름을 확인하세요.",
+            this
+        );
     }
 }

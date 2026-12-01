@@ -15,16 +15,19 @@ using UnityEngine;
 public sealed class MarqueeText : MonoBehaviour
 {
     [Tooltip("흐르는 속도(캔버스 px/초).")]
-    [SerializeField, Min(1f)] private float _speed = 80f;
+    [SerializeField, Min(1f)]
+    private float _speed = 80f;
+
     [Tooltip("처음과 끝에서 멈춰 있는 시간(초).")]
-    [SerializeField, Min(0f)] private float _pause = 1.5f;
+    [SerializeField, Min(0f)]
+    private float _pause = 1.5f;
 
     private TMP_Text _text;
     private RectTransform _rect;
     private RectTransform _viewport;
     private string _measuredText;
-    private float _overflow;    // 칸을 넘는 길이. 0 이하면 흘리지 않는다
-    private float _offset;      // 지금 왼쪽으로 옮긴 거리
+    private float _overflow; // 칸을 넘는 길이. 0 이하면 흘리지 않는다
+    private float _offset; // 지금 왼쪽으로 옮긴 거리
     private float _wait;
     private bool _reachedEnd;
 
@@ -48,9 +51,12 @@ public sealed class MarqueeText : MonoBehaviour
     [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void Update()
     {
-        if (_viewport == null) return;
-        if (!ReferenceEquals(_text.text, _measuredText)) Measure();
-        if (_overflow <= 0f) return;
+        if (_viewport == null)
+            return;
+        if (!ReferenceEquals(_text.text, _measuredText))
+            Measure();
+        if (_overflow <= 0f)
+            return;
 
         if (_wait > 0f)
         {

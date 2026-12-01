@@ -9,7 +9,7 @@ paths:
 
 - **Namespace 미사용.** 글로벌 namespace를 유지한다. 게임 코드(`Assets/Scripts/`)에만 적용되는 규칙이다 — `Tool/`의 WPF 프로젝트는 `namespace CollectionTool`을 쓴다. 예외: `PerformanceSetting/PerformanceSensitiveAttribute.cs` — 아래 "분석기" 절.
 - 클래스명·메서드명은 `PascalCase`, 필드·로컬은 `camelCase`.
-- 새 파일 추가 시 같은 폴더의 기존 파일 스타일을 그대로 따른다 (인덴트, 중괄호 위치 등).
+- 들여쓰기·중괄호·줄바꿈 같은 코드 모양은 포매터 CSharpier가 정한다. 고친 파일은 `dotnet csharpier format <파일>`로 맞춘다. 사람이 모양을 고르지 않게 해서 diff에 모양 변경이 섞이지 않게 하려는 것이다. 이름 규칙(위 줄)은 포매터가 다루지 않으므로 그대로 지킨다.
 
 ## Unity API 사용 시
 

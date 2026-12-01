@@ -14,6 +14,7 @@ public sealed class ShadowProjector : MonoBehaviour
     [Header("Refs")]
     [SerializeField, Tooltip("따라갈 Visual의 SpriteRenderer. 비우면 부모의 'Visual' 자식 자동 탐색.")]
     private SpriteRenderer _visualToFollow;
+
     [SerializeField, Tooltip("ground로 간주할 레이어.")]
     private LayerMask _groundLayerMask;
 
@@ -24,8 +25,10 @@ public sealed class ShadowProjector : MonoBehaviour
     [Header("Visibility & Size")]
     [SerializeField, Tooltip("Visual 발 ~ ground 거리가 이 값 이상이면 그림자 숨김.")]
     private float _maxVisibleDistance = 0.324f;
+
     [SerializeField, Tooltip("그림자 Y 두께 (월드 단위).")]
     private float _height = 0.0108f;
+
     [SerializeField, Tooltip("ground 위/아래 미세 조정 (월드 단위, 양수=위).")]
     private float _yOffset = 0f;
 
@@ -90,6 +93,7 @@ public sealed class ShadowProjector : MonoBehaviour
 
     private void SetVisible(bool visible)
     {
-        if (_sr.enabled != visible) _sr.enabled = visible;
+        if (_sr.enabled != visible)
+            _sr.enabled = visible;
     }
 }

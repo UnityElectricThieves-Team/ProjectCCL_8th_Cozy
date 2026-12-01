@@ -27,10 +27,17 @@ using UnityEngine.InputSystem;
 public sealed class PlacementGuide : MonoBehaviour
 {
     [Header("왼쪽 라벨 — 모드마다 하나, 같은 자리")]
-    [SerializeField] private GameObject _installLabel;
-    [SerializeField] private GameObject _moveLabel;
-    [SerializeField] private GameObject _recallLabel;
-    [SerializeField] private GameObject _removeLabel;
+    [SerializeField]
+    private GameObject _installLabel;
+
+    [SerializeField]
+    private GameObject _moveLabel;
+
+    [SerializeField]
+    private GameObject _recallLabel;
+
+    [SerializeField]
+    private GameObject _removeLabel;
 
     private CanvasGroup _group;
     private RectTransform _rect;
@@ -53,18 +60,24 @@ public sealed class PlacementGuide : MonoBehaviour
         _placement = DecorationPlacementController.Instance;
         if (_placement == null)
         {
-            Debug.LogWarning($"[{nameof(PlacementGuide)}] 씬에 {nameof(DecorationPlacementController)}가 없어 안내를 띄우지 않습니다.", this);
+            Debug.LogWarning(
+                $"[{nameof(PlacementGuide)}] 씬에 {nameof(DecorationPlacementController)}가 없어 안내를 띄우지 않습니다.",
+                this
+            );
             enabled = false;
             return;
         }
         _placement.ModeChanged += Show;
-        if (_placement.IsActive) Show(_placement.Mode);
+        if (_placement.IsActive)
+            Show(_placement.Mode);
     }
 
     private void OnDestroy()
     {
-        if (_placement != null) _placement.ModeChanged -= Show;
-        if (_isShown) Cursor.visible = true; // 모드 중 파괴돼도 기본 커서를 되돌린다
+        if (_placement != null)
+            _placement.ModeChanged -= Show;
+        if (_isShown)
+            Cursor.visible = true; // 모드 중 파괴돼도 기본 커서를 되돌린다
     }
 
     private void Show(DecorationMode mode)
@@ -72,7 +85,8 @@ public sealed class PlacementGuide : MonoBehaviour
         bool show = mode != DecorationMode.None;
 
         // 커서는 켜진 채로 시작하므로, 모드가 시작되고 끝날 때만 바꾼다(Awake의 Show가 다른 곳이 만진 커서를 덮지 않게).
-        if (_isShown != show) Cursor.visible = !show;
+        if (_isShown != show)
+            Cursor.visible = !show;
         _isShown = show;
         _group.alpha = show ? 1f : 0f;
 
@@ -81,26 +95,30 @@ public sealed class PlacementGuide : MonoBehaviour
         SetLabel(_recallLabel, mode == DecorationMode.Recall);
         SetLabel(_removeLabel, mode == DecorationMode.Remove);
 
-        if (show) FollowCursor();
+        if (show)
+            FollowCursor();
     }
 
     private static void SetLabel(GameObject label, bool active)
     {
-        if (label != null && label.activeSelf != active) label.SetActive(active);
+        if (label != null && label.activeSelf != active)
+            label.SetActive(active);
     }
 
     // 배치 모드 컨트롤러가 Update에서 고스트를 옮긴 뒤에 따라간다.
     [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void LateUpdate()
     {
-        if (_isShown) FollowCursor();
+        if (_isShown)
+            FollowCursor();
     }
 
     private void FollowCursor()
     {
-        Vector2 screen = _cursorSource != null
-            ? _cursorSource.UnityScreenPosition
-            : (Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.zero);
+        Vector2 screen =
+            _cursorSource != null
+                ? _cursorSource.UnityScreenPosition
+                : (Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.zero);
 
         // UI 캔버스는 Screen Space Overlay라 position이 곧 화면 px다. 루트의 피벗을 커서에 놓기만 한다.
         // 커서에서 글자까지의 거리는 프리팹의 피벗·크기가 들고 있어 코드에 숫자를 두지 않는다.

@@ -47,7 +47,9 @@ public static class UserInputClock
     }
 
     private static void OnAnyButton(InputControl _) => Record();
+
     private static void OnOutFocusKey(Key _) => Record();
+
     private static void OnOutFocusMouseButton(MouseButton _) => Record();
 
     private static void Record() => _lastInputAt = Time.unscaledTime;

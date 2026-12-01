@@ -26,6 +26,7 @@ public static class AffinityHeartReward
     public static void Grant(int before, int after)
     {
         var hearts = HeartsFor(before, after);
-        if (hearts > 0) HeartSystem.Instance?.Add(hearts);
+        if (hearts > 0)
+            HeartSystem.Instance?.Add(hearts);
     }
 }

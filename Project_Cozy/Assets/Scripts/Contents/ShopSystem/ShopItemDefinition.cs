@@ -32,12 +32,18 @@ public class ShopItemDefinition : ScriptableObject
     [Tooltip("구매에 드는 하트 수.")]
     public int price;
 
-    [Tooltip("배경 전용. 사용 중일 때 화면에 깔리는 프리팹(Resources/Backgrounds/<이름>/background.prefab). 장식은 비워 둔다.")]
+    [Tooltip(
+        "배경 전용. 사용 중일 때 화면에 깔리는 프리팹(Resources/Backgrounds/<이름>/background.prefab). 장식은 비워 둔다."
+    )]
     public GameObject backgroundPrefab;
 
-    [Tooltip("장식 전용. 설치하면 화면에 놓이는 프리팹(Resources/Decorations/<이름>/decoration.prefab). 배경은 비워 둔다.")]
+    [Tooltip(
+        "장식 전용. 설치하면 화면에 놓이는 프리팹(Resources/Decorations/<이름>/decoration.prefab). 배경은 비워 둔다."
+    )]
     public GameObject decorationPrefab;
 
-    [Tooltip("장식 전용. Floor = 바닥에 붙음, Anywhere = 우측 메뉴창 빼고 어디든. 기준은 기획자 아이템 리스트의 '바닥 부착 여부'(.claude/rules/unity/decoration-placement.md).")]
+    [Tooltip(
+        "장식 전용. Floor = 바닥에 붙음, Anywhere = 우측 메뉴창 빼고 어디든. 기준은 기획자 아이템 리스트의 '바닥 부착 여부'(.claude/rules/unity/decoration-placement.md)."
+    )]
     public DecorationPlacementKind placementKind = DecorationPlacementKind.Floor;
 }

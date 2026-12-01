@@ -43,14 +43,17 @@ public class HeartSystem : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (Instance == this) Instance = null;
+        if (Instance == this)
+            Instance = null;
     }
 
     /// <summary>하트 적립. 0 이하는 무시하고, <see cref="MaxHearts"/>에서 멈춘다(적립은 실패 시나리오가 없어 반환값 없음).</summary>
     public void Add(int amount)
     {
-        if (amount <= 0) return;
-        if (CurrentHearts >= MaxHearts) return;
+        if (amount <= 0)
+            return;
+        if (CurrentHearts >= MaxHearts)
+            return;
         // long으로 더한다 — int끼리 더하면 상한 근처에서 넘쳐 음수가 된다.
         CurrentHearts = (int)Math.Min((long)CurrentHearts + amount, MaxHearts);
         HeartsChanged?.Invoke(CurrentHearts);
@@ -60,8 +63,10 @@ public class HeartSystem : MonoBehaviour
     /// <summary>하트 소비. 잔액이 부족하면 아무것도 하지 않고 false, 성공 시 true.</summary>
     public bool TrySpend(int amount)
     {
-        if (amount <= 0) return false;
-        if (CurrentHearts < amount) return false;
+        if (amount <= 0)
+            return false;
+        if (CurrentHearts < amount)
+            return false;
         CurrentHearts -= amount;
         HeartsChanged?.Invoke(CurrentHearts);
         Save();

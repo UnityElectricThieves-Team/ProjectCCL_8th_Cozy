@@ -13,25 +13,42 @@ using UnityEngine.InputSystem;
 [DisallowMultipleComponent]
 public sealed class OpaqueHoverable : MonoBehaviour, IHoverable
 {
-    [SerializeField] private SpriteRenderer _spriteRenderer;
-    [SerializeField, Tooltip("비우면 Awake 시 Camera.main으로 폴백.")] private Camera _camera;
+    [SerializeField]
+    private SpriteRenderer _spriteRenderer;
+
+    [SerializeField, Tooltip("비우면 Awake 시 Camera.main으로 폴백.")]
+    private Camera _camera;
+
     [SerializeField, Range(0f, 1f), Tooltip("알파가 이 값보다 크면 불투명으로 판정. 픽셀 아트엔 0.1 정도면 충분.")]
     private float _alphaThreshold = 0.1f;
-    [SerializeField, Tooltip("호버 좌표 소스. 빌드의 투명 클릭-통과 창에선 Mouse.current가 freeze되므로 OS 커서 기반 좌표를 쓴다. 비우면 자동 탐색, 없으면 Mouse.current 폴백.")]
+
+    [
+        SerializeField,
+        Tooltip(
+            "호버 좌표 소스. 빌드의 투명 클릭-통과 창에선 Mouse.current가 freeze되므로 OS 커서 기반 좌표를 쓴다. 비우면 자동 탐색, 없으면 Mouse.current 폴백."
+        )
+    ]
     private WindowsCursorToUnityScreen _cursorSource;
 
     [Header("Events")]
     [SerializeField, Tooltip("매니저 hover ∧ 알파 불투명 진입 시 발사.")]
     private UnityEvent _onOpaqueHoverEnter;
-    [SerializeField, Tooltip("opaque hover 종료 시 발사 — 콜라이더 밖으로 나가거나, 콜라이더 안의 투명 영역으로 이동했을 때.")]
+
+    [
+        SerializeField,
+        Tooltip("opaque hover 종료 시 발사 — 콜라이더 밖으로 나가거나, 콜라이더 안의 투명 영역으로 이동했을 때.")
+    ]
     private UnityEvent _onOpaqueHoverExit;
 
     // 매니저가 hover 통지한 상태 (Collider2D 안에 마우스 있음)
     private bool _physicalHover;
+
     // 마지막 알파 검사 결과
     private bool _alphaInside;
+
     // 외부에 enter 발사 후 exit 안 발사한 상태인지 — 재발사 방지
     private bool _firedEnter;
+
     // Camera.main 캐시 (매 프레임 GameObject.FindWithTag 회피)
     private Camera _resolvedCamera;
 
@@ -45,9 +62,11 @@ public sealed class OpaqueHoverable : MonoBehaviour, IHoverable
 
     private void Awake()
     {
-        if (_spriteRenderer == null) _spriteRenderer = GetComponent<SpriteRenderer>();
+        if (_spriteRenderer == null)
+            _spriteRenderer = GetComponent<SpriteRenderer>();
         _resolvedCamera = _camera != null ? _camera : Camera.main;
-        if (_cursorSource == null) _cursorSource = FindFirstObjectByType<WindowsCursorToUnityScreen>();
+        if (_cursorSource == null)
+            _cursorSource = FindFirstObjectByType<WindowsCursorToUnityScreen>();
     }
 
     // InputInteractionManager가 호출 — Collider2D 안으로 진입
@@ -69,7 +88,8 @@ public sealed class OpaqueHoverable : MonoBehaviour, IHoverable
     private void Update()
     {
         // 콜라이더 밖이면 알파 검사도 의미 없음 — 매니저가 가장 빠른 컬링 이미 했음
-        if (!_physicalHover) return;
+        if (!_physicalHover)
+            return;
 
         bool now = CheckAlphaAtMouse();
         if (now != _alphaInside)
@@ -96,10 +116,12 @@ public sealed class OpaqueHoverable : MonoBehaviour, IHoverable
 
     private bool CheckAlphaAtMouse()
     {
-        if (_spriteRenderer == null || _spriteRenderer.sprite == null) return false;
+        if (_spriteRenderer == null || _spriteRenderer.sprite == null)
+            return false;
 
         Camera cam = _resolvedCamera != null ? _resolvedCamera : Camera.main;
-        if (cam == null) return false;
+        if (cam == null)
+            return false;
 
         Vector2 mouseScreen;
         if (_cursorSource != null)
@@ -109,7 +131,8 @@ public sealed class OpaqueHoverable : MonoBehaviour, IHoverable
         else
         {
             var mouse = Mouse.current;
-            if (mouse == null) return false;
+            if (mouse == null)
+                return false;
             mouseScreen = mouse.position.ReadValue();
         }
         Vector3 mouseWorld = cam.ScreenToWorldPoint(new Vector3(mouseScreen.x, mouseScreen.y, 0f));
@@ -129,15 +152,18 @@ public sealed class OpaqueHoverable : MonoBehaviour, IHoverable
         float py = local.y * ppu + sp.pivot.y;
 
         // 스프라이트 rect 밖이면 false (콜라이더 안이어도 스프라이트 영역 밖일 수 있음)
-        if (px < 0f || py < 0f || px >= sp.rect.width || py >= sp.rect.height) return false;
+        if (px < 0f || py < 0f || px >= sp.rect.width || py >= sp.rect.height)
+            return false;
 
         // sprite.rect는 텍스처 atlas 내 offset. 텍스처 픽셀 = rect 좌하단 + 스프라이트 내 좌표
         int tx = Mathf.FloorToInt(sp.rect.x + px);
         int ty = Mathf.FloorToInt(sp.rect.y + py);
 
         Texture2D tex = sp.texture;
-        if (tex == null) return false;
-        if (tx < 0 || ty < 0 || tx >= tex.width || ty >= tex.height) return false;
+        if (tex == null)
+            return false;
+        if (tx < 0 || ty < 0 || tx >= tex.width || ty >= tex.height)
+            return false;
 
         // 텍스처가 Read/Write 비활성이면 GetPixel이 UnityException — 호출 시점에 명확한 에러가 뜬다
         return tex.GetPixel(tx, ty).a > _alphaThreshold;
@@ -150,7 +176,8 @@ public sealed class OpaqueHoverable : MonoBehaviour, IHoverable
         {
             Debug.LogWarning(
                 $"[{nameof(OpaqueHoverable)}] '{name}' needs a Collider2D on this GameObject for InputInteractionManager to find it.",
-                this);
+                this
+            );
         }
     }
 #endif

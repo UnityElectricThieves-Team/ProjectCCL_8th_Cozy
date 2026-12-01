@@ -29,10 +29,14 @@ public sealed class DesktopIntegrationApplier : MonoBehaviour
         _settings = SettingsManager.Instance;
         if (_settings == null)
         {
-            Debug.LogWarning($"[{nameof(DesktopIntegrationApplier)}] SettingsManager 없음 — 항상 위·자동 실행 설정을 적용하지 않습니다.", this);
+            Debug.LogWarning(
+                $"[{nameof(DesktopIntegrationApplier)}] SettingsManager 없음 — 항상 위·자동 실행 설정을 적용하지 않습니다.",
+                this
+            );
             return;
         }
-        if (_windowManager == null) _windowManager = FindFirstObjectByType<WindowManager>();
+        if (_windowManager == null)
+            _windowManager = FindFirstObjectByType<WindowManager>();
 
         ApplyTopmost();
         ApplyAutoStart();
@@ -41,25 +45,31 @@ public sealed class DesktopIntegrationApplier : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (_settings != null) _settings.Changed -= OnSettingsChanged;
+        if (_settings != null)
+            _settings.Changed -= OnSettingsChanged;
     }
 
     private void OnSettingsChanged()
     {
-        if (_settings.AlwaysOnTop != _appliedTopmost) ApplyTopmost();
-        if (_settings.AutoStart != _appliedAutoStart) ApplyAutoStart();
+        if (_settings.AlwaysOnTop != _appliedTopmost)
+            ApplyTopmost();
+        if (_settings.AutoStart != _appliedAutoStart)
+            ApplyAutoStart();
     }
 
     private void ApplyTopmost()
     {
         _appliedTopmost = _settings.AlwaysOnTop;
-        if (_windowManager != null) _windowManager.SetTopmost(_appliedTopmost);
+        if (_windowManager != null)
+            _windowManager.SetTopmost(_appliedTopmost);
     }
 
     private void ApplyAutoStart()
     {
         _appliedAutoStart = _settings.AutoStart;
-        if (_appliedAutoStart) StartupRegistration.Register();
-        else StartupRegistration.Unregister();
+        if (_appliedAutoStart)
+            StartupRegistration.Register();
+        else
+            StartupRegistration.Unregister();
     }
 }

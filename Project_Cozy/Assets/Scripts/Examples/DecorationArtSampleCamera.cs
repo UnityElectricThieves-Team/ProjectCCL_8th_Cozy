@@ -12,8 +12,11 @@ public sealed class DecorationArtSampleCamera : MonoBehaviour
     private const float FloorMargin = 0.8f;
     private const float PageStep = ViewWidth * 0.8f;
 
-    [SerializeField] private float leftEdge;
-    [SerializeField] private float rightEdge;
+    [SerializeField]
+    private float leftEdge;
+
+    [SerializeField]
+    private float rightEdge;
 
     private Camera sampleCamera;
     private float lastAspect;
@@ -35,7 +38,8 @@ public sealed class DecorationArtSampleCamera : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (!Mathf.Approximately(lastAspect, sampleCamera.aspect)) UpdateFraming();
+        if (!Mathf.Approximately(lastAspect, sampleCamera.aspect))
+            UpdateFraming();
     }
 
     private void UpdateFraming()
@@ -63,17 +67,27 @@ public sealed class DecorationArtSampleCamera : MonoBehaviour
         GUILayout.BeginArea(new Rect(12, 12, 460, 75), GUI.skin.box);
         GUILayout.Label("Art decorations | Game scale (zoom 1) | Scroll to browse");
         GUILayout.BeginHorizontal();
-        if (GUILayout.Button("First")) MoveTo(leftEdge);
-        if (GUILayout.Button("Previous")) MoveTo(transform.position.x - ViewWidth / 2 - PageStep);
-        if (GUILayout.Button("Next")) MoveTo(transform.position.x - ViewWidth / 2 + PageStep);
-        if (GUILayout.Button("Last")) MoveTo(rightEdge - ViewWidth);
+        if (GUILayout.Button("First"))
+            MoveTo(leftEdge);
+        if (GUILayout.Button("Previous"))
+            MoveTo(transform.position.x - ViewWidth / 2 - PageStep);
+        if (GUILayout.Button("Next"))
+            MoveTo(transform.position.x - ViewWidth / 2 + PageStep);
+        if (GUILayout.Button("Last"))
+            MoveTo(rightEdge - ViewWidth);
         GUILayout.EndHorizontal();
         GUILayout.EndArea();
 
         float currentLeft = transform.position.x - ViewWidth / 2;
         float end = Mathf.Max(rightEdge, leftEdge + ViewWidth);
-        float newLeft = GUI.HorizontalScrollbar(new Rect(12, Screen.height - 30, Screen.width - 24, 18),
-            currentLeft, ViewWidth, leftEdge, end);
-        if (!Mathf.Approximately(currentLeft, newLeft)) MoveTo(newLeft);
+        float newLeft = GUI.HorizontalScrollbar(
+            new Rect(12, Screen.height - 30, Screen.width - 24, 18),
+            currentLeft,
+            ViewWidth,
+            leftEdge,
+            end
+        );
+        if (!Mathf.Approximately(currentLeft, newLeft))
+            MoveTo(newLeft);
     }
 }

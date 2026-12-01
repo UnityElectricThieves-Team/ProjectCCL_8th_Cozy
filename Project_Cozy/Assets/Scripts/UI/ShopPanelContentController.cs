@@ -16,33 +16,55 @@ using UnityEngine.UI;
 /// </summary>
 public sealed class ShopPanelContentController : MonoBehaviour
 {
-    private enum ShopMode { Decoration, Background }
+    private enum ShopMode
+    {
+        Decoration,
+        Background,
+    }
 
     [Tooltip("행을 만들어 넣을 부모. 두 모드가 공유한다.")]
-    [SerializeField] private Transform _content;
+    [SerializeField]
+    private Transform _content;
 
     [Header("장식 탭")]
     [FormerlySerializedAs("_rowPrefab")]
-    [SerializeField] private ShopItemRow _decorationRowPrefab;
+    [SerializeField]
+    private ShopItemRow _decorationRowPrefab;
+
     [FormerlySerializedAs("_slotPrefab")]
-    [SerializeField] private ShopItemSlot _decorationSlotPrefab;
+    [SerializeField]
+    private ShopItemSlot _decorationSlotPrefab;
 
     [Header("배경 탭")]
-    [SerializeField] private BackgroundItemRow _backgroundRowPrefab;
-    [SerializeField] private BackgroundItemSlot _backgroundSlotPrefab;
+    [SerializeField]
+    private BackgroundItemRow _backgroundRowPrefab;
+
+    [SerializeField]
+    private BackgroundItemSlot _backgroundSlotPrefab;
 
     // 상품 목록은 두 탭 다 여기 두지 않는다 — ShopSystem과 BackgroundSystem이 각자 카탈로그를 들고,
     // 이 화면은 받아서 자기 규칙으로 정렬해 그린다.
 
     [Header("탭 버튼")]
-    [SerializeField] private Button _decorationTab;
-    [SerializeField] private Button _backgroundTab;
+    [SerializeField]
+    private Button _decorationTab;
+
+    [SerializeField]
+    private Button _backgroundTab;
+
     [Tooltip("활성/비활성 그림을 바꿔 낄 탭 배경 이미지. 탭 글자는 이 이미지의 자식에서 찾는다.")]
-    [SerializeField] private Image _decorationTabImage;
-    [SerializeField] private Image _backgroundTabImage;
+    [SerializeField]
+    private Image _decorationTabImage;
+
+    [SerializeField]
+    private Image _backgroundTabImage;
+
     [Tooltip("켜진 탭 그림과 꺼진 탭 그림(꺼짐은 Figma의 반투명을 패널 바탕에 미리 섞어 불투명하게 받은 것).")]
-    [SerializeField] private Sprite _activeTabSprite;
-    [SerializeField] private Sprite _inactiveTabSprite;
+    [SerializeField]
+    private Sprite _activeTabSprite;
+
+    [SerializeField]
+    private Sprite _inactiveTabSprite;
 
     // Figma 탭 글자색: 켜짐 흰색, 꺼짐은 흰색 70% 투명.
     // 반투명은 빌드에서 바탕화면이 비치므로, 꺼진 탭 그림(#AE9A6A)에 미리 섞은 불투명 색(#E7E1D2)을 쓴다.
@@ -59,14 +81,17 @@ public sealed class ShopPanelContentController : MonoBehaviour
 
     private void Awake()
     {
-        if (_decorationTab != null) _decorationTab.onClick.AddListener(() => SetMode(ShopMode.Decoration));
-        if (_backgroundTab != null) _backgroundTab.onClick.AddListener(() => SetMode(ShopMode.Background));
+        if (_decorationTab != null)
+            _decorationTab.onClick.AddListener(() => SetMode(ShopMode.Decoration));
+        if (_backgroundTab != null)
+            _backgroundTab.onClick.AddListener(() => SetMode(ShopMode.Background));
     }
 
     private void OnEnable()
     {
         var hearts = HeartSystem.Instance;
-        if (hearts != null) hearts.HeartsChanged += OnHeartsChanged;
+        if (hearts != null)
+            hearts.HeartsChanged += OnHeartsChanged;
 
         var bg = BackgroundSystem.Instance;
         if (bg != null)
@@ -78,7 +103,8 @@ public sealed class ShopPanelContentController : MonoBehaviour
         // 장식 보유 개수 갱신. HeartsChanged로는 부족하다 — TryBuyAndPlace가 하트를 먼저 차감하므로
         // 그쪽 갱신은 개수가 올라가기 전에 돌아 옛 개수를 그린다.
         var shop = ShopSystem.Instance;
-        if (shop != null) shop.OwnedChanged += OnShopOwnedChanged;
+        if (shop != null)
+            shop.OwnedChanged += OnShopOwnedChanged;
 
         SetMode(_mode); // 현재 모드로 (재)구성 + 상태 반영
     }
@@ -86,7 +112,8 @@ public sealed class ShopPanelContentController : MonoBehaviour
     private void OnDisable()
     {
         var hearts = HeartSystem.Instance;
-        if (hearts != null) hearts.HeartsChanged -= OnHeartsChanged;
+        if (hearts != null)
+            hearts.HeartsChanged -= OnHeartsChanged;
 
         var bg = BackgroundSystem.Instance;
         if (bg != null)
@@ -96,15 +123,18 @@ public sealed class ShopPanelContentController : MonoBehaviour
         }
 
         var shop = ShopSystem.Instance;
-        if (shop != null) shop.OwnedChanged -= OnShopOwnedChanged;
+        if (shop != null)
+            shop.OwnedChanged -= OnShopOwnedChanged;
     }
 
     private void SetMode(ShopMode mode)
     {
         _mode = mode;
         ClearRows();
-        if (mode == ShopMode.Decoration) BuildDecorationRows();
-        else BuildBackgroundRows();
+        if (mode == ShopMode.Decoration)
+            BuildDecorationRows();
+        else
+            BuildBackgroundRows();
         UpdateTabVisuals();
         Refresh();
     }
@@ -113,7 +143,8 @@ public sealed class ShopPanelContentController : MonoBehaviour
     {
         _decorationRows.Clear();
         _backgroundRows.Clear();
-        if (_content == null) return;
+        if (_content == null)
+            return;
         for (int i = _content.childCount - 1; i >= 0; i--)
         {
             var child = _content.GetChild(i).gameObject;
@@ -124,19 +155,26 @@ public sealed class ShopPanelContentController : MonoBehaviour
 
     private void BuildDecorationRows()
     {
-        if (_content == null || _decorationRowPrefab == null || _decorationSlotPrefab == null) return;
+        if (_content == null || _decorationRowPrefab == null || _decorationSlotPrefab == null)
+            return;
 
         var system = ShopSystem.Instance;
         if (system == null)
         {
-            Debug.LogWarning($"[{nameof(ShopPanelContentController)}] 씬에 {nameof(ShopSystem)}이 없어 장식 탭을 채울 수 없음.", this);
+            Debug.LogWarning(
+                $"[{nameof(ShopPanelContentController)}] 씬에 {nameof(ShopSystem)}이 없어 장식 탭을 채울 수 없음.",
+                this
+            );
             return;
         }
 
         BuildSortedItems(system.AvailableDecorations);
         if (_sortedItems.Count == 0)
         {
-            Debug.LogWarning($"[{nameof(ShopPanelContentController)}] {nameof(ShopSystem)}의 장식 목록이 비어 있음.", system);
+            Debug.LogWarning(
+                $"[{nameof(ShopPanelContentController)}] {nameof(ShopSystem)}의 장식 목록이 비어 있음.",
+                system
+            );
             return;
         }
 
@@ -151,20 +189,27 @@ public sealed class ShopPanelContentController : MonoBehaviour
 
     private void BuildBackgroundRows()
     {
-        if (_content == null || _backgroundRowPrefab == null || _backgroundSlotPrefab == null) return;
+        if (_content == null || _backgroundRowPrefab == null || _backgroundSlotPrefab == null)
+            return;
 
         // 목록을 못 구하면 배경 탭이 조용히 텅 빈 채로 열린다. 원인을 찾기 어려우므로 시끄럽게 알린다.
         var system = BackgroundSystem.Instance;
         if (system == null)
         {
-            Debug.LogWarning($"[{nameof(ShopPanelContentController)}] 씬에 {nameof(BackgroundSystem)}이 없어 배경 탭을 채울 수 없음.", this);
+            Debug.LogWarning(
+                $"[{nameof(ShopPanelContentController)}] 씬에 {nameof(BackgroundSystem)}이 없어 배경 탭을 채울 수 없음.",
+                this
+            );
             return;
         }
 
         BuildSortedItems(system.AvailableBackgrounds);
         if (_sortedItems.Count == 0)
         {
-            Debug.LogWarning($"[{nameof(ShopPanelContentController)}] {nameof(BackgroundSystem)}의 배경 목록이 비어 있음.", system);
+            Debug.LogWarning(
+                $"[{nameof(ShopPanelContentController)}] {nameof(BackgroundSystem)}의 배경 목록이 비어 있음.",
+                system
+            );
             return;
         }
 
@@ -187,11 +232,13 @@ public sealed class ShopPanelContentController : MonoBehaviour
     private void BuildSortedItems(IReadOnlyList<ShopItemDefinition> catalog)
     {
         _sortedItems.Clear();
-        if (catalog == null) return;
+        if (catalog == null)
+            return;
 
         for (int i = 0; i < catalog.Count; i++)
         {
-            if (catalog[i] != null) _sortedItems.Add(catalog[i]);
+            if (catalog[i] != null)
+                _sortedItems.Add(catalog[i]);
         }
         _sortedItems.Sort(CompareForDisplay);
     }
@@ -210,23 +257,32 @@ public sealed class ShopPanelContentController : MonoBehaviour
     // "구매 버튼 → 설치 모드 → 설치 확정 시 재화 차감 및 설치"이기 때문이다. 취소하면 아무것도 바뀌지 않는다.
     private void TryPurchase(ShopItemDefinition item)
     {
-        if (item == null) return;
+        if (item == null)
+            return;
 
         // 하트가 모자라면 모드에 들어가지 않는다. 확정 순간에 다시 확인하는 것은 ShopSystem이 한다.
         var hearts = HeartSystem.Instance;
-        if (hearts == null || hearts.CurrentHearts < item.price) return;
+        if (hearts == null || hearts.CurrentHearts < item.price)
+            return;
 
         var placement = DecorationPlacementController.Instance;
         if (placement == null)
         {
-            Debug.LogWarning($"[{nameof(ShopPanelContentController)}] 씬에 {nameof(DecorationPlacementController)}가 없어 설치 모드에 들어갈 수 없음.", this);
+            Debug.LogWarning(
+                $"[{nameof(ShopPanelContentController)}] 씬에 {nameof(DecorationPlacementController)}가 없어 설치 모드에 들어갈 수 없음.",
+                this
+            );
             return;
         }
 
         // 하트 차감·소유 기록·놓인 목록·저장은 ShopSystem이 한 번에 처리한다 — 여기서 TrySpend를 직접 부르면
         // 하트만 빠져나가고 산 물건이 아무 데도 남지 않는다(배경 탭이 BackgroundSystem에 맡기는 것과 같은 구조).
         // 성공하면 OwnedChanged가 울려 Refresh와 장식 레이어 갱신으로 이어진다.
-        placement.EnterInstall(item.decorationPrefab, item.placementKind, spot => ShopSystem.Instance?.TryBuyAndPlace(item, spot));
+        placement.EnterInstall(
+            item.decorationPrefab,
+            item.placementKind,
+            spot => ShopSystem.Instance?.TryBuyAndPlace(item, spot)
+        );
     }
 
     private void UpdateTabVisuals()
@@ -238,15 +294,20 @@ public sealed class ShopPanelContentController : MonoBehaviour
     // 탭을 바꿀 때만 불리므로 글자를 그때 찾는다(매 프레임이 아님).
     private void ApplyTabVisual(Image tab, bool active)
     {
-        if (tab == null) return;
+        if (tab == null)
+            return;
         tab.sprite = active ? _activeTabSprite : _inactiveTabSprite;
         var label = tab.GetComponentInChildren<TMPro.TMP_Text>(true);
-        if (label != null) label.color = active ? ActiveTabText : InactiveTabText;
+        if (label != null)
+            label.color = active ? ActiveTabText : InactiveTabText;
     }
 
     private void OnHeartsChanged(int _) => Refresh();
+
     private void OnShopOwnedChanged() => Refresh();
+
     private void OnBackgroundStateChanged() => Refresh();
+
     private void OnActiveBackgroundChanged(string _) => Refresh();
 
     private void Refresh()
@@ -254,11 +315,13 @@ public sealed class ShopPanelContentController : MonoBehaviour
         int hearts = HeartSystem.Instance != null ? HeartSystem.Instance.CurrentHearts : 0;
         if (_mode == ShopMode.Decoration)
         {
-            foreach (var row in _decorationRows) row.Refresh(hearts);
+            foreach (var row in _decorationRows)
+                row.Refresh(hearts);
         }
         else
         {
-            foreach (var row in _backgroundRows) row.RefreshState();
+            foreach (var row in _backgroundRows)
+                row.RefreshState();
         }
     }
 

@@ -9,7 +9,8 @@ using UnityEngine;
 /// </summary>
 public class CharacterInteractionRelay : MonoBehaviour, IRightClickable, IShiftRightClickable
 {
-    [SerializeField] private BaseCharacterController _owner;
+    [SerializeField]
+    private BaseCharacterController _owner;
 
     private void Awake()
     {

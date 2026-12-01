@@ -66,15 +66,21 @@ public sealed class SettingsManager : MonoBehaviour
 
     /// <summary>그래픽 탭에 저장하지 않은 변경이 있는가. 바꿨다가 원래 값으로 돌려 놓으면 false다.</summary>
     public bool HasUnsavedGraphics =>
-        _characterScaleStep != _data.characterScaleStep || _uiScaleStep != _data.uiScaleStep
-        || _worldZoomStep != _data.worldZoomStep || !_monitor.Equals(SavedMonitor);
+        _characterScaleStep != _data.characterScaleStep
+        || _uiScaleStep != _data.uiScaleStep
+        || _worldZoomStep != _data.worldZoomStep
+        || !_monitor.Equals(SavedMonitor);
 
-    private MonitorSelection SavedMonitor => new MonitorSelection(_data.monitorDevice,
-        new RectInt(_data.monitorX, _data.monitorY, _data.monitorWidth, _data.monitorHeight));
+    private MonitorSelection SavedMonitor =>
+        new MonitorSelection(
+            _data.monitorDevice,
+            new RectInt(_data.monitorX, _data.monitorY, _data.monitorWidth, _data.monitorHeight)
+        );
 
     public void SetMonitor(MonitorSelection monitor)
     {
-        if (_monitor.Equals(monitor)) return;
+        if (_monitor.Equals(monitor))
+            return;
         _monitor = monitor;
         GraphicsChanged?.Invoke();
     }
@@ -82,7 +88,8 @@ public sealed class SettingsManager : MonoBehaviour
     public void SetCharacterScaleStep(int step)
     {
         step = GraphicsScaleSteps.Character.Clamp(step);
-        if (_characterScaleStep == step) return;
+        if (_characterScaleStep == step)
+            return;
         _characterScaleStep = step;
         GraphicsChanged?.Invoke();
     }
@@ -90,7 +97,8 @@ public sealed class SettingsManager : MonoBehaviour
     public void SetUIScaleStep(int step)
     {
         step = GraphicsScaleSteps.UI.Clamp(step);
-        if (_uiScaleStep == step) return;
+        if (_uiScaleStep == step)
+            return;
         _uiScaleStep = step;
         GraphicsChanged?.Invoke();
     }
@@ -98,7 +106,8 @@ public sealed class SettingsManager : MonoBehaviour
     public void SetWorldZoomStep(int step)
     {
         step = GraphicsScaleSteps.WorldZoom.Clamp(step);
-        if (_worldZoomStep == step) return;
+        if (_worldZoomStep == step)
+            return;
         _worldZoomStep = step;
         GraphicsChanged?.Invoke();
     }
@@ -106,7 +115,8 @@ public sealed class SettingsManager : MonoBehaviour
     /// <summary>그래픽 탭의 지금 값을 확정해 파일에 쓴다. 그래픽 [저장] 버튼.</summary>
     public void CommitGraphics()
     {
-        if (!HasUnsavedGraphics) return;
+        if (!HasUnsavedGraphics)
+            return;
         _data.characterScaleStep = _characterScaleStep;
         _data.uiScaleStep = _uiScaleStep;
         _data.worldZoomStep = _worldZoomStep;
@@ -122,7 +132,8 @@ public sealed class SettingsManager : MonoBehaviour
     /// <summary>저장하지 않은 그래픽 변경을 버리고 마지막으로 저장한 값으로 돌아간다.</summary>
     public void RevertGraphics()
     {
-        if (!HasUnsavedGraphics) return;
+        if (!HasUnsavedGraphics)
+            return;
         _characterScaleStep = _data.characterScaleStep;
         _uiScaleStep = _data.uiScaleStep;
         _worldZoomStep = _data.worldZoomStep;
@@ -141,65 +152,121 @@ public sealed class SettingsManager : MonoBehaviour
     public bool AlwaysOnTop
     {
         get => _data.topmost;
-        set { if (_data.topmost == value) return; _data.topmost = value; Commit(); }
+        set
+        {
+            if (_data.topmost == value)
+                return;
+            _data.topmost = value;
+            Commit();
+        }
     }
 
     /// <summary>표시 언어의 BCP 47 태그(<see cref="LanguageCodes"/>).</summary>
     public string Language
     {
         get => _data.language;
-        set { if (_data.language == value) return; _data.language = value; Commit(); }
+        set
+        {
+            if (_data.language == value)
+                return;
+            _data.language = value;
+            Commit();
+        }
     }
 
     public CountVisibility SpawnerCountVisibility
     {
         get => _data.spawnerCountVisibility;
-        set { if (_data.spawnerCountVisibility == value) return; _data.spawnerCountVisibility = value; Commit(); }
+        set
+        {
+            if (_data.spawnerCountVisibility == value)
+                return;
+            _data.spawnerCountVisibility = value;
+            Commit();
+        }
     }
 
     public CountVisibility AffinityVisibility
     {
         get => _data.affinityVisibility;
-        set { if (_data.affinityVisibility == value) return; _data.affinityVisibility = value; Commit(); }
+        set
+        {
+            if (_data.affinityVisibility == value)
+                return;
+            _data.affinityVisibility = value;
+            Commit();
+        }
     }
 
     public bool AutoStart
     {
         get => _data.autoStart;
-        set { if (_data.autoStart == value) return; _data.autoStart = value; Commit(); }
+        set
+        {
+            if (_data.autoStart == value)
+                return;
+            _data.autoStart = value;
+            Commit();
+        }
     }
 
     public bool AdministratorMode
     {
         get => _data.administratorMode;
-        set { if (_data.administratorMode == value) return; _data.administratorMode = value; Commit(); }
+        set
+        {
+            if (_data.administratorMode == value)
+                return;
+            _data.administratorMode = value;
+            Commit();
+        }
     }
 
     public bool GirlTransformBanned
     {
         get => _data.girlTransformBanned;
-        set { if (_data.girlTransformBanned == value) return; _data.girlTransformBanned = value; Commit(); }
+        set
+        {
+            if (_data.girlTransformBanned == value)
+                return;
+            _data.girlTransformBanned = value;
+            Commit();
+        }
     }
 
     public bool Muted
     {
         get => _data.muted;
-        set { if (_data.muted == value) return; _data.muted = value; Commit(); }
+        set
+        {
+            if (_data.muted == value)
+                return;
+            _data.muted = value;
+            Commit();
+        }
     }
 
     /// <summary><see cref="BgmCatalog"/>의 곡 id. 빈 문자열이면 목록의 첫 곡.</summary>
     public string BgmTrackId
     {
         get => _data.bgmTrackId;
-        set { value ??= ""; if (_data.bgmTrackId == value) return; _data.bgmTrackId = value; Commit(); }
+        set
+        {
+            value ??= "";
+            if (_data.bgmTrackId == value)
+                return;
+            _data.bgmTrackId = value;
+            Commit();
+        }
     }
 
-    public float GetVolume(VolumeChannel channel) => channel switch
-    {
-        VolumeChannel.Music => _data.musicVolume,
-        VolumeChannel.Sfx => _data.sfxVolume,
-        _ => _data.masterVolume,
-    };
+    public float GetVolume(VolumeChannel channel) =>
+        channel switch
+        {
+            VolumeChannel.Music => _data.musicVolume,
+            VolumeChannel.Sfx => _data.sfxVolume,
+            _ => _data.masterVolume,
+        };
 
     /// <summary>
     /// 볼륨을 바꾸고 <see cref="VolumeChanged"/>를 울린다. **파일에는 쓰지 않는다** — 손을 뗄 때 <see cref="CommitVolume"/>을 부른다.
@@ -208,12 +275,19 @@ public sealed class SettingsManager : MonoBehaviour
     public void SetVolume(VolumeChannel channel, float value)
     {
         value = Mathf.Clamp01(value);
-        if (GetVolume(channel) == value) return;
+        if (GetVolume(channel) == value)
+            return;
         switch (channel)
         {
-            case VolumeChannel.Music: _data.musicVolume = value; break;
-            case VolumeChannel.Sfx: _data.sfxVolume = value; break;
-            default: _data.masterVolume = value; break;
+            case VolumeChannel.Music:
+                _data.musicVolume = value;
+                break;
+            case VolumeChannel.Sfx:
+                _data.sfxVolume = value;
+                break;
+            default:
+                _data.masterVolume = value;
+                break;
         }
         _volumeDirty = true;
         VolumeChanged?.Invoke();
@@ -222,7 +296,8 @@ public sealed class SettingsManager : MonoBehaviour
     /// <summary>아직 파일에 쓰지 않은 볼륨 변경이 있으면 저장한다.</summary>
     public void CommitVolume()
     {
-        if (_volumeDirty) Save();
+        if (_volumeDirty)
+            Save();
     }
 
     private void Awake()
@@ -256,7 +331,8 @@ public sealed class SettingsManager : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (Instance == this) Instance = null;
+        if (Instance == this)
+            Instance = null;
     }
 
     // 슬라이더 손 뗌이 Unity에 오지 않는 경우(드래그 중 투명 영역으로 나가 클릭 통과된 경우, 키보드 조작)의 마지막 대비.
@@ -270,11 +346,16 @@ public sealed class SettingsManager : MonoBehaviour
     private void Sanitize()
     {
         var defaults = new SettingsFileFormat();
-        if (Array.IndexOf(LanguageCodes.All, _data.language) < 0) _data.language = defaults.language;
-        if (!Enum.IsDefined(typeof(CountVisibility), _data.spawnerCountVisibility)) _data.spawnerCountVisibility = defaults.spawnerCountVisibility;
-        if (!Enum.IsDefined(typeof(CountVisibility), _data.affinityVisibility)) _data.affinityVisibility = defaults.affinityVisibility;
+        if (Array.IndexOf(LanguageCodes.All, _data.language) < 0)
+            _data.language = defaults.language;
+        if (!Enum.IsDefined(typeof(CountVisibility), _data.spawnerCountVisibility))
+            _data.spawnerCountVisibility = defaults.spawnerCountVisibility;
+        if (!Enum.IsDefined(typeof(CountVisibility), _data.affinityVisibility))
+            _data.affinityVisibility = defaults.affinityVisibility;
         // Clamp01은 NaN을 그대로 돌려주므로 NaN은 따로 기본값으로 되돌린다. 그대로 두면 믹서에 NaN이 들어간다.
-        _data.masterVolume = float.IsNaN(_data.masterVolume) ? defaults.masterVolume : Mathf.Clamp01(_data.masterVolume);
+        _data.masterVolume = float.IsNaN(_data.masterVolume)
+            ? defaults.masterVolume
+            : Mathf.Clamp01(_data.masterVolume);
         _data.musicVolume = float.IsNaN(_data.musicVolume) ? defaults.musicVolume : Mathf.Clamp01(_data.musicVolume);
         _data.sfxVolume = float.IsNaN(_data.sfxVolume) ? defaults.sfxVolume : Mathf.Clamp01(_data.sfxVolume);
         _data.bgmTrackId ??= defaults.bgmTrackId;

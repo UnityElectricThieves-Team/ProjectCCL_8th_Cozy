@@ -6,8 +6,7 @@ namespace Assets.Scripts.Contents.CollectionSystem.Model
     /// </summary>
     public static class CollectionDataStorage
     {
-        public static void SavePlain(string filePath, CollectionBoolData data) =>
-            GameDataIO.SavePlain(filePath, data);
+        public static void SavePlain(string filePath, CollectionBoolData data) => GameDataIO.SavePlain(filePath, data);
 
         public static CollectionBoolData LoadPlain(string filePath) =>
             GameDataIO.LoadPlain<CollectionBoolData>(filePath);

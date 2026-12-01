@@ -27,19 +27,29 @@ using UnityEngine.UI;
 [RequireComponent(typeof(Toggle))]
 public sealed class SettingsPillToggle : MonoBehaviour
 {
-    [SerializeField] private Image _background;
-    [SerializeField] private RectTransform _knob;
-    [SerializeField] private TMP_Text _label;
+    [SerializeField]
+    private Image _background;
+
+    [SerializeField]
+    private RectTransform _knob;
+
+    [SerializeField]
+    private TMP_Text _label;
 
     [Tooltip("손잡이와 알약 가장자리 사이의 여백(양쪽 같음). Figma 기준 6.")]
-    [SerializeField, Min(0f)] private float _knobPadding = 6f;
+    [SerializeField, Min(0f)]
+    private float _knobPadding = 6f;
 
     [Tooltip("손잡이와 글자가 반대편까지 미끄러지는 데 걸리는 시간(초). 0이면 즉시 이동.")]
-    [SerializeField] private float _slideDuration = 0.12f;
+    [SerializeField]
+    private float _slideDuration = 0.12f;
 
     [Tooltip("켜짐·꺼짐일 때 배경 알약에 끼울 그림.")]
-    [SerializeField] private Sprite _onBackgroundSprite;
-    [SerializeField] private Sprite _offBackgroundSprite;
+    [SerializeField]
+    private Sprite _onBackgroundSprite;
+
+    [SerializeField]
+    private Sprite _offBackgroundSprite;
 
     // 모든 언어에서 같은 기호라 번역하지 않는다. 언어 폰트를 따라가면 폰트마다 글자 크기가 달라 보여서,
     // 폰트도 프리팹 것을 그대로 둔다.
@@ -61,7 +71,8 @@ public sealed class SettingsPillToggle : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (_toggle != null) _toggle.onValueChanged.RemoveListener(OnToggled);
+        if (_toggle != null)
+            _toggle.onValueChanged.RemoveListener(OnToggled);
     }
 
     private void OnToggled(bool on)
@@ -75,7 +86,8 @@ public sealed class SettingsPillToggle : MonoBehaviour
             return;
         }
 
-        if (_slide != null) StopCoroutine(_slide);
+        if (_slide != null)
+            StopCoroutine(_slide);
         _slide = StartCoroutine(Slide(on ? 1f : 0f));
     }
 
@@ -103,8 +115,10 @@ public sealed class SettingsPillToggle : MonoBehaviour
 
     private void ApplyBackgroundAndText(bool on)
     {
-        if (_background != null) _background.sprite = on ? _onBackgroundSprite : _offBackgroundSprite;
-        if (_label != null) _label.text = on ? OnText : OffText;
+        if (_background != null)
+            _background.sprite = on ? _onBackgroundSprite : _offBackgroundSprite;
+        if (_label != null)
+            _label.text = on ? OnText : OffText;
     }
 
     /// <summary>

@@ -28,7 +28,19 @@ using UnityEngine.InputSystem;
 [DisallowMultipleComponent]
 public class ViewportEditHandles : MonoBehaviour
 {
-    private enum DragZone { None, Move, Left, Right, Top, Bottom, TopLeft, TopRight, BottomLeft, BottomRight }
+    private enum DragZone
+    {
+        None,
+        Move,
+        Left,
+        Right,
+        Top,
+        Bottom,
+        TopLeft,
+        TopRight,
+        BottomLeft,
+        BottomRight,
+    }
 
     [SerializeField, Tooltip("미할당 시 씬에서 자동 탐색.")]
     private ViewportScreenSettings _viewportSettings;
@@ -36,24 +48,34 @@ public class ViewportEditHandles : MonoBehaviour
     [Header("핸들 (베이스 공간 px)")]
     [SerializeField, Tooltip("모서리 핸들 히트존 반경")]
     private int _cornerGrabPx = 36;
+
     [SerializeField, Tooltip("변 핸들 히트존 두께")]
     private int _edgeGrabPx = 18;
+
     [SerializeField, Tooltip("프리뷰가 화면 가장자리에 붙을 때 핸들(시각+히트 공통)을 안쪽으로 들여놓는 거리")]
     private int _edgeInsetPx = 12;
 
     [Header("시각")]
     [SerializeField, Tooltip("레퍼런스 사양 — 주황")]
     private Color _accent = new Color(1f, 0.58f, 0.10f, 0.95f);
-    [SerializeField] private Color _dim = new Color(0.05f, 0.07f, 0.10f, 0.35f);
-    [SerializeField, Range(0f, 0.9f), Tooltip("편집 중 카메라 클리어 알파(창 전체 반투명 딤). 1.0 금지 — 데스크톱이 안 보이게 됨")]
+
+    [SerializeField]
+    private Color _dim = new Color(0.05f, 0.07f, 0.10f, 0.35f);
+
+    [
+        SerializeField,
+        Range(0f, 0.9f),
+        Tooltip("편집 중 카메라 클리어 알파(창 전체 반투명 딤). 1.0 금지 — 데스크톱이 안 보이게 됨")
+    ]
     private float _editBackdropAlpha = 0.25f;
+
     [SerializeField, Tooltip("모서리 원형 핸들 지름(px)")]
     private int _cornerHandlePx = 28;
 
     private DragZone _dragZone = DragZone.None;
-    private Vector2Int _dragStartMouse;   // 베이스 공간 px
+    private Vector2Int _dragStartMouse; // 베이스 공간 px
     private RectInt _dragStartRect;
-    private static Texture2D _circleTex;  // 모서리 핸들용 원형 (레퍼런스 이미지의 점 형태)
+    private static Texture2D _circleTex; // 모서리 핸들용 원형 (레퍼런스 이미지의 점 형태)
 
     // UI 위 클릭 판정 — 무인자 IsPointerOverGameObject는 클릭 통과 이력이 있는 이 앱에서
     // stale할 수 있어(리뷰 합의) WindowManager와 같은 좌표 직접 주입 레이캐스트를 쓴다.
@@ -72,7 +94,8 @@ public class ViewportEditHandles : MonoBehaviour
 
     private void Start()
     {
-        if (_viewportSettings == null) _viewportSettings = FindFirstObjectByType<ViewportScreenSettings>();
+        if (_viewportSettings == null)
+            _viewportSettings = FindFirstObjectByType<ViewportScreenSettings>();
         if (_viewportSettings == null)
         {
             Debug.LogWarning("[ViewportEditHandles] ViewportScreenSettings 없음 — 비활성.");
@@ -90,28 +113,34 @@ public class ViewportEditHandles : MonoBehaviour
 
     private void SubscribeEditMode()
     {
-        if (_viewportSettings == null) return;
+        if (_viewportSettings == null)
+            return;
         _viewportSettings.EditModeChanged += OnEditModeChanged;
     }
 
     private void UnsubscribeEditMode()
     {
-        if (_viewportSettings != null) _viewportSettings.EditModeChanged -= OnEditModeChanged;
+        if (_viewportSettings != null)
+            _viewportSettings.EditModeChanged -= OnEditModeChanged;
     }
 
     // ===== 편집 배경 딤 (카메라 클리어 알파) =====
 
     private void OnEditModeChanged(bool editing)
     {
-        if (editing) ApplyBackdrop();
-        else         RestoreBackdrop();
+        if (editing)
+            ApplyBackdrop();
+        else
+            RestoreBackdrop();
     }
 
     private void ApplyBackdrop()
     {
-        if (_backdropApplied) return;
+        if (_backdropApplied)
+            return;
         _backdropCamera = Camera.main;
-        if (_backdropCamera == null) return;
+        if (_backdropCamera == null)
+            return;
 
         _savedClearColor = _backdropCamera.backgroundColor;
         // RGB는 검정 유지 — DWM 투명 규칙(WindowManager: 클리어 색은 반드시 (0,0,0))과 동일 계열.
@@ -121,8 +150,10 @@ public class ViewportEditHandles : MonoBehaviour
 
     private void RestoreBackdrop()
     {
-        if (!_backdropApplied) return;
-        if (_backdropCamera != null) _backdropCamera.backgroundColor = _savedClearColor;
+        if (!_backdropApplied)
+            return;
+        if (_backdropCamera != null)
+            _backdropCamera.backgroundColor = _savedClearColor;
         _backdropApplied = false;
     }
 
@@ -131,7 +162,8 @@ public class ViewportEditHandles : MonoBehaviour
     [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void Update()
     {
-        if (_viewportSettings == null) return; // 런타임 파괴 대비 (OnGUI와 대칭)
+        if (_viewportSettings == null)
+            return; // 런타임 파괴 대비 (OnGUI와 대칭)
         if (!_viewportSettings.IsEditing || Mouse.current == null)
         {
             _dragZone = DragZone.None;
@@ -146,29 +178,41 @@ public class ViewportEditHandles : MonoBehaviour
             bool overUI = IsPointerOverUI(Mouse.current.position.ReadValue());
             _dragZone = overUI ? DragZone.None : HitTest(mouse, _viewportSettings.PreviewViewport);
             _dragStartMouse = mouse;
-            _dragStartRect  = _viewportSettings.PreviewViewport;
+            _dragStartRect = _viewportSettings.PreviewViewport;
         }
         else if (!Mouse.current.leftButton.isPressed)
         {
             _dragZone = DragZone.None;
         }
 
-        if (_dragZone == DragZone.None || !Mouse.current.leftButton.isPressed) return;
+        if (_dragZone == DragZone.None || !Mouse.current.leftButton.isPressed)
+            return;
 
         int dx = mouse.x - _dragStartMouse.x;
         int dy = mouse.y - _dragStartMouse.y;
-        RectInt next = ApplyDrag(_dragStartRect, _dragZone, dx, dy, _viewportSettings.VisibleRect, _viewportSettings.MinViewportSize);
+        RectInt next = ApplyDrag(
+            _dragStartRect,
+            _dragZone,
+            dx,
+            dy,
+            _viewportSettings.VisibleRect,
+            _viewportSettings.MinViewportSize
+        );
         // 통째로 옮길 때만 방(배경·장식의 가로 기준)이 따라간다. 크기 조절은 방을 그대로 두고 보이는 범위만 바꾼다.
         // 사각형만으로는 둘을 가를 수 없어(옮기기와 한쪽 변 끌기가 같은 모양일 수 있다) 여기서 갈라 부른다.
-        if (_dragZone == DragZone.Move) _viewportSettings.MovePreviewViewport(next);
-        else _viewportSettings.SetPreviewViewport(next);
+        if (_dragZone == DragZone.Move)
+            _viewportSettings.MovePreviewViewport(next);
+        else
+            _viewportSettings.SetPreviewViewport(next);
     }
 
     private bool IsPointerOverUI(Vector2 screenPos)
     {
         EventSystem es = EventSystem.current;
-        if (es == null) return false;
-        if (_uiPointerData == null) _uiPointerData = new PointerEventData(es);
+        if (es == null)
+            return false;
+        if (_uiPointerData == null)
+            _uiPointerData = new PointerEventData(es);
         _uiPointerData.position = screenPos;
         _uiHits.Clear();
         es.RaycastAll(_uiPointerData, _uiHits);
@@ -192,16 +236,23 @@ public class ViewportEditHandles : MonoBehaviour
             return new RectInt(mx, my, r.width, r.height);
         }
 
-        bool left   = zone == DragZone.Left  || zone == DragZone.TopLeft    || zone == DragZone.BottomLeft;
-        bool right  = zone == DragZone.Right || zone == DragZone.TopRight   || zone == DragZone.BottomRight;
-        bool bottom = zone == DragZone.Bottom|| zone == DragZone.BottomLeft || zone == DragZone.BottomRight;
-        bool top    = zone == DragZone.Top   || zone == DragZone.TopLeft    || zone == DragZone.TopRight;
+        bool left = zone == DragZone.Left || zone == DragZone.TopLeft || zone == DragZone.BottomLeft;
+        bool right = zone == DragZone.Right || zone == DragZone.TopRight || zone == DragZone.BottomRight;
+        bool bottom = zone == DragZone.Bottom || zone == DragZone.BottomLeft || zone == DragZone.BottomRight;
+        bool top = zone == DragZone.Top || zone == DragZone.TopLeft || zone == DragZone.TopRight;
 
-        int xMin = r.xMin, xMax = r.xMax, yMin = r.yMin, yMax = r.yMax;
-        if (left)   xMin = Mathf.Clamp(xMin + dx, visible.xMin, xMax - min.x);
-        if (right)  xMax = Mathf.Clamp(xMax + dx, xMin + min.x, visible.xMax);
-        if (bottom) yMin = Mathf.Clamp(yMin + dy, visible.yMin, yMax - min.y);
-        if (top)    yMax = Mathf.Clamp(yMax + dy, yMin + min.y, visible.yMax);
+        int xMin = r.xMin,
+            xMax = r.xMax,
+            yMin = r.yMin,
+            yMax = r.yMax;
+        if (left)
+            xMin = Mathf.Clamp(xMin + dx, visible.xMin, xMax - min.x);
+        if (right)
+            xMax = Mathf.Clamp(xMax + dx, xMin + min.x, visible.xMax);
+        if (bottom)
+            yMin = Mathf.Clamp(yMin + dy, visible.yMin, yMax - min.y);
+        if (top)
+            yMax = Mathf.Clamp(yMax + dy, yMin + min.y, visible.yMax);
 
         return new RectInt(xMin, yMin, xMax - xMin, yMax - yMin);
     }
@@ -210,29 +261,41 @@ public class ViewportEditHandles : MonoBehaviour
 
     private DragZone HitTest(Vector2Int m, RectInt r)
     {
-        int c = _cornerGrabPx, e = _edgeGrabPx;
+        int c = _cornerGrabPx,
+            e = _edgeGrabPx;
         Vector2Int bl = ClampAnchor(r.xMin, r.yMin);
         Vector2Int br = ClampAnchor(r.xMax, r.yMin);
         Vector2Int tl = ClampAnchor(r.xMin, r.yMax);
         Vector2Int tr = ClampAnchor(r.xMax, r.yMax);
 
         // 모서리 우선 (HitTestCalculator와 같은 이유 — 변 판정에 먹히면 대각 리사이즈 불가)
-        if (Near(m, tl, c)) return DragZone.TopLeft;
-        if (Near(m, tr, c)) return DragZone.TopRight;
-        if (Near(m, bl, c)) return DragZone.BottomLeft;
-        if (Near(m, br, c)) return DragZone.BottomRight;
+        if (Near(m, tl, c))
+            return DragZone.TopLeft;
+        if (Near(m, tr, c))
+            return DragZone.TopRight;
+        if (Near(m, bl, c))
+            return DragZone.BottomLeft;
+        if (Near(m, br, c))
+            return DragZone.BottomRight;
 
-        bool nearL = Mathf.Abs(m.x - bl.x) <= e, nearR = Mathf.Abs(m.x - br.x) <= e;
-        bool nearB = Mathf.Abs(m.y - bl.y) <= e, nearT = Mathf.Abs(m.y - tl.y) <= e;
+        bool nearL = Mathf.Abs(m.x - bl.x) <= e,
+            nearR = Mathf.Abs(m.x - br.x) <= e;
+        bool nearB = Mathf.Abs(m.y - bl.y) <= e,
+            nearT = Mathf.Abs(m.y - tl.y) <= e;
         bool inX = m.x >= r.xMin - e && m.x <= r.xMax + e;
         bool inY = m.y >= r.yMin - e && m.y <= r.yMax + e;
 
-        if (nearL && inY) return DragZone.Left;
-        if (nearR && inY) return DragZone.Right;
-        if (nearT && inX) return DragZone.Top;
-        if (nearB && inX) return DragZone.Bottom;
+        if (nearL && inY)
+            return DragZone.Left;
+        if (nearR && inY)
+            return DragZone.Right;
+        if (nearT && inX)
+            return DragZone.Top;
+        if (nearB && inX)
+            return DragZone.Bottom;
 
-        if (r.Contains(m)) return DragZone.Move;
+        if (r.Contains(m))
+            return DragZone.Move;
         return DragZone.None;
     }
 
@@ -240,14 +303,16 @@ public class ViewportEditHandles : MonoBehaviour
     private Vector2Int ClampAnchor(int x, int y)
     {
         RectInt v = _viewportSettings.VisibleRect;
-        int xLo = v.xMin + _edgeInsetPx, yLo = v.yMin + _edgeInsetPx;
+        int xLo = v.xMin + _edgeInsetPx,
+            yLo = v.yMin + _edgeInsetPx;
         return new Vector2Int(
             Mathf.Clamp(x, xLo, Mathf.Max(xLo, v.xMax - _edgeInsetPx)),
-            Mathf.Clamp(y, yLo, Mathf.Max(yLo, v.yMax - _edgeInsetPx)));
+            Mathf.Clamp(y, yLo, Mathf.Max(yLo, v.yMax - _edgeInsetPx))
+        );
     }
 
-    private static bool Near(Vector2Int m, Vector2Int p, int radius)
-        => Mathf.Abs(m.x - p.x) <= radius && Mathf.Abs(m.y - p.y) <= radius;
+    private static bool Near(Vector2Int m, Vector2Int p, int radius) =>
+        Mathf.Abs(m.x - p.x) <= radius && Mathf.Abs(m.y - p.y) <= radius;
 
     // ===== 좌표 변환 =====
 
@@ -258,14 +323,15 @@ public class ViewportEditHandles : MonoBehaviour
         Vector2 pos = Mouse.current.position.ReadValue(); // 화면 좌하단 원점, Y 위
         RectInt v = _viewportSettings.VisibleRect;
         return new Vector2Int(
-            v.x + Mathf.RoundToInt(pos.x * v.width  / Mathf.Max(1, Screen.width)),
-            v.y + Mathf.RoundToInt(pos.y * v.height / Mathf.Max(1, Screen.height)));
+            v.x + Mathf.RoundToInt(pos.x * v.width / Mathf.Max(1, Screen.width)),
+            v.y + Mathf.RoundToInt(pos.y * v.height / Mathf.Max(1, Screen.height))
+        );
     }
 
     private Vector2 BaseToGuiPoint(Vector2Int p)
     {
         RectInt v = _viewportSettings.VisibleRect;
-        float sx = (float)Screen.width  / Mathf.Max(1, v.width);
+        float sx = (float)Screen.width / Mathf.Max(1, v.width);
         float sy = (float)Screen.height / Mathf.Max(1, v.height);
         return new Vector2((p.x - v.x) * sx, Screen.height - (p.y - v.y) * sy); // 베이스(Y 위) → GUI(Y 아래)
     }
@@ -273,7 +339,7 @@ public class ViewportEditHandles : MonoBehaviour
     private Rect BaseToGui(RectInt r)
     {
         RectInt v = _viewportSettings.VisibleRect;
-        float sx = (float)Screen.width  / Mathf.Max(1, v.width);
+        float sx = (float)Screen.width / Mathf.Max(1, v.width);
         float sy = (float)Screen.height / Mathf.Max(1, v.height);
         return new Rect((r.x - v.x) * sx, Screen.height - (r.y - v.y + r.height) * sy, r.width * sx, r.height * sy);
     }
@@ -282,12 +348,14 @@ public class ViewportEditHandles : MonoBehaviour
 
     private void OnGUI()
     {
-        if (_viewportSettings == null || !_viewportSettings.IsEditing) return;
+        if (_viewportSettings == null || !_viewportSettings.IsEditing)
+            return;
         EnsureAssets();
 
         RectInt pv = _viewportSettings.PreviewViewport;
         Rect v = BaseToGui(pv);
-        float w = Screen.width, h = Screen.height;
+        float w = Screen.width,
+            h = Screen.height;
 
         // 바깥 추가 딤 4조각 (전역 딤은 카메라 클리어 알파가 담당 — 여긴 "잘려나갈 영역" 강조)
         DrawRect(new Rect(0, 0, w, v.yMin), _dim);
@@ -328,7 +396,8 @@ public class ViewportEditHandles : MonoBehaviour
     private void DrawEdgeBar(Vector2Int baseAnchor, bool horizontal)
     {
         Vector2 p = BaseToGuiPoint(baseAnchor);
-        float len = 26f, thick = 8f;
+        float len = 26f,
+            thick = 8f;
         Rect r = horizontal
             ? new Rect(p.x - len / 2f, p.y - thick / 2f, len, thick)
             : new Rect(p.x - thick / 2f, p.y - len / 2f, thick, len);
@@ -354,12 +423,12 @@ public class ViewportEditHandles : MonoBehaviour
                 hideFlags = HideFlags.HideAndDontSave,
             };
             for (int y = 0; y < size; y++)
-                for (int x = 0; x < size; x++)
-                {
-                    float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(size * 0.5f, size * 0.5f));
-                    float alpha = Mathf.Clamp01(rad - d + 1f); // 경계 1px 안티앨리어싱
-                    _circleTex.SetPixel(x, y, new Color(1f, 1f, 1f, alpha));
-                }
+            for (int x = 0; x < size; x++)
+            {
+                float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(size * 0.5f, size * 0.5f));
+                float alpha = Mathf.Clamp01(rad - d + 1f); // 경계 1px 안티앨리어싱
+                _circleTex.SetPixel(x, y, new Color(1f, 1f, 1f, alpha));
+            }
             _circleTex.Apply();
         }
     }

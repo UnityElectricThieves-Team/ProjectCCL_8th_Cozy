@@ -7,6 +7,5 @@ using UnityEngine;
 /// </summary>
 public static class StreamingAssetsPaths
 {
-    public static string GetPath(string relativePath) =>
-        Path.Combine(Application.streamingAssetsPath, relativePath);
+    public static string GetPath(string relativePath) => Path.Combine(Application.streamingAssetsPath, relativePath);
 }

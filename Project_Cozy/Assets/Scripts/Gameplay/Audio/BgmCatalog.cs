@@ -30,7 +30,8 @@ public sealed class BgmCatalog : ScriptableObject
         public AudioClip clip;
     }
 
-    [SerializeField] private Entry[] _entries = Array.Empty<Entry>();
+    [SerializeField]
+    private Entry[] _entries = Array.Empty<Entry>();
 
     public int Count => _entries.Length;
 
@@ -49,11 +50,13 @@ public sealed class BgmCatalog : ScriptableObject
     /// <summary><see cref="Resolve"/>와 같은 규칙으로 고른 곡의 위치. 목록이 비어 있으면 -1.</summary>
     public int IndexOf(string id)
     {
-        if (_entries.Length == 0) return -1;
+        if (_entries.Length == 0)
+            return -1;
         if (!string.IsNullOrEmpty(id))
         {
             for (int i = 0; i < _entries.Length; i++)
-                if (_entries[i].id == id) return i;
+                if (_entries[i].id == id)
+                    return i;
         }
         return 0;
     }

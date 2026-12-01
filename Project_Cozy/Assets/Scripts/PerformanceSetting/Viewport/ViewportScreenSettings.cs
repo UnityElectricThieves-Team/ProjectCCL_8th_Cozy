@@ -54,34 +54,37 @@ public class ViewportScreenSettings : MonoBehaviour
     private const int MasterCanvasWidthPx = 3840;
 
     [Header("협력자")]
-    [SerializeField] private WindowManager _windowManager;
-    [SerializeField] private BaseSpaceCameraFitter _cameraFitter;
+    [SerializeField]
+    private WindowManager _windowManager;
+
+    [SerializeField]
+    private BaseSpaceCameraFitter _cameraFitter;
 
     [Header("뷰포트 (베이스 공간 px, 원점=좌하단)")]
     [SerializeField, Tooltip("시작 뷰포트. 크기가 0이면 베이스 공간 전체(기본값)로 시작")]
-    private RectInt _viewport = new RectInt(0, 0, 0, 0);   // 사용자가 고른 뷰포트. 보이는 영역보다 클 수 있다
+    private RectInt _viewport = new RectInt(0, 0, 0, 0); // 사용자가 고른 뷰포트. 보이는 영역보다 클 수 있다
 
-    private RectInt _effectiveViewport;        // 지금 적용된 뷰포트 = 미저장 뷰포트(없으면 _viewport)를 보이는 영역 안으로 맞춘 것
-    private float _zoom = 1f;                  // 전체 크기. 1 이상
-    private RectInt _visibleRect;              // 카메라가 비추는 베이스 공간의 오른쪽 아래 부분
+    private RectInt _effectiveViewport; // 지금 적용된 뷰포트 = 미저장 뷰포트(없으면 _viewport)를 보이는 영역 안으로 맞춘 것
+    private float _zoom = 1f; // 전체 크기. 1 이상
+    private RectInt _visibleRect; // 카메라가 비추는 베이스 공간의 오른쪽 아래 부분
     private RectInt _previewViewport;
-    private RectInt _pendingViewport;          // [완료]로 나왔지만 아직 [저장]하지 않은 뷰포트. _viewport처럼 보이는 영역보다 클 수 있다
-    private bool _hasPendingViewport;          // 미저장 뷰포트 또는 미저장 방 가운데가 있는가 — 둘이 플래그 하나를 함께 쓴다(방만 바뀐 [저장]도 빠지지 않게)
+    private RectInt _pendingViewport; // [완료]로 나왔지만 아직 [저장]하지 않은 뷰포트. _viewport처럼 보이는 영역보다 클 수 있다
+    private bool _hasPendingViewport; // 미저장 뷰포트 또는 미저장 방 가운데가 있는가 — 둘이 플래그 하나를 함께 쓴다(방만 바뀐 [저장]도 빠지지 않게)
 
     // 방 가운데(베이스 공간 px). 뷰포트의 저장·미저장·프리뷰와 짝을 이룬다.
     private float _roomCenterX;
     private float _pendingRoomCenterX;
     private float _previewRoomCenterX;
-    private bool _hasRoomCenterX;              // 저장한 방 값을 받았거나 Start가 정했는가
-    private RectInt _baseSpaceScreenRect;     // 작업 영역을 스크린 좌표(화면 px, Y 아래)로 표현한 것 — 창 배치용
-    private Vector2Int _baseSpaceSize;         // 베이스 공간 크기(마스터 캔버스 기준 px) — 폭은 항상 MasterCanvasWidthPx
+    private bool _hasRoomCenterX; // 저장한 방 값을 받았거나 Start가 정했는가
+    private RectInt _baseSpaceScreenRect; // 작업 영역을 스크린 좌표(화면 px, Y 아래)로 표현한 것 — 창 배치용
+    private Vector2Int _baseSpaceSize; // 베이스 공간 크기(마스터 캔버스 기준 px) — 폭은 항상 MasterCanvasWidthPx
     private bool _isEditing;
-    private bool _ready;                       // 초기 적용 완료 전 API 호출 가드
+    private bool _ready; // 초기 적용 완료 전 API 호출 가드
 
     // 창을 놓을 작업 영역(스크린 좌표). 모니터를 골랐으면 그 모니터의 것이다. 없으면 창이 지금 있는 모니터를 읽는다.
     private RectInt _targetWorkArea;
     private bool _hasTargetWorkArea;
-    private bool _relayoutAfterEdit;           // 편집 중에 모니터가 바뀌어 편집이 끝나면 다시 배치해야 한다
+    private bool _relayoutAfterEdit; // 편집 중에 모니터가 바뀌어 편집이 끝나면 다시 배치해야 한다
     private Coroutine _verifyWindow;
 
     // ready 전에 작업 영역 px 단위로 들어온 뷰포트. 환산에 필요한 배율은 Start에서 작업 영역을 읽은 뒤에야
@@ -146,15 +149,20 @@ public class ViewportScreenSettings : MonoBehaviour
     private IEnumerator Start()
     {
         // 인스펙터 미할당 배선 실수가 초기 적용 전체를 죽이지 않게 자동 탐색으로 보강.
-        if (_windowManager == null) _windowManager = FindFirstObjectByType<WindowManager>();
-        if (_cameraFitter == null)  _cameraFitter  = FindFirstObjectByType<BaseSpaceCameraFitter>();
+        if (_windowManager == null)
+            _windowManager = FindFirstObjectByType<WindowManager>();
         if (_cameraFitter == null)
-            Debug.LogError("[ViewportScreenSettings] BaseSpaceCameraFitter 없음 — 카메라 프레이밍 불가. " +
-                           "메인 카메라에 BaseSpaceCameraFitter를 붙여주세요.");
+            _cameraFitter = FindFirstObjectByType<BaseSpaceCameraFitter>();
+        if (_cameraFitter == null)
+            Debug.LogError(
+                "[ViewportScreenSettings] BaseSpaceCameraFitter 없음 — 카메라 프레이밍 불가. "
+                    + "메인 카메라에 BaseSpaceCameraFitter를 붙여주세요."
+            );
 
         // WindowManager가 창 스타일·표시를 잡은 뒤에 작업 영역을 읽어야 안정적
         // (WindowManager.ApplyMaximizeAfterReady와 같은 이유의 지연).
-        for (int i = 0; i < 10; i++) yield return null;
+        for (int i = 0; i < 10; i++)
+            yield return null;
 
         ApplyScreenLayout();
 
@@ -205,7 +213,8 @@ public class ViewportScreenSettings : MonoBehaviour
         // _isEditing은 건드리지 않는다 — 이벤트 없이 조용히 내리면 편집 UI가 상태를 잘못 알게 된다.
         // 월드 입력 잠금도 같은 이유로 푼다 — 남으면 캐릭터·구름이 영영 반응하지 않는다.
         WorldInputLock.Release(this);
-        if (_windowManager == null) return;
+        if (_windowManager == null)
+            return;
         _windowManager.ReleaseClickThroughSuspend(this);
         _windowManager.ReleaseResizeSuspend(this);
     }
@@ -222,13 +231,15 @@ public class ViewportScreenSettings : MonoBehaviour
         _viewport = viewport;
 
         // ready 전엔 보이는 영역을 아직 모른다 — Start가 맞추고 적용한다.
-        if (!_ready) return;
+        if (!_ready)
+            return;
 
         RefreshEffectiveViewport();
 
         // 편집 중에는 진행 중인 프리뷰를 건드리지 않는다. 편집을 빠져나올 때
         // ExitEdit이 이 확정 값을 반영한다.
-        if (_isEditing) return;
+        if (_isEditing)
+            return;
 
         PublishViewportConfirmed();
     }
@@ -273,7 +284,9 @@ public class ViewportScreenSettings : MonoBehaviour
     {
         if (!_ready)
         {
-            Debug.LogWarning("[ViewportScreenSettings] 초기화 전 ReadjustWindow 호출 — 무시. IsReady로 버튼을 잠그세요.");
+            Debug.LogWarning(
+                "[ViewportScreenSettings] 초기화 전 ReadjustWindow 호출 — 무시. IsReady로 버튼을 잠그세요."
+            );
             return;
         }
 
@@ -287,10 +300,12 @@ public class ViewportScreenSettings : MonoBehaviour
     /// </summary>
     public void SetTargetWorkArea(RectInt workArea)
     {
-        if (_hasTargetWorkArea && _targetWorkArea.Equals(workArea)) return;
+        if (_hasTargetWorkArea && _targetWorkArea.Equals(workArea))
+            return;
         _targetWorkArea = workArea;
         _hasTargetWorkArea = true;
-        if (!_ready) return;
+        if (!_ready)
+            return;
         if (_isEditing)
         {
             _relayoutAfterEdit = true;
@@ -318,9 +333,11 @@ public class ViewportScreenSettings : MonoBehaviour
     public void SetZoom(float zoom)
     {
         zoom = Mathf.Max(1f, zoom);
-        if (Mathf.Approximately(_zoom, zoom)) return;
+        if (Mathf.Approximately(_zoom, zoom))
+            return;
         _zoom = zoom;
-        if (!_ready) return;
+        if (!_ready)
+            return;
 
         RefreshVisibleRect();
         FrameCamera();
@@ -338,7 +355,8 @@ public class ViewportScreenSettings : MonoBehaviour
     /// 창과 카메라는 그대로다(이미 작업 영역 전체를 차지하고 비추고 있다).</summary>
     public void EnterEdit()
     {
-        if (_isEditing) return;
+        if (_isEditing)
+            return;
         if (!_ready)
         {
             // 무음 무시 금지 (리뷰 합의: 큐잉보다 로그+거부 — 10프레임 뒤 갑자기 상태가 바뀌는 UX가 더 나쁨)
@@ -354,7 +372,7 @@ public class ViewportScreenSettings : MonoBehaviour
         if (_windowManager != null)
         {
             _windowManager.AcquireClickThroughSuspend(this); // 빈 공간에서도 핸들 드래그가 잡히게
-            _windowManager.AcquireResizeSuspend(this);       // OS 가장자리 리사이즈가 켜져 있다면 핸들 UI와 충돌 방지
+            _windowManager.AcquireResizeSuspend(this); // OS 가장자리 리사이즈가 켜져 있다면 핸들 UI와 충돌 방지
         }
         // 핸들은 IMGUI라 월드 폴러의 "UI 위" 가드에 잡히지 않는다 — 핸들을 잡는 클릭이 뒤의 캐릭터로 새지 않게 막는다.
         WorldInputLock.Acquire(this);
@@ -367,7 +385,8 @@ public class ViewportScreenSettings : MonoBehaviour
     /// 핸들은 버튼을 누르고 있는 동안 매 프레임 부르므로, 값이 바뀌지 않았으면 울리지 않는다 — 듣는 배경·장식이 헛돌지 않게.</summary>
     public void SetPreviewViewport(RectInt viewport)
     {
-        if (!_isEditing) return;
+        if (!_isEditing)
+            return;
         ApplyPreview(ClampToVisible(viewport));
     }
 
@@ -375,7 +394,8 @@ public class ViewportScreenSettings : MonoBehaviour
     /// 보이는 영역 끝에 걸려 창이 안 움직이면 방도 안 움직인다.</summary>
     public void MovePreviewViewport(RectInt viewport)
     {
-        if (!_isEditing) return;
+        if (!_isEditing)
+            return;
         RectInt clamped = ClampToVisible(viewport);
         _previewRoomCenterX += clamped.x - _previewViewport.x;
         ApplyPreview(clamped);
@@ -384,7 +404,8 @@ public class ViewportScreenSettings : MonoBehaviour
     // 두 프리뷰 입구의 공통 단계. 사각형이 같으면 옮긴 거리도 0이라 방만 바뀌고 신호가 빠지는 일은 없다.
     private void ApplyPreview(RectInt clamped)
     {
-        if (clamped.Equals(_previewViewport)) return;
+        if (clamped.Equals(_previewViewport))
+            return;
         _previewViewport = clamped;
         PreviewChanged?.Invoke(_previewViewport);
     }
@@ -396,14 +417,16 @@ public class ViewportScreenSettings : MonoBehaviour
     /// </summary>
     public void EndEditKeepPreview()
     {
-        if (!_isEditing) return;
+        if (!_isEditing)
+            return;
         _pendingViewport = _previewViewport;
         _pendingRoomCenterX = _previewRoomCenterX;
         // 손댔다가 저장한 값으로 돌려 놓았으면 미저장이 아니다. 지금 적용된 값(_effectiveViewport)은 앞선 미저장 값일 수 있어
         // 그것과 비교하면, 다시 [조정]해 손대지 않고 [완료]할 때 앞서 손댄 것이 미저장으로 잡히지 않는다.
         // 방 가운데도 함께 본다 — 옮긴 뒤 변을 끌어 사각형만 원래대로 돌려 놓으면 방만 바뀌어 있다.
         // 방은 정수 거리만 더해지고 시작값은 x.5 단위라 float를 그대로 비교해도 된다.
-        _hasPendingViewport = !_previewViewport.Equals(ClampToVisible(_viewport)) || _previewRoomCenterX != _roomCenterX;
+        _hasPendingViewport =
+            !_previewViewport.Equals(ClampToVisible(_viewport)) || _previewRoomCenterX != _roomCenterX;
         RefreshEffectiveViewport();
         ExitEdit();
     }
@@ -477,9 +500,13 @@ public class ViewportScreenSettings : MonoBehaviour
         if (_windowManager != null)
         {
             _windowManager.ApplyRegion(
-                _baseSpaceScreenRect.x, _baseSpaceScreenRect.y,
-                _baseSpaceScreenRect.width, _baseSpaceScreenRect.height);
-            if (_verifyWindow != null) StopCoroutine(_verifyWindow);
+                _baseSpaceScreenRect.x,
+                _baseSpaceScreenRect.y,
+                _baseSpaceScreenRect.width,
+                _baseSpaceScreenRect.height
+            );
+            if (_verifyWindow != null)
+                StopCoroutine(_verifyWindow);
             _verifyWindow = StartCoroutine(VerifyWindowRect());
         }
         FrameCamera();
@@ -495,8 +522,11 @@ public class ViewportScreenSettings : MonoBehaviour
             if (_windowManager.TryGetWindowRect(out RectInt actual) && !actual.Equals(_baseSpaceScreenRect))
             {
                 _windowManager.ApplyRegion(
-                    _baseSpaceScreenRect.x, _baseSpaceScreenRect.y,
-                    _baseSpaceScreenRect.width, _baseSpaceScreenRect.height);
+                    _baseSpaceScreenRect.x,
+                    _baseSpaceScreenRect.y,
+                    _baseSpaceScreenRect.width,
+                    _baseSpaceScreenRect.height
+                );
             }
         }
         _verifyWindow = null;
@@ -504,7 +534,8 @@ public class ViewportScreenSettings : MonoBehaviour
 
     private void FrameCamera()
     {
-        if (_cameraFitter != null) _cameraFitter.Frame(_visibleRect, _baseSpaceSize);
+        if (_cameraFitter != null)
+            _cameraFitter.Frame(_visibleRect, _baseSpaceSize);
     }
 
     // 보이는 영역 = 베이스 공간의 오른쪽 아래를 1/zoom 크기로 잘라낸 것. 오른쪽 아래 모서리(메뉴 바·지면)가 기준점이다.
@@ -515,8 +546,8 @@ public class ViewportScreenSettings : MonoBehaviour
         _visibleRect = new RectInt(_baseSpaceSize.x - w, 0, w, h);
     }
 
-    private void RefreshEffectiveViewport()
-        => _effectiveViewport = ClampToVisible(_hasPendingViewport ? _pendingViewport : _viewport);
+    private void RefreshEffectiveViewport() =>
+        _effectiveViewport = ClampToVisible(_hasPendingViewport ? _pendingViewport : _viewport);
 
     /// <summary>지금 적용된 뷰포트(미저장 값일 수 있다)를 알린다. 창·카메라는 건드리지 않는다 —
     /// 뷰포트는 렌더링이 아니라 게임플레이 규칙의 기준이기 때문이다.</summary>
@@ -542,7 +573,8 @@ public class ViewportScreenSettings : MonoBehaviour
         // 배율이 흔들리지 않고, UI CanvasScaler(Match=Width)와 같은 배율이 된다. 높이는 종횡비를 따른다.
         _baseSpaceSize = new Vector2Int(
             MasterCanvasWidthPx,
-            Mathf.RoundToInt(_baseSpaceScreenRect.height * (float)MasterCanvasWidthPx / _baseSpaceScreenRect.width));
+            Mathf.RoundToInt(_baseSpaceScreenRect.height * (float)MasterCanvasWidthPx / _baseSpaceScreenRect.width)
+        );
     }
 
     /// <summary>베이스 px 하나가 화면에서 몇 px인가 = 작업 영역 폭 / 마스터 캔버스 폭. 4K에서 1.
@@ -553,15 +585,18 @@ public class ViewportScreenSettings : MonoBehaviour
     {
         float s = ScreenPxPerBasePx;
         return new RectInt(
-            Mathf.RoundToInt(r.x / s), Mathf.RoundToInt(r.y / s),
-            Mathf.RoundToInt(r.width / s), Mathf.RoundToInt(r.height / s));
+            Mathf.RoundToInt(r.x / s),
+            Mathf.RoundToInt(r.y / s),
+            Mathf.RoundToInt(r.width / s),
+            Mathf.RoundToInt(r.height / s)
+        );
     }
 
     // 보이는 영역 안으로 맞춘다. 크기를 먼저 줄이고 위치를 민다 — 줌을 키우면 왼쪽·위쪽이 잘려 오른쪽 아래로 모인다.
     private RectInt ClampToVisible(RectInt r)
     {
         RectInt v = _visibleRect;
-        r.width  = Mathf.Clamp(r.width,  Mathf.Min(MinViewportSize.x, v.width),  v.width);
+        r.width = Mathf.Clamp(r.width, Mathf.Min(MinViewportSize.x, v.width), v.width);
         r.height = Mathf.Clamp(r.height, Mathf.Min(MinViewportSize.y, v.height), v.height);
         r.x = Mathf.Clamp(r.x, v.xMin, v.xMax - r.width);
         r.y = Mathf.Clamp(r.y, v.yMin, v.yMax - r.height);

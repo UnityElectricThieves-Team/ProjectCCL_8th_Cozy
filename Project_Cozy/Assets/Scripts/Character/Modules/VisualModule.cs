@@ -11,17 +11,24 @@ using UnityEngine;
 public sealed class VisualModule
 {
     [Tooltip("베이스 Animator Controller의 Int 파라미터 이름.")]
-    [SerializeField] private string _visualStateParameter = "VisualState";
+    [SerializeField]
+    private string _visualStateParameter = "VisualState";
 
     [Header("Form overrides")]
     [Tooltip("동물 폼 클립 세트. Phase 8에서 활용.")]
-    [SerializeField] private AnimatorOverrideController _animalOverride;
+    [SerializeField]
+    private AnimatorOverrideController _animalOverride;
+
     [Tooltip("소녀 폼 클립 세트. Phase 8에서 활용.")]
-    [SerializeField] private AnimatorOverrideController _girlOverride;
+    [SerializeField]
+    private AnimatorOverrideController _girlOverride;
 
     [Header("Startup")]
-    [SerializeField] private CharacterForm _startForm = CharacterForm.Animal;
-    [SerializeField] private CharacterState _startState = CharacterState.Idle;
+    [SerializeField]
+    private CharacterForm _startForm = CharacterForm.Animal;
+
+    [SerializeField]
+    private CharacterState _startState = CharacterState.Idle;
 
     private BaseCharacterController _owner;
     private Animator _animator;
@@ -56,7 +63,8 @@ public sealed class VisualModule
     /// <summary>시각 상태 변경. <see cref="IsBusy"/>면 무시.</summary>
     public void Play(CharacterState state)
     {
-        if (_isBusy) return;
+        if (_isBusy)
+            return;
         ApplyState(state);
     }
 
@@ -92,7 +100,8 @@ public sealed class VisualModule
 
     public void Tick(float dt)
     {
-        if (!_isBusy) return;
+        if (!_isBusy)
+            return;
 
         if (_oneShotPendingLengthMeasure)
         {
@@ -126,7 +135,11 @@ public sealed class VisualModule
 
     private void ApplyForm(CharacterForm form)
     {
-        if (_animator == null) { CurrentForm = form; return; }
+        if (_animator == null)
+        {
+            CurrentForm = form;
+            return;
+        }
         var ov = form == CharacterForm.Animal ? _animalOverride : _girlOverride;
         if (ov == null)
         {

@@ -8,17 +8,20 @@ using UnityEngine;
 /// </summary>
 public sealed class HeartCountLabel : MonoBehaviour
 {
-    [SerializeField] private TMP_Text _label;
+    [SerializeField]
+    private TMP_Text _label;
 
     private void Awake()
     {
-        if (_label == null) _label = GetComponent<TMP_Text>();
+        if (_label == null)
+            _label = GetComponent<TMP_Text>();
     }
 
     private void OnEnable()
     {
         var hearts = HeartSystem.Instance;
-        if (hearts == null) return; // 씬에 HeartSystem이 없으면 조용히 넘어간다
+        if (hearts == null)
+            return; // 씬에 HeartSystem이 없으면 조용히 넘어간다
 
         hearts.HeartsChanged += OnHeartsChanged;
         OnHeartsChanged(hearts.CurrentHearts); // 현재 잔액으로 초기 표시
@@ -32,7 +35,8 @@ public sealed class HeartCountLabel : MonoBehaviour
 
     private void OnHeartsChanged(int currentHearts)
     {
-        if (_label != null) _label.text = currentHearts.ToString();
+        if (_label != null)
+            _label.text = currentHearts.ToString();
     }
 
 #if UNITY_EDITOR

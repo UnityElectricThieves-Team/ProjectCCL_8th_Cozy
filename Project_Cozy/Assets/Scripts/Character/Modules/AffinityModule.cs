@@ -26,8 +26,10 @@ public sealed class AffinityModule
 
     /// <summary>누적 친밀도. 줄어들지 않는다.</summary>
     public int CumulativeAffinity => _cumulativeAffinity;
+
     /// <summary>친밀도 최대치(하드 상한).</summary>
     public int Max => GameBalance.MaxAffinity;
+
     /// <summary>소녀 변신 가능 여부 — 게임을 켠 뒤, 또는 동물로 돌아온 뒤 쌓인 친밀도가 변신 임계 이상인가.</summary>
     public bool CanHumanTransform => _gainedSinceAnimal >= GameBalance.AffinityToTransform;
 
@@ -46,10 +48,12 @@ public sealed class AffinityModule
     /// 잠든 동안은 시간을 세지 않는다 — 기획의 "sleep 중 0". 깨어나면 모아 둔 나머지부터 이어서 센다.</summary>
     public void TickAwake(float dt, bool asleep)
     {
-        if (asleep) return;
+        if (asleep)
+            return;
 
         _awakeSeconds += dt;
-        if (_awakeSeconds < 60f) return;
+        if (_awakeSeconds < 60f)
+            return;
 
         // 한 프레임이 1분을 넘기는 일은 없지만(멈췄다 풀린 경우 등) 그때도 분 수만큼 한 번에 준다.
         int minutes = (int)(_awakeSeconds / 60f);
@@ -70,14 +74,16 @@ public sealed class AffinityModule
     private void Add(int amount)
     {
         var gain = Mathf.Max(0, amount);
-        if (gain == 0) return;
+        if (gain == 0)
+            return;
 
         // 변신 카운터는 상한과 무관하게 센다. 상한에 닿은 캐릭터도 동물로 돌아온 뒤 다시 변신할 수 있어야 한다.
         // 임계를 넘으면 더 셀 필요가 없으므로 거기서 멈춰 넘침을 막는다.
         _gainedSinceAnimal = Mathf.Min(_gainedSinceAnimal + gain, GameBalance.AffinityToTransform);
 
         const int cap = GameBalance.MaxAffinity;
-        if (_cumulativeAffinity >= cap) return;
+        if (_cumulativeAffinity >= cap)
+            return;
         _cumulativeAffinity = (int)Math.Min((long)_cumulativeAffinity + gain, cap);
 
         AffinityChanged?.Invoke(_cumulativeAffinity);

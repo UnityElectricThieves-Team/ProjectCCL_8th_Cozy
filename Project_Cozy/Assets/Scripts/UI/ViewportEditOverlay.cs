@@ -34,23 +34,29 @@ public sealed class ViewportEditOverlay : MonoBehaviour
         _viewport = FindFirstObjectByType<ViewportScreenSettings>();
         if (_viewport == null)
         {
-            Debug.LogWarning($"[{nameof(ViewportEditOverlay)}] 씬에 {nameof(ViewportScreenSettings)}가 없어 편집 화면을 띄우지 않습니다.", this);
+            Debug.LogWarning(
+                $"[{nameof(ViewportEditOverlay)}] 씬에 {nameof(ViewportScreenSettings)}가 없어 편집 화면을 띄우지 않습니다.",
+                this
+            );
             enabled = false;
             return;
         }
         _viewport.EditModeChanged += Show;
-        if (_viewport.IsEditing) Show(true);
+        if (_viewport.IsEditing)
+            Show(true);
     }
 
     private void OnDestroy()
     {
-        if (_viewport != null) _viewport.EditModeChanged -= Show;
+        if (_viewport != null)
+            _viewport.EditModeChanged -= Show;
     }
 
     // [완료] 버튼.
     public void Done()
     {
-        if (_viewport != null) _viewport.EndEditKeepPreview();
+        if (_viewport != null)
+            _viewport.EndEditKeepPreview();
     }
 
     private void Show(bool show)
@@ -66,8 +72,10 @@ public sealed class ViewportEditOverlay : MonoBehaviour
     {
         // ESC는 뗄 때 받는다. UIManager는 누른 순간에 패널을 닫으므로, 누를 때는 아직 편집 중(패널 숨김)이라
         // 같은 ESC로 되살아난 설정 패널까지 닫히는 일이 없다. 다른 앱에서 누른 ESC는 가로채지 않는다.
-        if (!_isShown || !Application.isFocused) return;
+        if (!_isShown || !Application.isFocused)
+            return;
         Keyboard keyboard = Keyboard.current;
-        if (keyboard != null && keyboard.escapeKey.wasReleasedThisFrame) Done();
+        if (keyboard != null && keyboard.escapeKey.wasReleasedThisFrame)
+            Done();
     }
 }

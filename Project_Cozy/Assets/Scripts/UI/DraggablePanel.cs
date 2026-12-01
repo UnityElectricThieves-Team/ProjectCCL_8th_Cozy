@@ -17,22 +17,25 @@ using UnityEngine.EventSystems;
 /// </summary>
 public class DraggablePanel : MonoBehaviour, IDragHandler
 {
-    private RectTransform _panelRect;  // 옮길 대상(패널 루트)
+    private RectTransform _panelRect; // 옮길 대상(패널 루트)
     private RectTransform _canvasRect; // 클램프 기준(루트 캔버스)
-    private Canvas _canvas;            // scaleFactor 보정용
+    private Canvas _canvas; // scaleFactor 보정용
 
     private void Awake()
     {
         var panel = GetComponentInParent<UIPanel>();
-        if (panel != null) _panelRect = panel.GetComponent<RectTransform>();
+        if (panel != null)
+            _panelRect = panel.GetComponent<RectTransform>();
 
         _canvas = GetComponentInParent<Canvas>();
-        if (_canvas != null) _canvasRect = _canvas.GetComponent<RectTransform>();
+        if (_canvas != null)
+            _canvasRect = _canvas.GetComponent<RectTransform>();
     }
 
     public void OnDrag(PointerEventData eventData)
     {
-        if (_panelRect == null) return;
+        if (_panelRect == null)
+            return;
 
         float scale = (_canvas != null ? _canvas.scaleFactor : 1f) * ParentScale;
         _panelRect.anchoredPosition = Clamp(_panelRect.anchoredPosition + eventData.delta / scale);
@@ -41,7 +44,8 @@ public class DraggablePanel : MonoBehaviour, IDragHandler
     /// <summary>지금 자리가 캔버스 밖으로 나가 있으면 안으로 당긴다. UI 크기를 키운 뒤 <see cref="UIScaleApplier"/>가 부른다.</summary>
     public void ClampIntoCanvas()
     {
-        if (_panelRect != null) _panelRect.anchoredPosition = Clamp(_panelRect.anchoredPosition);
+        if (_panelRect != null)
+            _panelRect.anchoredPosition = Clamp(_panelRect.anchoredPosition);
     }
 
     // 패널 부모(Panels)의 배율. 부모의 위치는 캔버스 가운데라고 가정한다(중앙 앵커 가정과 같은 전제).
@@ -50,7 +54,8 @@ public class DraggablePanel : MonoBehaviour, IDragHandler
     // 패널이 캔버스 안에 완전히 들어오도록 클램프(중앙 앵커 가정). 부모 배율만큼 캔버스가 작아진 것으로 본다.
     private Vector2 Clamp(Vector2 pos)
     {
-        if (_canvasRect == null) return pos;
+        if (_canvasRect == null)
+            return pos;
         Vector2 half = (_canvasRect.rect.size / ParentScale - _panelRect.rect.size) * 0.5f;
         half = Vector2.Max(half, Vector2.zero);
         pos.x = Mathf.Clamp(pos.x, -half.x, half.x);
@@ -63,9 +68,13 @@ public class DraggablePanel : MonoBehaviour, IDragHandler
     {
         // 프리팹 에셋을 임포트할 때도 OnValidate가 불리는데, 그때는 씬 밖이라 부모 검색이 비어 오탐이 난다.
         // 씬이나 Prefab Mode에 열려 있을 때만 검사한다. 꺼진 부모도 찾도록 includeInactive를 켠다.
-        if (!gameObject.scene.IsValid()) return;
+        if (!gameObject.scene.IsValid())
+            return;
         if (GetComponentInParent<UIPanel>(true) == null)
-            Debug.LogWarning($"[{nameof(DraggablePanel)}] 부모에 UIPanel이 없습니다. 패널의 Area_Header에 붙여야 합니다.", this);
+            Debug.LogWarning(
+                $"[{nameof(DraggablePanel)}] 부모에 UIPanel이 없습니다. 패널의 Area_Header에 붙여야 합니다.",
+                this
+            );
     }
 #endif
 }

@@ -23,13 +23,27 @@ public sealed class TutorialDirector : MonoBehaviour
     private const string CheeseId = "character_cheese";
     private const string ReplayNoticeId = "UITutorial.notice.replay";
 
-    private enum Step { None, Dialogue1, Cloud, PreparingCheese, Dialogue3, Pet, Dialogue5 }
+    private enum Step
+    {
+        None,
+        Dialogue1,
+        Cloud,
+        PreparingCheese,
+        Dialogue3,
+        Pet,
+        Dialogue5,
+    }
 
     private readonly struct Line
     {
         public readonly string Id;
         public readonly TutorialFace Face;
-        public Line(string id, TutorialFace face) { Id = id; Face = face; }
+
+        public Line(string id, TutorialFace face)
+        {
+            Id = id;
+            Face = face;
+        }
     }
 
     // 대사 목록. 13줄뿐이고 장면 흐름과 함께 읽혀야 해서 데이터 에셋으로 빼지 않는다.
@@ -59,14 +73,25 @@ public sealed class TutorialDirector : MonoBehaviour
 
     [Header("Refs (씬 인스턴스에서 연결)")]
     [Tooltip("튜토리얼 치즈 프리팹(Character_Cheese의 배리언트 + 안내 그림). 대응표에는 넣지 않는다.")]
-    [SerializeField] private GameObject _tutorialCheesePrefab;
-    [SerializeField] private TutorialOverlay _overlay;
-    [SerializeField] private CloudController _cloud;
+    [SerializeField]
+    private GameObject _tutorialCheesePrefab;
+
+    [SerializeField]
+    private TutorialOverlay _overlay;
+
+    [SerializeField]
+    private CloudController _cloud;
+
     [Tooltip("마지막에 여는 튜토리얼 패널.")]
-    [SerializeField] private UIPanel _tutorialPanel;
-    [SerializeField] private ViewportScreenSettings _viewport;
+    [SerializeField]
+    private UIPanel _tutorialPanel;
+
+    [SerializeField]
+    private ViewportScreenSettings _viewport;
+
     [Tooltip("월드 딤(이 프리팹의 자식). 구름·쓰담 장면에만 켠다. 비우면 딤 없이 진행한다.")]
-    [SerializeField] private GameObject _worldDim;
+    [SerializeField]
+    private GameObject _worldDim;
 
     private bool _decided;
     private bool _quitting;
@@ -96,7 +121,10 @@ public sealed class TutorialDirector : MonoBehaviour
 
         if (_viewport == null)
         {
-            Debug.LogWarning($"[{nameof(TutorialDirector)}] {nameof(ViewportScreenSettings)}가 연결되지 않아 튜토리얼을 시작하지 않습니다.", this);
+            Debug.LogWarning(
+                $"[{nameof(TutorialDirector)}] {nameof(ViewportScreenSettings)}가 연결되지 않아 튜토리얼을 시작하지 않습니다.",
+                this
+            );
             _decided = true;
             enabled = false;
             return;
@@ -108,14 +136,17 @@ public sealed class TutorialDirector : MonoBehaviour
     private void Start()
     {
         // 첫 확정 신호가 이미 지나갔을 수 있다(viewport-coordinates.md의 "뷰포트가 처음 확정되기 전에는").
-        if (_viewport != null && _viewport.IsReady) Decide();
+        if (_viewport != null && _viewport.IsReady)
+            Decide();
     }
 
     private void OnDestroy()
     {
         Application.quitting -= OnQuitting;
-        if (_viewport != null) _viewport.ViewportConfirmed -= OnViewportConfirmed;
-        if (Instance == this) Instance = null;
+        if (_viewport != null)
+            _viewport.ViewportConfirmed -= OnViewportConfirmed;
+        if (Instance == this)
+            Instance = null;
     }
 
     private void OnQuitting() => _quitting = true;
@@ -139,7 +170,8 @@ public sealed class TutorialDirector : MonoBehaviour
 
     private void Decide()
     {
-        if (_decided) return;
+        if (_decided)
+            return;
         _decided = true;
         _viewport.ViewportConfirmed -= OnViewportConfirmed;
 
@@ -176,15 +208,26 @@ public sealed class TutorialDirector : MonoBehaviour
     private bool CheckWiring()
     {
         string missing = null;
-        if (CharacterOwnership.Instance == null || CharacterManager.Instance == null) missing = "CharacterOwnership/CharacterManager";
-        else if (_tutorialCheesePrefab == null || _tutorialCheesePrefab.GetComponentInChildren<TutorialClickHint>(true) == null)
+        if (CharacterOwnership.Instance == null || CharacterManager.Instance == null)
+            missing = "CharacterOwnership/CharacterManager";
+        else if (
+            _tutorialCheesePrefab == null
+            || _tutorialCheesePrefab.GetComponentInChildren<TutorialClickHint>(true) == null
+        )
             missing = "튜토리얼 치즈 프리팹(안내 그림 포함)";
-        else if (_overlay == null || !_overlay.IsWired) missing = "TutorialOverlay(클릭 판·대사 글자·메뉴 바 딤·메뉴 바)";
-        else if (_cloud == null || _cloud.GetComponentInChildren<TutorialClickHint>(true) == null) missing = "구름(안내 그림 포함)";
-        else if (_tutorialPanel == null) missing = "튜토리얼 패널";
+        else if (_overlay == null || !_overlay.IsWired)
+            missing = "TutorialOverlay(클릭 판·대사 글자·메뉴 바 딤·메뉴 바)";
+        else if (_cloud == null || _cloud.GetComponentInChildren<TutorialClickHint>(true) == null)
+            missing = "구름(안내 그림 포함)";
+        else if (_tutorialPanel == null)
+            missing = "튜토리얼 패널";
 
-        if (missing == null) return true;
-        Debug.LogWarning($"[{nameof(TutorialDirector)}] 배선이 비어 있어 튜토리얼을 시작하지 않습니다: {missing}", this);
+        if (missing == null)
+            return true;
+        Debug.LogWarning(
+            $"[{nameof(TutorialDirector)}] 배선이 비어 있어 튜토리얼을 시작하지 않습니다: {missing}",
+            this
+        );
         return false;
     }
 
@@ -200,8 +243,10 @@ public sealed class TutorialDirector : MonoBehaviour
         _overlay.Show();
 
         // 치즈를 이미 가졌으면 S3부터 — S1·S2로 가면 해금이 아무 일도 하지 않아 S2에서 빠져나올 수 없다.
-        if (CharacterOwnership.Instance.IsOwned(CheeseId)) EnterPreparingCheese();
-        else EnterDialogue(Step.Dialogue1, Lines1);
+        if (CharacterOwnership.Instance.IsOwned(CheeseId))
+            EnterPreparingCheese();
+        else
+            EnterDialogue(Step.Dialogue1, Lines1);
     }
 
     // ===== 장면 =====
@@ -211,8 +256,12 @@ public sealed class TutorialDirector : MonoBehaviour
     {
         switch (_step)
         {
-            case Step.PreparingCheese: TickPreparingCheese(); break;
-            case Step.Pet: TickPet(); break;
+            case Step.PreparingCheese:
+                TickPreparingCheese();
+                break;
+            case Step.Pet:
+                TickPet();
+                break;
         }
     }
 
@@ -220,14 +269,17 @@ public sealed class TutorialDirector : MonoBehaviour
     private void SetLock(Transform allowed)
     {
         WorldInputLock.Release(this);
-        if (allowed == null) WorldInputLock.Acquire(this);
-        else WorldInputLock.AcquireAllowing(this, allowed);
+        if (allowed == null)
+            WorldInputLock.Acquire(this);
+        else
+            WorldInputLock.AcquireAllowing(this, allowed);
     }
 
     private void SetDim(bool on)
     {
         _overlay.SetMenuBarDim(on);
-        if (_worldDim != null) _worldDim.SetActive(on);
+        if (_worldDim != null)
+            _worldDim.SetActive(on);
     }
 
     private void EnterDialogue(Step step, Line[] lines)
@@ -244,7 +296,8 @@ public sealed class TutorialDirector : MonoBehaviour
     // 대사 장면의 "화면 어디든 클릭". 버튼은 뗄 때 울린다.
     private void OnScreenClicked()
     {
-        if (_step != Step.Dialogue1 && _step != Step.Dialogue3 && _step != Step.Dialogue5) return;
+        if (_step != Step.Dialogue1 && _step != Step.Dialogue3 && _step != Step.Dialogue5)
+            return;
 
         _lineIndex++;
         if (_lineIndex < _lines.Length)
@@ -255,9 +308,15 @@ public sealed class TutorialDirector : MonoBehaviour
 
         switch (_step)
         {
-            case Step.Dialogue1: EnterCloud(); break;
-            case Step.Dialogue3: EnterPet(); break;
-            case Step.Dialogue5: Finish(); break;
+            case Step.Dialogue1:
+                EnterCloud();
+                break;
+            case Step.Dialogue3:
+                EnterPet();
+                break;
+            case Step.Dialogue5:
+                Finish();
+                break;
         }
     }
 
@@ -282,19 +341,26 @@ public sealed class TutorialDirector : MonoBehaviour
     private void OnCloudClick()
     {
         const int target = GameBalance.TutorialCloudClicks;
-        if (_cloudClicks >= target) return;
+        if (_cloudClicks >= target)
+            return;
         _cloudClicks++;
         _cloudHint.SetCounter(_cloudClicks, target);
-        if (_cloudClicks >= target) _cloudHint.ShowRightClick();
+        if (_cloudClicks >= target)
+            _cloudHint.ShowRightClick();
     }
 
     private void OnCloudRightClick()
     {
-        if (_cloudClicks < GameBalance.TutorialCloudClicks) return;
+        if (_cloudClicks < GameBalance.TutorialCloudClicks)
+            return;
         UnsubscribeCloud();
 
         // 이미 가졌으면 false지만, 어느 쪽이든 같은 준비 단계에서 치즈를 찾고 튜토리얼 판으로 맞춘다.
-        CharacterOwnership.Instance.UnlockWithAffinity(CheeseId, GameBalance.TutorialStartAffinity, _tutorialCheesePrefab);
+        CharacterOwnership.Instance.UnlockWithAffinity(
+            CheeseId,
+            GameBalance.TutorialStartAffinity,
+            _tutorialCheesePrefab
+        );
         EnterPreparingCheese();
     }
 
@@ -304,7 +370,8 @@ public sealed class TutorialDirector : MonoBehaviour
     {
         _step = Step.PreparingCheese;
         SetLock(null);
-        if (_cloudHint != null) _cloudHint.Hide();
+        if (_cloudHint != null)
+            _cloudHint.Hide();
         _overlay.SetClickCatcher(false);
         _summonTried = false;
         _missingCheeseFrames = 0;
@@ -313,25 +380,36 @@ public sealed class TutorialDirector : MonoBehaviour
     private void TickPreparingCheese()
     {
         var ownership = CharacterOwnership.Instance;
-        if (ownership == null) { Skip(); return; }
+        if (ownership == null)
+        {
+            Skip();
+            return;
+        }
 
         // 숨긴 치즈면 한 번만 소환한다. 다음 프레임에는 이미 나와 있어 다시 부르지 않는다(다시 부르면 false가 와서 거절로 읽힌다).
         if (!ownership.IsPlaced(CheeseId))
         {
-            if (_summonTried || !ownership.Summon(CheeseId)) { Skip(); return; }
+            if (_summonTried || !ownership.Summon(CheeseId))
+            {
+                Skip();
+                return;
+            }
             _summonTried = true;
         }
 
         // 시작 재개 때는 같은 확정 신호에서 CharacterOwnership이 치즈를 만들므로, 못 찾으면 한 프레임만 더 기다린다.
         if (!ownership.TryGetController(CheeseId, out _))
         {
-            if (++_missingCheeseFrames > 1) Skip();
+            if (++_missingCheeseFrames > 1)
+                Skip();
             return;
         }
 
-        if (!ownership.EnsureSpawnedWithPrefab(CheeseId, _tutorialCheesePrefab)
+        if (
+            !ownership.EnsureSpawnedWithPrefab(CheeseId, _tutorialCheesePrefab)
             || !ownership.TryGetController(CheeseId, out var cheese)
-            || !cheese.gameObject.activeInHierarchy)
+            || !cheese.gameObject.activeInHierarchy
+        )
         {
             Skip();
             return;
@@ -360,7 +438,8 @@ public sealed class TutorialDirector : MonoBehaviour
         // 쓰담하다 잡히면 낙하가 되어 우클릭 변신이 거부되므로 잡기만 막는다.
         _cheese.SetGrabBlocked(true);
         _transformReadyMarked = false;
-        if (_cheeseHint != null) _cheeseHint.ShowLeftClick();
+        if (_cheeseHint != null)
+            _cheeseHint.ShowLeftClick();
 
         // 위의 맞추기가 울린 RecordChanged로 카운터가 먼저 보이지 않게 그 뒤에 구독한다.
         ownership.RecordChanged += OnRecordChanged;
@@ -372,31 +451,44 @@ public sealed class TutorialDirector : MonoBehaviour
 
     private void OnRecordChanged(string id)
     {
-        if (_step != Step.Pet || id != CheeseId) return;
+        if (_step != Step.Pet || id != CheeseId)
+            return;
         if (_cheeseHint != null)
-            _cheeseHint.SetCounter(CharacterOwnership.Instance.GetCumulativeAffinity(CheeseId), GameBalance.AffinityToTransform);
+            _cheeseHint.SetCounter(
+                CharacterOwnership.Instance.GetCumulativeAffinity(CheeseId),
+                GameBalance.AffinityToTransform
+            );
         CheckTransformReady();
     }
 
     private void CheckTransformReady()
     {
-        if (_transformReadyMarked || _cheese == null) return;
-        if (CharacterOwnership.Instance.GetCumulativeAffinity(CheeseId) < GameBalance.AffinityToTransform) return;
+        if (_transformReadyMarked || _cheese == null)
+            return;
+        if (CharacterOwnership.Instance.GetCumulativeAffinity(CheeseId) < GameBalance.AffinityToTransform)
+            return;
 
         // 시작값에서 10만 올랐으므로 변신 조건("동물이 된 뒤 쌓인 양")에 닿지 않는다. 여기서 채운다. 누적값은 바뀌지 않는다.
         _cheese.MarkHumanTransformReady();
         _transformReadyMarked = true;
-        if (_cheeseHint != null) _cheeseHint.ShowRightClick();
+        if (_cheeseHint != null)
+            _cheeseHint.ShowRightClick();
     }
 
     private void TickPet()
     {
-        if (_cheese == null) { Skip(); return; }
-        if (_cheese.CurrentForm != CharacterForm.Girl) return;
+        if (_cheese == null)
+        {
+            Skip();
+            return;
+        }
+        if (_cheese.CurrentForm != CharacterForm.Girl)
+            return;
 
         UnsubscribeRecord();
         _cheese.SetGrabBlocked(false);
-        if (_cheeseHint != null) _cheeseHint.Hide();
+        if (_cheeseHint != null)
+            _cheeseHint.Hide();
         EnterDialogue(Step.Dialogue5, Lines5);
     }
 
@@ -407,8 +499,10 @@ public sealed class TutorialDirector : MonoBehaviour
         Save(completed: true);
         ReleaseAll();
         _step = Step.None;
-        if (UIManager.Instance != null) UIManager.Instance.Open(_tutorialPanel);
-        if (ConfirmPopup.Instance != null) ConfirmPopup.Instance.ShowNotice(ReplayNoticeId);
+        if (UIManager.Instance != null)
+            UIManager.Instance.Open(_tutorialPanel);
+        if (ConfirmPopup.Instance != null)
+            ConfirmPopup.Instance.ShowNotice(ReplayNoticeId);
         enabled = false;
     }
 
@@ -432,34 +526,46 @@ public sealed class TutorialDirector : MonoBehaviour
         WorldInputLock.Release(this);
         UnsubscribeCloud();
         UnsubscribeRecord();
-        if (_overlaySubscribed && _overlay != null) _overlay.ScreenClicked -= OnScreenClicked;
+        if (_overlaySubscribed && _overlay != null)
+            _overlay.ScreenClicked -= OnScreenClicked;
         _overlaySubscribed = false;
 
-        if (_cloud != null) _cloud.SetForcedIdle(false);
-        if (_cheese != null) _cheese.SetGrabBlocked(false);
-        if (CharacterManager.Instance != null) CharacterManager.Instance.SetGirlTransformBanSuspended(false);
+        if (_cloud != null)
+            _cloud.SetForcedIdle(false);
+        if (_cheese != null)
+            _cheese.SetGrabBlocked(false);
+        if (CharacterManager.Instance != null)
+            CharacterManager.Instance.SetGirlTransformBanSuspended(false);
         CountLabel.Suppressed = false;
 
-        if (_cloudHint != null) _cloudHint.Hide();
-        if (_cheeseHint != null) _cheeseHint.Hide();
-        if (_overlay != null) _overlay.Hide();
-        if (_worldDim != null) _worldDim.SetActive(false);
+        if (_cloudHint != null)
+            _cloudHint.Hide();
+        if (_cheeseHint != null)
+            _cheeseHint.Hide();
+        if (_overlay != null)
+            _overlay.Hide();
+        if (_worldDim != null)
+            _worldDim.SetActive(false);
     }
 
     private void UnsubscribeCloud()
     {
-        if (!_cloudSubscribed) return;
+        if (!_cloudSubscribed)
+            return;
         _cloudSubscribed = false;
-        if (_cloud == null) return;
+        if (_cloud == null)
+            return;
         _cloud.ClickReleased -= OnCloudClick;
         _cloud.RightClicked -= OnCloudRightClick;
     }
 
     private void UnsubscribeRecord()
     {
-        if (!_recordSubscribed) return;
+        if (!_recordSubscribed)
+            return;
         _recordSubscribed = false;
-        if (CharacterOwnership.Instance != null) CharacterOwnership.Instance.RecordChanged -= OnRecordChanged;
+        if (CharacterOwnership.Instance != null)
+            CharacterOwnership.Instance.RecordChanged -= OnRecordChanged;
     }
 
     // ===== 저장·초기화 =====

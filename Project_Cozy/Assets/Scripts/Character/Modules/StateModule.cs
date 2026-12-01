@@ -21,43 +21,63 @@ public sealed class StateModule
 
     [Header("Durations (모두 초 단위)")]
     [Range(0f, 1f)]
-    [Tooltip("대기 시간이 끝났을 때 특수 대기(하품·기지개 등)를 고를 확률.\n" +
-             "나머지 확률로 걷기를 고른다. 기획 확정값 0.1.\n" +
-             "동작을 확인할 때는 0.5쯤으로 올렸다가 되돌릴 것.")]
-    [SerializeField] private float _idleActionProbability = 0.1f;
+    [Tooltip(
+        "대기 시간이 끝났을 때 특수 대기(하품·기지개 등)를 고를 확률.\n"
+            + "나머지 확률로 걷기를 고른다. 기획 확정값 0.1.\n"
+            + "동작을 확인할 때는 0.5쯤으로 올렸다가 되돌릴 것."
+    )]
+    [SerializeField]
+    private float _idleActionProbability = 0.1f;
 
-    [Tooltip("특수 대기 모션을 재생하는 시간(초). 이 시간이 지나면 대기로 돌아온다.\n" +
-             "실제 애니메이션 클립 길이에 맞춰 조정할 것.")]
-    [SerializeField] private float _idleActionDuration = 1.5f;
+    [Tooltip(
+        "특수 대기 모션을 재생하는 시간(초). 이 시간이 지나면 대기로 돌아온다.\n"
+            + "실제 애니메이션 클립 길이에 맞춰 조정할 것."
+    )]
+    [SerializeField]
+    private float _idleActionDuration = 1.5f;
 
-    [Tooltip("쓰담 모션을 재생하는 시간(초). 이 시간이 지나면 스스로 대기로 돌아온다.\n" +
-             "재생 중에 다시 클릭해도 모션이 처음부터 다시 시작하지 않는다.\n" +
-             "실제 애니메이션 클립 길이에 맞춰 조정할 것.")]
-    [SerializeField] private float _petDuration = 1.2f;
+    [Tooltip(
+        "쓰담 모션을 재생하는 시간(초). 이 시간이 지나면 스스로 대기로 돌아온다.\n"
+            + "재생 중에 다시 클릭해도 모션이 처음부터 다시 시작하지 않는다.\n"
+            + "실제 애니메이션 클립 길이에 맞춰 조정할 것."
+    )]
+    [SerializeField]
+    private float _petDuration = 1.2f;
 
-    [Tooltip("취침에서 깨어나 대기로 넘어가기까지의 기상 모션 시간(초).\n" +
-             "이 동안에는 쓰담·잡기 같은 외부 요청을 모두 무시한다.")]
-    [SerializeField] private float _wakeUpDuration = 0.6f;
+    [Tooltip(
+        "취침에서 깨어나 대기로 넘어가기까지의 기상 모션 시간(초).\n"
+            + "이 동안에는 쓰담·잡기 같은 외부 요청을 모두 무시한다."
+    )]
+    [SerializeField]
+    private float _wakeUpDuration = 0.6f;
 
-    [Tooltip("낙하 후 착지 모션 시간(초).\n" +
-             "이 동안에는 쓰담·잡기 같은 외부 요청을 모두 무시한다.")]
-    [SerializeField] private float _landDuration = 0.4f;
+    [Tooltip("낙하 후 착지 모션 시간(초).\n" + "이 동안에는 쓰담·잡기 같은 외부 요청을 모두 무시한다.")]
+    [SerializeField]
+    private float _landDuration = 0.4f;
 
-    [Tooltip("변신 이펙트 시간(초). 중간 지점에서 동물↔소녀 폼이 바뀐다.\n" +
-             "이 동안에는 쓰담·잡기 같은 외부 요청을 모두 무시한다.")]
-    [SerializeField] private float _transformDuration = 0.8f;
+    [Tooltip(
+        "변신 이펙트 시간(초). 중간 지점에서 동물↔소녀 폼이 바뀐다.\n"
+            + "이 동안에는 쓰담·잡기 같은 외부 요청을 모두 무시한다."
+    )]
+    [SerializeField]
+    private float _transformDuration = 0.8f;
 
     [Header("Movement")]
     [Tooltip("걷기 속도(초당 월드 단위). 뷰포트 안 목적지까지 이 속도로 이동한다.")]
-    [SerializeField] private float _walkSpeed = 0.162f;
+    [SerializeField]
+    private float _walkSpeed = 0.162f;
 
     [Tooltip("달리기 속도(초당 월드 단위). 지금은 이 상태로 전환하는 곳이 없어 쓰이지 않는다.")]
-    [SerializeField] private float _runSpeed = 0.378f;
+    [SerializeField]
+    private float _runSpeed = 0.378f;
 
-    [Tooltip("걷기 목적지를 뽑을 때 현재 위치에서 최소한 이만큼 떨어진 곳을 고른다(월드 단위).\n" +
-             "너무 가까운 목적지를 뽑으면 걷자마자 도착해 제자리에서 멈칫거린다.\n" +
-             "거주 영역이 이 값의 두 배보다 좁으면 반대쪽 끝으로 간다.")]
-    [SerializeField] private float _walkMinDistance = 0.054f;
+    [Tooltip(
+        "걷기 목적지를 뽑을 때 현재 위치에서 최소한 이만큼 떨어진 곳을 고른다(월드 단위).\n"
+            + "너무 가까운 목적지를 뽑으면 걷자마자 도착해 제자리에서 멈칫거린다.\n"
+            + "거주 영역이 이 값의 두 배보다 좁으면 반대쪽 끝으로 간다."
+    )]
+    [SerializeField]
+    private float _walkMinDistance = 0.054f;
 
     // 잠드는 무입력 시간(기획 30분)도 GameBalance에 있다. 마지막 입력 시각은 캐릭터마다 들지 않고 UserInputClock 하나가 든다.
 
@@ -84,7 +104,9 @@ public sealed class StateModule
     public float TransformDuration => _transformDuration;
     public float IdleActionDuration => _idleActionDuration;
     public float PetDuration => _petDuration;
-    public float NextIdleDuration() => RandomInRange(new Vector2(GameBalance.IdleSecondsMin, GameBalance.IdleSecondsMax));
+
+    public float NextIdleDuration() =>
+        RandomInRange(new Vector2(GameBalance.IdleSecondsMin, GameBalance.IdleSecondsMax));
 
     /// <summary>대기 시간이 끝났을 때 특수 대기로 갈지 뽑는다. false면 걷기.</summary>
     public bool RollIdleAction() => UnityEngine.Random.value < _idleActionProbability;
@@ -132,7 +154,8 @@ public sealed class StateModule
         _anyButtonSubscription = InputSystem.onAnyButtonPress.Call(ctrl =>
         {
             // 키보드는 캐릭터를 향할 수 없다 — 언제나 기상 입력이다.
-            if (ctrl is KeyControl) RecordInput(false);
+            if (ctrl is KeyControl)
+                RecordInput(false);
         });
     }
 
@@ -154,8 +177,10 @@ public sealed class StateModule
         PollInFocusMouse();
 
         // Sleep 정책 — 확률 판정은 없다. 무입력이 임계에 닿으면 잔다.
-        if (CurrentStateId == CharacterState.Sleep) return;
-        if (!IsUserIdle) return;
+        if (CurrentStateId == CharacterState.Sleep)
+            return;
+        if (!IsUserIdle)
+            return;
         RequestSleep();
     }
 
@@ -167,7 +192,8 @@ public sealed class StateModule
     private void PollInFocusMouse()
     {
         var mouse = Mouse.current;
-        if (mouse == null) return;
+        if (mouse == null)
+            return;
 
         if (mouse.leftButton.wasPressedThisFrame)
             RecordInput(_owner != null && _owner.IsPointerOnSelf);
@@ -184,8 +210,7 @@ public sealed class StateModule
     /// **세로로 스스로 움직이는 상태를 새로 만들면 여기 넣어야 한다.** 빠뜨리면 그 상태는 매 프레임
     /// 지면으로 끌려내려가고, 증상은 "모션이 안 나온다"로 조용히 나타난다.</summary>
     private bool OwnsVerticalPosition =>
-        CurrentStateId == CharacterState.Fall
-        || CurrentStateId == CharacterState.Grabbed;
+        CurrentStateId == CharacterState.Fall || CurrentStateId == CharacterState.Grabbed;
 
     /// <summary>접지 규칙을 적용한다 — 세로를 스스로 쥔 상태가 아니면 발을 지면에 고정.
     /// 접지를 여러 곳에서 스냅하는 대신 이 한 곳으로 모았다. 흩뿌리면 반드시 빠지는 경로가 생긴다
@@ -194,8 +219,10 @@ public sealed class StateModule
     {
         // StartUp 전 — 시작 상태를 Idle로 볼지 Fall로 볼지는 StartUp이 정한다. 여기서 먼저 바닥에
         // 붙여버리면 스폰 직후 낙하가 사라진다(구름에서 스폰된 캐릭터는 Start보다 먼저 거주 영역을 받는다).
-        if (_current == null) return;
-        if (OwnsVerticalPosition) return;
+        if (_current == null)
+            return;
+        if (OwnsVerticalPosition)
+            return;
         _stateOwner.SnapToFloor();
     }
 
@@ -209,24 +236,32 @@ public sealed class StateModule
 
     public void RequestSleep()
     {
-        if (IsLockedState) return;
-        if (CurrentStateId == CharacterState.Sleep) return;
-        if (CurrentStateId == CharacterState.Fall) return;
-        if (CurrentStateId == CharacterState.Pet) return;
-        if (CurrentStateId == CharacterState.Grabbed) return;
+        if (IsLockedState)
+            return;
+        if (CurrentStateId == CharacterState.Sleep)
+            return;
+        if (CurrentStateId == CharacterState.Fall)
+            return;
+        if (CurrentStateId == CharacterState.Pet)
+            return;
+        if (CurrentStateId == CharacterState.Grabbed)
+            return;
         ChangeState(CharacterState.Sleep);
     }
 
     public void RequestWakeUp()
     {
-        if (CurrentStateId != CharacterState.Sleep) return;
+        if (CurrentStateId != CharacterState.Sleep)
+            return;
         ChangeState(CharacterState.WakeUp);
     }
 
     public void RequestFall()
     {
-        if (IsLockedState) return;
-        if (CurrentStateId == CharacterState.Fall) return;
+        if (IsLockedState)
+            return;
+        if (CurrentStateId == CharacterState.Fall)
+            return;
         ChangeState(CharacterState.Fall);
     }
 
@@ -236,29 +271,39 @@ public sealed class StateModule
     /// 이미 Pet이면 무시하는 것이 "추가 입력으로 모션이 재시작되지 않는다"를 만든다.</summary>
     public void RequestPet()
     {
-        if (IsLockedState) return;
-        if (CurrentStateId == CharacterState.Pet) return;
-        if (CurrentStateId == CharacterState.Fall) return;
-        if (CurrentStateId == CharacterState.Grabbed) return;
+        if (IsLockedState)
+            return;
+        if (CurrentStateId == CharacterState.Pet)
+            return;
+        if (CurrentStateId == CharacterState.Fall)
+            return;
+        if (CurrentStateId == CharacterState.Grabbed)
+            return;
         ChangeState(CharacterState.Pet);
     }
 
     public void RequestGrab()
     {
-        if (IsLockedState) return;
-        if (CurrentStateId == CharacterState.Grabbed) return;
+        if (IsLockedState)
+            return;
+        if (CurrentStateId == CharacterState.Grabbed)
+            return;
         ChangeState(CharacterState.Grabbed);
     }
 
     /// <summary>변신 진입. 잠금 상태(WakeUp/Land/Transform 진행 중)면 무시. 폼 방향·친밀도 게이트는 호출자(BaseCharacterController)가 판정.</summary>
     public void RequestTransform()
     {
-        if (IsLockedState) return;
+        if (IsLockedState)
+            return;
         // 공중/들린 상태에서는 변신 금지 — 중력·접지 처리가 변신과 얽혀 공중 정지하는 버그 방지.
-        if (CurrentStateId == CharacterState.Fall) return;
-        if (CurrentStateId == CharacterState.Grabbed) return;
+        if (CurrentStateId == CharacterState.Fall)
+            return;
+        if (CurrentStateId == CharacterState.Grabbed)
+            return;
         // 수면 중 우클릭은 기상(RecordInput→RequestWakeUp) 입력으로 처리되게 변신 금지(경합 제거).
-        if (CurrentStateId == CharacterState.Sleep) return;
+        if (CurrentStateId == CharacterState.Sleep)
+            return;
         ChangeState(CharacterState.Transform);
     }
 
@@ -278,7 +323,8 @@ public sealed class StateModule
 
     public void ChangeState(CharacterState nextId)
     {
-        if (_current != null && _current.Id == nextId) return;
+        if (_current != null && _current.Id == nextId)
+            return;
         _current?.OnExit(_stateOwner);
         EnterState(nextId);
     }
@@ -297,6 +343,7 @@ public sealed class StateModule
 
     // 창 밖에서 들어온 입력은 정의상 캐릭터를 향한 것이 아니다 — 언제나 기상 입력이다.
     private void OnOutFocusKey(Key _) => RecordInput(false);
+
     private void OnOutFocusMouseButton(MouseButton _) => RecordInput(false);
 
     /// <summary>입력이 있었을 때 기상 여부를 정한다.
@@ -310,8 +357,10 @@ public sealed class StateModule
     /// 일어나지만, 기상 모션을 거치지 않는다는 점이 다르다.</summary>
     private void RecordInput(bool aimedAtCharacter)
     {
-        if (aimedAtCharacter) return;
-        if (CurrentStateId == CharacterState.Sleep) RequestWakeUp();
+        if (aimedAtCharacter)
+            return;
+        if (CurrentStateId == CharacterState.Sleep)
+            RequestWakeUp();
     }
 
     private static float RandomInRange(Vector2 range)

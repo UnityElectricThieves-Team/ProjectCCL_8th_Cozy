@@ -19,15 +19,22 @@ using UnityEngine.InputSystem;
 /// </summary>
 public sealed class CountLabel : MonoBehaviour
 {
-    private enum Source { SpawnEnergy, Affinity }
+    private enum Source
+    {
+        SpawnEnergy,
+        Affinity,
+    }
 
     [Tooltip("무엇을 표시할지. 구름은 SpawnEnergy, 캐릭터는 Affinity.")]
-    [SerializeField] private Source _source;
-    [SerializeField] private TMP_Text _label;
+    [SerializeField]
+    private Source _source;
+
+    [SerializeField]
+    private TMP_Text _label;
 
     private SpawnPointManager _spawnPoint;
     private BaseCharacterController _character;
-    private SpriteRenderer _box;   // 자동 숨기기의 호버 판정 상자
+    private SpriteRenderer _box; // 자동 숨기기의 호버 판정 상자
     private SettingsManager _settings;
     private WindowsCursorToUnityScreen _cursorSource;
     private Camera _camera;
@@ -45,7 +52,8 @@ public sealed class CountLabel : MonoBehaviour
 
     private void Awake()
     {
-        if (_label == null) _label = GetComponent<TMP_Text>();
+        if (_label == null)
+            _label = GetComponent<TMP_Text>();
         if (_source == Source.SpawnEnergy)
         {
             _spawnPoint = GetComponentInParent<SpawnPointManager>();
@@ -70,33 +78,41 @@ public sealed class CountLabel : MonoBehaviour
         _camera = Camera.main;
         _cursorSource = FindFirstObjectByType<WindowsCursorToUnityScreen>();
         _settings = SettingsManager.Instance;
-        if (_settings != null) _settings.Changed += OnSettingsChanged;
+        if (_settings != null)
+            _settings.Changed += OnSettingsChanged;
         OnSettingsChanged();
     }
 
     private void OnDestroy()
     {
-        if (_settings != null) _settings.Changed -= OnSettingsChanged;
+        if (_settings != null)
+            _settings.Changed -= OnSettingsChanged;
     }
 
     private void OnSettingsChanged()
     {
         if (_settings != null)
-            _visibility = _source == Source.SpawnEnergy ? _settings.SpawnerCountVisibility : _settings.AffinityVisibility;
-        if (_visibility == CountVisibility.Hidden) _label.enabled = false;
+            _visibility =
+                _source == Source.SpawnEnergy ? _settings.SpawnerCountVisibility : _settings.AffinityVisibility;
+        if (_visibility == CountVisibility.Hidden)
+            _label.enabled = false;
     }
 
     [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void Update()
     {
-        if (_visibility == CountVisibility.Hidden) return;
+        if (_visibility == CountVisibility.Hidden)
+            return;
 
         bool show = !Suppressed && (_visibility == CountVisibility.Always || IsCursorOverBox());
         _label.enabled = show;
-        if (!show) return;
+        if (!show)
+            return;
 
-        int value = _source == Source.SpawnEnergy ? _spawnPoint.CumulativeEnergy : _character.Affinity.CumulativeAffinity;
-        if (value == _shownValue) return;
+        int value =
+            _source == Source.SpawnEnergy ? _spawnPoint.CumulativeEnergy : _character.Affinity.CumulativeAffinity;
+        if (value == _shownValue)
+            return;
         _shownValue = value;
         // TMP의 SetText(서식, float)는 할당이 없지만 1677만을 넘으면 float이라 끝자리가 틀린다(스폰 기운은 10억까지 간다).
         // 값이 바뀔 때만 오는 자리라 문자열 할당을 감수한다.
@@ -106,12 +122,16 @@ public sealed class CountLabel : MonoBehaviour
     // Figma "구름/캐릭터 박스 안에 마우스 포인터 호버되었을 때만". 픽셀이 아니라 그림 상자로 본다.
     private bool IsCursorOverBox()
     {
-        if (_box == null || _camera == null) return false;
+        if (_box == null || _camera == null)
+            return false;
         // 빌드의 클릭 통과 중에는 Mouse.current가 멈추므로 OS 커서 기반 좌표를 먼저 쓴다(다른 호버 판정과 같은 방식).
         Vector2 screen;
-        if (_cursorSource != null) screen = _cursorSource.UnityScreenPosition;
-        else if (Mouse.current != null) screen = Mouse.current.position.ReadValue();
-        else return false;
+        if (_cursorSource != null)
+            screen = _cursorSource.UnityScreenPosition;
+        else if (Mouse.current != null)
+            screen = Mouse.current.position.ReadValue();
+        else
+            return false;
         Vector3 world = _camera.ScreenToWorldPoint(screen);
         Bounds b = _box.bounds;
         return world.x >= b.min.x && world.x <= b.max.x && world.y >= b.min.y && world.y <= b.max.y;

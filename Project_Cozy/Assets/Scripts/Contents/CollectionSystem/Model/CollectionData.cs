@@ -14,6 +14,7 @@ namespace Assets.Scripts.Contents.CollectionSystem.Model
         public Guid PhotoId { get; set; } = Guid.NewGuid();
         public string PhotoBase64 { get; set; } = string.Empty;
     }
+
     /// <summary>
     /// 도감 내의 회상 데이터
     /// </summary>
@@ -23,6 +24,7 @@ namespace Assets.Scripts.Contents.CollectionSystem.Model
         public PhotoData MemoryPhoto { get; set; } = null;
         public string Description = string.Empty;
     }
+
     /// <summary>
     /// 도감 내의 사진첩 데이터
     /// </summary>
@@ -30,41 +32,48 @@ namespace Assets.Scripts.Contents.CollectionSystem.Model
     {
         //사진 Base64
         public List<PhotoData> PhotoList { get; set; } = new List<PhotoData>();
+
         public void AddPhoto(PhotoData photo)
         {
-            if(photo == null)
+            if (photo == null)
             {
                 throw new ArgumentNullException(nameof(photo), "Photo cannot be null.");
             }
-            if(photo.PhotoBase64 == null || photo.PhotoBase64.Length == 0)
+            if (photo.PhotoBase64 == null || photo.PhotoBase64.Length == 0)
             {
                 throw new ArgumentException("PhotoBase64 cannot be null or empty.", nameof(photo));
             }
-            if(photo.PhotoId == Guid.Empty)
+            if (photo.PhotoId == Guid.Empty)
             {
                 throw new ArgumentException("PhotoId cannot be empty.", nameof(photo));
             }
-            if(PhotoList.Any(p => p.PhotoId == photo.PhotoId))
+            if (PhotoList.Any(p => p.PhotoId == photo.PhotoId))
             {
-                throw new InvalidOperationException($"A photo with the same PhotoId already exists in the PhotoList. PhotoId: {photo.PhotoId}");
+                throw new InvalidOperationException(
+                    $"A photo with the same PhotoId already exists in the PhotoList. PhotoId: {photo.PhotoId}"
+                );
             }
-            if(PhotoList.Any(p => p.PhotoBase64 == photo.PhotoBase64))
+            if (PhotoList.Any(p => p.PhotoBase64 == photo.PhotoBase64))
             {
-                throw new InvalidOperationException("A photo with the same PhotoBase64 already exists in the PhotoList.");
+                throw new InvalidOperationException(
+                    "A photo with the same PhotoBase64 already exists in the PhotoList."
+                );
             }
 
             PhotoList.Add(photo);
         }
+
         public void RemovePhoto(Guid photoId)
         {
             var photoToRemove = PhotoList.FirstOrDefault(p => p.PhotoId == photoId);
-            if(photoToRemove == null)
+            if (photoToRemove == null)
             {
                 throw new KeyNotFoundException($"No photo found with the specified PhotoId: {photoId}");
             }
             PhotoList.Remove(photoToRemove);
         }
     }
+
     /// <summary>
     /// 도감 내의 Collection 데이터 구조
     /// 필드를 바꾸면 툴을 Publish 구성으로 다시 빌드해 Tool/Bin을 같은 커밋에 넣는다.
@@ -74,17 +83,21 @@ namespace Assets.Scripts.Contents.CollectionSystem.Model
     {
         public Guid CollectionId { get; set; } = Guid.NewGuid();
         public bool IsCollected { get; set; } = false;
+
         // 게임의 캐릭터 대응표(CharacterOwnership) id와 같은 값. 이 값으로 해금 여부와 친밀도를 찾는다.
         public string CharacterId { get; set; } = string.Empty;
+
         // 해금에 필요한 누적 스폰 기운. 미해금 화면에 안내로 보여준다.
         public int RequiredSpawnEnergy { get; set; } = 0;
         public string Name { get; set; } = string.Empty;
+
         // 품종. 도감 프로필 첫 줄에 보인다.
         public string Breed { get; set; } = string.Empty;
         public int Age { get; set; } = 0;
         public int Height { get; set; } = 0;
         public DateTime Birthday { get; set; } = DateTime.MinValue;
         public string Hobby { get; set; } = string.Empty;
+
         // 게임에서 메인은 도감 가운데 큰 그림, 서브는 왼쪽 목록 썸네일(얼굴)이다. 서브가 없으면 썸네일도 메인을 쓴다.
         // 사진은 디코드하면 압축 없이 메모리에 올라가므로(가로×세로×4바이트) 긴 변 1024px 안쪽으로 넣는다.
         // (1024px는 기획 값이 아니라 상주 메모리를 아끼려고 개발 쪽에서 정한 기준이다.)
@@ -92,6 +105,7 @@ namespace Assets.Scripts.Contents.CollectionSystem.Model
         // 모으기 전 보여줄 사진
         public PhotoData ProfilePictureBase64_Main_Hidden { get; set; } = null;
         public PhotoData ProfilePictureBase64_Sub_Hidden { get; set; } = null;
+
         //모은 후 보여줄 사진
         public PhotoData ProfilePictureBase64_Main { get; set; } = null;
         public PhotoData ProfilePictureBase64_Sub { get; set; } = null;

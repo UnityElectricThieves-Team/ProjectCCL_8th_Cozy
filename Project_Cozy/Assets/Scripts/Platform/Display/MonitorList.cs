@@ -8,8 +8,10 @@ public readonly struct MonitorInfo
 {
     /// <summary>Windows 장치 이름(예: <c>\\.\DISPLAY2</c>). 선택한 모니터를 다시 찾는 첫째 단서다.</summary>
     public readonly string DeviceName;
+
     /// <summary>모니터 전체 rect. 드롭다운에 보이는 해상도이자 다시 찾는 둘째 단서다.</summary>
     public readonly RectInt Bounds;
+
     /// <summary>작업표시줄을 뺀 작업 영역. 창을 놓을 자리다.</summary>
     public readonly RectInt WorkArea;
     public readonly bool IsPrimary;
@@ -36,7 +38,12 @@ public static class MonitorList
     {
         var result = new List<MonitorInfo>();
 #if UNITY_EDITOR
-        var screen = new RectInt(0, 0, Mathf.Max(Screen.currentResolution.width, 1), Mathf.Max(Screen.currentResolution.height, 1));
+        var screen = new RectInt(
+            0,
+            0,
+            Mathf.Max(Screen.currentResolution.width, 1),
+            Mathf.Max(Screen.currentResolution.height, 1)
+        );
         result.Add(new MonitorInfo("Editor", screen, screen, true));
 #else
         s_collecting = result;
@@ -50,8 +57,10 @@ public static class MonitorList
     // 주 모니터 먼저, 그다음 왼쪽 → 오른쪽, 위 → 아래.
     private static int CompareOrder(MonitorInfo a, MonitorInfo b)
     {
-        if (a.IsPrimary != b.IsPrimary) return a.IsPrimary ? -1 : 1;
-        if (a.Bounds.x != b.Bounds.x) return a.Bounds.x.CompareTo(b.Bounds.x);
+        if (a.IsPrimary != b.IsPrimary)
+            return a.IsPrimary ? -1 : 1;
+        if (a.Bounds.x != b.Bounds.x)
+            return a.Bounds.x.CompareTo(b.Bounds.x);
         return a.Bounds.y.CompareTo(b.Bounds.y);
     }
 
@@ -59,7 +68,13 @@ public static class MonitorList
     private const uint MONITORINFOF_PRIMARY = 0x1;
 
     [StructLayout(LayoutKind.Sequential)]
-    private struct RECT { public int Left, Top, Right, Bottom; }
+    private struct RECT
+    {
+        public int Left,
+            Top,
+            Right,
+            Bottom;
+    }
 
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Auto)]
     private struct MONITORINFOEX
@@ -68,13 +83,20 @@ public static class MonitorList
         public RECT rcMonitor;
         public RECT rcWork;
         public uint dwFlags;
-        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string szDevice;
+
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)]
+        public string szDevice;
     }
 
     private delegate bool MonitorEnumProc(IntPtr hMonitor, IntPtr hdc, IntPtr lprcMonitor, IntPtr dwData);
 
     [DllImport("user32.dll")]
-    private static extern bool EnumDisplayMonitors(IntPtr hdc, IntPtr lprcClip, MonitorEnumProc lpfnEnum, IntPtr dwData);
+    private static extern bool EnumDisplayMonitors(
+        IntPtr hdc,
+        IntPtr lprcClip,
+        MonitorEnumProc lpfnEnum,
+        IntPtr dwData
+    );
 
     [DllImport("user32.dll", CharSet = CharSet.Auto)]
     private static extern bool GetMonitorInfo(IntPtr hMonitor, ref MONITORINFOEX lpmi);
@@ -89,11 +111,14 @@ public static class MonitorList
         var mi = new MONITORINFOEX { cbSize = Marshal.SizeOf(typeof(MONITORINFOEX)) };
         if (GetMonitorInfo(hMonitor, ref mi))
         {
-            s_collecting?.Add(new MonitorInfo(
-                mi.szDevice,
-                ToRect(mi.rcMonitor),
-                ToRect(mi.rcWork),
-                (mi.dwFlags & MONITORINFOF_PRIMARY) != 0));
+            s_collecting?.Add(
+                new MonitorInfo(
+                    mi.szDevice,
+                    ToRect(mi.rcMonitor),
+                    ToRect(mi.rcWork),
+                    (mi.dwFlags & MONITORINFOF_PRIMARY) != 0
+                )
+            );
         }
         return true; // 계속 열거
     }

@@ -20,7 +20,12 @@ using UnityEngine.UI;
 /// </summary>
 public sealed class SettingsPanelContentController : MonoBehaviour
 {
-    private enum SettingsTab { General, Graphics, Sound }
+    private enum SettingsTab
+    {
+        General,
+        Graphics,
+        Sound,
+    }
 
     private const string GirlTransformBanMessageId = "UISettings.popup.girl_transform_ban";
     private const string QuitMessageId = "UISettings.popup.quit";
@@ -29,43 +34,90 @@ public sealed class SettingsPanelContentController : MonoBehaviour
 
     [Header("탭 배경 이미지")]
     [Tooltip("활성/비활성 그림을 바꿔 낄 탭 배경 이미지. 탭 글자는 이 이미지의 자식에서 찾는다.")]
-    [SerializeField] private Image _generalTabImage;
-    [SerializeField] private Image _graphicsTabImage;
-    [SerializeField] private Image _soundTabImage;
+    [SerializeField]
+    private Image _generalTabImage;
+
+    [SerializeField]
+    private Image _graphicsTabImage;
+
+    [SerializeField]
+    private Image _soundTabImage;
+
     [Tooltip("켜진 탭 그림(아래 테두리가 열려 본문 칸과 이어짐)과 꺼진 탭 그림.")]
-    [SerializeField] private Sprite _activeTabSprite;
-    [SerializeField] private Sprite _inactiveTabSprite;
+    [SerializeField]
+    private Sprite _activeTabSprite;
+
+    [SerializeField]
+    private Sprite _inactiveTabSprite;
 
     [Header("탭별 내용 루트")]
-    [SerializeField] private GameObject _generalRoot;
-    [SerializeField] private GameObject _graphicsRoot;
-    [SerializeField] private GameObject _soundRoot;
-    [Tooltip("하단 영역 안의 그래픽 탭 전용 묶음([저장]·[초기화]·안내 문구). 하단 영역은 세 탭이 함께 써서 그래픽 탭에서만 켠다.")]
-    [SerializeField] private GameObject _graphicsFooter;
+    [SerializeField]
+    private GameObject _generalRoot;
+
+    [SerializeField]
+    private GameObject _graphicsRoot;
+
+    [SerializeField]
+    private GameObject _soundRoot;
+
+    [Tooltip(
+        "하단 영역 안의 그래픽 탭 전용 묶음([저장]·[초기화]·안내 문구). 하단 영역은 세 탭이 함께 써서 그래픽 탭에서만 켠다."
+    )]
+    [SerializeField]
+    private GameObject _graphicsFooter;
 
     [Header("일반 탭 컨트롤")]
     [Tooltip("저장된 값을 밀어넣을 대상. 컨트롤 → 매니저 방향은 각 컨트롤의 OnValueChanged에 인스펙터로 건다.")]
-    [SerializeField] private Toggle _alwaysOnTopToggle;
-    [SerializeField] private TMP_Dropdown _languageDropdown;
-    [SerializeField] private TMP_Dropdown _spawnerCountVisibilityDropdown;
-    [SerializeField] private TMP_Dropdown _affinityVisibilityDropdown;
-    [SerializeField] private Toggle _autoStartToggle;
-    [SerializeField] private Toggle _administratorModeToggle;
-    [SerializeField] private Toggle _girlTransformBannedToggle;
+    [SerializeField]
+    private Toggle _alwaysOnTopToggle;
+
+    [SerializeField]
+    private TMP_Dropdown _languageDropdown;
+
+    [SerializeField]
+    private TMP_Dropdown _spawnerCountVisibilityDropdown;
+
+    [SerializeField]
+    private TMP_Dropdown _affinityVisibilityDropdown;
+
+    [SerializeField]
+    private Toggle _autoStartToggle;
+
+    [SerializeField]
+    private Toggle _administratorModeToggle;
+
+    [SerializeField]
+    private Toggle _girlTransformBannedToggle;
 
     [Header("그래픽 탭")]
-    [Tooltip("그래픽 탭 내용 루트에 붙은 컨트롤러. 저장하지 않은 그래픽 변경이 있으면 패널 닫기·탭 이동 전에 물어본다.")]
-    [SerializeField] private GraphicsTabController _graphicsTab;
+    [Tooltip(
+        "그래픽 탭 내용 루트에 붙은 컨트롤러. 저장하지 않은 그래픽 변경이 있으면 패널 닫기·탭 이동 전에 물어본다."
+    )]
+    [SerializeField]
+    private GraphicsTabController _graphicsTab;
 
     [Header("소리 탭 컨트롤")]
-    [Tooltip("볼륨 슬라이더는 OnValueChanged에 On*VolumeChanged를, Slider 오브젝트의 SliderReleaseEvent에 OnVolumeReleased를 건다.")]
-    [SerializeField] private Slider _masterVolumeSlider;
-    [SerializeField] private Slider _musicVolumeSlider;
-    [SerializeField] private Slider _sfxVolumeSlider;
-    [SerializeField] private Toggle _mutedToggle;
-    [SerializeField] private TMP_Dropdown _bgmTrackDropdown;
+    [Tooltip(
+        "볼륨 슬라이더는 OnValueChanged에 On*VolumeChanged를, Slider 오브젝트의 SliderReleaseEvent에 OnVolumeReleased를 건다."
+    )]
+    [SerializeField]
+    private Slider _masterVolumeSlider;
+
+    [SerializeField]
+    private Slider _musicVolumeSlider;
+
+    [SerializeField]
+    private Slider _sfxVolumeSlider;
+
+    [SerializeField]
+    private Toggle _mutedToggle;
+
+    [SerializeField]
+    private TMP_Dropdown _bgmTrackDropdown;
+
     [Tooltip("배경음악 드롭다운의 옵션을 채울 곡 목록. 시작할 때 이 목록의 순서·이름으로 옵션을 만든다.")]
-    [SerializeField] private BgmCatalog _bgmCatalog;
+    [SerializeField]
+    private BgmCatalog _bgmCatalog;
 
     // Figma 탭 글자색: 켜짐 #624315, 꺼짐은 같은 색의 50% 투명.
     // 반투명은 빌드에서 바탕화면이 비치므로, 꺼진 탭 바탕(#F9F2C0)에 미리 섞은 불투명 색(#AE9A6A)을 쓴다.
@@ -93,19 +145,24 @@ public sealed class SettingsPanelContentController : MonoBehaviour
         // 드롭다운 옵션은 LocalizedText를 붙일 수 없는 곳이라 여기서 채운다. 언어 드롭다운은 번역하지 않는다.
         RefreshCountVisibilityLabels();
         _localization = LocalizationManager.Instance;
-        if (_localization != null) _localization.LanguageChanged += RefreshCountVisibilityLabels;
+        if (_localization != null)
+            _localization.LanguageChanged += RefreshCountVisibilityLabels;
 
         // 첫 RefreshControls보다 먼저 만들어야 저장된 곡 위치가 옵션 수에 잘리지 않는다.
         BuildBgmTrackOptions();
 
         // 저장하지 않은 그래픽 변경이 있으면 X·ESC·메뉴 버튼 어느 쪽으로 닫든 먼저 묻는다(UIManager.Close가 이 질문을 거친다).
         _panel = GetComponentInParent<UIPanel>();
-        if (_panel != null) _panel.CanClose = CanClosePanel;
+        if (_panel != null)
+            _panel.CanClose = CanClosePanel;
 
         _settings = SettingsManager.Instance;
         if (_settings == null)
         {
-            Debug.LogWarning($"[{nameof(SettingsPanelContentController)}] SettingsManager 없음 — 설정이 저장·복원되지 않습니다.", this);
+            Debug.LogWarning(
+                $"[{nameof(SettingsPanelContentController)}] SettingsManager 없음 — 설정이 저장·복원되지 않습니다.",
+                this
+            );
             return;
         }
 
@@ -115,9 +172,12 @@ public sealed class SettingsPanelContentController : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (_panel != null && _panel.CanClose == CanClosePanel) _panel.CanClose = null;
-        if (_settings != null) _settings.Changed -= RefreshControls;
-        if (_localization != null) _localization.LanguageChanged -= RefreshCountVisibilityLabels;
+        if (_panel != null && _panel.CanClose == CanClosePanel)
+            _panel.CanClose = null;
+        if (_settings != null)
+            _settings.Changed -= RefreshControls;
+        if (_localization != null)
+            _localization.LanguageChanged -= RefreshCountVisibilityLabels;
     }
 
     private void RefreshCountVisibilityLabels()
@@ -133,13 +193,15 @@ public sealed class SettingsPanelContentController : MonoBehaviour
     /// </summary>
     private void BuildBgmTrackOptions()
     {
-        if (_bgmTrackDropdown == null) return;
+        if (_bgmTrackDropdown == null)
+            return;
 #if UNITY_EDITOR
         WarnIfBgmOptionsEdited();
 #endif
         _bgmTrackDropdown.ClearOptions();
         int count = _bgmCatalog != null ? _bgmCatalog.Count : 0;
-        for (int i = 0; i < count; i++) _bgmTrackDropdown.options.Add(new TMP_Dropdown.OptionData(_bgmCatalog[i].displayName));
+        for (int i = 0; i < count; i++)
+            _bgmTrackDropdown.options.Add(new TMP_Dropdown.OptionData(_bgmCatalog[i].displayName));
         _bgmTrackDropdown.interactable = count > 0; // 곡이 없으면 고를 것도 없다
         _bgmTrackDropdown.RefreshShownValue();
     }
@@ -150,22 +212,29 @@ public sealed class SettingsPanelContentController : MonoBehaviour
     // 그래서 실행 시작 때(BuildBgmTrackOptions가 지우기 직전)에도 같은 검사를 한다.
     private void OnValidate()
     {
-        if (!Application.isPlaying) WarnIfBgmOptionsEdited();
+        if (!Application.isPlaying)
+            WarnIfBgmOptionsEdited();
     }
 
     // 배경음악 드롭다운의 Options를 인스펙터에서 고쳐도 실행할 때 곡 목록으로 덮어써진다. 헷갈리지 않게 알린다.
     private void WarnIfBgmOptionsEdited()
     {
-        if (_bgmTrackDropdown == null || _bgmTrackDropdown.options.Count == 0) return;
-        Debug.LogWarning($"[{nameof(SettingsPanelContentController)}] 배경음악 드롭다운의 Options는 실행할 때 덮어써집니다. 곡 목록은 Assets/Audio/BgmCatalog에서 고치고, 여기 Options는 비워 두세요.", _bgmTrackDropdown);
+        if (_bgmTrackDropdown == null || _bgmTrackDropdown.options.Count == 0)
+            return;
+        Debug.LogWarning(
+            $"[{nameof(SettingsPanelContentController)}] 배경음악 드롭다운의 Options는 실행할 때 덮어써집니다. 곡 목록은 Assets/Audio/BgmCatalog에서 고치고, 여기 Options는 비워 두세요.",
+            _bgmTrackDropdown
+        );
     }
 #endif
 
     private static void SetOptionLabels(TMP_Dropdown dropdown, string[] ids)
     {
-        if (dropdown == null) return;
+        if (dropdown == null)
+            return;
         var options = dropdown.options;
-        for (int i = 0; i < options.Count && i < ids.Length; i++) options[i].text = LocalizationManager.Localize(ids[i]);
+        for (int i = 0; i < options.Count && i < ids.Length; i++)
+            options[i].text = LocalizationManager.Localize(ids[i]);
         // 닫힌 상태의 글자와, 펼칠 때 복제되는 항목 템플릿의 글자를 언어 폰트로 맞춘다.
         LocalizationManager.ApplyFont(dropdown.captionText);
         LocalizationManager.ApplyFont(dropdown.itemText);
@@ -173,32 +242,66 @@ public sealed class SettingsPanelContentController : MonoBehaviour
     }
 
     // ===== 컨트롤 → 매니저. 각 컨트롤의 OnValueChanged()에 인스펙터로 거는 진입점(동적 bool/int 인자). =====
-    public void OnAlwaysOnTopChanged(bool on) { if (_settings != null) _settings.AlwaysOnTop = on; }
+    public void OnAlwaysOnTopChanged(bool on)
+    {
+        if (_settings != null)
+            _settings.AlwaysOnTop = on;
+    }
+
     public void OnLanguageChanged(int index)
     {
         // 드롭다운 옵션은 프리팹에, 태그 목록은 코드에 있어 개수가 어긋날 수 있다. 범위 밖이면 무시한다.
-        if (_settings != null && index >= 0 && index < LanguageCodes.All.Length) _settings.Language = LanguageCodes.All[index];
+        if (_settings != null && index >= 0 && index < LanguageCodes.All.Length)
+            _settings.Language = LanguageCodes.All[index];
     }
-    public void OnSpawnerCountVisibilityChanged(int index) { if (_settings != null) _settings.SpawnerCountVisibility = (CountVisibility)index; }
-    public void OnAffinityVisibilityChanged(int index) { if (_settings != null) _settings.AffinityVisibility = (CountVisibility)index; }
-    public void OnAutoStartChanged(bool on) { if (_settings != null) _settings.AutoStart = on; }
-    public void OnAdministratorModeChanged(bool on) { if (_settings != null) _settings.AdministratorMode = on; }
+
+    public void OnSpawnerCountVisibilityChanged(int index)
+    {
+        if (_settings != null)
+            _settings.SpawnerCountVisibility = (CountVisibility)index;
+    }
+
+    public void OnAffinityVisibilityChanged(int index)
+    {
+        if (_settings != null)
+            _settings.AffinityVisibility = (CountVisibility)index;
+    }
+
+    public void OnAutoStartChanged(bool on)
+    {
+        if (_settings != null)
+            _settings.AutoStart = on;
+    }
+
+    public void OnAdministratorModeChanged(bool on)
+    {
+        if (_settings != null)
+            _settings.AdministratorMode = on;
+    }
+
     // 켜는 순간에만 먼저 묻는다(Figma "'On'을 클릭하면 바뀌기 전 '소녀 변신 금지 팝업'이 먼저 뜸").
     // 판단은 매니저 값과의 차이로 한다 — RefreshControls가 저장값을 밀어넣거나, 취소로 토글을 되돌릴 때 다시 불려도
     // 매니저 값과 같으므로 팝업이 뜨지 않는다.
     public void OnGirlTransformBannedChanged(bool on)
     {
-        if (_settings == null || on == _settings.GirlTransformBanned) return;
+        if (_settings == null || on == _settings.GirlTransformBanned)
+            return;
         if (!on || ConfirmPopup.Instance == null)
         {
             _settings.GirlTransformBanned = on;
             return;
         }
 
-        ConfirmPopup.Instance.Show(GirlTransformBanMessageId,
+        ConfirmPopup.Instance.Show(
+            GirlTransformBanMessageId,
             () => _settings.GirlTransformBanned = true,
             // SetIsOnWithoutNotify로 되돌리면 알약 그림이 켜진 채로 남는다. 알림이 와도 매니저 값과 같아 무시된다.
-            () => { if (_girlTransformBannedToggle != null) _girlTransformBannedToggle.isOn = false; });
+            () =>
+            {
+                if (_girlTransformBannedToggle != null)
+                    _girlTransformBannedToggle.isOn = false;
+            }
+        );
     }
 
     // ===== 일반 탭 아래 버튼. OnClick()에 인스펙터로 건다. [버그&피드백]·[크레딧]은 데모에서 볼 수 없다는 안내만 띄운다. =====
@@ -206,24 +309,29 @@ public sealed class SettingsPanelContentController : MonoBehaviour
     // 두 버튼을 하나로 합치지 않는다 — 정식판에서 구글 폼·엔딩 크레딧으로 갈라질 때 프리팹을 다시 고치지 않게.
     public void OnFeedbackClicked()
     {
-        if (ConfirmPopup.Instance != null) ConfirmPopup.Instance.ShowNotice(DemoLockedMessageId);
+        if (ConfirmPopup.Instance != null)
+            ConfirmPopup.Instance.ShowNotice(DemoLockedMessageId);
     }
 
     public void OnCreditClicked()
     {
-        if (ConfirmPopup.Instance != null) ConfirmPopup.Instance.ShowNotice(DemoLockedMessageId);
+        if (ConfirmPopup.Instance != null)
+            ConfirmPopup.Instance.ShowNotice(DemoLockedMessageId);
     }
 
     public void OnQuitClicked()
     {
-        if (ConfirmPopup.Instance == null) Quit();
-        else ConfirmPopup.Instance.Show(QuitMessageId, Quit);
+        if (ConfirmPopup.Instance == null)
+            Quit();
+        else
+            ConfirmPopup.Instance.Show(QuitMessageId, Quit);
     }
 
     // 되돌릴 수 없는 일이라 팝업이 없으면 하지 않는다.
     public void OnResetGameClicked()
     {
-        if (ConfirmPopup.Instance != null) ConfirmPopup.Instance.Show(ResetGameMessageId, GameProgressReset.ResetAll);
+        if (ConfirmPopup.Instance != null)
+            ConfirmPopup.Instance.Show(ResetGameMessageId, GameProgressReset.ResetAll);
     }
 
     private static void Quit()
@@ -237,14 +345,40 @@ public sealed class SettingsPanelContentController : MonoBehaviour
     }
 
     // 볼륨은 끄는 동안 소리에만 반영하고, 파일 저장은 손 뗄 때(OnVolumeReleased) 한다.
-    public void OnMasterVolumeChanged(float value) { if (_settings != null) _settings.SetVolume(VolumeChannel.Master, value); }
-    public void OnMusicVolumeChanged(float value) { if (_settings != null) _settings.SetVolume(VolumeChannel.Music, value); }
-    public void OnSfxVolumeChanged(float value) { if (_settings != null) _settings.SetVolume(VolumeChannel.Sfx, value); }
-    public void OnVolumeReleased() { if (_settings != null) _settings.CommitVolume(); }
-    public void OnMutedChanged(bool on) { if (_settings != null) _settings.Muted = on; }
+    public void OnMasterVolumeChanged(float value)
+    {
+        if (_settings != null)
+            _settings.SetVolume(VolumeChannel.Master, value);
+    }
+
+    public void OnMusicVolumeChanged(float value)
+    {
+        if (_settings != null)
+            _settings.SetVolume(VolumeChannel.Music, value);
+    }
+
+    public void OnSfxVolumeChanged(float value)
+    {
+        if (_settings != null)
+            _settings.SetVolume(VolumeChannel.Sfx, value);
+    }
+
+    public void OnVolumeReleased()
+    {
+        if (_settings != null)
+            _settings.CommitVolume();
+    }
+
+    public void OnMutedChanged(bool on)
+    {
+        if (_settings != null)
+            _settings.Muted = on;
+    }
+
     public void OnBgmTrackChanged(int index)
     {
-        if (_settings != null && _bgmCatalog != null && index >= 0 && index < _bgmCatalog.Count) _settings.BgmTrackId = _bgmCatalog[index].id;
+        if (_settings != null && _bgmCatalog != null && index >= 0 && index < _bgmCatalog.Count)
+            _settings.BgmTrackId = _bgmCatalog[index].id;
     }
 
     // ===== 매니저 → 컨트롤 =====
@@ -256,52 +390,72 @@ public sealed class SettingsPanelContentController : MonoBehaviour
     /// </summary>
     private void RefreshControls()
     {
-        if (_alwaysOnTopToggle != null) _alwaysOnTopToggle.isOn = _settings.AlwaysOnTop;
-        if (_languageDropdown != null) _languageDropdown.value = Array.IndexOf(LanguageCodes.All, _settings.Language);
-        if (_spawnerCountVisibilityDropdown != null) _spawnerCountVisibilityDropdown.value = (int)_settings.SpawnerCountVisibility;
-        if (_affinityVisibilityDropdown != null) _affinityVisibilityDropdown.value = (int)_settings.AffinityVisibility;
-        if (_autoStartToggle != null) _autoStartToggle.isOn = _settings.AutoStart;
-        if (_administratorModeToggle != null) _administratorModeToggle.isOn = _settings.AdministratorMode;
-        if (_girlTransformBannedToggle != null) _girlTransformBannedToggle.isOn = _settings.GirlTransformBanned;
+        if (_alwaysOnTopToggle != null)
+            _alwaysOnTopToggle.isOn = _settings.AlwaysOnTop;
+        if (_languageDropdown != null)
+            _languageDropdown.value = Array.IndexOf(LanguageCodes.All, _settings.Language);
+        if (_spawnerCountVisibilityDropdown != null)
+            _spawnerCountVisibilityDropdown.value = (int)_settings.SpawnerCountVisibility;
+        if (_affinityVisibilityDropdown != null)
+            _affinityVisibilityDropdown.value = (int)_settings.AffinityVisibility;
+        if (_autoStartToggle != null)
+            _autoStartToggle.isOn = _settings.AutoStart;
+        if (_administratorModeToggle != null)
+            _administratorModeToggle.isOn = _settings.AdministratorMode;
+        if (_girlTransformBannedToggle != null)
+            _girlTransformBannedToggle.isOn = _settings.GirlTransformBanned;
 
         // 슬라이더 값 대입이 되돌려 보내는 SetVolume은 같은 값이라 무시된다(dirty가 생기지 않는다).
-        if (_masterVolumeSlider != null) _masterVolumeSlider.value = _settings.GetVolume(VolumeChannel.Master);
-        if (_musicVolumeSlider != null) _musicVolumeSlider.value = _settings.GetVolume(VolumeChannel.Music);
-        if (_sfxVolumeSlider != null) _sfxVolumeSlider.value = _settings.GetVolume(VolumeChannel.Sfx);
-        if (_mutedToggle != null) _mutedToggle.isOn = _settings.Muted;
+        if (_masterVolumeSlider != null)
+            _masterVolumeSlider.value = _settings.GetVolume(VolumeChannel.Master);
+        if (_musicVolumeSlider != null)
+            _musicVolumeSlider.value = _settings.GetVolume(VolumeChannel.Music);
+        if (_sfxVolumeSlider != null)
+            _sfxVolumeSlider.value = _settings.GetVolume(VolumeChannel.Sfx);
+        if (_mutedToggle != null)
+            _mutedToggle.isOn = _settings.Muted;
         if (_bgmTrackDropdown != null && _bgmCatalog != null)
         {
             int index = _bgmCatalog.IndexOf(_settings.BgmTrackId);
-            if (index >= 0 && index < _bgmTrackDropdown.options.Count) _bgmTrackDropdown.value = index;
+            if (index >= 0 && index < _bgmTrackDropdown.options.Count)
+                _bgmTrackDropdown.value = index;
         }
     }
 
     // 탭 버튼의 OnClick()에 인스펙터로 거는 진입점. 인스펙터는 enum 인자를 넘길 수 없어 버튼별로 나눈다.
     // 그래픽 탭에서 다른 탭으로 갈 때는 저장하지 않은 변경이 있는지 먼저 묻는다(Figma 그래픽 미저장 팝업).
     public void ShowGeneralTab() => LeaveGraphicsThen(SettingsTab.General);
+
     public void ShowGraphicsTab() => SetTab(SettingsTab.Graphics);
+
     public void ShowSoundTab() => LeaveGraphicsThen(SettingsTab.Sound);
 
     private void LeaveGraphicsThen(SettingsTab tab)
     {
-        if (_tab == SettingsTab.Graphics && _graphicsTab != null && !_graphicsTab.TryLeave(() => SetTab(tab))) return;
+        if (_tab == SettingsTab.Graphics && _graphicsTab != null && !_graphicsTab.TryLeave(() => SetTab(tab)))
+            return;
         SetTab(tab);
     }
 
     // 패널 닫기 질문. 그래픽 탭에 있을 때만 그래픽 컨트롤러에 묻는다. 팝업에서 확인하면 변경을 버린 뒤 다시 닫는다.
     private bool CanClosePanel()
     {
-        if (_tab != SettingsTab.Graphics || _graphicsTab == null) return true;
+        if (_tab != SettingsTab.Graphics || _graphicsTab == null)
+            return true;
         return _graphicsTab.TryLeave(() => UIManager.Instance?.Close(_panel));
     }
 
     private void SetTab(SettingsTab tab)
     {
         _tab = tab;
-        if (_generalRoot != null) _generalRoot.SetActive(tab == SettingsTab.General);
-        if (_graphicsRoot != null) _graphicsRoot.SetActive(tab == SettingsTab.Graphics);
-        if (_soundRoot != null) _soundRoot.SetActive(tab == SettingsTab.Sound);
-        if (_graphicsFooter != null) _graphicsFooter.SetActive(tab == SettingsTab.Graphics);
+        if (_generalRoot != null)
+            _generalRoot.SetActive(tab == SettingsTab.General);
+        if (_graphicsRoot != null)
+            _graphicsRoot.SetActive(tab == SettingsTab.Graphics);
+        if (_soundRoot != null)
+            _soundRoot.SetActive(tab == SettingsTab.Sound);
+        if (_graphicsFooter != null)
+            _graphicsFooter.SetActive(tab == SettingsTab.Graphics);
         UpdateTabVisuals();
     }
 
@@ -315,9 +469,11 @@ public sealed class SettingsPanelContentController : MonoBehaviour
     // 탭을 바꿀 때만 불리므로 글자를 그때 찾는다(매 프레임이 아님).
     private void ApplyTabVisual(Image tab, bool active)
     {
-        if (tab == null) return;
+        if (tab == null)
+            return;
         tab.sprite = active ? _activeTabSprite : _inactiveTabSprite;
         var label = tab.GetComponentInChildren<TMP_Text>(true);
-        if (label != null) label.color = active ? ActiveTabText : InactiveTabText;
+        if (label != null)
+            label.color = active ? ActiveTabText : InactiveTabText;
     }
 }

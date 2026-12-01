@@ -23,7 +23,8 @@ public sealed class ShopSystem : MonoBehaviour
     public static ShopSystem Instance { get; private set; }
 
     [Tooltip("게임에 존재하는 모든 상품 목록. 장식은 이 목록의 decorations를 쓴다.")]
-    [SerializeField] private ShopCatalog _catalog;
+    [SerializeField]
+    private ShopCatalog _catalog;
 
     /// <summary>
     /// 게임에 존재하는 모든 장식 목록. 상점이 이걸 받아 자기 규칙대로 정렬해 진열한다.
@@ -64,13 +65,15 @@ public sealed class ShopSystem : MonoBehaviour
 
         foreach (long order in _inventory.recallOrder.Values)
         {
-            if (order > _lastRecallOrder) _lastRecallOrder = order;
+            if (order > _lastRecallOrder)
+                _lastRecallOrder = order;
         }
     }
 
     private void OnDestroy()
     {
-        if (Instance == this) Instance = null;
+        if (Instance == this)
+            Instance = null;
     }
 
     /// <summary>이 장식을 몇 개 가지고 있는가(놓인 것 + 인벤토리). 제거하면 준다. 산 적 없으면 0.</summary>
@@ -88,7 +91,8 @@ public sealed class ShopSystem : MonoBehaviour
         int placed = 0;
         for (int i = 0; i < _inventory.placed.Count; i++)
         {
-            if (_inventory.placed[i].itemId == id) placed++;
+            if (_inventory.placed[i].itemId == id)
+                placed++;
         }
         return Mathf.Max(0, GetCount(id) - placed);
     }
@@ -107,15 +111,26 @@ public sealed class ShopSystem : MonoBehaviour
     /// </summary>
     public bool TryBuyAndPlace(ShopItemDefinition item, DecorationSpot spot)
     {
-        if (item == null) return false;
+        if (item == null)
+            return false;
         if (HeartSystem.Instance == null || !HeartSystem.Instance.TrySpend(item.price))
         {
-            Debug.LogWarning($"[{nameof(ShopSystem)}] '{item.id}' 설치를 확정했지만 하트가 모자라 사지 못했습니다.", this);
+            Debug.LogWarning(
+                $"[{nameof(ShopSystem)}] '{item.id}' 설치를 확정했지만 하트가 모자라 사지 못했습니다.",
+                this
+            );
             return false;
         }
 
         _inventory.ownedCounts[item.id] = GetCount(item.id) + 1;
-        _inventory.placed.Add(new PlacedDecorationData { itemId = item.id, xFromRoomCenter = spot.XFromRoomCenterPx, elevation = spot.ElevationPx });
+        _inventory.placed.Add(
+            new PlacedDecorationData
+            {
+                itemId = item.id,
+                xFromRoomCenter = spot.XFromRoomCenterPx,
+                elevation = spot.ElevationPx,
+            }
+        );
         Save();
         OwnedChanged?.Invoke();
         return true;
@@ -133,12 +148,14 @@ public sealed class ShopSystem : MonoBehaviour
         for (int i = 0; i < _inventory.placed.Count; i++)
         {
             PlacedDecorationData placed = _inventory.placed[i];
-            if (!placed.IsLegacyX) continue;
+            if (!placed.IsLegacyX)
+                continue;
 
             placed.xFromRoomCenter = placed.legacyAbsoluteX - roomCenterBaseX;
             changed = true;
         }
-        if (!changed) return;
+        if (!changed)
+            return;
 
         Save();
         OwnedChanged?.Invoke();
@@ -156,13 +173,15 @@ public sealed class ShopSystem : MonoBehaviour
         for (int i = _inventory.placed.Count - 1; i >= 0; i--)
         {
             var placed = _inventory.placed[i];
-            if (!shouldRecall(placed)) continue;
+            if (!shouldRecall(placed))
+                continue;
 
             _inventory.placed.RemoveAt(i);
             MarkRecalled(placed.itemId);
             recalled++;
         }
-        if (recalled == 0) return 0;
+        if (recalled == 0)
+            return 0;
 
         Save();
         OwnedChanged?.Invoke();
@@ -175,7 +194,8 @@ public sealed class ShopSystem : MonoBehaviour
     /// </summary>
     public bool RecallPlacedAt(int placedIndex)
     {
-        if (placedIndex < 0 || placedIndex >= _inventory.placed.Count) return false;
+        if (placedIndex < 0 || placedIndex >= _inventory.placed.Count)
+            return false;
 
         string id = _inventory.placed[placedIndex].itemId;
         _inventory.placed.RemoveAt(placedIndex);
@@ -191,7 +211,8 @@ public sealed class ShopSystem : MonoBehaviour
     /// </summary>
     public bool MovePlacedAt(int placedIndex, DecorationSpot spot)
     {
-        if (placedIndex < 0 || placedIndex >= _inventory.placed.Count) return false;
+        if (placedIndex < 0 || placedIndex >= _inventory.placed.Count)
+            return false;
 
         _inventory.placed[placedIndex].xFromRoomCenter = spot.XFromRoomCenterPx;
         _inventory.placed[placedIndex].elevation = spot.ElevationPx;
@@ -206,9 +227,17 @@ public sealed class ShopSystem : MonoBehaviour
     /// </summary>
     public bool PlaceFromInventory(string id, DecorationSpot spot)
     {
-        if (GetUnplacedCount(id) <= 0) return false;
+        if (GetUnplacedCount(id) <= 0)
+            return false;
 
-        _inventory.placed.Add(new PlacedDecorationData { itemId = id, xFromRoomCenter = spot.XFromRoomCenterPx, elevation = spot.ElevationPx });
+        _inventory.placed.Add(
+            new PlacedDecorationData
+            {
+                itemId = id,
+                xFromRoomCenter = spot.XFromRoomCenterPx,
+                elevation = spot.ElevationPx,
+            }
+        );
         Save();
         OwnedChanged?.Invoke();
         return true;
@@ -221,7 +250,8 @@ public sealed class ShopSystem : MonoBehaviour
     /// </summary>
     public bool RemovePlacedAt(int placedIndex)
     {
-        if (placedIndex < 0 || placedIndex >= _inventory.placed.Count) return false;
+        if (placedIndex < 0 || placedIndex >= _inventory.placed.Count)
+            return false;
 
         string id = _inventory.placed[placedIndex].itemId;
         _inventory.placed.RemoveAt(placedIndex);
@@ -237,7 +267,8 @@ public sealed class ShopSystem : MonoBehaviour
     /// </summary>
     public bool RemoveUnplaced(string id, int count)
     {
-        if (count < 1 || count > GetUnplacedCount(id)) return false;
+        if (count < 1 || count > GetUnplacedCount(id))
+            return false;
 
         DecreaseCount(id, count);
         Save();
@@ -249,8 +280,10 @@ public sealed class ShopSystem : MonoBehaviour
     private void DecreaseCount(string id, int amount)
     {
         int left = GetCount(id) - amount;
-        if (left > 0) _inventory.ownedCounts[id] = left;
-        else _inventory.ownedCounts.Remove(id);
+        if (left > 0)
+            _inventory.ownedCounts[id] = left;
+        else
+            _inventory.ownedCounts.Remove(id);
     }
 
     /// <summary>

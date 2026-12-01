@@ -20,45 +20,66 @@ public static class HitTestCalculator
     /// <param name="cornerSizePx">모서리 핫존의 한 변 길이. 보통 edgeThicknessPx보다 크게 둬서 모서리 잡기를 쉽게 한다.</param>
     /// <param name="captionHeightPx">상단 이동(Caption) 바의 두께. 0이면 이동 바 없음. 변/모서리 핫존보다 우선순위가 낮다.</param>
     public static ResizeHitZone Calculate(
-        int mouseX, int mouseY,
-        int winLeft, int winTop, int winRight, int winBottom,
-        int edgeThicknessPx, int cornerSizePx, int captionHeightPx = 0, int captionWidthPx = 0)
+        int mouseX,
+        int mouseY,
+        int winLeft,
+        int winTop,
+        int winRight,
+        int winBottom,
+        int edgeThicknessPx,
+        int cornerSizePx,
+        int captionHeightPx = 0,
+        int captionWidthPx = 0
+    )
     {
         // Guard: 창 밖이면 즉시 None
         if (mouseX < winLeft || mouseX >= winRight || mouseY < winTop || mouseY >= winBottom)
             return ResizeHitZone.None;
 
-        bool nearLeft   = mouseX <  winLeft   + edgeThicknessPx;
-        bool nearRight  = mouseX >= winRight  - edgeThicknessPx;
-        bool nearTop    = mouseY <  winTop    + edgeThicknessPx;
+        bool nearLeft = mouseX < winLeft + edgeThicknessPx;
+        bool nearRight = mouseX >= winRight - edgeThicknessPx;
+        bool nearTop = mouseY < winTop + edgeThicknessPx;
         bool nearBottom = mouseY >= winBottom - edgeThicknessPx;
 
-        bool inCornerLeft   = mouseX <  winLeft   + cornerSizePx;
-        bool inCornerRight  = mouseX >= winRight  - cornerSizePx;
-        bool inCornerTop    = mouseY <  winTop    + cornerSizePx;
+        bool inCornerLeft = mouseX < winLeft + cornerSizePx;
+        bool inCornerRight = mouseX >= winRight - cornerSizePx;
+        bool inCornerTop = mouseY < winTop + cornerSizePx;
         bool inCornerBottom = mouseY >= winBottom - cornerSizePx;
 
         // 모서리 우선 — 변 핫존 안에 있더라도 모서리 정사각형에 들어왔으면 모서리로 판정한다.
         // (그렇지 않으면 좌상 모서리에서도 "왼쪽 변"으로만 잡혀 가로 리사이즈만 가능해진다.)
-        if (nearTop && inCornerLeft)     return ResizeHitZone.TopLeft;
-        if (nearTop && inCornerRight)    return ResizeHitZone.TopRight;
-        if (nearBottom && inCornerLeft)  return ResizeHitZone.BottomLeft;
-        if (nearBottom && inCornerRight) return ResizeHitZone.BottomRight;
-        if (nearLeft && inCornerTop)     return ResizeHitZone.TopLeft;
-        if (nearLeft && inCornerBottom)  return ResizeHitZone.BottomLeft;
-        if (nearRight && inCornerTop)    return ResizeHitZone.TopRight;
-        if (nearRight && inCornerBottom) return ResizeHitZone.BottomRight;
+        if (nearTop && inCornerLeft)
+            return ResizeHitZone.TopLeft;
+        if (nearTop && inCornerRight)
+            return ResizeHitZone.TopRight;
+        if (nearBottom && inCornerLeft)
+            return ResizeHitZone.BottomLeft;
+        if (nearBottom && inCornerRight)
+            return ResizeHitZone.BottomRight;
+        if (nearLeft && inCornerTop)
+            return ResizeHitZone.TopLeft;
+        if (nearLeft && inCornerBottom)
+            return ResizeHitZone.BottomLeft;
+        if (nearRight && inCornerTop)
+            return ResizeHitZone.TopRight;
+        if (nearRight && inCornerBottom)
+            return ResizeHitZone.BottomRight;
 
-        if (nearLeft)   return ResizeHitZone.Left;
-        if (nearRight)  return ResizeHitZone.Right;
-        if (nearTop)    return ResizeHitZone.Top;
-        if (nearBottom) return ResizeHitZone.Bottom;
+        if (nearLeft)
+            return ResizeHitZone.Left;
+        if (nearRight)
+            return ResizeHitZone.Right;
+        if (nearTop)
+            return ResizeHitZone.Top;
+        if (nearBottom)
+            return ResizeHitZone.Bottom;
 
         // 상단 중앙 이동 핸들 — 변/모서리가 아니고, 상단 captionHeightPx 이내 + 중앙 captionWidthPx 폭.
         // captionWidthPx <= 0이면 전체 폭(하위 호환).
         if (captionHeightPx > 0 && mouseY < winTop + captionHeightPx)
         {
-            if (captionWidthPx <= 0) return ResizeHitZone.Caption;
+            if (captionWidthPx <= 0)
+                return ResizeHitZone.Caption;
             int centerX = (winLeft + winRight) / 2;
             int half = captionWidthPx / 2;
             if (mouseX >= centerX - half && mouseX <= centerX + half)

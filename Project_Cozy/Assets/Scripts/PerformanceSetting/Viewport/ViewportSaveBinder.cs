@@ -22,8 +22,10 @@ public class ViewportSaveBinder : MonoBehaviour
 
     private void Awake()
     {
-        if (_settings == null) _settings = GetComponent<ViewportScreenSettings>();
-        if (_settings == null) _settings = FindFirstObjectByType<ViewportScreenSettings>();
+        if (_settings == null)
+            _settings = GetComponent<ViewportScreenSettings>();
+        if (_settings == null)
+            _settings = FindFirstObjectByType<ViewportScreenSettings>();
         if (_settings == null)
         {
             Debug.LogError("[ViewportSaveBinder] ViewportScreenSettings 없음 — 뷰포트가 저장·복원되지 않습니다.");
@@ -37,7 +39,8 @@ public class ViewportSaveBinder : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (_settings != null) _settings.ViewportSaved -= OnViewportSaved;
+        if (_settings != null)
+            _settings.ViewportSaved -= OnViewportSaved;
     }
 
     /// <summary>
@@ -51,12 +54,14 @@ public class ViewportSaveBinder : MonoBehaviour
 
         // 방 가운데는 크기를 보기 전에 넣는다 — version 2에서는 크기 0인 파일에도 방 값이 있다(기본 뷰포트를 쓰고 방만 저장한 경우).
         // version 2보다 옛 파일이면 넣지 않는다. 그러면 정책 쪽 Start가 그 순간의 화면으로 방 값을 정해 곧바로 저장하게 한다.
-        if (data.version >= 2) _settings.SetRoomCenterX(data.roomCenterX);
+        if (data.version >= 2)
+            _settings.SetRoomCenterX(data.roomCenterX);
 
         // 크기가 0이면 첫 실행이거나 파일이 손상된 경우다(UserDataSaveIO가 손상 시 빈 값을 준다). version 2에서는
         // "기본 뷰포트를 쓴다(방 값만 있음)"도 뜻한다. 주입하지 않고 넘기면 Start가 "베이스 공간 전체"라는 기본값으로 채운다 —
         // 모든 경우가 같은 안전한 경로를 타게 된다.
-        if (data.width <= 0 || data.height <= 0) return;
+        if (data.width <= 0 || data.height <= 0)
+            return;
 
         var rect = new RectInt(data.x, data.y, data.width, data.height);
 
@@ -71,14 +76,17 @@ public class ViewportSaveBinder : MonoBehaviour
     // 방 가운데는 신호가 울릴 때 이미 정책 쪽에 들어 있다(ViewportSaved 주석). 크기 0인 사각형도 그대로 쓴다 — "기본 뷰포트를 쓴다".
     private void OnViewportSaved(RectInt viewport)
     {
-        UserDataSaveIO.Save(GameDataPaths.Viewport, new ViewportFileFormat
-        {
-            version = ViewportFileFormat.FormatVersion,
-            x = viewport.x,
-            y = viewport.y,
-            width = viewport.width,
-            height = viewport.height,
-            roomCenterX = _settings.RoomCenterX,
-        });
+        UserDataSaveIO.Save(
+            GameDataPaths.Viewport,
+            new ViewportFileFormat
+            {
+                version = ViewportFileFormat.FormatVersion,
+                x = viewport.x,
+                y = viewport.y,
+                width = viewport.width,
+                height = viewport.height,
+                roomCenterX = _settings.RoomCenterX,
+            }
+        );
     }
 }

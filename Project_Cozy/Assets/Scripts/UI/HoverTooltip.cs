@@ -25,16 +25,20 @@ public sealed class HoverTooltip : MonoBehaviour
     public static HoverTooltip Instance { get; private set; }
 
     [Tooltip("말풍선 배경. 평소에는 꺼 둔다.")]
-    [SerializeField] private RectTransform _bubble;
+    [SerializeField]
+    private RectTransform _bubble;
 
     [Tooltip("말풍선 글자. 말풍선 안에 상하좌우로 늘여 두고, offset을 여백으로 쓴다.")]
-    [SerializeField] private TMP_Text _text;
+    [SerializeField]
+    private TMP_Text _text;
 
     [Tooltip("말풍선의 최대 폭(마스터 캔버스 px, 여백 포함). 넘으면 줄을 바꾼다.")]
-    [SerializeField] private float _maxWidth = 740f;
+    [SerializeField]
+    private float _maxWidth = 740f;
 
     [Tooltip("항목 위 변과 말풍선 아래 변 사이의 간격(마스터 캔버스 px).")]
-    [SerializeField] private float _gap = 20f;
+    [SerializeField]
+    private float _gap = 20f;
 
     // TMP가 "제한 없음"으로 쓰는 값. 무한대를 넘기면 계산이 틀어지는 경로가 있다.
     private const float Unbounded = 32767f;
@@ -44,7 +48,10 @@ public sealed class HoverTooltip : MonoBehaviour
     private RectTransform _layer;
     private RectTransform _screen;
     private WindowsCursorToUnityScreen _cursorSource;
-    private float _padLeft, _padRight, _padTop, _padBottom;
+    private float _padLeft,
+        _padRight,
+        _padTop,
+        _padBottom;
     private HoverTooltipSource _owner;
 
     private void Awake()
@@ -59,11 +66,15 @@ public sealed class HoverTooltip : MonoBehaviour
         _layer = (RectTransform)transform;
         // 층 자신은 UI 크기 배율이 걸려 화면 경계로 쓸 수 없다. 씬 참조를 직렬화하지 않으려고 여기서 찾는다.
         Canvas canvas = GetComponentInParent<Canvas>();
-        if (canvas != null) _screen = (RectTransform)canvas.rootCanvas.transform;
+        if (canvas != null)
+            _screen = (RectTransform)canvas.rootCanvas.transform;
 
         _cursorSource = FindFirstObjectByType<WindowsCursorToUnityScreen>();
         if (_cursorSource == null)
-            Debug.LogWarning($"[{nameof(HoverTooltip)}] {nameof(WindowsCursorToUnityScreen)} 없음 — 커서가 항목을 벗어났는지 직접 확인하지 않습니다.", this);
+            Debug.LogWarning(
+                $"[{nameof(HoverTooltip)}] {nameof(WindowsCursorToUnityScreen)} 없음 — 커서가 항목을 벗어났는지 직접 확인하지 않습니다.",
+                this
+            );
 
         if (_text != null)
         {
@@ -77,19 +88,22 @@ public sealed class HoverTooltip : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (Instance == this) Instance = null;
+        if (Instance == this)
+            Instance = null;
     }
 
     /// <summary>항목의 문구로 말풍선을 띄운다. 이미 다른 항목의 말풍선이 떠 있으면 바꾼다.</summary>
     public void Show(HoverTooltipSource owner)
     {
-        if (owner == null || _bubble == null || _text == null) return;
+        if (owner == null || _bubble == null || _text == null)
+            return;
         if (string.IsNullOrEmpty(owner.StringId))
         {
             Hide(owner);
             return;
         }
-        if (!CanShowFor(owner)) return;
+        if (!CanShowFor(owner))
+            return;
 
         _owner = owner;
         // 켜고 나서 잰다. 꺼진 TMP로 재면 첫 측정이 틀릴 수 있다.
@@ -105,21 +119,24 @@ public sealed class HoverTooltip : MonoBehaviour
     /// </summary>
     public void Hide(HoverTooltipSource owner)
     {
-        if (ReferenceEquals(_owner, owner)) HideCurrent();
+        if (ReferenceEquals(_owner, owner))
+            HideCurrent();
     }
 
     [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void LateUpdate()
     {
         // 파괴된 항목은 Unity의 null 비교에서 null이 된다.
-        if (_owner == null || !CanShowFor(_owner) || !IsCursorOver(_owner.Rect)) HideCurrent();
+        if (_owner == null || !CanShowFor(_owner) || !IsCursorOver(_owner.Rect))
+            HideCurrent();
     }
 
     private void HideCurrent()
     {
         _owner = null;
         // 씬을 내릴 때는 자식이 먼저 파괴됐을 수 있다.
-        if (_bubble != null) _bubble.gameObject.SetActive(false);
+        if (_bubble != null)
+            _bubble.gameObject.SetActive(false);
         enabled = false;
     }
 
@@ -127,8 +144,10 @@ public sealed class HoverTooltip : MonoBehaviour
     // 패널 밖 항목은 확인 팝업이 떠 있지 않아야 한다 — 말풍선이 팝업 앞에 겹치지 않게.
     private static bool CanShowFor(HoverTooltipSource owner)
     {
-        if (!owner.isActiveAndEnabled) return false;
-        if (owner.Panel != null) return owner.Panel.IsInteractable;
+        if (!owner.isActiveAndEnabled)
+            return false;
+        if (owner.Panel != null)
+            return owner.Panel.IsInteractable;
         UIManager ui = UIManager.Instance;
         return ui == null || !ui.HasModal;
     }
@@ -136,7 +155,8 @@ public sealed class HoverTooltip : MonoBehaviour
     // 캔버스가 Screen Space - Overlay라 카메라 없이 판정한다. 커서 좌표는 클릭 통과 중에도 OS 커서를 읽는 단일 소스를 쓴다.
     private bool IsCursorOver(RectTransform rect)
     {
-        if (_cursorSource == null) return true;
+        if (_cursorSource == null)
+            return true;
         return RectTransformUtility.RectangleContainsScreenPoint(rect, _cursorSource.UnityScreenPosition, null);
     }
 
@@ -165,9 +185,12 @@ public sealed class HoverTooltip : MonoBehaviour
         // 경계 안으로 민다. 오른쪽 → 왼쪽 → 위 순서라, 폭이 모자라면 왼쪽 변이 보인다.
         if (TryGetBounds(_owner.Panel, out float minX, out float maxX, out float maxY))
         {
-            if (left + width > maxX) left = maxX - width;
-            if (left < minX) left = minX;
-            if (bottom + height > maxY) bottom = maxY - height;
+            if (left + width > maxX)
+                left = maxX - width;
+            if (left < minX)
+                left = minX;
+            if (bottom + height > maxY)
+                bottom = maxY - height;
         }
 
         Vector2 pivot = _bubble.pivot;

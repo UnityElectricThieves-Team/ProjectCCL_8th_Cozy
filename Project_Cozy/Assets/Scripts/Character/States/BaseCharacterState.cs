@@ -12,6 +12,8 @@ public abstract class BaseCharacterState
     public abstract string Name { get; }
 
     public virtual void OnEnter(IStateOwner owner) { }
+
     public abstract void Tick(IStateOwner owner, float dt);
+
     public virtual void OnExit(IStateOwner owner) { }
 }

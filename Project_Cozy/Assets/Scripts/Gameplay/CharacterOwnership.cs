@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using UnityEngine;
 using Assets.Scripts.Contents.CollectionSystem.Model;
+using UnityEngine;
 
 /// <summary>
 /// "어떤 캐릭터를 가졌고, 그중 누가 화면에 나와 있어야 하는가"의 주인. 캐릭터별 기록(보유·배치·누적 친밀도)을
@@ -56,13 +56,19 @@ public class CharacterOwnership : MonoBehaviour
         public GameObject prefab;
     }
 
-    [Tooltip("캐릭터 id와 프리팹의 대응표. 저장 기록은 id만 들고 있고, 등장할 때 이 표에서 프리팹을 찾는다. " +
-        "id는 저장 키라 한번 정하면 바꾸지 않는다.")]
-    [SerializeField] private CharacterPrefabEntry[] _characterPrefabs;
+    [Tooltip(
+        "캐릭터 id와 프리팹의 대응표. 저장 기록은 id만 들고 있고, 등장할 때 이 표에서 프리팹을 찾는다. "
+            + "id는 저장 키라 한번 정하면 바꾸지 않는다."
+    )]
+    [SerializeField]
+    private CharacterPrefabEntry[] _characterPrefabs;
 
-    [Tooltip("등장할 때 뷰포트 아래 변(지면)에서 몇 월드 단위 위에서 떨어뜨릴지. 0이면 바닥에서 바로 시작해 " +
-        "낙하로 등장하지 않으므로 0보다 커야 한다. 뷰포트 위 변을 넘으면 위 변에서 떨어진다.")]
-    [SerializeField, Min(0.01f)] private float _dropHeight = 1.08f;
+    [Tooltip(
+        "등장할 때 뷰포트 아래 변(지면)에서 몇 월드 단위 위에서 떨어뜨릴지. 0이면 바닥에서 바로 시작해 "
+            + "낙하로 등장하지 않으므로 0보다 커야 한다. 뷰포트 위 변을 넘으면 위 변에서 떨어진다."
+    )]
+    [SerializeField, Min(0.01f)]
+    private float _dropHeight = 1.08f;
 
     private CharacterOwnershipFileFormat _data = new();
 
@@ -78,6 +84,7 @@ public class CharacterOwnership : MonoBehaviour
         public string id;
         public BaseCharacterController controller;
         public Action<int> onAffinityChanged;
+
         // 실제로 스폰한 프리팹(대응표 것이든 튜토리얼이 넘긴 것이든). 저장하지 않는다 —
         // EnsureSpawnedWithPrefab이 "이미 그 프리팹 판이면 아무것도 안 함"을 가리는 데만 쓴다.
         public GameObject prefab;
@@ -111,8 +118,11 @@ public class CharacterOwnership : MonoBehaviour
         _cameraFitter = FindFirstObjectByType<BaseSpaceCameraFitter>();
         if (_viewportSettings == null || _cameraFitter == null || CharacterManager.Instance == null)
         {
-            Debug.LogWarning($"[{nameof(CharacterOwnership)}] ViewportScreenSettings/BaseSpaceCameraFitter/CharacterManager 중 " +
-                "씬에 없는 것이 있어 캐릭터를 등장시키지 않습니다.", this);
+            Debug.LogWarning(
+                $"[{nameof(CharacterOwnership)}] ViewportScreenSettings/BaseSpaceCameraFitter/CharacterManager 중 "
+                    + "씬에 없는 것이 있어 캐릭터를 등장시키지 않습니다.",
+                this
+            );
             return;
         }
 
@@ -128,7 +138,8 @@ public class CharacterOwnership : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (Instance == this) Instance = null;
+        if (Instance == this)
+            Instance = null;
 
         if (_waitingForViewport && _viewportSettings != null)
             _viewportSettings.ViewportConfirmed -= OnFirstViewportConfirmed;
@@ -149,12 +160,17 @@ public class CharacterOwnership : MonoBehaviour
         for (int i = 0; i < _characters.Count; i++)
         {
             var owned = _characters[i];
-            if (owned.controller != null) owned.controller.Affinity.AffinityChanged -= owned.onAffinityChanged;
+            if (owned.controller != null)
+                owned.controller.Affinity.AffinityChanged -= owned.onAffinityChanged;
         }
     }
 
-    private bool IsViewportReady => !_waitingForViewport && _viewportSettings != null
-        && _viewportSettings.IsReady && _cameraFitter != null && CharacterManager.Instance != null;
+    private bool IsViewportReady =>
+        !_waitingForViewport
+        && _viewportSettings != null
+        && _viewportSettings.IsReady
+        && _cameraFitter != null
+        && CharacterManager.Instance != null;
 
     /// <summary>
     /// 보유한 캐릭터를 모두 만들고, 화면에 나와 있지 않아야 하는 것은 바로 숨긴다.
@@ -168,7 +184,8 @@ public class CharacterOwnership : MonoBehaviour
         {
             var record = _data.records[i];
             SpawnCharacter(record.id);
-            if (!record.placed) HideFromField(record.id);
+            if (!record.placed)
+                HideFromField(record.id);
         }
     }
 
@@ -177,17 +194,20 @@ public class CharacterOwnership : MonoBehaviour
     private void HideFromField(string id)
     {
         var owned = FindCharacter(id);
-        if (owned == null || owned.controller == null) return;
+        if (owned == null || owned.controller == null)
+            return;
 
         var go = owned.controller.gameObject;
-        if (CharacterManager.Instance != null) CharacterManager.Instance.Unregister(go);
+        if (CharacterManager.Instance != null)
+            CharacterManager.Instance.Unregister(go);
         go.SetActive(false);
     }
 
     private OwnedCharacter FindCharacter(string id)
     {
         for (int i = 0; i < _characters.Count; i++)
-            if (_characters[i].id == id) return _characters[i];
+            if (_characters[i].id == id)
+                return _characters[i];
         return null;
     }
 
@@ -202,18 +222,25 @@ public class CharacterOwnership : MonoBehaviour
     {
         if (FindPrefab(id) == null)
         {
-            Debug.LogWarning($"[{nameof(CharacterOwnership)}] 대응표에 없는 캐릭터 id '{id}'라 해금하지 않았습니다.", this);
+            Debug.LogWarning(
+                $"[{nameof(CharacterOwnership)}] 대응표에 없는 캐릭터 id '{id}'라 해금하지 않았습니다.",
+                this
+            );
             return false;
         }
 
-        if (FindRecord(id) != null) return false;
-        _data.records.Add(new CharacterRecord
-        {
-            id = id,
-            placed = false,
-            cumulativeAffinity = Mathf.Clamp(startAffinity, 0, GameBalance.MaxAffinity),
-        });
-        if (Summon(id, prefab)) return true;
+        if (FindRecord(id) != null)
+            return false;
+        _data.records.Add(
+            new CharacterRecord
+            {
+                id = id,
+                placed = false,
+                cumulativeAffinity = Mathf.Clamp(startAffinity, 0, GameBalance.MaxAffinity),
+            }
+        );
+        if (Summon(id, prefab))
+            return true;
 
         // 화면 상한에 걸려 소환이 거절돼도 해금 기록은 남긴다(Summon은 거절하면 저장하지 않는다).
         // 그 캐릭터는 다음 실행에 숨은 채로 만들어지고, 도감에서 소환할 수 있다.
@@ -228,8 +255,8 @@ public class CharacterOwnership : MonoBehaviour
     /// 새 기록을 만들었으면 true — 화면 상한으로 소환이 거절돼 기록만 남아도 true다. 이미 보유했거나 대응표에 없는 id면 false.
     /// 규약은 character-ownership.md.
     /// </summary>
-    public bool UnlockWithAffinity(string id, int startAffinity, GameObject prefab)
-        => Unlock(id, startAffinity, prefab);
+    public bool UnlockWithAffinity(string id, int startAffinity, GameObject prefab) =>
+        Unlock(id, startAffinity, prefab);
 
     /// <summary>
     /// 이미 나와 있는 오브젝트만 이 프리팹 판으로 바꾼다. 없으면 만들지 않고 false. 튜토리얼 전용.
@@ -240,12 +267,16 @@ public class CharacterOwnership : MonoBehaviour
     /// </summary>
     public bool EnsureSpawnedWithPrefab(string id, GameObject prefab)
     {
-        if (prefab == null || !IsViewportReady) return false;
+        if (prefab == null || !IsViewportReady)
+            return false;
         var record = FindRecord(id);
-        if (record == null || !record.placed) return false;
+        if (record == null || !record.placed)
+            return false;
         var owned = FindCharacter(id);
-        if (owned == null || owned.controller == null) return false;
-        if (owned.prefab == prefab) return true;
+        if (owned == null || owned.controller == null)
+            return false;
+        if (owned.prefab == prefab)
+            return true;
 
         var go = owned.controller.gameObject;
         owned.controller.Affinity.AffinityChanged -= owned.onAffinityChanged;
@@ -265,14 +296,16 @@ public class CharacterOwnership : MonoBehaviour
     {
         var record = FindRecord(id);
         var target = Mathf.Min(minimum, GameBalance.MaxAffinity);
-        if (record == null || record.cumulativeAffinity >= target) return false;
+        if (record == null || record.cumulativeAffinity >= target)
+            return false;
 
         record.cumulativeAffinity = target;
         Save();
         RecordChanged?.Invoke(id);
 
         var owned = FindCharacter(id);
-        if (owned != null && owned.controller != null) owned.controller.Affinity.Restore(target);
+        if (owned != null && owned.controller != null)
+            owned.controller.Affinity.Restore(target);
         return true;
     }
 
@@ -298,11 +331,15 @@ public class CharacterOwnership : MonoBehaviour
     private bool Summon(string id, GameObject prefabIfMissing)
     {
         var record = FindRecord(id);
-        if (record == null || record.placed) return false;
+        if (record == null || record.placed)
+            return false;
         var manager = CharacterManager.Instance;
         if (manager != null && !manager.CanSpawn)
         {
-            Debug.LogWarning($"[{nameof(CharacterOwnership)}] 화면에 나온 캐릭터가 상한이라 '{id}'를 내보내지 않았습니다.", this);
+            Debug.LogWarning(
+                $"[{nameof(CharacterOwnership)}] 화면에 나온 캐릭터가 상한이라 '{id}'를 내보내지 않았습니다.",
+                this
+            );
             return false;
         }
 
@@ -311,7 +348,8 @@ public class CharacterOwnership : MonoBehaviour
         RecordChanged?.Invoke(id);
 
         // 뷰포트가 아직이면 기록만 해 둔다. 첫 확정 때 보유한 캐릭터 전부와 함께 만들어진다.
-        if (IsViewportReady) ShowOnField(id, prefabIfMissing);
+        if (IsViewportReady)
+            ShowOnField(id, prefabIfMissing);
         return true;
     }
 
@@ -320,7 +358,8 @@ public class CharacterOwnership : MonoBehaviour
     public bool Recall(string id)
     {
         var record = FindRecord(id);
-        if (record == null || !record.placed) return false;
+        if (record == null || !record.placed)
+            return false;
 
         record.placed = false;
         Save();
@@ -363,7 +402,8 @@ public class CharacterOwnership : MonoBehaviour
         return new Vector3(
             UnityEngine.Random.Range(area.xMin, area.xMax),
             Mathf.Min(area.yMin + _dropHeight, area.yMax),
-            0f);
+            0f
+        );
     }
 
     // prefabOverride가 있으면 늘 그 프리팹으로 만들고, null이면 대응표의 프리팹을 쓴다(튜토리얼 치즈만 override를 넘긴다).
@@ -374,18 +414,25 @@ public class CharacterOwnership : MonoBehaviour
         if (prefab == null)
         {
             // 저장 기록은 지우지 않는다. 대응표에 다시 등록되면 저절로 다시 나온다.
-            Debug.LogWarning($"[{nameof(CharacterOwnership)}] 대응표에 없는 캐릭터 id '{id}'라 등장시키지 않았습니다.", this);
+            Debug.LogWarning(
+                $"[{nameof(CharacterOwnership)}] 대응표에 없는 캐릭터 id '{id}'라 등장시키지 않았습니다.",
+                this
+            );
             return null;
         }
 
         var instance = CharacterManager.Instance.Spawn(prefab, RandomDropPosition());
         if (instance == null)
         {
-            Debug.LogWarning($"[{nameof(CharacterOwnership)}] 동시 존재 상한에 걸려 '{id}'를 등장시키지 못했습니다.", this);
+            Debug.LogWarning(
+                $"[{nameof(CharacterOwnership)}] 동시 존재 상한에 걸려 '{id}'를 등장시키지 못했습니다.",
+                this
+            );
             return null;
         }
 
-        if (!instance.TryGetComponent(out BaseCharacterController controller)) return null;
+        if (!instance.TryGetComponent(out BaseCharacterController controller))
+            return null;
 
         // 저장된 친밀도를 되돌리고, 오를 때마다 기록에 써서 바로 저장한 뒤 오른 만큼 하트를 준다.
         // 하트의 기준은 저장돼 있던 값이다 — 재시작해도 지난 하트를 다시 주지 않는다. 저장이 먼저인 이유는 AffinityHeartReward.Grant.
@@ -402,7 +449,15 @@ public class CharacterOwnership : MonoBehaviour
             RecordChanged?.Invoke(id);
         };
         affinity.AffinityChanged += onChanged;
-        _characters.Add(new OwnedCharacter { id = id, controller = controller, onAffinityChanged = onChanged, prefab = prefab });
+        _characters.Add(
+            new OwnedCharacter
+            {
+                id = id,
+                controller = controller,
+                onAffinityChanged = onChanged,
+                prefab = prefab,
+            }
+        );
         return controller;
     }
 
@@ -415,7 +470,8 @@ public class CharacterOwnership : MonoBehaviour
     public bool TryUnlockNext(int spawnEnergy)
     {
         var id = FindNextUnlockable(spawnEnergy);
-        if (id == null) return false;
+        if (id == null)
+            return false;
         Unlock(id);
         return true;
     }
@@ -425,7 +481,8 @@ public class CharacterOwnership : MonoBehaviour
     public int GetRequiredSpawnEnergy(string id, int fallback)
     {
         for (int i = 0; i < _unlockSteps.Count; i++)
-            if (_unlockSteps[i].id == id) return _unlockSteps[i].requiredEnergy;
+            if (_unlockSteps[i].id == id)
+                return _unlockSteps[i].requiredEnergy;
         return fallback;
     }
 
@@ -435,8 +492,10 @@ public class CharacterOwnership : MonoBehaviour
         for (int i = 0; i < _unlockSteps.Count; i++)
         {
             var step = _unlockSteps[i];
-            if (step.requiredEnergy > spawnEnergy) return null;
-            if (FindRecord(step.id) == null) return step.id;
+            if (step.requiredEnergy > spawnEnergy)
+                return null;
+            if (FindRecord(step.id) == null)
+                return step.id;
         }
         return null;
     }
@@ -453,20 +512,28 @@ public class CharacterOwnership : MonoBehaviour
         catch (Exception e)
         {
             // collection.dat은 배포 데이터라 깨져 있으면 빌드 문제다. 캐릭터 기록과 등장까지 멈추지 않게 로그만 남긴다.
-            Debug.LogError($"[{nameof(CharacterOwnership)}] 도감 정의를 읽지 못해 구름 해금을 쓸 수 없습니다: {e.Message}", this);
+            Debug.LogError(
+                $"[{nameof(CharacterOwnership)}] 도감 정의를 읽지 못해 구름 해금을 쓸 수 없습니다: {e.Message}",
+                this
+            );
             return;
         }
 
         var entries = collection?.collectionDataList;
-        if (entries == null) return;
+        if (entries == null)
+            return;
 
         for (int i = 0; i < entries.Count; i++)
         {
             var entry = entries[i];
-            if (entry == null || string.IsNullOrEmpty(entry.CharacterId)) continue;
+            if (entry == null || string.IsNullOrEmpty(entry.CharacterId))
+                continue;
             if (FindPrefab(entry.CharacterId) == null)
             {
-                Debug.LogWarning($"[{nameof(CharacterOwnership)}] 도감 항목의 캐릭터 id '{entry.CharacterId}'가 대응표에 없어 해금 순서에서 뺐습니다.", this);
+                Debug.LogWarning(
+                    $"[{nameof(CharacterOwnership)}] 도감 항목의 캐릭터 id '{entry.CharacterId}'가 대응표에 없어 해금 순서에서 뺐습니다.",
+                    this
+                );
                 continue;
             }
             _unlockSteps.Add((entry.CharacterId, Mathf.Max(0, entry.RequiredSpawnEnergy)));
@@ -476,7 +543,8 @@ public class CharacterOwnership : MonoBehaviour
 
         // 테스트 값이면 순서는 도감 정의대로 두고 기운만 갈아 끼운다. 목록보다 캐릭터가 많으면 남는 캐릭터는 마지막 값.
         var testEnergy = GameBalance.TestUnlockEnergy;
-        if (testEnergy == null || testEnergy.Length == 0) return;
+        if (testEnergy == null || testEnergy.Length == 0)
+            return;
         for (int i = 0; i < _unlockSteps.Count; i++)
             _unlockSteps[i] = (_unlockSteps[i].id, testEnergy[Mathf.Min(i, testEnergy.Length - 1)]);
     }
@@ -490,18 +558,21 @@ public class CharacterOwnership : MonoBehaviour
     private CharacterRecord FindRecord(string id)
     {
         for (int i = 0; i < _data.records.Count; i++)
-            if (_data.records[i].id == id) return _data.records[i];
+            if (_data.records[i].id == id)
+                return _data.records[i];
         return null;
     }
 
     // 캐릭터가 몇 종류뿐이고 해금·등장 때만 불리므로 선형 탐색으로 충분하다.
     private GameObject FindPrefab(string id)
     {
-        if (_characterPrefabs == null) return null;
+        if (_characterPrefabs == null)
+            return null;
         for (int i = 0; i < _characterPrefabs.Length; i++)
         {
             var entry = _characterPrefabs[i];
-            if (entry != null && entry.id == id) return entry.prefab;
+            if (entry != null && entry.id == id)
+                return entry.prefab;
         }
         return null;
     }
@@ -519,20 +590,24 @@ public class CharacterOwnership : MonoBehaviour
         // 숨긴 캐릭터는 살아있는 목록에 없으므로 자기 목록으로도 지운다. 씬에 직접 놓은 테스트 캐릭터는
         // 자기 목록에 없으므로 살아있는 목록으로도 지운다. 둘에 같이 든 것을 두 번 지워도 괜찮다.
         for (int i = 0; i < _characters.Count; i++)
-            if (_characters[i].controller != null) Destroy(_characters[i].controller.gameObject);
+            if (_characters[i].controller != null)
+                Destroy(_characters[i].controller.gameObject);
         _characters.Clear();
 
         if (CharacterManager.Instance != null)
         {
             var alive = CharacterManager.Instance.Alive;
-            for (int i = 0; i < alive.Count; i++) Destroy(alive[i]);
+            for (int i = 0; i < alive.Count; i++)
+                Destroy(alive[i]);
         }
 
         var ids = new List<string>(_data.records.Count);
-        for (int i = 0; i < _data.records.Count; i++) ids.Add(_data.records[i].id);
+        for (int i = 0; i < _data.records.Count; i++)
+            ids.Add(_data.records[i].id);
         _data.records.Clear();
         Save();
-        for (int i = 0; i < ids.Count; i++) RecordChanged?.Invoke(ids[i]);
+        for (int i = 0; i < ids.Count; i++)
+            RecordChanged?.Invoke(ids[i]);
     }
 
     /// <summary>
@@ -555,9 +630,11 @@ public class CharacterOwnership : MonoBehaviour
     // 대응표의 모든 캐릭터를 해금한다. 이미 보유·배치된 캐릭터는 Unlock이 건너뛰므로 여러 번 불러도 늘지 않는다.
     private void UnlockAll()
     {
-        if (_characterPrefabs == null) return;
+        if (_characterPrefabs == null)
+            return;
         for (int i = 0; i < _characterPrefabs.Length; i++)
-            if (_characterPrefabs[i] != null) Unlock(_characterPrefabs[i].id);
+            if (_characterPrefabs[i] != null)
+                Unlock(_characterPrefabs[i].id);
     }
 
     // 스폰 기운을 모으지 않고 에디터에서 캐릭터를 띄우는 길이다. 운영과 같은 해금 경로를 부르므로
@@ -566,7 +643,8 @@ public class CharacterOwnership : MonoBehaviour
     private void EditorUnlockAll()
     {
         // 편집 모드에서 누르면 Awake가 돌지 않은 상태로 실제 저장 파일을 덮어쓸 수 있다.
-        if (!Application.isPlaying) return;
+        if (!Application.isPlaying)
+            return;
         UnlockAll();
     }
 #endif

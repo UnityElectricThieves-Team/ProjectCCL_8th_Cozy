@@ -29,7 +29,10 @@ public sealed class ShopCatalog : ScriptableObject
             {
                 var item = decorations[i];
                 if (item != null && item.decorationPrefab == null)
-                    Debug.LogWarning($"[{nameof(ShopCatalog)}] 장식 '{item.id}'의 decorationPrefab이 비어 있음 — 설치해도 화면에 아무것도 안 그려진다.", item);
+                    Debug.LogWarning(
+                        $"[{nameof(ShopCatalog)}] 장식 '{item.id}'의 decorationPrefab이 비어 있음 — 설치해도 화면에 아무것도 안 그려진다.",
+                        item
+                    );
             }
         }
         if (backgrounds != null)
@@ -38,7 +41,10 @@ public sealed class ShopCatalog : ScriptableObject
             {
                 var item = backgrounds[i];
                 if (item != null && item.backgroundPrefab == null)
-                    Debug.LogWarning($"[{nameof(ShopCatalog)}] 배경 '{item.id}'의 backgroundPrefab이 비어 있음 — 사용해도 화면에 아무것도 안 그려진다.", item);
+                    Debug.LogWarning(
+                        $"[{nameof(ShopCatalog)}] 배경 '{item.id}'의 backgroundPrefab이 비어 있음 — 사용해도 화면에 아무것도 안 그려진다.",
+                        item
+                    );
             }
         }
     }

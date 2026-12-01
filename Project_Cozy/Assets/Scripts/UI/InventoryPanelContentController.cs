@@ -26,9 +26,12 @@ using UnityEngine;
 public sealed class InventoryPanelContentController : MonoBehaviour
 {
     [Tooltip("칸을 만들어 넣을 부모. GridLayoutGroup이 붙어 있어야 한다(스크롤뷰의 Content).")]
-    [SerializeField] private Transform _content;
+    [SerializeField]
+    private Transform _content;
+
     [Tooltip("칸 하나의 프리팹. InventorySlot.prefab.")]
-    [SerializeField] private InventorySlot _slotPrefab;
+    [SerializeField]
+    private InventorySlot _slotPrefab;
 
     // 한 번 만든 칸은 부수지 않고 재사용한다. 이 게임은 바탕화면에 항상 떠 있어서, 살 때마다
     // 격자를 통째로 Instantiate/Destroy 하면 그 비용이 플레이 내내 쌓인다.
@@ -41,7 +44,7 @@ public sealed class InventoryPanelContentController : MonoBehaviour
     /// <summary>칸이 눌렸다. 어떤 장식의 칸인지 넘긴다.</summary>
     public event Action<ShopItemDefinition> SlotClicked;
 
-    private Action<ShopItemDefinition> _onSlotClicked;   // 칸마다 넘길 대리자. 한 번 만들어 둔다
+    private Action<ShopItemDefinition> _onSlotClicked; // 칸마다 넘길 대리자. 한 번 만들어 둔다
     private bool _slotHoverAllowed;
 
     /// <summary>켜진 칸 전부에 호버 색을 켜도 되는지 알린다. 값을 기억해 다시 그릴 때(<see cref="Rebuild"/>)도 넘긴다.</summary>
@@ -50,7 +53,8 @@ public sealed class InventoryPanelContentController : MonoBehaviour
         _slotHoverAllowed = allowed;
         for (int i = 0; i < _slots.Count; i++)
         {
-            if (_slots[i].gameObject.activeSelf) _slots[i].SetHoverAllowed(allowed);
+            if (_slots[i].gameObject.activeSelf)
+                _slots[i].SetHoverAllowed(allowed);
         }
     }
 
@@ -59,7 +63,8 @@ public sealed class InventoryPanelContentController : MonoBehaviour
     private void OnEnable()
     {
         var shop = ShopSystem.Instance;
-        if (shop != null) shop.OwnedChanged += Rebuild;
+        if (shop != null)
+            shop.OwnedChanged += Rebuild;
 
         Rebuild(); // 씬 로드 직후 현재 소유 상태를 한 번 그린다.
     }
@@ -67,18 +72,23 @@ public sealed class InventoryPanelContentController : MonoBehaviour
     private void OnDisable()
     {
         var shop = ShopSystem.Instance;
-        if (shop != null) shop.OwnedChanged -= Rebuild;
+        if (shop != null)
+            shop.OwnedChanged -= Rebuild;
     }
 
     private void Rebuild()
     {
-        if (_content == null || _slotPrefab == null) return;
+        if (_content == null || _slotPrefab == null)
+            return;
 
         // 목록을 못 구하면 인벤토리가 조용히 텅 빈 채로 열린다. 원인을 찾기 어려우므로 시끄럽게 알린다.
         var shop = ShopSystem.Instance;
         if (shop == null)
         {
-            Debug.LogWarning($"[{nameof(InventoryPanelContentController)}] 씬에 {nameof(ShopSystem)}이 없어 인벤토리를 채울 수 없음.", this);
+            Debug.LogWarning(
+                $"[{nameof(InventoryPanelContentController)}] 씬에 {nameof(ShopSystem)}이 없어 인벤토리를 채울 수 없음.",
+                this
+            );
             return;
         }
 
@@ -86,14 +96,16 @@ public sealed class InventoryPanelContentController : MonoBehaviour
 
         for (int i = 0; i < _owned.Count; i++)
         {
-            if (i == _slots.Count) _slots.Add(Instantiate(_slotPrefab, _content));
+            if (i == _slots.Count)
+                _slots.Add(Instantiate(_slotPrefab, _content));
 
             var slot = _slots[i];
             slot.gameObject.SetActive(true);
             slot.Bind(_owned[i], shop.GetUnplacedCount(_owned[i].id), _onSlotClicked, _slotHoverAllowed);
         }
 
-        for (int i = _owned.Count; i < _slots.Count; i++) _slots[i].gameObject.SetActive(false);
+        for (int i = _owned.Count; i < _slots.Count; i++)
+            _slots[i].gameObject.SetActive(false);
     }
 
     /// <summary>
@@ -112,13 +124,15 @@ public sealed class InventoryPanelContentController : MonoBehaviour
         _owned.Clear();
 
         var catalog = shop.AvailableDecorations;
-        if (catalog == null) return;
+        if (catalog == null)
+            return;
 
         for (int i = 0; i < catalog.Count; i++)
         {
             // 인스펙터에서 칸을 비워둔 채로 두면 null이 섞여 들어오므로 여기서 걸러낸다.
             var item = catalog[i];
-            if (item != null && shop.GetUnplacedCount(item.id) > 0) _owned.Add(item);
+            if (item != null && shop.GetUnplacedCount(item.id) > 0)
+                _owned.Add(item);
         }
 
         _owned.Sort(_compareForDisplay);
@@ -139,7 +153,8 @@ public sealed class InventoryPanelContentController : MonoBehaviour
         // 회수 순번이 큰(최근) 것이 앞. 회수한 적 없는 것은 -1이라 저절로 뒤로 간다.
         var shop = ShopSystem.Instance;
         int byRecall = shop.GetRecallOrder(b.id).CompareTo(shop.GetRecallOrder(a.id));
-        if (byRecall != 0) return byRecall;
+        if (byRecall != 0)
+            return byRecall;
 
         int byPrice = a.price.CompareTo(b.price);
         return byPrice != 0 ? byPrice : string.CompareOrdinal(a.id, b.id);
@@ -149,7 +164,10 @@ public sealed class InventoryPanelContentController : MonoBehaviour
     private void OnValidate()
     {
         if (_content == null || _slotPrefab == null)
-            Debug.LogWarning($"[{nameof(InventoryPanelContentController)}] _content 또는 _slotPrefab이 비어 있음.", this);
+            Debug.LogWarning(
+                $"[{nameof(InventoryPanelContentController)}] _content 또는 _slotPrefab이 비어 있음.",
+                this
+            );
     }
 #endif
 }

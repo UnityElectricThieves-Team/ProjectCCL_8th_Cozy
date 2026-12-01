@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 /// <summary>
 /// 마우스 좌클릭으로 transform 위치를 드래그한다. <see cref="InputInteractionManager"/>의
@@ -19,11 +19,18 @@ using UnityEngine.EventSystems;
 [RequireComponent(typeof(Collider2D))]
 public sealed class DraggableObject2D : MonoBehaviour
 {
-    [SerializeField] private Camera _camera;
+    [SerializeField]
+    private Camera _camera;
+
     [Tooltip("이만큼 픽셀 이상 마우스가 움직이면 드래그로 간주.")]
-    [SerializeField] private float _dragThresholdPixels = 5f;
-    [Tooltip("드래그 좌표 소스. 빌드의 투명 클릭-통과 창에선 Mouse.current가 freeze되므로 OS 커서 기반 좌표를 쓴다. 비우면 Awake에서 자동 탐색, 없으면 Mouse.current 폴백.")]
-    [SerializeField] private WindowsCursorToUnityScreen _cursorSource;
+    [SerializeField]
+    private float _dragThresholdPixels = 5f;
+
+    [Tooltip(
+        "드래그 좌표 소스. 빌드의 투명 클릭-통과 창에선 Mouse.current가 freeze되므로 OS 커서 기반 좌표를 쓴다. 비우면 Awake에서 자동 탐색, 없으면 Mouse.current 폴백."
+    )]
+    [SerializeField]
+    private WindowsCursorToUnityScreen _cursorSource;
 
     private Collider2D _collider;
     private WindowManager _windowManager;
@@ -49,15 +56,18 @@ public sealed class DraggableObject2D : MonoBehaviour
     private void Awake()
     {
         _collider = GetComponent<Collider2D>();
-        if (_camera == null) _camera = Camera.main;
-        if (_cursorSource == null) _cursorSource = FindFirstObjectByType<WindowsCursorToUnityScreen>();
+        if (_camera == null)
+            _camera = Camera.main;
+        if (_cursorSource == null)
+            _cursorSource = FindFirstObjectByType<WindowsCursorToUnityScreen>();
         _windowManager = FindFirstObjectByType<WindowManager>();
     }
 
     private void OnDisable()
     {
         // 누르던 중에 꺼지면 클릭 통과 정지가 남아 창이 바탕화면 클릭을 영영 흡수한다.
-        if (_windowManager != null) _windowManager.ReleaseClickThroughSuspend(this);
+        if (_windowManager != null)
+            _windowManager.ReleaseClickThroughSuspend(this);
         _pressActive = false;
         _isDragging = false;
     }
@@ -66,24 +76,31 @@ public sealed class DraggableObject2D : MonoBehaviour
     private void Update()
     {
         var mouse = Mouse.current;
-        if (mouse == null || _camera == null) return;
+        if (mouse == null || _camera == null)
+            return;
 
         var mouseScreen = ReadMouseScreen(mouse);
         var mouseWorld = _camera.ScreenToWorldPoint(mouseScreen);
 
         // UI(패널·버튼) 위에서 누른 press는 UI가 먹는다 — 뒤 캐릭터가 드래그로 끌려오지 않게 가드.
         // 진행 중인 드래그는 첫 프레임에만 판정하므로 끊기지 않는다. 월드 입력 잠금도 같은 자리에서 본다.
-        if (mouse.leftButton.wasPressedThisFrame && !WorldInputLock.IsLockedFor(transform) && _collider.OverlapPoint(mouseWorld)
-            && (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject()))
+        if (
+            mouse.leftButton.wasPressedThisFrame
+            && !WorldInputLock.IsLockedFor(transform)
+            && _collider.OverlapPoint(mouseWorld)
+            && (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject())
+        )
         {
             _pressActive = true;
             _isDragging = false;
             _pressStartScreen = mouseScreen;
             _grabOffset = transform.position - mouseWorld;
-            if (_windowManager != null) _windowManager.AcquireClickThroughSuspend(this);
+            if (_windowManager != null)
+                _windowManager.AcquireClickThroughSuspend(this);
         }
 
-        if (!_pressActive) return;
+        if (!_pressActive)
+            return;
 
         if (!_isDragging && Vector2.Distance(mouseScreen, _pressStartScreen) > _dragThresholdPixels)
         {
@@ -107,7 +124,8 @@ public sealed class DraggableObject2D : MonoBehaviour
             var wasDrag = _isDragging;
             _pressActive = false;
             _isDragging = false;
-            if (_windowManager != null) _windowManager.ReleaseClickThroughSuspend(this);
+            if (_windowManager != null)
+                _windowManager.ReleaseClickThroughSuspend(this);
             PressEnded?.Invoke(wasDrag);
         }
     }
@@ -117,7 +135,8 @@ public sealed class DraggableObject2D : MonoBehaviour
     // 누르는 동안 클릭 통과를 멈추므로, 경계에 걸려 커서가 투명한 곳에서 버튼을 떼도 mouse up을 받는다.
     private Vector2 ReadMouseScreen(Mouse mouse)
     {
-        if (_cursorSource != null) return _cursorSource.UnityScreenPosition;
+        if (_cursorSource != null)
+            return _cursorSource.UnityScreenPosition;
         return mouse.position.ReadValue();
     }
 }

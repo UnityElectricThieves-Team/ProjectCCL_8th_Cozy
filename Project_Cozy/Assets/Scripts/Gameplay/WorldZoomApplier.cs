@@ -24,10 +24,14 @@ public sealed class WorldZoomApplier : MonoBehaviour
     private void Start()
     {
         _settings = SettingsManager.Instance;
-        if (_viewportSettings == null) _viewportSettings = FindFirstObjectByType<ViewportScreenSettings>();
+        if (_viewportSettings == null)
+            _viewportSettings = FindFirstObjectByType<ViewportScreenSettings>();
         if (_settings == null || _viewportSettings == null)
         {
-            Debug.LogWarning($"[{nameof(WorldZoomApplier)}] SettingsManager/ViewportScreenSettings 없음 — 전체 크기 설정을 적용하지 않습니다.", this);
+            Debug.LogWarning(
+                $"[{nameof(WorldZoomApplier)}] SettingsManager/ViewportScreenSettings 없음 — 전체 크기 설정을 적용하지 않습니다.",
+                this
+            );
             return;
         }
 
@@ -37,7 +41,8 @@ public sealed class WorldZoomApplier : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (_settings != null) _settings.GraphicsChanged -= Apply;
+        if (_settings != null)
+            _settings.GraphicsChanged -= Apply;
     }
 
     private void Apply() => _viewportSettings.SetZoom(GraphicsScaleSteps.WorldZoom.ToScale(_settings.WorldZoomStep));

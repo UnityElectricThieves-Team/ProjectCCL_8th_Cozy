@@ -9,7 +9,8 @@ using UnityEngine.Events;
 [DisallowMultipleComponent]
 public sealed class ClickableEvent : MonoBehaviour, IClickable
 {
-    [SerializeField] private UnityEvent _onClick;
+    [SerializeField]
+    private UnityEvent _onClick;
 
     public void OnClick() => _onClick?.Invoke();
 
@@ -20,7 +21,8 @@ public sealed class ClickableEvent : MonoBehaviour, IClickable
         {
             Debug.LogWarning(
                 $"[{nameof(ClickableEvent)}] '{name}' needs a Collider2D on this GameObject for InputInteractionManager to find it.",
-                this);
+                this
+            );
         }
     }
 #endif

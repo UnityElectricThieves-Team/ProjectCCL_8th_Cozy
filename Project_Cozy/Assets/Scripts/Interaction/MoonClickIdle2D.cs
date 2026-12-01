@@ -12,16 +12,26 @@ public sealed class MoonClickIdle2D : MonoBehaviour, IClickable
     private const int StateIdle = 0;
     private const int StateActive = 1;
 
-    [SerializeField] private Animator _animator;
+    [SerializeField]
+    private Animator _animator;
+
     [Tooltip("Animator Int. 컨트롤러: Idle=0, Active=1")]
-    [SerializeField] private string _stateParameter = "MoonState";
+    [SerializeField]
+    private string _stateParameter = "MoonState";
 
     [Header("Spawn prefabs")]
-    [Tooltip("클릭마다 리스트의 다음 비어 있지 않은 한 개만 Instantiate합니다. 리스트 끝까지 쓰면 이후 클릭은 스폰하지 않습니다.")]
-    [SerializeField] private List<GameObject> _spawnPrefabs = new List<GameObject>();
-    [SerializeField] private Transform _spawnParent;
+    [Tooltip(
+        "클릭마다 리스트의 다음 비어 있지 않은 한 개만 Instantiate합니다. 리스트 끝까지 쓰면 이후 클릭은 스폰하지 않습니다."
+    )]
+    [SerializeField]
+    private List<GameObject> _spawnPrefabs = new List<GameObject>();
+
+    [SerializeField]
+    private Transform _spawnParent;
+
     [Tooltip("모든 스폰 위치: 달 transform.position + 이 값 (여러 개면 같은 지점에 겹침)")]
-    [SerializeField] private Vector3 _spawnBaseOffset;
+    [SerializeField]
+    private Vector3 _spawnBaseOffset;
 
     private int _stateHash;
     private int _spawnIndex;
@@ -41,12 +51,14 @@ public sealed class MoonClickIdle2D : MonoBehaviour, IClickable
 
     private void OnEnable()
     {
-        if (_draggable != null) _draggable.PressEnded += OnPressEnded;
+        if (_draggable != null)
+            _draggable.PressEnded += OnPressEnded;
     }
 
     private void OnDisable()
     {
-        if (_draggable != null) _draggable.PressEnded -= OnPressEnded;
+        if (_draggable != null)
+            _draggable.PressEnded -= OnPressEnded;
     }
 
     [Roslyn.Utilities.PerformanceSensitive("per-frame")]
@@ -83,9 +95,11 @@ public sealed class MoonClickIdle2D : MonoBehaviour, IClickable
 
     private void OnPressEnded(bool wasDrag)
     {
-        if (!_spawnPending) return;
+        if (!_spawnPending)
+            return;
         _spawnPending = false;
-        if (wasDrag) return;
+        if (wasDrag)
+            return;
         DoSpawn();
     }
 
@@ -127,7 +141,8 @@ public sealed class MoonClickIdle2D : MonoBehaviour, IClickable
         {
             Debug.LogWarning(
                 $"[{nameof(MoonClickIdle2D)}] '{name}' needs a Collider2D on this GameObject for clicks to register.",
-                this);
+                this
+            );
         }
     }
 #endif

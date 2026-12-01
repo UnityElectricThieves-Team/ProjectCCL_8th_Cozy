@@ -25,17 +25,28 @@ public sealed class LocalizationManager : MonoBehaviour
     public static LocalizationManager Instance { get; private set; }
 
     [Tooltip("번역 표 JSON(Assets/Localization/Strings.json).")]
-    [SerializeField] private TextAsset _table;
+    [SerializeField]
+    private TextAsset _table;
 
     [Header("언어별 대표 폰트 — 비워 두면 한국어 폰트를 쓴다")]
-    [SerializeField] private TMP_FontAsset _koreanFont;
-    [SerializeField] private TMP_FontAsset _englishFont;
-    [SerializeField] private TMP_FontAsset _japaneseFont;
-    [SerializeField] private TMP_FontAsset _chineseSimplifiedFont;
-    [SerializeField] private TMP_FontAsset _chineseTraditionalFont;
+    [SerializeField]
+    private TMP_FontAsset _koreanFont;
+
+    [SerializeField]
+    private TMP_FontAsset _englishFont;
+
+    [SerializeField]
+    private TMP_FontAsset _japaneseFont;
+
+    [SerializeField]
+    private TMP_FontAsset _chineseSimplifiedFont;
+
+    [SerializeField]
+    private TMP_FontAsset _chineseTraditionalFont;
 
     // 현재 언어 칸이 비었을 때 대신 쓰는 언어.
     private const string FallbackLanguage = LanguageCodes.English;
+
     // 가짜 번역의 재료. 번역을 요청하는 쪽(기획)이 채우는 원문 언어다.
     private const string SourceLanguage = LanguageCodes.Korean;
 
@@ -70,7 +81,8 @@ public sealed class LocalizationManager : MonoBehaviour
     public static string Localize(string id) => Instance != null ? Instance.Get(id) : id;
 
     /// <summary><see cref="Localize(string)"/>에 <see cref="Format"/>처럼 이름 붙은 자리 채우기를 더한 것.</summary>
-    public static string Localize(string id, params (string name, object value)[] args) => Instance != null ? Instance.Format(id, args) : id;
+    public static string Localize(string id, params (string name, object value)[] args) =>
+        Instance != null ? Instance.Format(id, args) : id;
 
     /// <summary>
     /// 코드가 키로 텍스트를 채울 때 쓰는 진입점. 글자와 함께 현재 언어의 대표 폰트도 넣는다.
@@ -95,9 +107,11 @@ public sealed class LocalizationManager : MonoBehaviour
     /// </summary>
     public static void ApplyFont(TMP_Text text)
     {
-        if (Instance == null || text == null) return;
+        if (Instance == null || text == null)
+            return;
         var font = Instance.Font;
-        if (font != null && text.font != font) text.font = font;
+        if (font != null && text.font != font)
+            text.font = font;
     }
 
     private void Awake()
@@ -114,7 +128,10 @@ public sealed class LocalizationManager : MonoBehaviour
         _settings = SettingsManager.Instance;
         if (_settings == null)
         {
-            Debug.LogWarning($"[{nameof(LocalizationManager)}] SettingsManager 없음 — 기본 언어({FallbackLanguage})로만 표시합니다.", this);
+            Debug.LogWarning(
+                $"[{nameof(LocalizationManager)}] SettingsManager 없음 — 기본 언어({FallbackLanguage})로만 표시합니다.",
+                this
+            );
             return;
         }
         _language = _settings.Language;
@@ -123,20 +140,27 @@ public sealed class LocalizationManager : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (_settings != null) _settings.Changed -= OnSettingsChanged;
-        if (Instance == this) Instance = null;
+        if (_settings != null)
+            _settings.Changed -= OnSettingsChanged;
+        if (Instance == this)
+            Instance = null;
     }
 
     /// <summary>stringID에 해당하는 현재 언어의 문장. 빈 칸이면 en-US, 그것도 비면 가짜 번역을 돌려준다.</summary>
     public string Get(string id)
     {
         _entries.TryGetValue(id, out var row);
-        if (TryPick(row, _language, out var text)) return text;
-        if (TryPick(row, FallbackLanguage, out text)) return text;
+        if (TryPick(row, _language, out var text))
+            return text;
+        if (TryPick(row, FallbackLanguage, out text))
+            return text;
 
 #if UNITY_EDITOR
         var missing = _language == FallbackLanguage ? _language : $"{_language}, {FallbackLanguage} 모두";
-        Debug.LogWarning($"[{nameof(LocalizationManager)}] 번역 없음: '{id}' ({missing} 빈 칸) — 가짜 번역으로 표시합니다.", this);
+        Debug.LogWarning(
+            $"[{nameof(LocalizationManager)}] 번역 없음: '{id}' ({missing} 빈 칸) — 가짜 번역으로 표시합니다.",
+            this
+        );
 #endif
         return Pseudo(TryPick(row, SourceLanguage, out text) ? text : id);
     }
@@ -148,13 +172,15 @@ public sealed class LocalizationManager : MonoBehaviour
     public string Format(string id, params (string name, object value)[] args)
     {
         var text = Get(id);
-        foreach (var (name, value) in args) text = text.Replace("{" + name + "}", value?.ToString());
+        foreach (var (name, value) in args)
+            text = text.Replace("{" + name + "}", value?.ToString());
         return text;
     }
 
     private void OnSettingsChanged()
     {
-        if (_settings.Language == _language) return;
+        if (_settings.Language == _language)
+            return;
         _language = _settings.Language;
         LanguageChanged?.Invoke();
     }
@@ -163,12 +189,16 @@ public sealed class LocalizationManager : MonoBehaviour
     {
         if (_table == null)
         {
-            Debug.LogWarning($"[{nameof(LocalizationManager)}] 번역 표가 비어 있음 — 모든 문장이 가짜 번역으로 표시됩니다.", this);
+            Debug.LogWarning(
+                $"[{nameof(LocalizationManager)}] 번역 표가 비어 있음 — 모든 문장이 가짜 번역으로 표시됩니다.",
+                this
+            );
             return;
         }
         try
         {
-            _entries = JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, string>>>(_table.text) ?? new();
+            _entries =
+                JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, string>>>(_table.text) ?? new();
         }
         catch (JsonException e)
         {

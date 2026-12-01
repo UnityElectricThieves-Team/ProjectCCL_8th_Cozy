@@ -13,7 +13,8 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public sealed class BgmPlayer : MonoBehaviour
 {
-    [SerializeField] private BgmCatalog _catalog;
+    [SerializeField]
+    private BgmCatalog _catalog;
 
     private AudioSource _source;
     private SettingsManager _settings;
@@ -36,7 +37,8 @@ public sealed class BgmPlayer : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (_settings != null) _settings.Changed -= ApplyTrack;
+        if (_settings != null)
+            _settings.Changed -= ApplyTrack;
     }
 
     /// <summary>
@@ -47,7 +49,8 @@ public sealed class BgmPlayer : MonoBehaviour
     private void ApplyTrack()
     {
         var entry = _catalog != null ? _catalog.Resolve(_settings.BgmTrackId) : null;
-        if (entry == _current) return;
+        if (entry == _current)
+            return;
         _current = entry;
 
         if (entry == null || entry.clip == null)

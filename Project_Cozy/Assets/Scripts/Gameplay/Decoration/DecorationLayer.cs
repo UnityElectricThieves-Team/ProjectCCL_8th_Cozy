@@ -68,17 +68,17 @@ public sealed class DecorationLayer : MonoBehaviour
     private readonly List<PlacedDecoration> _decorations = new();
     private readonly List<SpriteRenderer> _instances = new();
 
-    private Material _highlightMaterial;     // 배치 모드 컨트롤러가 한 번 넘겨준다(만들고 지우는 것도 그쪽)
-    private SpriteRenderer _highlighted;     // 지금 강조 중인 렌더러
-    private int _highlightedIndex = -1;      // 그 렌더러의 저장 목록 칸 번호
-    private Material _highlightOriginal;     // 강조 전 머티리얼. 강조를 풀 때 돌려준다
+    private Material _highlightMaterial; // 배치 모드 컨트롤러가 한 번 넘겨준다(만들고 지우는 것도 그쪽)
+    private SpriteRenderer _highlighted; // 지금 강조 중인 렌더러
+    private int _highlightedIndex = -1; // 그 렌더러의 저장 목록 칸 번호
+    private Material _highlightOriginal; // 강조 전 머티리얼. 강조를 풀 때 돌려준다
     private bool _broughtForward;
-    private int _hiddenIndex = -1;           // 이동 모드가 들고 다니는 동안 감춘 장식의 저장 목록 칸 번호
+    private int _hiddenIndex = -1; // 이동 모드가 들고 다니는 동안 감춘 장식의 저장 목록 칸 번호
 
     private ViewportScreenSettings _viewportSettings;
     private BaseSpaceCameraFitter _cameraFitter;
 
-    private Rect _area;      // 지금 따르는 뷰포트(적용된 뷰포트 또는 편집 프리뷰)의 월드 사각형 — 지면(아래 변)
+    private Rect _area; // 지금 따르는 뷰포트(적용된 뷰포트 또는 편집 프리뷰)의 월드 사각형 — 지면(아래 변)
     private float _roomCenterWorldX; // 지금 따르는 방 가운데의 월드 x — 가로 기준
     private bool _hasArea;
 
@@ -91,7 +91,10 @@ public sealed class DecorationLayer : MonoBehaviour
 
         if (_viewportSettings == null || _cameraFitter == null)
         {
-            Debug.LogWarning($"[{nameof(DecorationLayer)}] ViewportScreenSettings/BaseSpaceCameraFitter 없음 — 장식을 그리지 않습니다.", this);
+            Debug.LogWarning(
+                $"[{nameof(DecorationLayer)}] ViewportScreenSettings/BaseSpaceCameraFitter 없음 — 장식을 그리지 않습니다.",
+                this
+            );
             enabled = false;
             return;
         }
@@ -100,7 +103,8 @@ public sealed class DecorationLayer : MonoBehaviour
         _viewportSettings.PreviewChanged += OnViewportChanged;
 
         // 초기 적용이 이미 끝난 뒤에 이 컴포넌트가 붙었을 수 있다(첫 확정 신호는 이미 지나갔으면 다시 오지 않는다).
-        if (_viewportSettings.IsReady) OnViewportChanged(_viewportSettings.PreviewViewport);
+        if (_viewportSettings.IsReady)
+            OnViewportChanged(_viewportSettings.PreviewViewport);
     }
 
     private void OnDestroy()
@@ -116,7 +120,8 @@ public sealed class DecorationLayer : MonoBehaviour
     public void SetDecorations(IReadOnlyList<PlacedDecoration> decorations)
     {
         _decorations.Clear();
-        for (int i = 0; i < decorations.Count; i++) _decorations.Add(decorations[i]);
+        for (int i = 0; i < decorations.Count; i++)
+            _decorations.Add(decorations[i]);
         Rebuild();
     }
 
@@ -130,7 +135,8 @@ public sealed class DecorationLayer : MonoBehaviour
         for (int i = 0; i < _instances.Count; i++)
         {
             SpriteRenderer renderer = _instances[i];
-            if (renderer != null && renderer.enabled) results.Add(renderer.bounds);
+            if (renderer != null && renderer.enabled)
+                results.Add(renderer.bounds);
         }
     }
 
@@ -143,7 +149,8 @@ public sealed class DecorationLayer : MonoBehaviour
         for (int i = _instances.Count - 1; i >= 0; i--)
         {
             SpriteRenderer renderer = _instances[i];
-            if (renderer == null || !renderer.enabled) continue;
+            if (renderer == null || !renderer.enabled)
+                continue;
 
             Bounds b = renderer.bounds;
             if (world.x >= b.min.x && world.x <= b.max.x && world.y >= b.min.y && world.y <= b.max.y)
@@ -165,13 +172,16 @@ public sealed class DecorationLayer : MonoBehaviour
     /// </summary>
     public void SetHighlighted(int placedIndex)
     {
-        if (placedIndex == _highlightedIndex) return;
+        if (placedIndex == _highlightedIndex)
+            return;
 
         ClearHighlight();
-        if (placedIndex < 0 || _highlightMaterial == null) return;
+        if (placedIndex < 0 || _highlightMaterial == null)
+            return;
 
         int i = FindInstanceIndex(placedIndex);
-        if (i < 0 || _instances[i] == null) return;
+        if (i < 0 || _instances[i] == null)
+            return;
 
         _highlighted = _instances[i];
         _highlightedIndex = placedIndex;
@@ -185,13 +195,15 @@ public sealed class DecorationLayer : MonoBehaviour
     /// </summary>
     public void SetBroughtForward(bool forward)
     {
-        if (_broughtForward == forward) return;
+        if (_broughtForward == forward)
+            return;
         _broughtForward = forward;
 
         int order = CurrentSortingOrder;
         for (int i = 0; i < _instances.Count; i++)
         {
-            if (_instances[i] != null) _instances[i].sortingOrder = order;
+            if (_instances[i] != null)
+                _instances[i].sortingOrder = order;
         }
     }
 
@@ -201,7 +213,8 @@ public sealed class DecorationLayer : MonoBehaviour
     /// </summary>
     public void SetHidden(int placedIndex)
     {
-        if (placedIndex == _hiddenIndex) return;
+        if (placedIndex == _hiddenIndex)
+            return;
         _hiddenIndex = placedIndex;
         Relayout();
     }
@@ -221,7 +234,8 @@ public sealed class DecorationLayer : MonoBehaviour
 
     private void ClearHighlight()
     {
-        if (_highlighted != null) _highlighted.sharedMaterial = _highlightOriginal;
+        if (_highlighted != null)
+            _highlighted.sharedMaterial = _highlightOriginal;
         _highlighted = null;
         _highlightedIndex = -1;
         _highlightOriginal = null;
@@ -232,7 +246,8 @@ public sealed class DecorationLayer : MonoBehaviour
     {
         for (int i = 0; i < _decorations.Count; i++)
         {
-            if (_decorations[i].PlacedIndex == placedIndex) return i;
+            if (_decorations[i].PlacedIndex == placedIndex)
+                return i;
         }
         return -1;
     }
@@ -241,7 +256,10 @@ public sealed class DecorationLayer : MonoBehaviour
     {
         _area = _cameraFitter.BaseRectToWorld(viewportPx, _viewportSettings.BaseSpaceSize);
         // 방 가운데는 위치라 앵커를 거친다. 신호가 울릴 때는 이미 새 값이다. 배경과 같은 속성을 읽어야 함께 움직인다.
-        _roomCenterWorldX = _cameraFitter.BaseXToWorldX(_viewportSettings.PreviewRoomCenterX, _viewportSettings.BaseSpaceSize);
+        _roomCenterWorldX = _cameraFitter.BaseXToWorldX(
+            _viewportSettings.PreviewRoomCenterX,
+            _viewportSettings.BaseSpaceSize
+        );
         _hasArea = true;
         Relayout();
     }
@@ -256,7 +274,8 @@ public sealed class DecorationLayer : MonoBehaviour
 
         for (int i = 0; i < _instances.Count; i++)
         {
-            if (_instances[i] != null) Destroy(_instances[i].gameObject);
+            if (_instances[i] != null)
+                Destroy(_instances[i].gameObject);
         }
         _instances.Clear();
 
@@ -270,7 +289,10 @@ public sealed class DecorationLayer : MonoBehaviour
                 renderer = go.GetComponentInChildren<SpriteRenderer>();
                 if (renderer == null)
                 {
-                    Debug.LogWarning($"[{nameof(DecorationLayer)}] 장식 프리팹 '{prefab.name}'에 SpriteRenderer가 없습니다.", prefab);
+                    Debug.LogWarning(
+                        $"[{nameof(DecorationLayer)}] 장식 프리팹 '{prefab.name}'에 SpriteRenderer가 없습니다.",
+                        prefab
+                    );
                     Destroy(go);
                 }
                 else
@@ -291,7 +313,8 @@ public sealed class DecorationLayer : MonoBehaviour
         for (int i = 0; i < _instances.Count; i++)
         {
             SpriteRenderer renderer = _instances[i];
-            if (renderer == null) continue;
+            if (renderer == null)
+                continue;
 
             if (!_hasArea || renderer.sprite == null)
             {
@@ -324,7 +347,8 @@ public sealed class DecorationLayer : MonoBehaviour
     // 렌더러가 프리팹 루트의 자식에 있을 수도 있으니, 이 레이어 바로 아래의 오브젝트(=인스턴스 루트)를 찾는다.
     private Transform FindInstanceRoot(Transform t)
     {
-        while (t.parent != null && t.parent != transform) t = t.parent;
+        while (t.parent != null && t.parent != transform)
+            t = t.parent;
         return t;
     }
 }

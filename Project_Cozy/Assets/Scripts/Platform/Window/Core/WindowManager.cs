@@ -36,32 +36,57 @@ public class WindowManager : MonoBehaviour
     // ===== 인스펙터 =====
     [Header("Toggles")]
     [SerializeField, Tooltip("부팅 시의 Topmost. 유저 설정이 있는 씬에서는 적용자가 곧바로 SetTopmost로 덮는다.")]
-    private bool _alwaysOnTop            = true;
-    [SerializeField] private bool _hoverAwareClickThrough = true;
-    [SerializeField] private bool _borderless             = true;
-    [SerializeField, Tooltip("부팅 시 1회 작업 영역을 채운다. 창 배치의 주인은 정책 레이어" +
-        "(ViewportScreenSettings)이므로, 그것이 있는 씬에서는 반드시 꺼둔다 — 켜면 두 주인이 창을 놓고 다툰다. " +
-        "ViewportScreenSettings가 없는 씬 전용.")]
-    private bool _maximizeToWorkArea     = false;
+    private bool _alwaysOnTop = true;
 
-    [SerializeField, Tooltip("OS 가장자리 리사이즈·상단 캡션 이동을 켠다. 창이 정적인 현행 모델에서는 " +
-        "쓰지 않는다(꺼둘 것) — 켜면 사용자가 창을 끌어 작업 영역과 어긋나게 만들 수 있다. " +
-        "이 토글을 끄면 WndProc 서브클래싱 전체가 설치되지 않는다.")]
-    private bool _resizable              = true;
+    [SerializeField]
+    private bool _hoverAwareClickThrough = true;
+
+    [SerializeField]
+    private bool _borderless = true;
+
+    [
+        SerializeField,
+        Tooltip(
+            "부팅 시 1회 작업 영역을 채운다. 창 배치의 주인은 정책 레이어"
+                + "(ViewportScreenSettings)이므로, 그것이 있는 씬에서는 반드시 꺼둔다 — 켜면 두 주인이 창을 놓고 다툰다. "
+                + "ViewportScreenSettings가 없는 씬 전용."
+        )
+    ]
+    private bool _maximizeToWorkArea = false;
+
+    [
+        SerializeField,
+        Tooltip(
+            "OS 가장자리 리사이즈·상단 캡션 이동을 켠다. 창이 정적인 현행 모델에서는 "
+                + "쓰지 않는다(꺼둘 것) — 켜면 사용자가 창을 끌어 작업 영역과 어긋나게 만들 수 있다. "
+                + "이 토글을 끄면 WndProc 서브클래싱 전체가 설치되지 않는다."
+        )
+    ]
+    private bool _resizable = true;
 
     [Header("Resize (when resizable)")]
-    [SerializeField] private Vector2Int _minSize         = new Vector2Int(200, 200);
-    [SerializeField] private Vector2Int _maxSize         = new Vector2Int(1920, 1080);
-    [SerializeField] private int        _edgeThicknessPx = 6;
-    [SerializeField] private int        _cornerSizePx    = 12;
+    [SerializeField]
+    private Vector2Int _minSize = new Vector2Int(200, 200);
+
+    [SerializeField]
+    private Vector2Int _maxSize = new Vector2Int(1920, 1080);
+
+    [SerializeField]
+    private int _edgeThicknessPx = 6;
+
+    [SerializeField]
+    private int _cornerSizePx = 12;
+
     [SerializeField, Tooltip("상단 중앙 이동 핸들 두께(px). 0이면 이동 핸들 없음.")]
     private int _captionHeightPx = 28;
+
     [SerializeField, Tooltip("상단 중앙 이동 핸들 폭(px). 0 이하면 상단 전체 폭.")]
-    private int _captionWidthPx  = 220;
+    private int _captionWidthPx = 220;
 
     [Header("Click-Through (when hoverAwareClickThrough)")]
     [Tooltip("폴링에 사용할 카메라. 비워두면 Camera.main을 lazy하게 사용.")]
-    [SerializeField] private Camera _pollingCamera;
+    [SerializeField]
+    private Camera _pollingCamera;
 
     // ===== 핫존 수치 공개 (시각 안내용) =====
     // 안내 UI(WindowMoveResizeGuide)가 같은 값을 따로 들고 있으면 한쪽만 바뀔 때
@@ -83,45 +108,61 @@ public class WindowManager : MonoBehaviour
     public bool IsWindowUserResizable => _wndProcInstalled;
 
     // ===== Win32 상수 =====
-    const int  GWL_STYLE          = -16;
-    const int  GWL_EXSTYLE        = -20;
-    const int  GWLP_WNDPROC       = -4;
+    const int GWL_STYLE = -16;
+    const int GWL_EXSTYLE = -20;
+    const int GWLP_WNDPROC = -4;
 
-    const long WS_CAPTION         = 0x00C00000L;
-    const long WS_THICKFRAME      = 0x00040000L;
-    const long WS_MINIMIZEBOX     = 0x00020000L;
-    const long WS_MAXIMIZEBOX     = 0x00010000L;
-    const long WS_SYSMENU         = 0x00080000L;
+    const long WS_CAPTION = 0x00C00000L;
+    const long WS_THICKFRAME = 0x00040000L;
+    const long WS_MINIMIZEBOX = 0x00020000L;
+    const long WS_MAXIMIZEBOX = 0x00010000L;
+    const long WS_SYSMENU = 0x00080000L;
 
-    const uint WS_EX_LAYERED      = 0x00080000;
-    const uint WS_EX_TRANSPARENT  = 0x00000020;
+    const uint WS_EX_LAYERED = 0x00080000;
+    const uint WS_EX_TRANSPARENT = 0x00000020;
 
-    const uint SWP_NOMOVE         = 0x0002;
-    const uint SWP_NOSIZE         = 0x0001;
-    const uint SWP_NOZORDER       = 0x0004;
-    const uint SWP_NOACTIVATE     = 0x0010;
-    const uint SWP_SHOWWINDOW     = 0x0040;
-    const uint SWP_FRAMECHANGED   = 0x0020;
+    const uint SWP_NOMOVE = 0x0002;
+    const uint SWP_NOSIZE = 0x0001;
+    const uint SWP_NOZORDER = 0x0004;
+    const uint SWP_NOACTIVATE = 0x0010;
+    const uint SWP_SHOWWINDOW = 0x0040;
+    const uint SWP_FRAMECHANGED = 0x0020;
 
-    static readonly IntPtr HWND_TOPMOST   = new IntPtr(-1);
+    static readonly IntPtr HWND_TOPMOST = new IntPtr(-1);
     static readonly IntPtr HWND_NOTOPMOST = new IntPtr(-2);
-    static readonly IntPtr HWND_TOP       = IntPtr.Zero;
+    static readonly IntPtr HWND_TOP = IntPtr.Zero;
 
     const uint MONITOR_DEFAULT_TO_NEAREST = 2;
 
-    const uint WM_NCHITTEST       = 0x0084;
-    const uint WM_GETMINMAXINFO   = 0x0024;
-    const uint WM_EXITSIZEMOVE    = 0x0232;
+    const uint WM_NCHITTEST = 0x0084;
+    const uint WM_GETMINMAXINFO = 0x0024;
+    const uint WM_EXITSIZEMOVE = 0x0232;
 
     // ===== Win32 구조체 =====
     [StructLayout(LayoutKind.Sequential)]
-    struct MARGINS { public int cxLeftWidth, cxRightWidth, cyTopHeight, cyBottomHeight; }
+    struct MARGINS
+    {
+        public int cxLeftWidth,
+            cxRightWidth,
+            cyTopHeight,
+            cyBottomHeight;
+    }
 
     [StructLayout(LayoutKind.Sequential)]
-    struct POINT { public int x, y; }
+    struct POINT
+    {
+        public int x,
+            y;
+    }
 
     [StructLayout(LayoutKind.Sequential)]
-    struct RECT { public int Left, Top, Right, Bottom; }
+    struct RECT
+    {
+        public int Left,
+            Top,
+            Right,
+            Bottom;
+    }
 
     [StructLayout(LayoutKind.Sequential)]
     struct MINMAXINFO
@@ -136,23 +177,42 @@ public class WindowManager : MonoBehaviour
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Auto)]
     struct MONITORINFO
     {
-        public int  cbSize;
+        public int cbSize;
         public RECT rcMonitor;
         public RECT rcWork;
         public uint dwFlags;
     }
 
     // ===== P/Invoke =====
-    [DllImport("user32.dll")] static extern uint   GetWindowLong(IntPtr hwnd, int nIndex);
-    [DllImport("user32.dll")] static extern int    SetWindowLong(IntPtr hwnd, int nIndex, uint dwNewLong);
-    [DllImport("user32.dll")] static extern bool   SetWindowPos(IntPtr hwnd, IntPtr hwndInsertAfter, int x, int y, int cx, int cy, uint uFlags);
-    [DllImport("user32.dll")] static extern IntPtr SetWindowLongPtr(IntPtr hwnd, int nIndex, IntPtr dwNewLong);
-    [DllImport("user32.dll")] static extern IntPtr CallWindowProc(IntPtr lpPrevWndFunc, IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam);
-    [DllImport("user32.dll")] static extern bool   GetWindowRect(IntPtr hwnd, out RECT rect);
-    [DllImport("user32.dll")] static extern bool   GetCursorPos(out POINT lpPoint);
-    [DllImport("user32.dll")] static extern IntPtr MonitorFromWindow(IntPtr hwnd, uint dwFlags);
-    [DllImport("user32.dll", CharSet = CharSet.Auto)] static extern bool GetMonitorInfo(IntPtr hMonitor, ref MONITORINFO lpmi);
-    [DllImport("dwmapi.dll")] static extern int    DwmExtendFrameIntoClientArea(IntPtr hwnd, ref MARGINS pMarInset);
+    [DllImport("user32.dll")]
+    static extern uint GetWindowLong(IntPtr hwnd, int nIndex);
+
+    [DllImport("user32.dll")]
+    static extern int SetWindowLong(IntPtr hwnd, int nIndex, uint dwNewLong);
+
+    [DllImport("user32.dll")]
+    static extern bool SetWindowPos(IntPtr hwnd, IntPtr hwndInsertAfter, int x, int y, int cx, int cy, uint uFlags);
+
+    [DllImport("user32.dll")]
+    static extern IntPtr SetWindowLongPtr(IntPtr hwnd, int nIndex, IntPtr dwNewLong);
+
+    [DllImport("user32.dll")]
+    static extern IntPtr CallWindowProc(IntPtr lpPrevWndFunc, IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam);
+
+    [DllImport("user32.dll")]
+    static extern bool GetWindowRect(IntPtr hwnd, out RECT rect);
+
+    [DllImport("user32.dll")]
+    static extern bool GetCursorPos(out POINT lpPoint);
+
+    [DllImport("user32.dll")]
+    static extern IntPtr MonitorFromWindow(IntPtr hwnd, uint dwFlags);
+
+    [DllImport("user32.dll", CharSet = CharSet.Auto)]
+    static extern bool GetMonitorInfo(IntPtr hMonitor, ref MONITORINFO lpmi);
+
+    [DllImport("dwmapi.dll")]
+    static extern int DwmExtendFrameIntoClientArea(IntPtr hwnd, ref MARGINS pMarInset);
 
     // ===== WndProc 서브클래싱용 static 상태 =====
     // OS에 함수 포인터로 넘기는 델리게이트와 그 콜백이 접근하는 데이터는 static이어야 한다.
@@ -160,45 +220,56 @@ public class WindowManager : MonoBehaviour
     delegate IntPtr WndProcDelegate(IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam);
     static WndProcDelegate _newProcDelegate;
     static IntPtr _originalProc = IntPtr.Zero;
-    static IntPtr _hwndStatic   = IntPtr.Zero;
+    static IntPtr _hwndStatic = IntPtr.Zero;
 
     // 메시지 펌프 스레드의 WndProc에서 참조하는 인스펙터 값들의 미러 (단일 인스턴스 가정)
-    static int  _sEdge, _sCorner, _sCaptionH, _sCaptionW;
-    static int  _sMinW, _sMinH, _sMaxW, _sMaxH;
+    static int _sEdge,
+        _sCorner,
+        _sCaptionH,
+        _sCaptionW;
+    static int _sMinW,
+        _sMinH,
+        _sMaxW,
+        _sMaxH;
     static bool _sAlwaysOnTopForExitSizeMove;
     static volatile bool _sResizeSuspended; // _resizeSuspendOwners가 비어 있지 않은가의 미러 — 메인 스레드만 쓴다
 
     // ===== 런타임 상태 =====
-    IntPtr _hwnd             = IntPtr.Zero;
-    bool   _wndProcInstalled = false;
-    bool   _isClickThroughOn = false; // Win32의 WS_EX_TRANSPARENT 비트와 동기화된 캐시
+    IntPtr _hwnd = IntPtr.Zero;
+    bool _wndProcInstalled = false;
+    bool _isClickThroughOn = false; // Win32의 WS_EX_TRANSPARENT 비트와 동기화된 캐시
     Camera _camera;
 
     // 정지를 건 소유자들. 하나라도 남아 있으면 정지 상태다 — 한 소유자가 풀어도 다른 소유자의 정지는 유지된다.
     // 개수 카운터가 아니라 집합인 이유: 같은 소유자의 중복 걸기·중복 풀기를 한 번으로 쳐야
     // 짝이 안 맞는 해제 한 번에 정지가 영구히 어긋나지 않는다.
     readonly HashSet<object> _clickThroughSuspendOwners = new HashSet<object>();
-    readonly HashSet<object> _resizeSuspendOwners       = new HashSet<object>();
+    readonly HashSet<object> _resizeSuspendOwners = new HashSet<object>();
 
     void Awake()
     {
-        if (!TryAcquireHwnd()) return;
+        if (!TryAcquireHwnd())
+            return;
 
-        if (_borderless) ApplyBorderless();
+        if (_borderless)
+            ApplyBorderless();
 
         // DWM 투명 배경 (고정 ON). Borderless 다음, AOT 이전에 적용.
         ApplyTransparentBackground();
 
-        if (_alwaysOnTop) ApplyAlwaysOnTop();
+        if (_alwaysOnTop)
+            ApplyAlwaysOnTop();
 
         // Maximize는 윈도우가 실제로 표시된 뒤 적용해야 안정적이라 코루틴으로 지연.
         // (즉시 호출하면 위치/크기가 잡히지 않는 경우가 있다.)
-        if (_maximizeToWorkArea) StartCoroutine(ApplyMaximizeAfterReady());
+        if (_maximizeToWorkArea)
+            StartCoroutine(ApplyMaximizeAfterReady());
 
         bool wantResizable = _resizable && !_maximizeToWorkArea;
 
         _sAlwaysOnTopForExitSizeMove = _alwaysOnTop;
-        if (wantResizable) InstallWndProc();
+        if (wantResizable)
+            InstallWndProc();
     }
 
     /// <summary>
@@ -226,19 +297,22 @@ public class WindowManager : MonoBehaviour
     [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     void Update()
     {
-        if (!_hoverAwareClickThrough || _clickThroughSuspendOwners.Count > 0 || _hwnd == IntPtr.Zero) return;
+        if (!_hoverAwareClickThrough || _clickThroughSuspendOwners.Count > 0 || _hwnd == IntPtr.Zero)
+            return;
 
         // Camera.main이 씬 로드 직후엔 null일 수 있어 lazy로 가져옴.
         if (_camera == null)
         {
             _camera = _pollingCamera != null ? _pollingCamera : Camera.main;
-            if (_camera == null) return;
+            if (_camera == null)
+                return;
         }
 
         PollClickThrough();
     }
 
-    void OnDestroy()         => UninstallWndProc();
+    void OnDestroy() => UninstallWndProc();
+
     void OnApplicationQuit() => UninstallWndProc();
 
     // ===== Borderless =====
@@ -246,12 +320,11 @@ public class WindowManager : MonoBehaviour
     {
         // 마스크 방식: 기존 스타일 비트를 보존하면서 캡션/리사이즈 보더/시스템 메뉴만 제거.
         // (GWL_STYLE을 통째 덮어쓰는 옛 방식은 Unity가 켜둔 비트까지 날려서 위험.)
-        long current  = (long)GetWindowLong(_hwnd, GWL_STYLE);
+        long current = (long)GetWindowLong(_hwnd, GWL_STYLE);
         long newStyle = current & ~WS_CAPTION & ~WS_THICKFRAME & ~WS_MINIMIZEBOX & ~WS_MAXIMIZEBOX & ~WS_SYSMENU;
         SetWindowLong(_hwnd, GWL_STYLE, (uint)newStyle);
 
-        SetWindowPos(_hwnd, IntPtr.Zero, 0, 0, 0, 0,
-            SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_FRAMECHANGED);
+        SetWindowPos(_hwnd, IntPtr.Zero, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_FRAMECHANGED);
     }
 
     // ===== DWM 투명 배경 =====
@@ -264,15 +337,20 @@ public class WindowManager : MonoBehaviour
 
         // 모든 변을 -1로 두면 클라이언트 전체에 DWM 프레임이 확장되어
         // 백버퍼의 알파 < 1 픽셀이 데스크톱과 합성된다.
-        MARGINS m = new MARGINS { cxLeftWidth = -1, cxRightWidth = -1, cyTopHeight = -1, cyBottomHeight = -1 };
+        MARGINS m = new MARGINS
+        {
+            cxLeftWidth = -1,
+            cxRightWidth = -1,
+            cyTopHeight = -1,
+            cyBottomHeight = -1,
+        };
         DwmExtendFrameIntoClientArea(_hwnd, ref m);
     }
 
     // ===== Always On Top =====
     void ApplyAlwaysOnTop()
     {
-        SetWindowPos(_hwnd, HWND_TOPMOST, 0, 0, 0, 0,
-            SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
+        SetWindowPos(_hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
     }
 
     /// <summary>창을 다른 창들 위에 고정할지 바꾼다. 유저 설정 "항상 위"의 입구.
@@ -282,15 +360,24 @@ public class WindowManager : MonoBehaviour
     {
         _alwaysOnTop = topmost;
         _sAlwaysOnTopForExitSizeMove = topmost;
-        if (_hwnd == IntPtr.Zero) return;
-        SetWindowPos(_hwnd, topmost ? HWND_TOPMOST : HWND_NOTOPMOST, 0, 0, 0, 0,
-            SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+        if (_hwnd == IntPtr.Zero)
+            return;
+        SetWindowPos(
+            _hwnd,
+            topmost ? HWND_TOPMOST : HWND_NOTOPMOST,
+            0,
+            0,
+            0,
+            0,
+            SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE
+        );
     }
 
     // ===== Maximize To Work Area =====
     IEnumerator ApplyMaximizeAfterReady()
     {
-        for (int i = 0; i < 10; i++) yield return null;
+        for (int i = 0; i < 10; i++)
+            yield return null;
         ApplyMaximizeToWorkArea();
     }
 
@@ -303,11 +390,10 @@ public class WindowManager : MonoBehaviour
 
         int x = mi.rcWork.Left;
         int y = mi.rcWork.Top;
-        int w = mi.rcWork.Right  - mi.rcWork.Left;
+        int w = mi.rcWork.Right - mi.rcWork.Left;
         int h = mi.rcWork.Bottom - mi.rcWork.Top;
 
-        SetWindowPos(_hwnd, HWND_TOP, x, y, w, h,
-            SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
+        SetWindowPos(_hwnd, HWND_TOP, x, y, w, h, SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
     }
 
     // ===== 런타임 영역 API (뷰포트 정책용) =====
@@ -316,9 +402,9 @@ public class WindowManager : MonoBehaviour
     /// <summary>창을 지정 스크린 좌표 rect로 배치. 평시 "창 = 뷰포트" 적용 경로.</summary>
     public void ApplyRegion(int x, int y, int width, int height)
     {
-        if (_hwnd == IntPtr.Zero) return;
-        SetWindowPos(_hwnd, IntPtr.Zero, x, y, width, height,
-            SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
+        if (_hwnd == IntPtr.Zero)
+            return;
+        SetWindowPos(_hwnd, IntPtr.Zero, x, y, width, height, SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
     }
 
     /// <summary>
@@ -332,12 +418,19 @@ public class WindowManager : MonoBehaviour
     /// </summary>
     public void ApplyMonitorFullscreen()
     {
-        if (_hwnd == IntPtr.Zero) return;
-        if (!TryGetMonitorInfo(out MONITORINFO mi)) return;
-        SetWindowPos(_hwnd, IntPtr.Zero,
-            mi.rcMonitor.Left, mi.rcMonitor.Top,
-            mi.rcMonitor.Right - mi.rcMonitor.Left, mi.rcMonitor.Bottom - mi.rcMonitor.Top,
-            SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
+        if (_hwnd == IntPtr.Zero)
+            return;
+        if (!TryGetMonitorInfo(out MONITORINFO mi))
+            return;
+        SetWindowPos(
+            _hwnd,
+            IntPtr.Zero,
+            mi.rcMonitor.Left,
+            mi.rcMonitor.Top,
+            mi.rcMonitor.Right - mi.rcMonitor.Left,
+            mi.rcMonitor.Bottom - mi.rcMonitor.Top,
+            SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED
+        );
     }
 
     /// <summary>
@@ -351,11 +444,16 @@ public class WindowManager : MonoBehaviour
     public bool TryGetWorkAreaRect(out RectInt workAreaRect)
     {
         workAreaRect = default;
-        if (_hwnd == IntPtr.Zero) return false;
-        if (!TryGetMonitorInfo(out MONITORINFO mi)) return false;
+        if (_hwnd == IntPtr.Zero)
+            return false;
+        if (!TryGetMonitorInfo(out MONITORINFO mi))
+            return false;
         workAreaRect = new RectInt(
-            mi.rcWork.Left, mi.rcWork.Top,
-            mi.rcWork.Right - mi.rcWork.Left, mi.rcWork.Bottom - mi.rcWork.Top);
+            mi.rcWork.Left,
+            mi.rcWork.Top,
+            mi.rcWork.Right - mi.rcWork.Left,
+            mi.rcWork.Bottom - mi.rcWork.Top
+        );
         return true;
     }
 
@@ -368,11 +466,16 @@ public class WindowManager : MonoBehaviour
     public bool TryGetMonitorRect(out RectInt monitorRect)
     {
         monitorRect = default;
-        if (_hwnd == IntPtr.Zero) return false;
-        if (!TryGetMonitorInfo(out MONITORINFO mi)) return false;
+        if (_hwnd == IntPtr.Zero)
+            return false;
+        if (!TryGetMonitorInfo(out MONITORINFO mi))
+            return false;
         monitorRect = new RectInt(
-            mi.rcMonitor.Left, mi.rcMonitor.Top,
-            mi.rcMonitor.Right - mi.rcMonitor.Left, mi.rcMonitor.Bottom - mi.rcMonitor.Top);
+            mi.rcMonitor.Left,
+            mi.rcMonitor.Top,
+            mi.rcMonitor.Right - mi.rcMonitor.Left,
+            mi.rcMonitor.Bottom - mi.rcMonitor.Top
+        );
         return true;
     }
 
@@ -417,8 +520,10 @@ public class WindowManager : MonoBehaviour
     public bool TryGetWindowRect(out RectInt windowRect)
     {
         windowRect = default;
-        if (_hwnd == IntPtr.Zero) return false;
-        if (!GetWindowRect(_hwnd, out RECT r)) return false;
+        if (_hwnd == IntPtr.Zero)
+            return false;
+        if (!GetWindowRect(_hwnd, out RECT r))
+            return false;
         windowRect = new RectInt(r.Left, r.Top, r.Right - r.Left, r.Bottom - r.Top);
         return true;
     }
@@ -430,7 +535,8 @@ public class WindowManager : MonoBehaviour
     public bool TryGetUnityScreenCursorPosition(out Vector2 position)
     {
         position = default;
-        if (!TryGetCursorContext(out _, out _, out Vector2 cursorPosition)) return false;
+        if (!TryGetCursorContext(out _, out _, out Vector2 cursorPosition))
+            return false;
         position = cursorPosition;
         return true;
     }
@@ -446,7 +552,8 @@ public class WindowManager : MonoBehaviour
     void PollClickThrough()
     {
         // (A) 매 프레임 — 가벼운 판단
-        if (!TryGetCursorContext(out POINT screenPt, out RECT win, out Vector2 cursorPosition)) return;
+        if (!TryGetCursorContext(out POINT screenPt, out RECT win, out Vector2 cursorPosition))
+            return;
 
         int unityX = Mathf.RoundToInt(cursorPosition.x);
         int unityY = Mathf.RoundToInt(cursorPosition.y);
@@ -464,9 +571,17 @@ public class WindowManager : MonoBehaviour
         if (_wndProcInstalled && !_sResizeSuspended)
         {
             var zone = HitTestCalculator.Calculate(
-                screenPt.x, screenPt.y,
-                win.Left, win.Top, win.Right, win.Bottom,
-                _edgeThicknessPx, _cornerSizePx, _captionHeightPx, _captionWidthPx);
+                screenPt.x,
+                screenPt.y,
+                win.Left,
+                win.Top,
+                win.Right,
+                win.Bottom,
+                _edgeThicknessPx,
+                _cornerSizePx,
+                _captionHeightPx,
+                _captionWidthPx
+            );
             overResizeZone = (zone != ResizeHitZone.None);
         }
 
@@ -503,9 +618,11 @@ public class WindowManager : MonoBehaviour
     bool IsPointerOverUI(float screenX, float screenY)
     {
         EventSystem es = EventSystem.current;
-        if (es == null) return false;
+        if (es == null)
+            return false;
 
-        if (_uiPointerData == null) _uiPointerData = new PointerEventData(es);
+        if (_uiPointerData == null)
+            _uiPointerData = new PointerEventData(es);
         _uiPointerData.position = new Vector2(screenX, screenY);
 
         _uiRaycastResults.Clear();
@@ -518,20 +635,24 @@ public class WindowManager : MonoBehaviour
     void ApplyClickThrough(bool on)
     {
         uint exStyle = GetWindowLong(_hwnd, GWL_EXSTYLE);
-        if (on) exStyle |=  WS_EX_TRANSPARENT;
-        else    exStyle &= ~WS_EX_TRANSPARENT;
+        if (on)
+            exStyle |= WS_EX_TRANSPARENT;
+        else
+            exStyle &= ~WS_EX_TRANSPARENT;
         SetWindowLong(_hwnd, GWL_EXSTYLE, exStyle);
     }
 
     // ===== WndProc 서브클래싱 (Resizable) =====
     void InstallWndProc()
     {
-        _sEdge     = _edgeThicknessPx;
-        _sCorner   = _cornerSizePx;
+        _sEdge = _edgeThicknessPx;
+        _sCorner = _cornerSizePx;
         _sCaptionH = _captionHeightPx;
         _sCaptionW = _captionWidthPx;
-        _sMinW   = _minSize.x; _sMinH = _minSize.y;
-        _sMaxW   = _maxSize.x; _sMaxH = _maxSize.y;
+        _sMinW = _minSize.x;
+        _sMinH = _minSize.y;
+        _sMaxW = _maxSize.x;
+        _sMaxH = _maxSize.y;
 
         _newProcDelegate = SubclassedWndProc;
         IntPtr newProcPtr = Marshal.GetFunctionPointerForDelegate(_newProcDelegate);
@@ -541,7 +662,8 @@ public class WindowManager : MonoBehaviour
 
     void UninstallWndProc()
     {
-        if (!_wndProcInstalled || _originalProc == IntPtr.Zero || _hwndStatic == IntPtr.Zero) return;
+        if (!_wndProcInstalled || _originalProc == IntPtr.Zero || _hwndStatic == IntPtr.Zero)
+            return;
 
         SetWindowLongPtr(_hwndStatic, GWLP_WNDPROC, _originalProc);
         _wndProcInstalled = false;
@@ -557,7 +679,8 @@ public class WindowManager : MonoBehaviour
         switch (msg)
         {
             case WM_NCHITTEST:
-                if (_sResizeSuspended) break; // 정지 중엔 기본 처리(HTCLIENT)로 — 리사이즈 히트존 무시
+                if (_sResizeSuspended)
+                    break; // 정지 중엔 기본 처리(HTCLIENT)로 — 리사이즈 히트존 무시
                 return HandleNCHitTest(lParam);
 
             case WM_GETMINMAXINFO:
@@ -569,8 +692,7 @@ public class WindowManager : MonoBehaviour
                 // (invariant의 주인이 직접 보정 — 단일 클래스 안이라 책임 누수 아님.)
                 if (_sAlwaysOnTopForExitSizeMove)
                 {
-                    SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0,
-                        SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+                    SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
                 }
                 break;
         }
@@ -590,9 +712,17 @@ public class WindowManager : MonoBehaviour
             return (IntPtr)ResizeHitZoneExtensions.HTCLIENT;
 
         var zone = HitTestCalculator.Calculate(
-            mouseX, mouseY,
-            rect.Left, rect.Top, rect.Right, rect.Bottom,
-            _sEdge, _sCorner, _sCaptionH, _sCaptionW);
+            mouseX,
+            mouseY,
+            rect.Left,
+            rect.Top,
+            rect.Right,
+            rect.Bottom,
+            _sEdge,
+            _sCorner,
+            _sCaptionH,
+            _sCaptionW
+        );
 
         return (IntPtr)zone.ToHitTestCode();
     }

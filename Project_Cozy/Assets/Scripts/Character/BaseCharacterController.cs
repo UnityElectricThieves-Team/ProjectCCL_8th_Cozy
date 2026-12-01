@@ -10,28 +10,47 @@ using UnityEngine;
 public class BaseCharacterController : MonoBehaviour, IStateOwner
 {
     [Header("Unity refs")]
-    [SerializeField] private Animator _animator;
-    [SerializeField] private SpriteRenderer _spriteRenderer;
+    [SerializeField]
+    private Animator _animator;
+
+    [SerializeField]
+    private SpriteRenderer _spriteRenderer;
+
     [Tooltip("[미사용] 읽는 코드가 없다. 발 위치 계산에 쓰였으나 이제 루트가 곧 발이라 필요 없다. 제거 대기.")]
-    [SerializeField] private Collider2D _visualCollider;
+    [SerializeField]
+    private Collider2D _visualCollider;
 
-    [Tooltip("좌클릭 입력 어댑터(자식 Visual에 부착). 비우면 Awake에서 자식에서 찾는다.\n" +
-             "잡기 오프셋을 '누른 순간'의 커서로 재기 위해 참조한다.")]
-    [SerializeField] private HoldClickEvent _holdInput;
+    [Tooltip(
+        "좌클릭 입력 어댑터(자식 Visual에 부착). 비우면 Awake에서 자식에서 찾는다.\n"
+            + "잡기 오프셋을 '누른 순간'의 커서로 재기 위해 참조한다."
+    )]
+    [SerializeField]
+    private HoldClickEvent _holdInput;
 
-    [Tooltip("알파 호버 판정(자식 Visual에 부착). 비우면 Awake에서 자식에서 찾는다.\n" +
-             "좌클릭이 이 캐릭터를 향한 것인지 가리는 데 쓴다.")]
-    [SerializeField] private OpaqueHoverable _hoverGate;
+    [Tooltip(
+        "알파 호버 판정(자식 Visual에 부착). 비우면 Awake에서 자식에서 찾는다.\n"
+            + "좌클릭이 이 캐릭터를 향한 것인지 가리는 데 쓴다."
+    )]
+    [SerializeField]
+    private OpaqueHoverable _hoverGate;
 
     [Header("Gravity")]
     [Tooltip("아래 가속도. FallState가 매 프레임 -gravity*dt로 적용.")]
-    [SerializeField] private float _gravity = 1.296f;
+    [SerializeField]
+    private float _gravity = 1.296f;
 
     [Header("Modules")]
-    [SerializeField] private StateModule _state = new StateModule();
-    [SerializeField] private VisualModule _visual = new VisualModule();
-    [SerializeField] private AffinityModule _affinity = new AffinityModule();
-    [SerializeField] private ScaleModule _scale = new ScaleModule();
+    [SerializeField]
+    private StateModule _state = new StateModule();
+
+    [SerializeField]
+    private VisualModule _visual = new VisualModule();
+
+    [SerializeField]
+    private AffinityModule _affinity = new AffinityModule();
+
+    [SerializeField]
+    private ScaleModule _scale = new ScaleModule();
 
     // 이 캐릭터가 머무를 수 있는 월드 영역. 밖에서 SetLivingArea로 주입한다(기본은 제한 없음).
     // 캐릭터는 이 사각형이 무엇에서 왔는지 모른다 — 뷰포트를 아는 것은 Gameplay/Viewport 쪽이다.
@@ -88,7 +107,9 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
     public float TransformDuration => _state.TransformDuration;
     public float IdleActionDuration => _state.IdleActionDuration;
     public float PetDuration => _state.PetDuration;
+
     public float NextIdleDuration() => _state.NextIdleDuration();
+
     public bool RollIdleAction() => _state.RollIdleAction();
 
     // ===== IStateOwner: 위치 =====
@@ -103,12 +124,16 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
 
     protected virtual void Awake()
     {
-        if (_animator == null) _animator = GetComponent<Animator>();
-        if (_spriteRenderer == null) _spriteRenderer = GetComponent<SpriteRenderer>();
+        if (_animator == null)
+            _animator = GetComponent<Animator>();
+        if (_spriteRenderer == null)
+            _spriteRenderer = GetComponent<SpriteRenderer>();
         if (_visualCollider == null && _spriteRenderer != null)
             _visualCollider = _spriteRenderer.GetComponent<Collider2D>();
-        if (_holdInput == null) _holdInput = GetComponentInChildren<HoldClickEvent>();
-        if (_hoverGate == null) _hoverGate = GetComponentInChildren<OpaqueHoverable>();
+        if (_holdInput == null)
+            _holdInput = GetComponentInChildren<HoldClickEvent>();
+        if (_hoverGate == null)
+            _hoverGate = GetComponentInChildren<OpaqueHoverable>();
 
         _state.Bind(this);
         _visual.Bind(this);
@@ -182,7 +207,8 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
     private void OnStateChanged(CharacterState state)
     {
         // 다시 켜진 직후에는 그림을 다음 Update에서 한꺼번에 맞춘다(OnEnable 주석).
-        if (_resyncVisual) return;
+        if (_resyncVisual)
+            return;
         _visual.Play(state);
     }
 
@@ -201,12 +227,17 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
 
     // ===== External triggers — StateModule에 위임 =====
     public void RequestSleep() => _state.RequestSleep();
+
     public void RequestWakeUp() => _state.RequestWakeUp();
+
     public void RequestFall() => _state.RequestFall();
+
     public void RequestPet() => _state.RequestPet();
+
     public void RequestGrab()
     {
-        if (_grabBlocked) return;
+        if (_grabBlocked)
+            return;
         _state.RequestGrab();
     }
 
@@ -216,9 +247,12 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
     public void RequestTransform()
     {
         // 금지 중에는 변신 시스템 자체를 끈다(UserSettings.md). 소녀는 금지를 거는 순간 동물로 돌아가 있다.
-        if (_girlTransformBanned) return;
-        if (_visual.CurrentForm != CharacterForm.Animal) return;
-        if (!_affinity.CanHumanTransform) return;
+        if (_girlTransformBanned)
+            return;
+        if (_visual.CurrentForm != CharacterForm.Animal)
+            return;
+        if (!_affinity.CanHumanTransform)
+            return;
         _state.RequestTransform();
     }
 
@@ -226,7 +260,8 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
     /// 이미 동물이면 무시한다. CharacterInteractionRelay.OnShiftRightClick에서 호출.</summary>
     public void RequestRevertToAnimal()
     {
-        if (_visual.CurrentForm != CharacterForm.Girl) return;
+        if (_visual.CurrentForm != CharacterForm.Girl)
+            return;
         _state.RequestTransform();
     }
 
@@ -241,9 +276,7 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
         float desiredX = p.x + deltaX;
         // 경계는 발 한 점 기준이다 — 몸통 폭은 보지 않는다. 몸의 좌우 절반이 영역을 넘는 것은
         // 알고 있는 한계이지 버그가 아니다(character-ground.md).
-        float allowedX = _hasLivingArea
-            ? Mathf.Clamp(desiredX, _livingArea.xMin, _livingArea.xMax)
-            : desiredX;
+        float allowedX = _hasLivingArea ? Mathf.Clamp(desiredX, _livingArea.xMin, _livingArea.xMax) : desiredX;
 
         p.x = allowedX;
         transform.position = p;
@@ -330,7 +363,8 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
     /// 잡기 오프셋의 기준점이다 — 자세한 이유는 <c>HoldClickEvent.TryGetPressWorld</c>.</summary>
     public bool TryGetPressAnchor(out Vector2 world)
     {
-        if (_holdInput != null) return _holdInput.TryGetPressWorld(out world);
+        if (_holdInput != null)
+            return _holdInput.TryGetPressWorld(out world);
 
         world = Vector2.zero;
         return false;
@@ -342,14 +376,18 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
     }
 
     public CharacterForm CurrentForm => _visual.CurrentForm;
+
     public void SetForm(CharacterForm form)
     {
         // 동물→소녀 변신 도중에 금지가 걸리면, 이펙트 중간의 폼 스왑이 소녀를 되살린다. 여기서 막는다.
-        if (form == CharacterForm.Girl && _girlTransformBanned) return;
+        if (form == CharacterForm.Girl && _girlTransformBanned)
+            return;
         _visual.SetForm(form);
         // 폼 스왑이 실제로 일어났을 때만 잰다 — 애니메이터 오버라이드가 비어 있으면 VisualModule이 스왑을 건너뛴다.
-        if (form == CharacterForm.Girl && _visual.CurrentForm == CharacterForm.Girl) _girlSince = Time.time;
-        if (form == CharacterForm.Animal && _visual.CurrentForm == CharacterForm.Animal) _affinity.RestartTransformCount();
+        if (form == CharacterForm.Girl && _visual.CurrentForm == CharacterForm.Girl)
+            _girlSince = Time.time;
+        if (form == CharacterForm.Animal && _visual.CurrentForm == CharacterForm.Animal)
+            _affinity.RestartTransformCount();
     }
 
     /// <summary>
@@ -392,7 +430,8 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
         float floor = FloorY;
         // 이미 붙어 있으면 transform을 건드리지 않는다. 정확성 장치가 아니라 매 프레임 쓰기를 아끼는
         // 최적화다 — 아래 대입이 정확한 값을 쓰므로 다음 프레임에는 반드시 걸린다.
-        if (Mathf.Approximately(p.y, floor)) return;
+        if (Mathf.Approximately(p.y, floor))
+            return;
         p.y = floor;
         transform.position = p;
     }
@@ -410,7 +449,8 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
         Gizmos.DrawLine(new Vector3(foot.x, foot.y, 0f), new Vector3(foot.x, floor, 0f));
 
         // 거주 영역(있으면) — 캐릭터가 나갈 수 없는 경계.
-        if (!_hasLivingArea) return;
+        if (!_hasLivingArea)
+            return;
         Gizmos.color = Color.cyan;
         Gizmos.DrawWireCube(_livingArea.center, new Vector3(_livingArea.width, _livingArea.height, 0f));
     }

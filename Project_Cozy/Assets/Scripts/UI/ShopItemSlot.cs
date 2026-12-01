@@ -14,20 +14,35 @@ using UnityEngine.UI;
 public sealed class ShopItemSlot : MonoBehaviour
 {
     [FormerlySerializedAs("_icon")]
-    [SerializeField] private Image _preview;
-    [SerializeField] private TMP_Text _nameText;
+    [SerializeField]
+    private Image _preview;
+
+    [SerializeField]
+    private TMP_Text _nameText;
+
     [FormerlySerializedAs("_buyButton")]
-    [SerializeField] private Button _button;
+    [SerializeField]
+    private Button _button;
+
     [Tooltip("구매 버튼 배경 이미지. 살 수 있는지에 따라 스프라이트를 바꾼다.")]
-    [SerializeField] private Image _buttonImage;
+    [SerializeField]
+    private Image _buttonImage;
+
     [FormerlySerializedAs("_priceText")]
-    [SerializeField] private TMP_Text _buttonLabel;
+    [SerializeField]
+    private TMP_Text _buttonLabel;
+
     [Tooltip("가격 옆 하트 아이콘. 장식은 항상 표시한다(참조만).")]
-    [SerializeField] private GameObject _heartIcon;
+    [SerializeField]
+    private GameObject _heartIcon;
+
     [Tooltip("살 수 있을 때 버튼 스프라이트.")]
-    [SerializeField] private Sprite _buyableSprite;
+    [SerializeField]
+    private Sprite _buyableSprite;
+
     [Tooltip("잔액이 모자랄 때 버튼 스프라이트.")]
-    [SerializeField] private Sprite _notBuyableSprite;
+    [SerializeField]
+    private Sprite _notBuyableSprite;
 
     // Figma 가격 글자: 연두(#EAFFDC). 살 수 없을 때는 같은 색 70%를 꺼진 버튼 바탕(#A8C47C)에 미리 섞은
     // 불투명 색이다 — 반투명은 빌드에서 바탕화면이 비친다.
@@ -49,12 +64,14 @@ public sealed class ShopItemSlot : MonoBehaviour
         }
 
         _localization = LocalizationManager.Instance;
-        if (_localization != null) _localization.LanguageChanged += RefreshOwned;
+        if (_localization != null)
+            _localization.LanguageChanged += RefreshOwned;
     }
 
     private void OnDestroy()
     {
-        if (_localization != null) _localization.LanguageChanged -= RefreshOwned;
+        if (_localization != null)
+            _localization.LanguageChanged -= RefreshOwned;
     }
 
     /// <summary>슬롯을 상품 하나로 채운다. 구매 버튼을 누르면 onBuy(item)을 부른다.</summary>
@@ -64,8 +81,10 @@ public sealed class ShopItemSlot : MonoBehaviour
         _onBuy = onBuy;
 
         RefreshOwned();
-        if (_buttonLabel != null) _buttonLabel.text = item.price.ToString();
-        if (_preview != null && item.icon != null) _preview.sprite = item.icon;
+        if (_buttonLabel != null)
+            _buttonLabel.text = item.price.ToString();
+        if (_preview != null && item.icon != null)
+            _preview.sprite = item.icon;
         ApplyRealSize(item);
 
         if (_button != null)
@@ -85,14 +104,16 @@ public sealed class ShopItemSlot : MonoBehaviour
     /// </summary>
     private void ApplyRealSize(ShopItemDefinition item)
     {
-        if (_preview == null || item.icon == null || item.decorationPrefab == null) return;
+        if (_preview == null || item.icon == null || item.decorationPrefab == null)
+            return;
         SpriteRenderer renderer = item.decorationPrefab.GetComponentInChildren<SpriteRenderer>();
-        if (renderer == null || renderer.sprite == null) return;
+        if (renderer == null || renderer.sprite == null)
+            return;
 
         Vector3 size = renderer.sprite.bounds.size;
         Vector3 scale = renderer.transform.lossyScale;
-        float longSidePx = Mathf.Max(size.x * Mathf.Abs(scale.x), size.y * Mathf.Abs(scale.y))
-                           * BaseSpaceCameraFitter.PIXELS_PER_UNIT;
+        float longSidePx =
+            Mathf.Max(size.x * Mathf.Abs(scale.x), size.y * Mathf.Abs(scale.y)) * BaseSpaceCameraFitter.PIXELS_PER_UNIT;
         float side = Mathf.Min(longSidePx, _previewMaxSide);
 
         RectTransform rt = _preview.rectTransform;
@@ -103,7 +124,8 @@ public sealed class ShopItemSlot : MonoBehaviour
     /// <summary>구매 가능 여부에 따라 가격 글씨색과 버튼 스프라이트(구매가능/불가)를 바꾼다.</summary>
     public void SetAffordable(bool affordable)
     {
-        if (_buttonLabel != null) _buttonLabel.color = affordable ? AffordableColor : UnaffordableColor;
+        if (_buttonLabel != null)
+            _buttonLabel.color = affordable ? AffordableColor : UnaffordableColor;
         if (_buttonImage != null && (_buyableSprite != null || _notBuyableSprite != null))
             _buttonImage.sprite = affordable ? _buyableSprite : _notBuyableSprite;
     }
@@ -120,11 +142,16 @@ public sealed class ShopItemSlot : MonoBehaviour
     /// </summary>
     public void RefreshOwned()
     {
-        if (_nameText == null || _item == null) return;
+        if (_nameText == null || _item == null)
+            return;
         int count = ShopSystem.Instance != null ? ShopSystem.Instance.GetCount(_item.id) : 0;
         if (count > 0)
-            LocalizationManager.SetText(_nameText, "UIShop.item_count",
-                ("NAME", LocalizationManager.Localize(_item.NameKey)), ("ITEM_COUNT", count));
+            LocalizationManager.SetText(
+                _nameText,
+                "UIShop.item_count",
+                ("NAME", LocalizationManager.Localize(_item.NameKey)),
+                ("ITEM_COUNT", count)
+            );
         else
             LocalizationManager.SetText(_nameText, _item.NameKey);
     }
