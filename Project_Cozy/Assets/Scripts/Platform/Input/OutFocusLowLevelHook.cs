@@ -102,6 +102,7 @@ public abstract class OutFocusLowLevelHook : MonoBehaviour
 
     void OnApplicationQuit() => StopHookThread();
 
+    [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     void Update()
     {
         // OutFocus일 때만 보고 — 큐는 InFocus여도 비워준다(누적 방지).

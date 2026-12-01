@@ -45,6 +45,7 @@ public sealed class MarqueeText : MonoBehaviour
 
     private void OnEnable() => _measuredText = null; // 다시 켜질 때 칸 크기가 바뀌었을 수 있다
 
+    [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void Update()
     {
         if (_viewport == null) return;

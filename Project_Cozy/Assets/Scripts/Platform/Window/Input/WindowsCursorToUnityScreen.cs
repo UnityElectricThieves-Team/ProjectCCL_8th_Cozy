@@ -33,6 +33,7 @@ public class WindowsCursorToUnityScreen : MonoBehaviour
         if (_windowManager == null) _windowManager = FindFirstObjectByType<WindowManager>();
     }
 
+    [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void Update()
     {
 #if !UNITY_EDITOR

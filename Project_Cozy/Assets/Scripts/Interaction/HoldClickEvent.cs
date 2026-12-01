@@ -62,6 +62,7 @@ public sealed class HoldClickEvent : MonoBehaviour
         if (_cursorSource == null) _cursorSource = FindFirstObjectByType<WindowsCursorToUnityScreen>();
     }
 
+    [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void Update()
     {
         var mouse = Mouse.current;

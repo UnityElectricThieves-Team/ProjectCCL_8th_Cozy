@@ -311,6 +311,7 @@ public sealed class DecorationPlacementController : MonoBehaviour
         ModeChanged?.Invoke(mode);
     }
 
+    [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void Update()
     {
         if (!IsActive || IsInputPaused) return;

@@ -8,7 +8,7 @@
 |---|---|---|
 | `Platform/` | OS 의존 인프라 — borderless·Always-on-Top 창, 모니터 목록, 비포커스 키보드 훅, 시작 프로그램 등록, Win32 / DwmApi 호출. 게임 로직을 모른다. | (없음) — 자세한 컨벤션은 [Platform/CLAUDE.md](Platform/CLAUDE.md) |
 | `Interaction/` | 마우스 입력 라우팅 + 인터랙터블 인터페이스 계약. 게임 객체가 `IHoverable` / `IClickable` / `IRightClickable` / `IShiftRightClickable`을 구현하면 매니저가 자동 라우팅. | `Platform/`(드래그 중 창 클릭 통과 정지) — 자세한 컨벤션은 [Interaction/CLAUDE.md](Interaction/CLAUDE.md) |
-| `PerformanceSetting/` | 프레임 레이트·뷰포트 등 런타임 *정책*. OS 조작은 `Platform/`에 위임. | `Platform/`, `Interaction/`(월드 입력 잠금) — 자세한 컨벤션은 [PerformanceSetting/CLAUDE.md](PerformanceSetting/CLAUDE.md) |
+| `PerformanceSetting/` | 프레임 레이트·뷰포트 등 런타임 *정책*. OS 조작은 `Platform/`에 위임. 매 프레임 할당 금지를 컴파일 때 지키게 하는 할당 검사 표식(컴파일 때만 쓰는 속성)도 여기 있다. | `Platform/`, `Interaction/`(월드 입력 잠금) — 자세한 컨벤션은 [PerformanceSetting/CLAUDE.md](PerformanceSetting/CLAUDE.md) |
 | `Animation/` | 스프라이트 애니메이션 등 순수 표현 컴포넌트. 게임 로직·OS를 모른다. | (없음) |
 | `Character/` | 캐릭터 단일 개체의 자율 거동·친밀도·시각. `BaseCharacterController` 단일 컴포넌트 + nested module(`StateModule`/`VisualModule`/`AffinityModule`/`ScaleModule`). | `Interaction/`, `Animation/`, `Platform/Input/`, `Gameplay/`(`GameBalance`의 수치) — 자세한 컨벤션은 [Character/CLAUDE.md](Character/CLAUDE.md) |
 | `Gameplay/` | 게임 로직. `Platform/`의 인프라를 *소비*한다 (변신 등은 채워지는 중, 구름은 누르면 다음 캐릭터를 해금한다). 하트·스폰 기운처럼 씬에 하나만 두는 시스템이 여기 산다. 캐릭터 보유·배치 기록은 Contents가 아니라 여기의 `CharacterOwnership`이 저장한다 — 기록대로 캐릭터를 등장시키는 주체라서다. | `Platform/`, `Animation/`, `Interaction/`, `PerformanceSetting/`(뷰포트·좌표 환산 — 배경·장식 배치), `Character/`(캐릭터를 만들고 숨기고 다시 보인다), `UI/`(튜토리얼이 대사창·패널·안내 팝업을 부른다 — 게임 진행을 쥐는 쪽이라 Gameplay에 둔 교차) |
@@ -44,7 +44,7 @@
 
 ## 컨벤션
 
-- **Namespace 미사용** (글로벌 namespace 유지) — Platform/ 등 모든 폴더 동일.
+- **Namespace 미사용** (글로벌 namespace 유지) — Platform/ 등 모든 폴더 동일. 예외는 `PerformanceSetting/PerformanceSensitiveAttribute.cs` 하나다(분석기가 namespace까지 이름으로 찾는다 — [csharp.md](../../../.claude/rules/unity/csharp.md)의 "분석기" 절).
 - **외부 참조는 인스펙터 (`[SerializeField] private`)** 또는 같은 GameObject의 `GetComponent`(Awake 1회 캐싱). 매 프레임 또는 빈번한 `Find` / `FindObjectOfType` 금지. *씬 단일 인스턴스라 가져와서 메서드를 호출하는* 컴포넌트는 Singleton `Instance` 패턴 사용(예: `HeartSystem`). *입력을 방송만 하는 소스*는 참조 대신 **static 이벤트**를 노출해 소비자가 구독한다(예: `OutFocusKeyHook.KeyPressed`).
 - **상호작용은 인터페이스로만.** 게임 객체는 `Interaction/`의 인터페이스를 구현하고 매니저로의 직접 의존은 두지 않는다.
 - 그 외 네이밍·MonoBehaviour·성능 원칙은 [.claude/rules/unity/csharp.md](../../../.claude/rules/unity/csharp.md) 참조.

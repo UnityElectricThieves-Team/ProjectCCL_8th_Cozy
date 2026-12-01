@@ -223,6 +223,7 @@ public class WindowManager : MonoBehaviour
 #endif
     }
 
+    [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     void Update()
     {
         if (!_hoverAwareClickThrough || _clickThroughSuspendOwners.Count > 0 || _hwnd == IntPtr.Zero) return;

@@ -88,6 +88,7 @@ public sealed class TutorialClickHint : MonoBehaviour
         _blinkTimer = 0f;
     }
 
+    [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void Update()
     {
         if (_sector == null) return;

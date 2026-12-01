@@ -144,6 +144,7 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
         }
     }
 
+    [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     protected virtual void Update()
     {
         if (_resyncVisual)

@@ -62,6 +62,7 @@ public sealed class DraggableObject2D : MonoBehaviour
         _isDragging = false;
     }
 
+    [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void Update()
     {
         var mouse = Mouse.current;

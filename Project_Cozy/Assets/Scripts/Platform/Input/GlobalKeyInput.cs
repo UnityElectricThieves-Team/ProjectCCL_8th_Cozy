@@ -86,6 +86,7 @@ public class GlobalKeyInput : MonoBehaviour
         Unhook();
     }
 
+    [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     void Update()
     {
         // 두 경로(LL 훅 / InputSystem.onAnyButtonPress)가 모두 _keyQueue에 enqueue.

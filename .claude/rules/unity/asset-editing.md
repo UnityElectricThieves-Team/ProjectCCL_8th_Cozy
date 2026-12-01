@@ -44,7 +44,8 @@ Claude가 직접 고쳐도 되는 것과 사용자가 Unity에서 고칠 것을 
 
 ## 1등급: 그냥 고칩니다
 
-- 대상: C# 코드와 코드 안의 수치(`GameBalance` 등), 문서, `.claude/` 규칙, `Localization/Strings.json`.
+- 대상: C# 코드와 코드 안의 수치(`GameBalance` 등), 문서, `.claude/` 규칙, `Localization/Strings.json`, 분석기 규칙 세기 파일 `.ruleset`.
+  - `.ruleset`은 컴파일러만 읽는 XML 글자 파일이고 Unity가 다시 쓰지 않아서, Claude가 Write로 직접 만들고 고친다. `.meta`는 Unity가 만든다.
 - 내용 규약은 그대로 지킵니다. `Docs/Planning/`은 고치지 않습니다(루트 AI_INSTRUCTIONS.md §1). Strings.json의 문장은 [localization.md](localization.md)대로 기획(Figma)에 확인한 뒤 고칩니다. `GameBalance` 출시 값의 정본도 Figma입니다.
 
 ### C#에서 저장·에셋이 기대는 것을 바꿀 때
@@ -121,6 +122,7 @@ Claude가 직접 고쳐도 되는 것과 사용자가 Unity에서 고칠 것을 
   - Animator(`.controller`, `.overrideController`). 상태와 전이의 의미는 [character-state-machine.md](character-state-machine.md)가 정본이라, 구조를 기계적으로 고칠 일이 아닙니다.
   - 늘 로드되어 에디터가 계속 고쳐 쓰는 에셋: `Assets/Fonts/*SDF.asset`, `Assets/TextMesh Pro/Resources/` 아래 `.asset`, `Assets/Settings/*.asset`(URP·Renderer), `Assets/UniversalRenderPipelineGlobalSettings.asset`, `Assets/DefaultVolumeProfile.asset`, `.mixer`, `.inputactions`.
   - `.mat` 말고 등급표에 없는 Unity 파일 종류(`.shadergraph`, `.preset`, `.scenetemplate` 등).
+  - 분석기 DLL(`Assets/Analyzers/`)을 넣고 바꾸는 일과 그 임포트 설정(라벨 `RoslynAnalyzer`, 모든 플랫폼 끔). 플랫폼 체크를 잘못 두면 DLL이 게임 빌드에 들어가므로, 화면을 보며 사용자가 한다. 라벨은 DLL을 하나씩 선택해 붙여야 저장된다(여럿을 함께 고르면 적용되지 않은 적이 있다).
 
 ### 예외: 게임 버전
 

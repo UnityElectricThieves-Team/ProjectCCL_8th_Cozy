@@ -44,6 +44,7 @@ public sealed class ShadowProjector : MonoBehaviour
         }
     }
 
+    [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void LateUpdate()
     {
         if (_visualToFollow == null)

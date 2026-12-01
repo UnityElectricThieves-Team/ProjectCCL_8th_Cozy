@@ -7,7 +7,7 @@ paths:
 
 ## 코딩 스타일
 
-- **Namespace 미사용.** 글로벌 namespace를 유지한다. 게임 코드(`Assets/Scripts/`)에만 적용되는 규칙이다 — `Tool/`의 WPF 프로젝트는 `namespace CollectionTool`을 쓴다.
+- **Namespace 미사용.** 글로벌 namespace를 유지한다. 게임 코드(`Assets/Scripts/`)에만 적용되는 규칙이다 — `Tool/`의 WPF 프로젝트는 `namespace CollectionTool`을 쓴다. 예외: `PerformanceSetting/PerformanceSensitiveAttribute.cs` — 아래 "분석기" 절.
 - 클래스명·메서드명은 `PascalCase`, 필드·로컬은 `camelCase`.
 - 새 파일 추가 시 같은 폴더의 기존 파일 스타일을 그대로 따른다 (인덴트, 중괄호 위치 등).
 
@@ -24,6 +24,17 @@ paths:
 - 매 프레임 할당이 발생하는 패턴(LINQ 체인, 문자열 연결 등) 피하기.
 - 불필요한 `Debug.Log`는 빌드에서 제거하거나 `[Conditional]`로 가드.
 - 항상 떠 있어야 하므로 메모리 누수에 특히 주의. 이벤트 구독은 반드시 해제.
+
+## 분석기
+
+Unity 컴파일에 Roslyn 분석기가 걸려 있다. 컴파일은 통과하지만 동작이 틀리거나 느린 코드를 Unity 콘솔과 IDE에서 경고로 잡기 위해서다. 분석기 DLL은 `Assets/Analyzers/`에 있고, asmdef가 없어서 `Scripts/`뿐 아니라 `Editor/` 스크립트와 로컬 패키지(UniTask)에도 걸린다.
+
+- **Microsoft.Unity.Analyzers** — 유니티 전용 함정(`UNT` 경고)을 잡는다. 예를 들어 유니티 오브젝트에 `?.`·`??`를 쓰면 파괴된 오브젝트를 null로 보지 못한다.
+- **할당 검사(PerformanceSensitiveAnalyzers)** — `[Roslyn.Utilities.PerformanceSensitive("per-frame")]`를 붙인 메서드 안의 숨은 할당(박싱, 클로저, `params` 배열, 문자열 연결, 참조형 열거자, 메서드 그룹 델리게이트)을 `HAA` 경고로 잡는다. **속성을 붙인 메서드의 본문만 보고, 붙이지 않은 메서드와 그 메서드가 부르는 다른 메서드 안은 보지 않는다.**
+  - **매 프레임 도는 메서드(`Update`·`LateUpdate`·`FixedUpdate`)에는 이 속성을 붙인다.** 이 게임은 바탕화면에 늘 떠 있어서 매 프레임 할당이 곧 GC 끊김과 메모리 증가로 이어지는데, 눈으로는 박싱·클로저를 놓치기 쉽다. 예제·시험용 코드(`Examples/` 등)와 쓰지 않는 코드는 빼도 된다.
+  - 인자 문자열은 원래 성능 문제를 적은 문서 주소 자리지만 이 프로젝트에는 그런 문서가 없어 `"per-frame"` 하나로 통일한다.
+  - 속성 클래스는 패키지가 준 원본을 그대로 옮긴 `PerformanceSetting/PerformanceSensitiveAttribute.cs`다. **분석기가 이 속성을 `Roslyn.Utilities.PerformanceSensitiveAttribute`라는 이름으로 찾기 때문에, 이 파일만 namespace를 쓴다.** namespace를 지우거나 이름을 바꾸면 컴파일은 통과하지만 검사가 오류 없이 꺼진다. 원본의 `[Conditional]` 덕분에 속성은 빌드 결과물에 남지 않는다. 클래스가 `internal`이라 게임 코드(`Assembly-CSharp`)에서만 쓸 수 있다.
+- 분석기 DLL을 더 넣거나 바꾸는 일은 [asset-editing.md](asset-editing.md) 등급표의 3등급이다. DLL의 플랫폼 체크를 잘못 두면 게임 빌드에 섞여 들어간다.
 
 ## 저장·에셋이 기대는 코드를 바꿀 때
 

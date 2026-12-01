@@ -92,6 +92,7 @@ public class SpawnPointManager : MonoBehaviour
         if (_dirty) Save();
     }
 
+    [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void Update()
     {
         if (_dirty && Time.unscaledTime - _lastSaveAt >= _saveIntervalSeconds) Save();

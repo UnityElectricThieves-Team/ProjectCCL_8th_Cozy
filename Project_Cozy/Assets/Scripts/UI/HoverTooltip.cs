@@ -108,6 +108,7 @@ public sealed class HoverTooltip : MonoBehaviour
         if (ReferenceEquals(_owner, owner)) HideCurrent();
     }
 
+    [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void LateUpdate()
     {
         // 파괴된 항목은 Unity의 null 비교에서 null이 된다.

@@ -133,6 +133,7 @@ public sealed class CloudController : MonoBehaviour, IClickable, IRightClickable
         if (_draggable != null) _draggable.PressEnded -= OnPressEnded;
     }
 
+    [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void Update()
     {
         // 잡고 끄는 동안은 둥둥을 멈춘다 — 그림이 커서 아래에서 흔들리지 않게. 놓으면 멈춘 자리에서 이어 간다.

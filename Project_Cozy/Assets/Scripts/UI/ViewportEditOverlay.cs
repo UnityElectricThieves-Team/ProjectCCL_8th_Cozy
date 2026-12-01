@@ -61,6 +61,7 @@ public sealed class ViewportEditOverlay : MonoBehaviour
         _group.blocksRaycasts = show;
     }
 
+    [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void Update()
     {
         // ESC는 뗄 때 받는다. UIManager는 누른 순간에 패널을 닫으므로, 누를 때는 아직 편집 중(패널 숨김)이라

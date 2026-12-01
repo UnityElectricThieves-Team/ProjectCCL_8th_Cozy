@@ -90,6 +90,7 @@ public sealed class PlacementGuide : MonoBehaviour
     }
 
     // 배치 모드 컨트롤러가 Update에서 고스트를 옮긴 뒤에 따라간다.
+    [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void LateUpdate()
     {
         if (_isShown) FollowCursor();

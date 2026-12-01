@@ -206,6 +206,7 @@ public sealed class TutorialDirector : MonoBehaviour
 
     // ===== 장면 =====
 
+    [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void Update()
     {
         switch (_step)

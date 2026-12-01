@@ -169,6 +169,7 @@ public class UIManager : MonoBehaviour
         return !kept;
     }
 
+    [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void Update()
     {
         if (_open.Count == 0) return;

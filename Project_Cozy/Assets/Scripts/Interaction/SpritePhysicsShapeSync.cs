@@ -49,6 +49,7 @@ public sealed class SpritePhysicsShapeSync : MonoBehaviour
     }
 
     // Animator·SpriteAnimator가 프레임을 바꾸고, 연출이 그림을 옮긴 뒤에 본다. 바뀐 게 없으면 비교 몇 번으로 끝난다.
+    [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void LateUpdate()
     {
         Sync();

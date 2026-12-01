@@ -65,6 +65,7 @@ public sealed class OpaqueHoverable : MonoBehaviour, IHoverable
         Reevaluate();
     }
 
+    [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void Update()
     {
         // 콜라이더 밖이면 알파 검사도 의미 없음 — 매니저가 가장 빠른 컬링 이미 했음

@@ -49,6 +49,7 @@ public sealed class MoonClickIdle2D : MonoBehaviour, IClickable
         if (_draggable != null) _draggable.PressEnded -= OnPressEnded;
     }
 
+    [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void Update()
     {
         if (_animator == null)

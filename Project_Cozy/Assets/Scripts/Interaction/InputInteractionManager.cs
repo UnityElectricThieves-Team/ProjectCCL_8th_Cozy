@@ -68,6 +68,7 @@ public class InputInteractionManager : MonoBehaviour
         _hasLastPointerPixel = false;
     }
 
+    [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void Update()
     {
         if (targetCamera == null || Mouse.current == null)

@@ -65,6 +65,7 @@ public sealed class CloudVisual : MonoBehaviour
         if (activated) SetShineAlpha(0f);
     }
 
+    [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void Update()
     {
         UpdateBob();

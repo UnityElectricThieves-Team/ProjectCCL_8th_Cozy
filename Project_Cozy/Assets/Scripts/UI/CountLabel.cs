@@ -86,6 +86,7 @@ public sealed class CountLabel : MonoBehaviour
         if (_visibility == CountVisibility.Hidden) _label.enabled = false;
     }
 
+    [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void Update()
     {
         if (_visibility == CountVisibility.Hidden) return;

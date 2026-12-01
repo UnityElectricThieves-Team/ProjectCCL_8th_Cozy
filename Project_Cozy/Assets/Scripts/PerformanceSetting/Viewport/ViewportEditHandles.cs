@@ -128,6 +128,7 @@ public class ViewportEditHandles : MonoBehaviour
 
     // ===== 드래그 =====
 
+    [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void Update()
     {
         if (_viewportSettings == null) return; // 런타임 파괴 대비 (OnGUI와 대칭)

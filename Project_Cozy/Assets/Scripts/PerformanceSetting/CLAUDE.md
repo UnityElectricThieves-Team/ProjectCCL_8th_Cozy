@@ -5,6 +5,7 @@
 ## 책임
 
 - 프레임 레이트, 뷰포트 등 *프로그램 전체*에 적용되는 정책 컴포넌트.
+- 매 프레임 할당 금지를 컴파일 때 지키게 하는 할당 검사 표식(`[PerformanceSensitive]` 속성). 컴포넌트가 아니다.
 - 데스크톱 펫이 다른 프로그램과 *공존*해야 한다는 제약에서 출발 — 백그라운드 시 점유 낮추기 등 [README.md](../../../../README.md) §3 가이드의 실현.
 - 게임 로직과 무관. *정책*과 *인프라*를 분리한다. Platform/은 OS 기능을 *어떻게* 수행할지, PerformanceSetting/은 *무엇을* 적용할지 결정한다. 신규 P/Invoke는 반드시 `Platform/`에 둔다.
 
@@ -16,10 +17,11 @@
   편집은 설정 그래픽 탭의 화면 크기 [조정]으로 들어가고, 편집 화면의 [완료]·ESC(`UI/ViewportEditOverlay`)로 나온다. 나오면 화면에는 적용하되 저장하지 않고 **미저장 뷰포트**로 들고 있다가, 그래픽 탭의 [저장]이 파일에 남기고 미저장 확인이 버려 저장한 뷰포트로 되돌린다(`EndEditKeepPreview`/`Commit`/`DiscardPendingViewport`). `Commit`은 줌만 바꿔 저장해도 `Committed`를 울려 화면 밖 장식을 회수하게 하고, 미저장 확인에서 버릴 때도 울린다(줌만 미저장이어도). 끄는 동안의 프리뷰(`PreviewChanged`)는 배경·장식만 듣는다. 편집을 열어 둔 채 패널로 돌아가지 않는 것은, 편집 중에 거는 클릭 통과 정지 때문에 그동안 바탕화면 전체가 클릭을 받지 않기 때문이다.
 - `Viewport/ViewportEditHandles.cs` — 편집 중 뷰포트 이동·8방향 크기 조절 UI. 통째로 옮길 때는 `MovePreviewViewport`, 크기를 바꿀 때는 `SetPreviewViewport`를 부른다(방 가운데가 옮기기에만 따라가야 해서 — viewport-coordinates.md). 번역할 글자와 버튼은 그리지 않는다(위 오버레이 몫). 화면 좌표는 보이는 영역 기준으로 환산한다(줌이면 원점이 0이 아님).
 - `Viewport/WindowMoveResizeGuide.cs` — 평시 창 이동 그립과 리사이즈 영역의 시각 안내.
+- `PerformanceSensitiveAttribute.cs` — 할당 검사 분석기가 찾는 속성. 패키지 원본을 그대로 옮겼고, 이 프로젝트에서 유일하게 namespace(`Roslyn.Utilities`)를 쓴다. 쓰는 법과 이유는 [csharp.md](../../../../.claude/rules/unity/csharp.md)의 "분석기" 절.
 
 ## 컨벤션
 
-- **씬에 1개씩.** 매니저성 컴포넌트지만 싱글톤은 아님 — 씬에 매니저 GameObject 1개. 다중 씬 전환이 생기면 `DontDestroyOnLoad` 또는 각 씬에 다시 두는 방식 중 결정.
+- **정책 컴포넌트는 씬에 1개씩.** 매니저성 컴포넌트지만 싱글톤은 아님 — 씬에 매니저 GameObject 1개. 다중 씬 전환이 생기면 `DontDestroyOnLoad` 또는 각 씬에 다시 두는 방식 중 결정.
 - **월드 PPU는 `BaseSpaceCameraFitter`의 코드 상수 100이다.** 인스펙터로 바꿀 수 없다. 예전에는 옛 카메라 배치를 보존하려고 씬 값을 낮춰 두었는데, 그 배율로 월드 단위 값(발 정렬·중력·이동 속도·월드 글자·씬 위치)을 모두 환산해 100으로 옮겼다. 그림의 임포트 PPU도 전부 100이다. 규칙과 이유는 [viewport-coordinates.md](../../../../.claude/rules/unity/viewport-coordinates.md).
 - **창 동작 정지는 자기 것만 걸고 푼다.** `ViewportScreenSettings`는 편집에 들어갈 때 자신을 소유자로 클릭 통과·리사이즈 정지를 걸고, 편집을 나갈 때와 `OnDisable`에서 자기 정지만 푼다. 다른 기능(장식 배치 등)이 같은 정지를 걸고 있어도 건드리지 않기 위해서다. 규칙의 정본은 [Platform/CLAUDE.md](../Platform/CLAUDE.md)의 "창 동작 정지" 항목.
 - **편집 중에는 월드 입력도 잠근다.** `ViewportScreenSettings`는 같은 자리(편집 진입·이탈, `OnDisable`)에서 자신을 소유자로 `WorldInputLock`을 걸고 푼다. 편집 핸들(`ViewportEditHandles`)은 IMGUI로 그려 EventSystem에 잡히지 않아서, 캐릭터·구름의 "UI 위면 무시" 가드가 핸들을 못 본다. 잠그지 않으면 핸들을 잡는 클릭이 뒤의 캐릭터로 새어 쓰담·잡기가 일어날 수 있다. 잠금 규칙의 정본은 [Interaction/CLAUDE.md](../Interaction/CLAUDE.md).
