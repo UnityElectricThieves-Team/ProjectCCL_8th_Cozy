@@ -131,6 +131,9 @@
   "UIInventory.button.move": { "ko-KR": "이동", "en-US": "Move", "ja-JP": "移動", "zh-Hans": "移动", "zh-Hant": "移動" },
   "UIInventory.button.retrieve": { "ko-KR": "회수", "en-US": "Put Away", "ja-JP": "回収", "zh-Hans": "收回", "zh-Hant": "收回" },
   "UIInventory.button.remove": { "ko-KR": "제거", "en-US": "Discard", "ja-JP": "削除", "zh-Hans": "丢弃", "zh-Hant": "丟棄" },
+  "UIInventory.tooltip.move": { "ko-KR": "장식을 클릭하여 이동시킬 수 있어요.", "en-US": "Click a decoration to move it.", "ja-JP": "飾りをクリックして移動できます。", "zh-Hans": "点击装饰即可移动。", "zh-Hant": "點擊裝飾即可移動。" },
+  "UIInventory.tooltip.retrieve": { "ko-KR": "배치된 장식들을 인벤토리로 회수할 수 있어요.", "en-US": "Put placed decorations back into your inventory.", "ja-JP": "配置した飾りをインベントリに回収できます。", "zh-Hans": "可以将已摆放的装饰收回背包。", "zh-Hant": "可以將已擺放的裝飾收回背包。" },
+  "UIInventory.tooltip.remove": { "ko-KR": "장식을 클릭하여 제거할 수 있어요. * 주의: 제거된 장식은 하트를 돌려주지 않습니다.", "en-US": "Click a decoration to discard it. * Note: Discarded decorations do not refund hearts.", "ja-JP": "飾りをクリックして削除できます。※注意：削除した飾りのハートは戻りません。", "zh-Hans": "点击装饰即可丢弃。※注意：丢弃的装饰不会返还爱心。", "zh-Hant": "點擊裝飾即可丟棄。※注意：丟棄的裝飾不會返還愛心。" },
 
   "UICollection.title": { "ko-KR": "도감", "en-US": "Collection", "ja-JP": "図鑑", "zh-Hans": "图鉴", "zh-Hant": "圖鑑" },
   "UICollection.button.photobook": { "ko-KR": "사진첩", "en-US": "Album", "ja-JP": "アルバム", "zh-Hans": "相册", "zh-Hant": "相簿" },
