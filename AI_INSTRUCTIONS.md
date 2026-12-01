@@ -63,9 +63,9 @@
 
 **새 TMP 폰트 에셋은 Multi Atlas Textures를 켭니다** — Dynamic 아틀라스가 한 장뿐이면 꽉 찬 뒤 처음 나오는 글자가 네모(□)가 되고, 한글 UI는 빌드에서도 한 번 실행 중에 한계를 넘습니다. 이유와 메모리 비용은 [.claude/rules/unity/localization.md](.claude/rules/unity/localization.md)의 폰트 절에 있고, 새 에셋을 만드는 순간에는 발화하지 않아 여기 한 줄 둡니다.
 
-**Unity 파일은 고장 날 가능성으로 나눠 다룹니다** — 프리팹의 크기·위치·정렬·Raycast 같은 단순 설정은 사전작업 확인 뒤 Claude가 고치고, 구조·참조·씬은 사용자가 Unity에서 고칩니다. 새 YAML 에셋·`.meta`는 손으로 만들지 않고, Unity 에셋은 사용자가 Unity에서 옮깁니다(옮기기 전에 경로에 기대는 곳을 찾아 알림). C# 파일은 `.meta`와 함께 옮기되 Editor·Plugins 폴더 경계를 넘기지 않습니다. 등급표에 없는 Unity 파일 종류는 사용자가 고치는 쪽으로 봅니다. 정본은 [.claude/rules/unity/asset-editing.md](.claude/rules/unity/asset-editing.md)이고, 새로 만들기·옮기기처럼 파일을 열지 않는 순간에는 발화하지 않아 여기 한 줄 둡니다.
+**Unity 파일은 고장 날 가능성으로 나눠 다룹니다** — 프리팹의 크기·위치·정렬·Raycast 같은 이미 있는 값은 사전작업 확인 뒤 Claude가 고칩니다. 구조·참조·씬·새 에셋·에셋 옮기기도 Claude가 고치되, YAML을 손으로 쓰지 않고 `unity` CLI로 열린 에디터 안에서만 고칩니다(옮기기 전에 경로에 기대는 곳을 찾아 알림). 어떤 경로로 고쳐도 깨지는 값(참조가 있는 그림의 스프라이트 모드, 키·id 글자, 그리는 순서, Animator, ProjectSettings 등)은 사용자가 Unity에서 고칩니다. C# 파일은 `.meta`와 함께 옮기되 Editor·Plugins 폴더 경계를 넘기지 않습니다. 등급표에 없는 Unity 파일 종류는 사용자가 고치는 쪽으로 봅니다. 정본은 [.claude/rules/unity/asset-editing.md](.claude/rules/unity/asset-editing.md)이고, 새로 만들기·옮기기처럼 파일을 열지 않는 순간에는 발화하지 않아 여기 한 줄 둡니다.
 
-**`unity` CLI로 열린 에디터에 붙는 것은 확인용(상태·컴파일·콘솔·Play·스크린샷·테스트)으로만 씁니다** — 에셋·씬·설정을 바꾸는 명령은 위 등급을 건너뛰므로 쓰지 않고, Pipeline 패키지의 Runtime 토글은 켜지 않습니다(빌드에 서버가 들어감). 이유와 나머지는 asset-editing.md의 "`unity` CLI로 열린 에디터 확인하기" 절에 있고, CLI를 부르는 순간에는 열 파일이 없어 발화하지 않으므로 여기 한 줄 둡니다.
+**`unity` CLI로 열린 에디터에 붙어 확인(상태·컴파일·콘솔·Play·스크린샷·테스트)과 2등급 편집을 합니다** — ProjectSettings·빌드·패키지를 바꾸는 명령은 쓰지 않고, 에셋 삭제는 사용자 허락을 받습니다. `script eval`·`script run`은 실행할 코드를 메시지에 먼저 보여 줍니다. Pipeline 패키지의 Runtime 토글은 켜지 않습니다(빌드에 서버가 들어감). 이유와 나머지는 asset-editing.md의 "`unity` CLI로 열린 에디터 다루기" 절에 있고, CLI를 부르는 순간에는 열 파일이 없어 발화하지 않으므로 여기 한 줄 둡니다.
 
 **데모·출시처럼 플레이어에게 나눠 주는 빌드는 Development Build를 끄고 만듭니다** — 켜 두면 프로파일러용 포트를 열어 첫 실행 때 방화벽이 네트워크 허용을 묻고, 밸런스도 테스트 값이 나갑니다. 빌드할 때는 열리는 파일이 없어 여기 한 줄 둡니다.
 
@@ -115,7 +115,7 @@
 - `figma.md` — `paths` 없음, 항상 로드. 기획 원본인 Figma 파일을 어떤 도구로 읽는지. **Figma MCP는 쓰지 않고, 사용자 브라우저로만 읽는다**
 - `docs-conventions.md` — 문서·`AI_INSTRUCTIONS.md`·`CLAUDE.md`·`AGENTS.md`·rules를 쓸 때
 - `unity/csharp.md`, `unity/scenes.md`, `unity/prefabs.md`, `unity/ui-panels.md`, `unity/platform.md`, `unity/project-settings.md` — 해당 파일을 열 때
-- `unity/asset-editing.md` — 누가 어떤 Unity 파일을 고치는가(고장 날 가능성 기준의 세 등급, 사전작업 확인, 저장·에셋이 기대는 C# 바꾸기, 파일 옮기기, git 되돌리기, 게임 버전·TMP 폰트 예외, `unity` CLI로 열린 에디터를 확인용으로만 쓰는 범위). Assets 아래 YAML 에셋·`.meta`, ProjectSettings를 열 때
+- `unity/asset-editing.md` — 누가 어떤 Unity 파일을 고치는가(고장 날 가능성 기준의 세 등급, 사전작업 확인, 저장·에셋이 기대는 C# 바꾸기, 파일 옮기기, git 되돌리기, 게임 버전·TMP 폰트 예외, `unity` CLI로 열린 에디터의 확인·편집 범위). Assets 아래 YAML 에셋·`.meta`, ProjectSettings를 열 때
 - `unity/character-ground.md` — 캐릭터 지면·발 규약. Character 스크립트·캐릭터 프리팹·캐릭터 스프라이트 임포트 설정을 열 때
 - `unity/character-ownership.md` — 캐릭터 보유·배치 기록 규약(캐릭터는 씬에 두지 않음, 보유한 캐릭터는 모두 만들고 귀환은 숨기기, id는 저장 키라 불변, 첫 실행은 캐릭터 없이 튜토리얼로 시작, 등장은 뷰포트 확정 후, 해금은 구름 클릭·기준은 도감 정의(튜토리얼 해금만 예외), 도감은 `CharacterId`로 기록을 읽고, 귀환·소환은 `CharacterOwnership`의 메서드로만, 튜토리얼 동안 소녀 변신 금지를 잠시 푸는 정본). `CharacterOwnership`·`CharacterManager`·`CloudController`, 도감 컨트롤러·도감 데이터 모델, GameScene, 캐릭터·구름 프리팹을 열 때
 - `unity/character-affinity.md` — 캐릭터 친밀도 규약(누적값 하나·줄지 않음, 오르는 경로의 정본 — 튜토리얼의 시작값·올리기 포함, 저장은 CharacterOwnership이 오를 때마다, 복원은 이벤트 없이, 하트는 저장된 친밀도 기준). 친밀도 모듈·하트 지급·캐릭터 기록·상태 글자 스크립트를 열 때

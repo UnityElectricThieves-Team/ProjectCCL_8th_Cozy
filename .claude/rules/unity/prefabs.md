@@ -40,7 +40,7 @@ Assets/Prefabs/
 
 ## 누가 고치는가
 
-프리팹에서 Claude가 직접 고치는 것(이미 있는 줄의 단순 설정 값)과 사용자가 Unity에서 고칠 것(구조·참조·줄 추가)의 구분, 편집 전 사전작업은 [asset-editing.md](asset-editing.md)가 정본이다.
+프리팹에서 Claude가 파일 편집으로 고치는 것(이미 있는 줄의 단순 설정 값), CLI로 에디터 안에서 고치는 것(구조·참조·새 프리팹), 사용자가 Unity에서 고칠 것의 구분과 편집 전 사전작업은 [asset-editing.md](asset-editing.md)가 정본이다. 새 프리팹도 YAML을 손으로 쓰지 않고 CLI(`prefab create`·`create_variant`)로 만든다.
 
 ## .meta 짝꿍
 
