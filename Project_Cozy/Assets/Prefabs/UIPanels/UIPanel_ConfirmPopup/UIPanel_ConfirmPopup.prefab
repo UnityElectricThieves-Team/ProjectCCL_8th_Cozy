@@ -167,8 +167,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 115}
-  m_SizeDelta: {x: 768, y: 88}
+  m_AnchoredPosition: {x: 0, y: 100}
+  m_SizeDelta: {x: 520, y: 110}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8819224346799763645
 CanvasRenderer:
@@ -456,8 +456,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -46}
-  m_SizeDelta: {x: 768, y: 80}
+  m_AnchoredPosition: {x: 0, y: -32}
+  m_SizeDelta: {x: 520, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &5044653434915422296
 MonoBehaviour:
@@ -477,7 +477,7 @@ MonoBehaviour:
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 4
-  m_Spacing: 58
+  m_Spacing: 30
   m_ChildForceExpandWidth: 0
   m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 0
@@ -801,6 +801,10 @@ PrefabInstance:
       propertyPath: _isModal
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2564429672008069969, guid: 869541cdd23e6e54fb0b35c140057d34, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 2c3454c0238e2db4f85500faad8b0717, type: 3}
     - target: {fileID: 2814391997367924186, guid: 869541cdd23e6e54fb0b35c140057d34, type: 3}
       propertyPath: m_Name
       value: UIPanel_ConfirmPopup
@@ -824,6 +828,14 @@ PrefabInstance:
     - target: {fileID: 3166005641151576826, guid: 869541cdd23e6e54fb0b35c140057d34, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4099205477351492292, guid: 869541cdd23e6e54fb0b35c140057d34, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 48
+      objectReference: {fileID: 0}
+    - target: {fileID: 4099205477351492292, guid: 869541cdd23e6e54fb0b35c140057d34, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 4860788497248016041, guid: 869541cdd23e6e54fb0b35c140057d34, type: 3}
       propertyPath: m_Pivot.x
@@ -851,11 +863,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4860788497248016041, guid: 869541cdd23e6e54fb0b35c140057d34, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 768
+      value: 574
       objectReference: {fileID: 0}
     - target: {fileID: 4860788497248016041, guid: 869541cdd23e6e54fb0b35c140057d34, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 432
+      value: 330
       objectReference: {fileID: 0}
     - target: {fileID: 4860788497248016041, guid: 869541cdd23e6e54fb0b35c140057d34, type: 3}
       propertyPath: m_LocalPosition.x
@@ -920,6 +932,14 @@ PrefabInstance:
     - target: {fileID: 6945044792770771492, guid: 869541cdd23e6e54fb0b35c140057d34, type: 3}
       propertyPath: m_SizeDelta.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7002131777476871484, guid: 869541cdd23e6e54fb0b35c140057d34, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 7002131777476871484, guid: 869541cdd23e6e54fb0b35c140057d34, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 92
       objectReference: {fileID: 0}
     - target: {fileID: 7384252005847267348, guid: 869541cdd23e6e54fb0b35c140057d34, type: 3}
       propertyPath: m_IsActive
