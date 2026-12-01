@@ -1126,6 +1126,10 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3773755961958601305, guid: 5a5290ea55aff5148b31f39decfb6ca6, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4279514444
+      objectReference: {fileID: 0}
     - target: {fileID: 4132187282732683374, guid: 5a5290ea55aff5148b31f39decfb6ca6, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1152,11 +1156,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4132187282732683374, guid: 5a5290ea55aff5148b31f39decfb6ca6, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 1280
+      value: 1190
       objectReference: {fileID: 0}
     - target: {fileID: 4132187282732683374, guid: 5a5290ea55aff5148b31f39decfb6ca6, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 1080
+      value: 1000
       objectReference: {fileID: 0}
     - target: {fileID: 4132187282732683374, guid: 5a5290ea55aff5148b31f39decfb6ca6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4182,6 +4186,10 @@ PrefabInstance:
     - target: {fileID: 8715797086525327547, guid: 27affde15566b42439bfcb4b447944bc, type: 3}
       propertyPath: m_Name
       value: MenuBar
+      objectReference: {fileID: 0}
+    - target: {fileID: 8827678814368004067, guid: 27affde15566b42439bfcb4b447944bc, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4279514444
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -7,7 +7,7 @@ using UnityEngine.UI;
 /// 버튼은 Figma 기획대로 3상태다:
 /// - 미보유 → "구매"(가격+하트, 살 수 있으면 활성 스프라이트/없으면 불가 스프라이트)
 /// - 보유·미사용 → "사용"
-/// - 보유·사용중 → "사용 취소"
+/// - 보유·사용중 → "사용 취소"(노란 버튼)
 ///
 /// 실제 상태는 <see cref="BackgroundSystem"/>가 들고, 이 슬롯은 표시와 클릭 전달만 한다.
 /// 상태가 바뀌면(구매/사용/잔액 변화) 이벤트를 받아 <see cref="RefreshState"/>로 다시 그린다.
@@ -30,16 +30,35 @@ public sealed class BackgroundItemSlot : MonoBehaviour
     [Tooltip("잔액이 모자랄 때 버튼 배경 스프라이트.")]
     [SerializeField] private Sprite _notBuyableSprite;
 
-    // Figma: 구매 가능=진한 글씨, 불가=회색(#898989).
-    private static readonly Color AffordableColor = new(0.1f, 0.1f, 0.1f);
-    private static readonly Color UnaffordableColor = new(0.537f, 0.537f, 0.537f);
+    [Tooltip("사용 중일 때([사용 취소]) 버튼 배경 스프라이트.")]
+    [SerializeField] private Sprite _inUseSprite;
+
+    // Figma 버튼 글자: 연두(#EAFFDC). 살 수 없을 때와 [사용 취소]는 같은 색 70%인데, 반투명은 빌드에서
+    // 바탕화면이 비치므로 각 버튼 바탕(꺼진 초록 #A8C47C, 노랑 #D1913F)에 미리 섞은 불투명 색을 쓴다.
+    private static readonly Color AffordableColor = new Color32(0xEA, 0xFF, 0xDC, 0xFF);
+    private static readonly Color UnaffordableColor = new Color32(0xD6, 0xED, 0xBF, 0xFF);
+    private static readonly Color InUseColor = new Color32(0xE3, 0xDE, 0xAD, 0xFF);
 
     private ShopItemDefinition _item;
     private LocalizationManager _localization;
 
+    // 가격일 때 글자 칸은 하트 왼쪽에 오른쪽 정렬로 놓인다(프리팹 값). 하트가 없는 "사용"/"사용 취소"는
+    // Figma에서 버튼 가운데에 있으므로, 그때만 글자 칸을 버튼 폭 전체로 펴고 가운데 정렬로 바꾼다.
+    private Vector2 _priceLabelPosition;
+    private Vector2 _priceLabelSize;
+    private TextAlignmentOptions _priceLabelAlignment;
+
     // 상품 이름과 버튼 글자("사용"/"사용 취소")가 언어를 따르므로, 언어가 바뀌면 다시 그린다.
     private void Awake()
     {
+        if (_buttonLabel != null)
+        {
+            var rt = _buttonLabel.rectTransform;
+            _priceLabelPosition = rt.anchoredPosition;
+            _priceLabelSize = rt.sizeDelta;
+            _priceLabelAlignment = _buttonLabel.alignment;
+        }
+
         _localization = LocalizationManager.Instance;
         if (_localization != null) _localization.LanguageChanged += OnLanguageChanged;
     }
@@ -84,22 +103,42 @@ public sealed class BackgroundItemSlot : MonoBehaviour
         {
             bool affordable = hearts >= _item.price;
             SetLabel(_item.price.ToString(), affordable ? AffordableColor : UnaffordableColor);
+            PlaceLabel(besideHeart: true);
             if (_heartIcon != null) _heartIcon.SetActive(true);
             if (_buttonImage != null && (_buyableSprite != null || _notBuyableSprite != null))
                 _buttonImage.sprite = affordable ? _buyableSprite : _notBuyableSprite;
         }
         else
         {
-            SetLabel(LocalizationManager.Localize(active ? "UIShop.button.unuse" : "UIShop.button.use"), AffordableColor);
+            SetLabel(LocalizationManager.Localize(active ? "UIShop.button.unuse" : "UIShop.button.use"), active ? InUseColor : AffordableColor);
+            PlaceLabel(besideHeart: false);
             if (_heartIcon != null) _heartIcon.SetActive(false);
-            if (_buttonImage != null && _buyableSprite != null)
-                _buttonImage.sprite = _buyableSprite; // 사용/사용취소는 활성 스프라이트 재사용
+            var sprite = active ? _inUseSprite : _buyableSprite;
+            if (_buttonImage != null && sprite != null) _buttonImage.sprite = sprite;
         }
     }
 
     private void RefreshName()
     {
         if (_nameText != null && _item != null) LocalizationManager.SetText(_nameText, _item.NameKey);
+    }
+
+    private void PlaceLabel(bool besideHeart)
+    {
+        if (_buttonLabel == null || _buttonImage == null) return;
+        var rt = _buttonLabel.rectTransform;
+        if (besideHeart)
+        {
+            rt.anchoredPosition = _priceLabelPosition;
+            rt.sizeDelta = _priceLabelSize;
+            _buttonLabel.alignment = _priceLabelAlignment;
+        }
+        else
+        {
+            rt.anchoredPosition = new Vector2(0f, _priceLabelPosition.y);
+            rt.sizeDelta = new Vector2(_buttonImage.rectTransform.rect.width, _priceLabelSize.y);
+            _buttonLabel.alignment = TextAlignmentOptions.Center;
+        }
     }
 
     private void SetLabel(string text, Color color)

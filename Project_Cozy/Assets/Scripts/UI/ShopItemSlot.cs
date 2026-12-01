@@ -29,9 +29,10 @@ public sealed class ShopItemSlot : MonoBehaviour
     [Tooltip("잔액이 모자랄 때 버튼 스프라이트.")]
     [SerializeField] private Sprite _notBuyableSprite;
 
-    // Figma: 구매 가능=진한 글씨, 구매 불가능=회색(#898989).
-    private static readonly Color AffordableColor = new(0.1f, 0.1f, 0.1f);
-    private static readonly Color UnaffordableColor = new(0.537f, 0.537f, 0.537f);
+    // Figma 가격 글자: 연두(#EAFFDC). 살 수 없을 때는 같은 색 70%를 꺼진 버튼 바탕(#A8C47C)에 미리 섞은
+    // 불투명 색이다 — 반투명은 빌드에서 바탕화면이 비친다.
+    private static readonly Color AffordableColor = new Color32(0xEA, 0xFF, 0xDC, 0xFF);
+    private static readonly Color UnaffordableColor = new Color32(0xD6, 0xED, 0xBF, 0xFF);
 
     private ShopItemDefinition _item;
     private Action<ShopItemDefinition> _onBuy;
