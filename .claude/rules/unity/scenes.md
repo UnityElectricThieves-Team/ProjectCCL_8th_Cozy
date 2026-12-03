@@ -10,6 +10,18 @@ paths:
 `.unity` 파일은 텍스트(YAML)지만 Unity 내부 ID와 순서가 엮여 있어 **두 사람이 동시에 만지면 머지가 거의 항상 깨진다.**
 
 - 씬은 YAML을 손으로 고치지 않는다. Claude는 `unity` CLI로 열린 에디터 안에서만 고치고, 그 전에 씬에 저장 안 한 변경이 없는지 확인한다. 절차와 범위는 [asset-editing.md](asset-editing.md)가 정본이다.
+
+## Systems에 두는 것
+
+이름만 보고 어느 오브젝트를 열지 알 수 있게 하려는 규칙이다. 예전에는 번역을 찾으려면 SettingsManager를, 볼륨을 찾으려면 BgmPlayer를 열어야 했다.
+
+- **게임 진행을 맡는 씬 단일 시스템(상주하는 그림이 없는 것)은 Systems 아래에 프리팹 인스턴스로 둔다.** 시스템이 모드 중에만 켜는 그림(장식 배치의 고스트, 튜토리얼의 월드 딤)은 그 시스템 아래에 있어도 된다. 창·OS를 다루는 Platform 계층과 UI 계층(UIRoot의 UIManager 등)의 매니저는 이 규칙의 대상이 아니고, 각자 자기 루트에 둔다.
+- **오브젝트 하나에 시스템 하나.** 오브젝트 이름은 주인 컴포넌트 이름을 쓴다. 그 주인을 돕는 컴포넌트(적용자, 같은 오브젝트에서 찾는 짝)만 같은 오브젝트에 붙인다. 예: CharacterManager(+CharacterOwnership), BgmPlayer(+AudioSource). 이미 있는 프리팹의 이름은 바꾸지 않는다(`TutorialDirector`가 주인인 `Tutorial`) — 프리팹 이름과 규칙 파일의 `paths`가 그 이름에 기대고 있다.
+- **설정 적용자는 SettingsManager 오브젝트에 둔다.** 적용자는 자기 데이터나 자기 출력 없이 SettingsManager의 값을 읽어 엔진·OS·믹서에 걸기만 하는 컴포넌트다. 설정을 따라가더라도 자기 데이터나 출력이 있는 서비스는 따로 둔다(LocalizationManager는 번역 표와 폰트를, BgmPlayer는 소리 출력을 가진다).
+- **예외 — 그 오브젝트에 붙어 있어야 하는 것은 옮기지 않는다.**
+  - 다른 컴포넌트가 같은 오브젝트·부모에서 찾는 것: SpawnPointManager는 구름(Cloud 프리팹)에 붙는다. 구름 쪽이 `GetComponent`·`GetComponentInParent`로 찾는다.
+  - 적용 대상이 씬의 특정 오브젝트인 적용자: UIScaleApplier는 UIRoot에 붙는다. 대상이 UIRoot 아래 오브젝트라, SettingsManager 프리팹으로 옮기면 프리팹 경계를 넘는 참조가 된다.
+- **컴포넌트를 다른 오브젝트로 옮기면 새 컴포넌트가 된다.** Unity에는 컴포넌트 이동이 없어서 새로 붙이고 값을 넣은 뒤 옛 것을 지우게 되고, fileID가 새로 생긴다. 옮기기 전에 씬과 프리팹에서 그 컴포넌트를 가리키는 참조를 찾는다. 싱글턴은 옛 것과 새 것이 함께 있는 상태로 Play하지 않는다 — 두 번째 인스턴스가 자기 오브젝트를 지우는 매니저가 있다.
 - 같은 씬을 두 세션이 동시에 고치지 않는다. 씬은 한 번에 한 세션만 만진다([git.md](../git.md)의 워크트리 절).
 
 ## override를 씬에 남기지 않는다
