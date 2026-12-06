@@ -167,7 +167,7 @@ ProjectSettings의 게임 버전 한 줄은 사용자가 "버전을 올리자"�
   - Unity가 저절로 건드린 ProjectSettings
   - Unity가 저절로 건드린 `.meta`
 - 되돌리기 전에 2등급 사전작업(저장, Play 종료)을 거치고, 되돌린 뒤에는 편집 후 단계로 Unity가 다시 불러오게 합니다. Unity가 메모리 판으로 다시 쓰더라도 잡음이 돌아올 뿐 작업은 잃지 않습니다.
-- **씬은 git으로 되돌리지 않습니다.** 의도한 변경이 같은 파일에 섞여 있어서 통째로 되돌리면 그것까지 사라집니다. 씬 diff에 딸려 온 override는 Unity에서 정리합니다(CLI 명령이 없는 Remove Unused Overrides는 사용자가 합니다). 삭제된 오브젝트를 가리키는 것은 Remove Unused Overrides로 지우고, 레이아웃이 매번 다시 쓰는 0값 override는 정상이라 그대로 둡니다.
+- **씬은 git으로 되돌리지 않습니다.** 의도한 변경이 같은 파일에 섞여 있어서 통째로 되돌리면 그것까지 사라집니다. 씬 diff에 딸려 온 override는 Unity에서 정리합니다(CLI 명령이 없는 Remove Unused Overrides는 사용자가 합니다). 삭제된 오브젝트나 코드에서 사라진 필드를 가리키는 것은 Remove Unused Overrides로 지우고, 레이아웃이 매번 다시 쓰는 0값 override는 정상이라 그대로 둡니다.
 - diff에서 일부 줄만 골라 빼는 것은 YAML 줄을 손으로 지우는 일이라 하지 않습니다. 필요하면 CLI로 그 값을 되돌리거나 사용자가 Unity에서 고칩니다. YAML 에셋의 머지 충돌도 [git.md](../git.md)대로 손으로 풀되, 어느 쪽을 살릴지는 사용자와 정합니다.
 
 ### 예외: TMP 폰트 SDF 설정 커밋

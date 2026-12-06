@@ -33,11 +33,11 @@
 
 ## 2. 씬 관리 전략
 
-**`GameScene`(메인 씬)의 오브젝트 구조는 최대한 얇게 씁니다.** UI와 시스템은 프리팹으로 빼서 씬에는 인스턴스만 남깁니다. 목적은 여러 작업을 병렬로 진행할 수 있게 하는 것입니다 — `.unity`는 자동 머지가 안 되므로 씬이 두꺼울수록 동시 작업이 손으로 푸는 충돌로 이어집니다. 지금 GameScene의 UIRoot·EventSystem과 Platform 아래 오브젝트는 아직 씬에 직접 만들어져 있고, Systems 아래 시스템들은 프리팹 인스턴스입니다. 새 UI와 시스템은 프리팹으로 만들고, 씬에 직접 만드는 오브젝트를 늘리지 않습니다.
+**`GameScene`(메인 씬)의 오브젝트 구조는 최대한 얇게 씁니다.** UI와 시스템은 프리팹으로 빼서 씬에는 인스턴스만 남깁니다. 목적은 여러 작업을 병렬로 진행할 수 있게 하는 것입니다 — `.unity`는 자동 머지가 안 되므로 씬이 두꺼울수록 동시 작업이 손으로 푸는 충돌로 이어집니다. 같은 시스템을 테스트 씬에서 값 그대로 다시 쓰기 위해서이기도 합니다. 지금 GameScene의 Environment·UIRoot·EventSystem과 Platform 아래 오브젝트는 아직 씬에 직접 만들어져 있고, Systems와 World 아래는 프리팹 인스턴스입니다. 새 UI와 시스템은 프리팹으로 만들고, 씬에 직접 만드는 오브젝트를 늘리지 않습니다.
 
-**새 씬 단일 시스템은 Systems 아래에 프리팹 인스턴스로, 오브젝트 하나에 하나씩 둡니다** — 이름만 보고 어느 오브젝트를 열지 알 수 있게 하려는 것입니다. 적용자를 어디에 붙이는지 같은 나머지 규칙과 예외는 [.claude/rules/unity/scenes.md](.claude/rules/unity/scenes.md)의 "Systems에 두는 것" 절에 있고, 새 시스템을 만드는 순간에는 발화하지 않아 여기 한 줄 둡니다.
+**새 씬 오브젝트는 루트의 역할에 맞춰 둡니다** — 씬에 놓아 두는 월드 그림은 World, 상주하는 그림이 없는 씬 단일 시스템은 Systems 아래에 프리팹 인스턴스로 오브젝트 하나에 하나씩 두고, Platform에는 Platform 계층(`Scripts/Platform/`)의 컴포넌트만 둡니다. 어느 루트와 오브젝트를 열지 이름만 보고 알 수 있게 하려는 것입니다. 그 밖의 루트, 적용자를 어디에 붙이는지, 프리팹 밖을 가리키는 참조를 어떻게 두는지, 빈 오브젝트와 위치값 같은 나머지 규칙과 예외는 [.claude/rules/unity/scenes.md](.claude/rules/unity/scenes.md)의 "루트에 두는 것"·"Systems에 두는 것" 절에 있고, 새 오브젝트를 만들거나 프리팹으로 바꾸는 순간에는 발화하지 않아 여기 한 줄 둡니다.
 
-**프리팹으로 옮기는 것만으로는 부족합니다. 씬 인스턴스에 override를 남기지 않아야 효과가 있습니다.** 지금 씬은 대부분이 UI이고 프리팹화된 패널들조차 override가 씬에 눌러앉아 있어서, 앵커 하나를 손볼 때마다 씬 파일이 더러워집니다. 값을 고칠 일이 있으면 씬 인스턴스가 아니라 프리팹에서 고칩니다. 다만 씬 diff의 override가 모두 정리 대상은 아닙니다. 레이아웃이 크기를 정하는 오브젝트의 0값 override는 Unity가 저장할 때마다 다시 쓰는 것이라 정상이고, 정리할 것은 지워진 오브젝트를 가리키는 Unused overrides입니다. 구분법은 [.claude/rules/unity/ui-panels.md](.claude/rules/unity/ui-panels.md)의 "씬의 패널 인스턴스에 레이아웃 값이 기록되는 것은 정상이다" 절에 있습니다.
+**프리팹으로 옮기는 것만으로는 부족합니다. 씬 인스턴스에 override를 남기지 않아야 효과가 있습니다.** 지금 씬은 대부분이 UI이고 프리팹화된 패널들조차 override가 씬에 눌러앉아 있어서, 앵커 하나를 손볼 때마다 씬 파일이 더러워집니다. 값을 고칠 일이 있으면 씬 인스턴스가 아니라 프리팹에서 고칩니다. 다만 씬 diff의 override가 모두 정리 대상은 아닙니다. 레이아웃이 크기를 정하는 오브젝트의 0값 override는 Unity가 저장할 때마다 다시 쓰는 것이라 정상이고, 정리할 것은 지워진 오브젝트나 코드에서 사라진 필드를 가리키는 Unused overrides입니다. 구분법은 [.claude/rules/unity/ui-panels.md](.claude/rules/unity/ui-panels.md)의 "씬의 패널 인스턴스에 레이아웃 값이 기록되는 것은 정상이다" 절에 있습니다.
 
 씬 파일을 직접 다룰 때의 규칙은 [.claude/rules/unity/scenes.md](.claude/rules/unity/scenes.md), 누가 어떤 Unity 파일을 고치는지는 [.claude/rules/unity/asset-editing.md](.claude/rules/unity/asset-editing.md), 프리팹을 어디에 둘지는 [.claude/rules/unity/prefabs.md](.claude/rules/unity/prefabs.md)를 봅니다.
 

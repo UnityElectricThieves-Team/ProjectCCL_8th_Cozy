@@ -45,6 +45,6 @@
 ## 컨벤션
 
 - **Namespace 미사용** (글로벌 namespace 유지) — Platform/ 등 모든 폴더 동일. 예외는 `PerformanceSetting/PerformanceSensitiveAttribute.cs` 하나다(분석기가 namespace까지 이름으로 찾는다 — [csharp.md](../../../.claude/rules/unity/csharp.md)의 "분석기" 절).
-- **외부 참조는 인스펙터 (`[SerializeField] private`)** 또는 같은 GameObject의 `GetComponent`(Awake 1회 캐싱). 매 프레임 또는 빈번한 `Find` / `FindObjectOfType` 금지. *씬 단일 인스턴스라 가져와서 메서드를 호출하는* 컴포넌트는 Singleton `Instance` 패턴 사용(예: `HeartSystem`). *입력을 방송만 하는 소스*는 참조 대신 **static 이벤트**를 노출해 소비자가 구독한다(예: `OutFocusKeyHook.KeyPressed`).
+- **외부 참조는 인스펙터 (`[SerializeField] private`)** 또는 같은 GameObject의 `GetComponent`(Awake 1회 캐싱). 매 프레임 또는 빈번한 `Find` / `FindObjectOfType` 금지. *씬 단일 인스턴스라 가져와서 메서드를 호출하는* 컴포넌트는 Singleton `Instance` 패턴 사용(예: `HeartSystem`). *입력을 방송만 하는 소스*는 참조 대신 **static 이벤트**를 노출해 소비자가 구독한다(예: `OutFocusKeyHook.KeyPressed`). 씬에 프리팹으로 두는 것(시스템·월드 그림)이 프리팹 밖(씬 오브젝트·다른 프리팹 인스턴스)을 가리키는 참조는 예외다 — 인스펙터 칸을 비워 두고, 매 프레임이 아니라 한 번 타입으로 찾아 둔다. 이유와 폴백이 없는 옛 필드의 처리는 [scenes.md](../../../.claude/rules/unity/scenes.md)의 "Systems에 두는 것" 절.
 - **상호작용은 인터페이스로만.** 게임 객체는 `Interaction/`의 인터페이스를 구현하고 매니저로의 직접 의존은 두지 않는다.
 - 그 외 네이밍·MonoBehaviour·성능 원칙은 [.claude/rules/unity/csharp.md](../../../.claude/rules/unity/csharp.md) 참조.
