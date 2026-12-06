@@ -15,12 +15,14 @@ paths:
 
 이름만 보고 어느 오브젝트를 열지 알 수 있게 하려는 규칙이다. 예전에는 번역을 찾으려면 SettingsManager를, 볼륨을 찾으려면 BgmPlayer를 열어야 했다.
 
-- **게임 진행을 맡는 씬 단일 시스템(상주하는 그림이 없는 것)은 Systems 아래에 프리팹 인스턴스로 둔다.** 시스템이 모드 중에만 켜는 그림(장식 배치의 고스트, 튜토리얼의 월드 딤)은 그 시스템 아래에 있어도 된다. 창·OS를 다루는 Platform 계층과 UI 계층(UIRoot의 UIManager 등)의 매니저는 이 규칙의 대상이 아니고, 각자 자기 루트에 둔다.
-- **오브젝트 하나에 시스템 하나.** 오브젝트 이름은 주인 컴포넌트 이름을 쓴다. 그 주인을 돕는 컴포넌트(적용자, 같은 오브젝트에서 찾는 짝)만 같은 오브젝트에 붙인다. 예: CharacterManager(+CharacterOwnership), BgmPlayer(+AudioSource). 이미 있는 프리팹의 이름은 바꾸지 않는다(`TutorialDirector`가 주인인 `Tutorial`) — 프리팹 이름과 규칙 파일의 `paths`가 그 이름에 기대고 있다.
+- **게임 진행이나 화면 정책(뷰포트 등)을 맡는 씬 단일 시스템(상주하는 그림이 없는 것)은 Systems 아래에 프리팹 인스턴스로 둔다.** 시스템이 모드 중에만 켜는 그림(장식 배치의 고스트, 튜토리얼의 월드 딤)은 그 시스템 아래에 있어도 된다. 창·OS를 다루는 Platform 계층과 UI 계층(UIRoot의 UIManager 등)의 매니저는 이 규칙의 대상이 아니고, 각자 자기 루트에 둔다. Platform 루트에는 Platform 계층(`Scripts/Platform/`)의 컴포넌트만 둔다. UI 계층 스크립트라도 UIRoot 아래 오브젝트를 다루지 않는 씬 단일 시스템(GameCursor — 하드웨어 커서를 건다)은 Systems에 둔다. 예전에 창 오브젝트에 뷰포트 정책과 커서가 함께 붙어 있어, 오브젝트 이름만 보고는 그 안에 무엇이 있는지 알 수 없었다.
+- **오브젝트 하나에 시스템 하나.** 오브젝트 이름은 주인 컴포넌트 이름을 쓴다. 그 주인을 돕는 컴포넌트(적용자, 같은 오브젝트에서 찾는 짝, 주인의 값을 저장이나 다른 시스템에 잇기만 하는 바인더)만 같은 오브젝트에 붙인다. 예: CharacterManager(+CharacterOwnership), BgmPlayer(+AudioSource), ViewportScreenSettings(+ViewportSaveBinder, ViewportLivingAreaBinder). 값을 받는 월드 그림 쪽에 붙은 바인더(BackgroundBinder·DecorationBinder)는 그 그림 프리팹에 두며 이 항목의 대상이 아니다. 이미 있는 프리팹의 이름은 바꾸지 않는다(`TutorialDirector`가 주인인 `Tutorial`) — 프리팹 이름과 규칙 파일의 `paths`가 그 이름에 기대고 있다.
 - **설정 적용자는 SettingsManager 오브젝트에 둔다.** 적용자는 자기 데이터나 자기 출력 없이 SettingsManager의 값을 읽어 엔진·OS·믹서에 걸기만 하는 컴포넌트다. 설정을 따라가더라도 자기 데이터나 출력이 있는 서비스는 따로 둔다(LocalizationManager는 번역 표와 폰트를, BgmPlayer는 소리 출력을 가진다).
 - **예외 — 그 오브젝트에 붙어 있어야 하는 것은 옮기지 않는다.**
   - 다른 컴포넌트가 같은 오브젝트·부모에서 찾는 것: SpawnPointManager는 구름(Cloud 프리팹)에 붙는다. 구름 쪽이 `GetComponent`·`GetComponentInParent`로 찾는다.
   - 적용 대상이 씬의 특정 오브젝트인 적용자: UIScaleApplier는 UIRoot에 붙는다. 대상이 UIRoot 아래 오브젝트라, SettingsManager 프리팹으로 옮기면 프리팹 경계를 넘는 참조가 된다.
+  - 카메라를 맞추는 컴포넌트: BaseSpaceCameraFitter는 Main Camera에 붙는다(Camera를 요구한다).
+- **프리팹 밖을 가리키는 참조는 비워 두고 스크립트가 타입으로 찾게 둔다.** 시스템을 프리팹으로 만들 때 씬 오브젝트나 다른 프리팹 인스턴스를 가리키는 참조가 여기에 든다. 프리팹 에셋은 씬을 가리킬 수 없고, 씬에서 이으면 override가 씬에 눌러앉기 때문이다. 비우기 전에 그 필드에 폴백이 있는지 스크립트를 열어 확인한다. 폴백이 없는 필드(TutorialDirector의 뷰포트 참조 등)는 씬 인스턴스 override로 잇고, 이 override는 정리 대상이 아니다. 끊겼을 때 무슨 일이 생기는지는 [tutorial.md](tutorial.md)의 "첫 실행 판정과 옛 플레이어 보호" 절에 있다.
 - **컴포넌트를 다른 오브젝트로 옮기면 새 컴포넌트가 된다.** Unity에는 컴포넌트 이동이 없어서 새로 붙이고 값을 넣은 뒤 옛 것을 지우게 되고, fileID가 새로 생긴다. 옮기기 전에 씬과 프리팹에서 그 컴포넌트를 가리키는 참조를 찾는다. 싱글턴은 옛 것과 새 것이 함께 있는 상태로 Play하지 않는다 — 두 번째 인스턴스가 자기 오브젝트를 지우는 매니저가 있다.
 - 같은 씬을 두 세션이 동시에 고치지 않는다. 씬은 한 번에 한 세션만 만진다([git.md](../git.md)의 워크트리 절).
 
@@ -30,6 +32,7 @@ paths:
 
 - 앵커·크기·색처럼 프리팹 전체에 적용되어야 하는 값은 **프리팹을 열어서** 고친다.
 - 씬에서 프리팹 인스턴스를 손봤다면, 커밋 전에 그게 정말 이 인스턴스만의 값인지 확인한다.
+- 폴백이 없어 씬에서 잇는 참조 override는 정리 대상이 아니다 — "Systems에 두는 것" 절.
 
 ### 인스턴스 루트의 RectTransform 값은 표시 없이 프리팹을 이긴다
 
