@@ -11,6 +11,10 @@ using UnityEngine;
 /// 그 층의 가로 크기(<see cref="SpriteRenderer.size"/>의 x)만 뷰포트 폭에 맞춰 양 끝을 뷰포트 변에 붙인다. 세로는 아트 값 그대로다.
 /// Sliced 층이 있는 프리팹은 가로 가운데를 방 가운데가 아니라 뷰포트 가운데에 맞춘다.
 ///
+/// Draw Mode가 <b>Tiled</b>인 층은 타일 장수를 늘이거나 줄여 늘 뷰포트를 덮게 한다. 아트가 프리팹마다 타일을 몇 장 놓았는지에 따라
+/// 배경 폭이 달라, 방 가운데가 뷰포트에서 멀어지면 좁은 배경부터 끝이 비던 것을 없애려는 것이다(2026-12-06 영상).
+/// 무늬는 아트가 놓은 자리에서 타일 한 장 단위로만 옮기므로, 크기를 바꿔도 무늬는 제자리다.
+///
 /// 이 컴포넌트는 <b>배치만</b> 책임진다 — 어떤 프리팹을 깔지는 밖에서 <see cref="SetPrefab"/>으로 넣어 준다(상점·배경 시스템을 모른다).
 /// 프리팹이 없으면 아무것도 그리지 않아 바탕화면이 그대로 비친다.
 ///
@@ -35,8 +39,22 @@ public sealed class BackgroundStage : MonoBehaviour
     // 마스크용 흰 사각형 스프라이트의 PPU. 텍스처 한 변과 같게 두면 스프라이트 한 장이 월드 1칸이라, 배율이 곧 크기가 된다.
     private const int MASK_SPRITE_SIZE = 4;
 
+    // Tiled 층 하나가 아트가 놓은 그대로일 때의 모습. 무늬의 기준이라 프리팹을 만들 때 한 번만 잰다.
+    private struct TiledLayer
+    {
+        public SpriteRenderer Renderer;
+        public Vector3 AuthoredLocalPosition;
+        public int AuthoredTileCount; // 아트가 놓은 폭이 타일 몇 장인가
+        public float TileLocalWidth; // 타일 한 장의 렌더러 로컬 폭
+    }
+
     private readonly List<SpriteRenderer> _spriteRenderers = new();
     private readonly List<SpriteRenderer> _slicedRenderers = new(); // 가로를 뷰포트 폭에 맞출 층(_spriteRenderers에도 들어 있다)
+    private readonly List<TiledLayer> _tiledLayers = new(); // 타일 장수를 뷰포트에 맞출 층(_spriteRenderers에도 들어 있다)
+
+    // 아트가 놓은 그대로일 때 그림 전체의 가로 가운데가 인스턴스 루트에서 얼마나 떨어져 있는가(월드 길이).
+    // Tiled 층은 실행 중에 폭과 자리가 바뀌므로, 방 가운데 정렬은 매번 재지 않고 이 값으로 한다.
+    private float _authoredCenterOffsetX;
 
     private ViewportScreenSettings _viewportSettings;
     private BaseSpaceCameraFitter _cameraFitter;
@@ -113,6 +131,7 @@ public sealed class BackgroundStage : MonoBehaviour
         _instance = null;
         _spriteRenderers.Clear();
         _slicedRenderers.Clear();
+        _tiledLayers.Clear();
 
         if (prefab != null)
         {
@@ -137,6 +156,8 @@ public sealed class BackgroundStage : MonoBehaviour
                     _spriteRenderers.Add(sprite);
                     if (sprite.drawMode == SpriteDrawMode.Sliced)
                         _slicedRenderers.Add(sprite);
+                    else if (sprite.drawMode == SpriteDrawMode.Tiled && sprite.sprite != null)
+                        AddTiledLayer(sprite, prefab);
                 }
                 else if (renderers[i] is ParticleSystemRenderer particle)
                 {
@@ -159,6 +180,11 @@ public sealed class BackgroundStage : MonoBehaviour
                     $"[{nameof(BackgroundStage)}] 배경 프리팹 '{prefab.name}'에 SpriteRenderer가 없어 바닥을 맞출 수 없습니다.",
                     prefab
                 );
+
+            // 아트가 놓은 그대로의 가로 가운데를 Tiled 층이 바뀌기 전에 잰다.
+            _authoredCenterOffsetX = 0f;
+            if (MeasureSpriteRange(false, out float minX, out float maxX, out _))
+                _authoredCenterOffsetX = (minX + maxX) * 0.5f - _instance.transform.position.x;
         }
 
         Relayout();
@@ -202,53 +228,124 @@ public sealed class BackgroundStage : MonoBehaviour
             sliced.size = new Vector2(_area.width / scaleX, sliced.size.y);
         }
 
-        // 그림 전체(스프라이트들의 합)의 가로 범위와 아래 끝이 지금 월드 어디에 있는지 구해, 그만큼 인스턴스 루트를 옮긴다.
-        // 파티클은 범위에 넣지 않는다 — 떠다니는 것이라 바닥의 기준이 될 수 없다.
-        // Sliced 층이 있으면 가로는 그 층들의 범위를 뷰포트 가운데에 맞춘다(폭이 뷰포트와 같으므로 양 끝이 뷰포트 변에 붙는다).
-        // renderer.bounds 대신 로컬 사각형을 직접 구하는 이유: 꺼진 오브젝트에서도 같은 값을 얻기 위해서다.
-        if (_spriteRenderers.Count > 0)
+        // 그림 전체의 아래 끝을 뷰포트 아래 변에, 가로 가운데를 방 가운데에 맞추도록 인스턴스 루트를 옮긴다.
+        // 가로는 아트가 놓은 그대로일 때 잰 가운데로 맞춘다 — Tiled 층이 실행 중에 폭을 바꿔도 그림이 따라 밀리지 않게 하려는 것이다.
+        // Sliced 층이 있으면 가로는 그 층들의 지금 범위를 뷰포트 가운데에 맞춘다(폭이 뷰포트와 같으므로 양 끝이 뷰포트 변에 붙는다).
+        // 아래 끝은 매번 잰다. Tiled 층은 가로만 바꾸므로 아래 끝에 영향이 없다.
+        bool alignToViewport = _slicedRenderers.Count > 0;
+        if (MeasureSpriteRange(alignToViewport, out float minX, out float maxX, out float minY))
         {
-            bool alignToViewport = _slicedRenderers.Count > 0;
-            float minX = float.MaxValue,
-                maxX = float.MinValue,
-                minY = float.MaxValue;
-            for (int i = 0; i < _spriteRenderers.Count; i++)
-            {
-                SpriteRenderer renderer = _spriteRenderers[i];
-                if (renderer.sprite == null)
-                    continue;
-                bool countsForX = !alignToViewport || renderer.drawMode == SpriteDrawMode.Sliced;
-
-                // 층이 돌아가 있으면 min·max 두 점만으로는 범위가 틀리므로 네 모서리를 모두 옮긴다.
-                Rect local = LocalRect(renderer);
-                for (int c = 0; c < 4; c++)
-                {
-                    var corner = new Vector3(
-                        (c & 1) == 0 ? local.xMin : local.xMax,
-                        (c & 2) == 0 ? local.yMin : local.yMax,
-                        0f
-                    );
-                    Vector3 p = renderer.transform.TransformPoint(corner);
-                    if (countsForX)
-                    {
-                        minX = Mathf.Min(minX, p.x);
-                        maxX = Mathf.Max(maxX, p.x);
-                    }
-                    minY = Mathf.Min(minY, p.y);
-                }
-            }
-
-            if (minY != float.MaxValue)
-            {
-                float targetCenterX = alignToViewport ? _area.center.x : _roomCenterWorldX;
-                Vector3 pos = _instance.transform.position;
-                pos.x += targetCenterX - (minX + maxX) * 0.5f;
-                pos.y += _area.yMin - minY;
-                _instance.transform.position = pos;
-            }
+            Vector3 pos = _instance.transform.position;
+            float currentCenterX = alignToViewport ? (minX + maxX) * 0.5f : pos.x + _authoredCenterOffsetX;
+            float targetCenterX = alignToViewport ? _area.center.x : _roomCenterWorldX;
+            pos.x += targetCenterX - currentCenterX;
+            pos.y += _area.yMin - minY;
+            _instance.transform.position = pos;
         }
 
+        // 루트가 자리를 잡은 뒤에 Tiled 층을 뷰포트에 맞춘다(층의 기준 자리가 루트를 따라 움직이므로).
+        FitTiledLayers();
+
         _instance.SetActive(true);
+    }
+
+    // Tiled 층은 타일 장수를 늘이거나 줄여 늘 뷰포트를 덮게 한다. 뷰포트 밖은 마스크가 자른다.
+    // 무늬는 아트가 놓은 자리에서 타일 한 장 단위로만 옮긴다 — 그래서 크기를 바꿔도 무늬는 제자리이고, 통째로 옮기면(방 가운데가 따라가면) 무늬도 따라간다.
+    // 장수를 정수로만 쓰고 짝홀을 아트가 놓은 장수와 맞추면, Unity가 무늬를 어디서부터 까는지와 상관없이 타일 경계가 아트가 놓은 자리와 같다.
+    private void FitTiledLayers()
+    {
+        for (int i = 0; i < _tiledLayers.Count; i++)
+        {
+            TiledLayer layer = _tiledLayers[i];
+            SpriteRenderer renderer = layer.Renderer;
+            Transform layerTransform = renderer.transform;
+            float tileWorldWidth = layer.TileLocalWidth * Mathf.Abs(layerTransform.lossyScale.x);
+            if (tileWorldWidth <= 0f)
+                continue;
+
+            // 피벗이 가운데가 아니면 폭을 바꿀 때 가운데가 밀리므로, 피벗과 가운데의 거리를 따로 계산한다.
+            float pivotX = renderer.sprite.pivot.x / renderer.sprite.rect.width;
+            Vector3 authoredPivot =
+                layerTransform.parent != null
+                    ? layerTransform.parent.TransformPoint(layer.AuthoredLocalPosition)
+                    : layer.AuthoredLocalPosition;
+            float authoredCenterX = authoredPivot.x + (0.5f - pivotX) * layer.AuthoredTileCount * tileWorldWidth;
+
+            // 양옆에 한 장씩 여유를 두면, 가운데를 타일 반 장까지 옮겨도 뷰포트를 덮는다.
+            int count = Mathf.CeilToInt(_area.width / tileWorldWidth) + 2;
+            if (((count - layer.AuthoredTileCount) & 1) != 0)
+                count++;
+            int shift = Mathf.RoundToInt((_area.center.x - authoredCenterX) / tileWorldWidth);
+            float centerX = authoredCenterX + shift * tileWorldWidth;
+
+            renderer.size = new Vector2(count * layer.TileLocalWidth, renderer.size.y);
+            Vector3 position = authoredPivot;
+            position.x = centerX - (0.5f - pivotX) * count * tileWorldWidth;
+            layerTransform.position = position;
+        }
+    }
+
+    // 아트가 놓은 Tiled 층을 기록한다. 폭이 타일 몇 장으로 나눠떨어져야 무늬 자리를 지킬 수 있다.
+    private void AddTiledLayer(SpriteRenderer renderer, GameObject prefab)
+    {
+        float tileLocalWidth = renderer.sprite.bounds.size.x;
+        if (tileLocalWidth <= 0f)
+            return;
+
+        float tiles = renderer.size.x / tileLocalWidth;
+        int count = Mathf.Max(1, Mathf.RoundToInt(tiles));
+        if (Mathf.Abs(tiles - count) > 0.01f)
+            Debug.LogWarning(
+                $"[{nameof(BackgroundStage)}] 배경 프리팹 '{prefab.name}'의 Tiled 층 '{renderer.name}' 폭이 타일 {tiles:0.##}장이라 "
+                    + $"정수 장수가 아닙니다. 무늬가 아트가 놓은 자리에서 조금 어긋날 수 있습니다.",
+                prefab
+            );
+
+        _tiledLayers.Add(
+            new TiledLayer
+            {
+                Renderer = renderer,
+                AuthoredLocalPosition = renderer.transform.localPosition,
+                AuthoredTileCount = count,
+                TileLocalWidth = tileLocalWidth,
+            }
+        );
+    }
+
+    // 스프라이트들을 합친 그림이 지금 월드 어디에 있는지 잰다. 파티클은 넣지 않는다 — 떠다니는 것이라 바닥의 기준이 될 수 없다.
+    // slicedOnlyForX면 가로 범위는 Sliced 층만으로 잰다(아래 끝은 늘 모든 층으로).
+    // renderer.bounds 대신 로컬 사각형을 직접 구하는 이유: 꺼진 오브젝트에서도 같은 값을 얻기 위해서다.
+    private bool MeasureSpriteRange(bool slicedOnlyForX, out float minX, out float maxX, out float minY)
+    {
+        minX = float.MaxValue;
+        maxX = float.MinValue;
+        minY = float.MaxValue;
+        for (int i = 0; i < _spriteRenderers.Count; i++)
+        {
+            SpriteRenderer renderer = _spriteRenderers[i];
+            if (renderer.sprite == null)
+                continue;
+            bool countsForX = !slicedOnlyForX || renderer.drawMode == SpriteDrawMode.Sliced;
+
+            // 층이 돌아가 있으면 min·max 두 점만으로는 범위가 틀리므로 네 모서리를 모두 옮긴다.
+            Rect local = LocalRect(renderer);
+            for (int c = 0; c < 4; c++)
+            {
+                var corner = new Vector3(
+                    (c & 1) == 0 ? local.xMin : local.xMax,
+                    (c & 2) == 0 ? local.yMin : local.yMax,
+                    0f
+                );
+                Vector3 p = renderer.transform.TransformPoint(corner);
+                if (countsForX)
+                {
+                    minX = Mathf.Min(minX, p.x);
+                    maxX = Mathf.Max(maxX, p.x);
+                }
+                minY = Mathf.Min(minY, p.y);
+            }
+        }
+        return minY != float.MaxValue;
     }
 
     // 렌더러가 실제로 그리는 사각형(렌더러 로컬 좌표). Simple은 스프라이트 크기 그대로이고,
