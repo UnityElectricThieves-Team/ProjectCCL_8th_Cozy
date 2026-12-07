@@ -60,6 +60,10 @@ public sealed class OpaqueHoverable : MonoBehaviour, IHoverable
     /// 컴포넌트 실행 순서가 어떻든 같은 답이 나온다.</summary>
     public bool IsOpaqueHovered => _firedEnter;
 
+    /// <summary><see cref="_onOpaqueHoverEnter"/>와 같은 순간에 울리는 C# 이벤트.
+    /// 같은 캐릭터의 스크립트가 프리팹 배선 없이 구독하려고 둔다(인스펙터 UnityEvent는 그대로 쓴다).</summary>
+    public event System.Action OpaqueHoverEntered;
+
     private void Awake()
     {
         if (_spriteRenderer == null)
@@ -106,6 +110,7 @@ public sealed class OpaqueHoverable : MonoBehaviour, IHoverable
         {
             _firedEnter = true;
             _onOpaqueHoverEnter?.Invoke();
+            OpaqueHoverEntered?.Invoke();
         }
         else if (!fire && _firedEnter)
         {

@@ -281,7 +281,12 @@ public sealed class ShopPanelContentController : MonoBehaviour
         placement.EnterInstall(
             item.decorationPrefab,
             item.placementKind,
-            spot => ShopSystem.Instance?.TryBuyAndPlace(item, spot)
+            spot =>
+            {
+                // 구매가 실제로 확정됐을 때만 확정음. 구매 버튼 자체는 설치 모드에 들어갈 뿐이라 클릭음이다(audio.md).
+                if (ShopSystem.Instance != null && ShopSystem.Instance.TryBuyAndPlace(item, spot))
+                    SfxPlayer.Play(SfxCue.Confirm);
+            }
         );
     }
 

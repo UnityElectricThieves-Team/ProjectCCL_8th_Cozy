@@ -156,6 +156,8 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
     {
         _state.Subscribe();
         _scale.Subscribe();
+        if (_hoverGate != null)
+            _hoverGate.OpaqueHoverEntered += OnOpaqueHoverEntered;
 
         // 숨었다 다시 켜지는 것은 도감 소환뿐이고, 소환은 언제나 위에서 떨어진다. 그래서 같은 상태여도 낙하로 다시 들어간다.
         // "지면 위면 낙하, 아니면 대기"로 고르지 않는 이유: 그 판정은 아직 숨기 전의 거주 영역(옛 지면)으로 하게 된다.
@@ -193,6 +195,15 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
     protected virtual void OnDisable()
     {
         _state.Unsubscribe();
+        if (_hoverGate != null)
+            _hoverGate.OpaqueHoverEntered -= OnOpaqueHoverEntered;
+    }
+
+    // 지금 우클릭하면 변신이 받아들여질 때만 알린다. 판정은 커서를 올리는 순간 한 번만 한다.
+    private void OnOpaqueHoverEntered()
+    {
+        if (CanRequestTransform)
+            SfxPlayer.Play(SfxCue.ReadyHover);
     }
 
     protected virtual void OnDestroy()
@@ -206,6 +217,11 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
 
     private void OnStateChanged(CharacterState state)
     {
+        // 변신음은 동물 → 소녀일 때만. 폼은 변신 중간에 바뀌고 이 이벤트는 진입 직후라, 지금 폼이 동물이면 소녀가 되는 쪽이다.
+        // 아래 이른 반환보다 앞에 둔다 — 그림을 미루는 것과 소리는 관계가 없다.
+        if (state == CharacterState.Transform && _visual.CurrentForm == CharacterForm.Animal)
+            SfxPlayer.Play(SfxCue.HumanTransform);
+
         // 다시 켜진 직후에는 그림을 다음 Update에서 한꺼번에 맞춘다(OnEnable 주석).
         if (_resyncVisual)
             return;
@@ -222,6 +238,8 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
     public void OnPetInput()
     {
         _affinity.AddOnPet();
+        // 친밀도가 상한에 닿아도 낸다 — 클릭에 대한 반응이라, 조용해지면 고장처럼 보인다(audio.md).
+        SfxPlayer.Play(SfxCue.Pet);
         RequestPet();
     }
 
@@ -246,15 +264,19 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
     /// CharacterInteractionRelay.OnRightClick에서 호출.</summary>
     public void RequestTransform()
     {
-        // 금지 중에는 변신 시스템 자체를 끈다(UserSettings.md). 소녀는 금지를 거는 순간 동물로 돌아가 있다.
-        if (_girlTransformBanned)
-            return;
-        if (_visual.CurrentForm != CharacterForm.Animal)
-            return;
-        if (!_affinity.CanHumanTransform)
+        if (!CanRequestTransform)
             return;
         _state.RequestTransform();
     }
+
+    /// <summary>지금 우클릭하면 동물 → 소녀 변신이 받아들여지는가. 변신 가능 호버음도 이 판정을 쓴다 —
+    /// 조건을 한 곳에 모아 두어 소리와 실제 변신이 어긋나지 않게 한다.</summary>
+    public bool CanRequestTransform =>
+        // 금지 중에는 변신 시스템 자체를 끈다(UserSettings.md). 소녀는 금지를 거는 순간 동물로 돌아가 있다.
+        !_girlTransformBanned
+        && _visual.CurrentForm == CharacterForm.Animal
+        && _affinity.CanHumanTransform
+        && _state.CanEnterTransform;
 
     /// <summary>소녀 → 동물 변신 요청. 조건 없이 받는다(잠금·공중·수면 중이면 StateModule이 거부한다).
     /// 이미 동물이면 무시한다. CharacterInteractionRelay.OnShiftRightClick에서 호출.</summary>

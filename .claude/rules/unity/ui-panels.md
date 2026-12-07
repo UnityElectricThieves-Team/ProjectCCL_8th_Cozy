@@ -102,6 +102,7 @@ Unity는 프리팹 인스턴스 안에서 레이아웃이 크기를 정하는 �
 
 - 인스펙터 `OnClick()`은 enum 인자를 넘길 수 없습니다. `SetTab(SettingsTab)`처럼 enum을 받는 메서드는 `ShowGeneralTab()` 같은 버튼별 public 메서드로 쪼갭니다.
 - 코드에서는 `Button` 참조 자체를 들고 있을 이유가 없어지므로, 탭 버튼 `[SerializeField]`는 배선을 옮기면서 같이 걷어냅니다.
+- 버튼 클릭음을 내는 `ButtonClickSfx`는 이 규칙의 예외로 `onClick`에 코드로 겁니다. 구매·저장 같은 확정음은 버튼이 아니라 결과를 아는 코드가 냅니다. 이유와 달지 않는 버튼의 기준은 [audio.md](audio.md)에 있습니다.
 
 > **TODO — 아직 코드로 배선된 곳.** 새로 만들 때는 위 규칙을 따르고, 아래는 손댈 때 옮깁니다.
 > - `ShopPanelContentController` — 탭 2개 (`Awake`)

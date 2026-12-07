@@ -148,8 +148,10 @@ public sealed class GraphicsTabController : MonoBehaviour
 
     // [저장] 버튼. 크기 단계(전체 크기 포함)와 화면 크기 조정을 함께 확정한다.
     // 뷰포트 쪽 확정이 뒤에 와야 한다 — 확정 신호로 장식을 회수할 때 줌이 이미 저장된 값이어야 해서다.
+    // 바꾼 것이 없어 실제로 저장되지 않아도 확정음을 낸다 — 누른 반응을 주려는 것이다(audio.md). 그래서 [저장]에는 ButtonClickSfx를 달지 않는다.
     public void Save()
     {
+        SfxPlayer.Play(SfxCue.Confirm);
         if (_settings != null)
             _settings.CommitGraphics();
         if (FindViewport() != null)

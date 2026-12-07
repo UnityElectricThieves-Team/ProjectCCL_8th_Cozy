@@ -177,6 +177,7 @@ public sealed class BackgroundItemSlot : MonoBehaviour
     }
 
     // 현재 상태를 읽어 알맞은 동작 하나를 수행한다. 결과(구매/사용/해제)는 이벤트로 슬롯들에 되돌아온다.
+    // 소리도 여기서 고른다 — 구매 성공·사용은 확정음, 해제·구매 실패는 클릭음(audio.md). 그래서 이 버튼에는 ButtonClickSfx를 달지 않는다.
     private void OnButtonClicked()
     {
         var bg = BackgroundSystem.Instance;
@@ -184,11 +185,19 @@ public sealed class BackgroundItemSlot : MonoBehaviour
             return;
 
         if (!bg.IsOwned(_item.id))
-            bg.TryBuy(_item);
+        {
+            SfxPlayer.Play(bg.TryBuy(_item) ? SfxCue.Confirm : SfxCue.Click);
+        }
         else if (!bg.IsActive(_item.id))
+        {
             bg.Use(_item.id);
+            SfxPlayer.Play(SfxCue.Confirm);
+        }
         else
+        {
             bg.CancelUse(_item.id);
+            SfxPlayer.Play(SfxCue.Click);
+        }
     }
 
 #if UNITY_EDITOR

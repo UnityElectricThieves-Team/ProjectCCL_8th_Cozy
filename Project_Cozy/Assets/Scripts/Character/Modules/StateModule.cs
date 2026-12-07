@@ -291,18 +291,30 @@ public sealed class StateModule
         ChangeState(CharacterState.Grabbed);
     }
 
-    /// <summary>변신 진입. 잠금 상태(WakeUp/Land/Transform 진행 중)면 무시. 폼 방향·친밀도 게이트는 호출자(BaseCharacterController)가 판정.</summary>
+    /// <summary>지금 상태가 변신으로 넘어갈 수 있는가. 폼 방향·친밀도 게이트는 호출자(BaseCharacterController)가 따로 본다.
+    /// <see cref="RequestTransform"/>과 변신 가능 호버음이 같은 판정을 쓰게 하려고 따로 둔다.</summary>
+    public bool CanEnterTransform
+    {
+        get
+        {
+            if (IsLockedState)
+                return false;
+            // 공중/들린 상태에서는 변신 금지 — 중력·접지 처리가 변신과 얽혀 공중 정지하는 버그 방지.
+            if (CurrentStateId == CharacterState.Fall)
+                return false;
+            if (CurrentStateId == CharacterState.Grabbed)
+                return false;
+            // 수면 중 우클릭은 기상(RecordInput→RequestWakeUp) 입력으로 처리되게 변신 금지(경합 제거).
+            if (CurrentStateId == CharacterState.Sleep)
+                return false;
+            return true;
+        }
+    }
+
+    /// <summary>변신 진입. 상태가 받지 않으면(<see cref="CanEnterTransform"/>) 무시.</summary>
     public void RequestTransform()
     {
-        if (IsLockedState)
-            return;
-        // 공중/들린 상태에서는 변신 금지 — 중력·접지 처리가 변신과 얽혀 공중 정지하는 버그 방지.
-        if (CurrentStateId == CharacterState.Fall)
-            return;
-        if (CurrentStateId == CharacterState.Grabbed)
-            return;
-        // 수면 중 우클릭은 기상(RecordInput→RequestWakeUp) 입력으로 처리되게 변신 금지(경합 제거).
-        if (CurrentStateId == CharacterState.Sleep)
+        if (!CanEnterTransform)
             return;
         ChangeState(CharacterState.Transform);
     }

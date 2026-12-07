@@ -24,7 +24,7 @@ using UnityEngine.Serialization;
 /// 기획이 "구름 스폰: 새 화면 안에 랜덤 재배치"로 정했다. 편집 중 프리뷰에는 따라가지 않고 [완료] 때 옮긴다(캐릭터와 같은 판단) —
 /// 프리뷰마다 확정 신호를 울리면 끄는 동안 매 프레임 재배치된다. 배경·장식은 그림이라 프리뷰를 따로 듣는다.
 /// </summary>
-public sealed class CloudController : MonoBehaviour, IClickable, IRightClickable
+public sealed class CloudController : MonoBehaviour, IClickable, IRightClickable, IHoverable
 {
     /// <summary>구름을 눌렀다 뗐을 때(끌기가 아니었을 때) 울린다. 해금 여부와 무관하다.</summary>
     public event System.Action ClickReleased;
@@ -214,6 +214,18 @@ public sealed class CloudController : MonoBehaviour, IClickable, IRightClickable
     }
 
     public void OnRightClick() => RightClicked?.Invoke();
+
+    // ===== 호버 → 소환 가능 알림 =====
+
+    // 해금할 수 있을 때만 커서를 올리는 순간 호버음을 낸다. 튜토리얼에서 묶여 있으면 IsReady가 false라 울리지 않는다.
+    // 픽셀 검사 없이 콜라이더(그림 외곽선)만 본다 — 판정 모양이 이미 그림이라 충분하다(interaction-hit.md).
+    public void OnHoverEnter()
+    {
+        if (IsReady())
+            SfxPlayer.Play(SfxCue.ReadyHover);
+    }
+
+    public void OnHoverExit() { }
 
     /// <summary>해금할 수 있는 캐릭터가 있으면 하나를 해금한다. 없으면(Idle) 아무 일도 하지 않는다.
     /// 묶여 있으면(<see cref="SetForcedIdle"/>) 해금하지 않는다 — 상태 계산만 막으면 클릭이 상태를 보지 않고 해금한다.

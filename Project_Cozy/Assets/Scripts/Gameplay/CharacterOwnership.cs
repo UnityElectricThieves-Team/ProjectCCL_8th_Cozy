@@ -240,7 +240,13 @@ public class CharacterOwnership : MonoBehaviour
             }
         );
         if (Summon(id, prefab))
+        {
+            // 실제로 화면에 나왔을 때만 등장음을 낸다. Summon은 뷰포트가 아직 없거나 스폰이 실패해도 true를 돌려주므로
+            // 컨트롤러가 생겼는지로 가른다(새 기록이라 전에 만든 컨트롤러는 없다). 소환·재개는 "처음"이 아니라 여기만 낸다.
+            if (FindCharacter(id)?.controller != null)
+                SfxPlayer.Play(SfxCue.UnlockAppear);
             return true;
+        }
 
         // 화면 상한에 걸려 소환이 거절돼도 해금 기록은 남긴다(Summon은 거절하면 저장하지 않는다).
         // 그 캐릭터는 다음 실행에 숨은 채로 만들어지고, 도감에서 소환할 수 있다.
