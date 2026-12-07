@@ -804,7 +804,7 @@ PrefabInstance:
     - target: {fileID: 2564429672008069969, guid: 869541cdd23e6e54fb0b35c140057d34, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 2c3454c0238e2db4f85500faad8b0717, type: 3}
+      objectReference: {fileID: 21300000, guid: f921a717849216e4d96e6c9242bdf79a, type: 3}
     - target: {fileID: 2814391997367924186, guid: 869541cdd23e6e54fb0b35c140057d34, type: 3}
       propertyPath: m_Name
       value: UIPanel_ConfirmPopup
