@@ -365,7 +365,7 @@ MonoBehaviour:
   _affinityText: {fileID: 6332374699693209096}
   _fieldButton: {fileID: 1106655827299369143}
   _fieldButtonLabel: {fileID: 7635052587019339843}
-  _fieldButtonTooltip: {fileID: 0}
+  _fieldButtonTooltip: {fileID: 4240120300307237034}
   _unlockedView: {fileID: 1941600341812748125}
   _lockedView: {fileID: 7262198643648949903}
   _lockedMessage: {fileID: 8467502181918007330}
@@ -507,6 +507,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &4240120300307237034 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8051781468541298609, guid: fcbcbb0b8a358c44fb716d7332c77405, type: 3}
+  m_PrefabInstance: {fileID: 6154804852276227867}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1106655827299369143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d9a9633ab399a34ca1b104505c9c2f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoverTooltipSource
 --- !u!114 &6332374699693209096 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 183345052106627347, guid: fcbcbb0b8a358c44fb716d7332c77405, type: 3}
