@@ -1,3 +1,4 @@
+using System.Globalization;
 using TMPro;
 using UnityEngine;
 
@@ -35,8 +36,9 @@ public sealed class HeartCountLabel : MonoBehaviour
 
     private void OnHeartsChanged(int currentHearts)
     {
+        // 세 자리마다 쉼표. OS 지역 설정을 따르지 않게 형식을 고정한다 — 이유는 localization.md.
         if (_label != null)
-            _label.text = currentHearts.ToString();
+            _label.text = currentHearts.ToString("N0", CultureInfo.InvariantCulture);
     }
 
 #if UNITY_EDITOR
