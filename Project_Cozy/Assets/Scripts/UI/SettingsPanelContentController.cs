@@ -16,7 +16,8 @@ using UnityEngine.UI;
 /// 밀어넣을 때 되돌아오는 알림은 매니저 setter가 같은 값을 무시하므로 저장이나 재귀를 일으키지 않는다.
 ///
 /// <c>Area_Content</c>에 붙는다. 패널은 CanvasGroup으로 숨기므로(SetActive 아님) 이 컴포넌트는 계속 살아 있다.
-/// 그래서 다시 열 때 <see cref="OnEnable"/>은 불리지 않지만, 마지막으로 고른 탭은 필드와 루트의 활성 상태로 그대로 남는다.
+/// 그래서 다시 열 때 <see cref="OnEnable"/>은 불리지 않는다. 대신 패널이 닫힐 때(<see cref="UIPanel.Closed"/>) 일반 탭으로 돌려 두어,
+/// 다시 열면 늘 일반 탭이 보인다.
 /// </summary>
 public sealed class SettingsPanelContentController : MonoBehaviour
 {
@@ -154,7 +155,10 @@ public sealed class SettingsPanelContentController : MonoBehaviour
         // 저장하지 않은 그래픽 변경이 있으면 X·ESC·메뉴 버튼 어느 쪽으로 닫든 먼저 묻는다(UIManager.Close가 이 질문을 거친다).
         _panel = GetComponentInParent<UIPanel>();
         if (_panel != null)
+        {
             _panel.CanClose = CanClosePanel;
+            _panel.Closed += OnPanelClosed;
+        }
 
         _settings = SettingsManager.Instance;
         if (_settings == null)
@@ -172,8 +176,12 @@ public sealed class SettingsPanelContentController : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (_panel != null && _panel.CanClose == CanClosePanel)
-            _panel.CanClose = null;
+        if (_panel != null)
+        {
+            if (_panel.CanClose == CanClosePanel)
+                _panel.CanClose = null;
+            _panel.Closed -= OnPanelClosed;
+        }
         if (_settings != null)
             _settings.Changed -= RefreshControls;
         if (_localization != null)
@@ -444,6 +452,10 @@ public sealed class SettingsPanelContentController : MonoBehaviour
             return true;
         return _graphicsTab.TryLeave(() => UIManager.Instance?.Close(_panel));
     }
+
+    // 닫히면 다음에 열 때 늘 일반 탭으로 보이게 한다(수정요청 시트). Closed는 CanClose(그래픽 미저장 질문)를
+    // 통과한 뒤에만 울리므로 미저장 변경을 남긴 채 탭이 바뀌지 않는다. 뷰포트 편집 중 잠시 숨김은 닫힘이 아니라 탭이 그대로다.
+    private void OnPanelClosed() => SetTab(SettingsTab.General);
 
     private void SetTab(SettingsTab tab)
     {
