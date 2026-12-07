@@ -38,9 +38,15 @@ public class WalkState : BaseCharacterState
             return;
         }
 
+        // 그림 방향을 이동 방향에 매 프레임 맞춘다. 뷰포트가 바뀌어 캐릭터가 목적지 너머로 옮겨지면
+        // 이동 방향만 뒤집히고 OnEnter에서 정한 그림 방향은 그대로 남아 뒤로 걷는다(문워크).
+        // SetFacing은 flipX에 bool 하나를 넣을 뿐이라 매 프레임 불러도 할당이 없다.
+        float direction = Mathf.Sign(remaining);
+        owner.SetFacing(direction);
+
         // 경계에 막혔다 — 목적지를 영역 안에서 뽑으므로 정상적으로는 오지 않는다.
         // 걷는 도중 뷰포트가 줄어든 경우이고, 그 자리에 서는 것이 자연스럽다.
-        if (!owner.MoveHorizontal(Mathf.Sign(remaining) * step))
+        if (!owner.MoveHorizontal(direction * step))
             owner.ChangeState(CharacterState.Idle);
     }
 

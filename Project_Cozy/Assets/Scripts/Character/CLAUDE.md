@@ -61,7 +61,7 @@ Int 값은 [BaseCharacterAnimatorController.controller](../../Assets/Animations/
 - **`Modules/AffinityModule.cs`** — 친밀도 수치 + `AffinityChanged` 이벤트. 저장하는 값은 누적 친밀도 하나뿐이고 줄어들지 않는다(기획에 감소·소모가 없다). 소녀 변신 조건만은 "게임을 켠 뒤, 또는 동물이 된 뒤 쌓인 양"을 실행 중에 따로 센다. 언제 오르는지, 저장과 복원은 누가 어떻게 하는지는 [character-affinity.md](../../../../.claude/rules/unity/character-affinity.md)가 정본이다. 시각 직접 제어 금지 — 값이 바뀌었다는 사실만 알리고 그걸로 무엇을 할지는 구독자가 정한다.
 - **`Modules/ScaleModule.cs`** — 루트 `transform.localScale = _baseScale * User * Extra` 갱신. User는 유저 설정의 캐릭터 크기로, 소녀 변신 금지처럼 밖에서 주입받는다(`SetUserScale` — `CharacterManager`가 설정을 읽어 건다). 호버 강조 같은 일시 `ExtraMultiplier` 슬롯도 제공.
 - **`States/BaseCharacterState.cs`** — abstract. `OnEnter(IStateOwner)` / `Tick(IStateOwner, dt)` / `OnExit(IStateOwner)`.
-- **`States/{Idle, IdleAction, Walk, Run, Sleep, WakeUp, Pet, Grabbed, Fall, Land, Transform}State.cs`** — 11개 State 클래스. `RunState`는 `WalkState` 상속(속도만 다름). `WalkState`는 시간이 아니라 *목적지 도착*으로 끝난다 — 거주 영역 안에서 목적지를 뽑고 거기까지 간다. `PetState`는 모션 시간이 지나면 스스로 Idle로 돌아간다 — 밖에서 꺼주는 API는 없다. `Interact`만 State 클래스가 없다 — enum에는 있지만 OneShot이라 `VisualModule.PlayOneShot`을 직접 호출한다.
+- **`States/{Idle, IdleAction, Walk, Run, Sleep, WakeUp, Pet, Grabbed, Fall, Land, Transform}State.cs`** — 11개 State 클래스. `RunState`는 `WalkState` 상속(속도만 다름). `WalkState`는 시간이 아니라 *목적지 도착*으로 끝난다 — 거주 영역 안에서 목적지를 뽑고 거기까지 간다. 그림 방향은 매 프레임 이동 방향에 맞춘다 — 뷰포트가 바뀌어 캐릭터가 목적지 너머로 옮겨지면 이동 방향이 뒤집히는데, 들어올 때 정한 방향만 쓰면 뒤로 걷는다. `PetState`는 모션 시간이 지나면 스스로 Idle로 돌아간다 — 밖에서 꺼주는 API는 없다. `Interact`만 State 클래스가 없다 — enum에는 있지만 OneShot이라 `VisualModule.PlayOneShot`을 직접 호출한다.
 
 ## 상태 잠금 (기획서 §🛡️ 준수)
 
