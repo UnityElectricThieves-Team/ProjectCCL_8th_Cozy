@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
 /// 모든 UI 패널의 베이스. 열기/닫기를 <see cref="CanvasGroup"/>으로 비파괴 처리한다.
@@ -95,8 +97,54 @@ public class UIPanel : MonoBehaviour
     /// <summary>보이는 채로 조작만 막거나(true) 푼다(false). 모달 팝업이 떠 있는 동안 <see cref="UIManager"/>가 부른다.</summary>
     public void SetBlocked(bool blocked)
     {
+        if (_isBlocked == blocked)
+            return;
         _isBlocked = blocked;
         ApplyVisible();
+        TintSelectableChildren(blocked);
+    }
+
+    // Color Tint는 컨트롤의 바탕(targetGraphic) 하나만 칠해서, 막혀도 그 위의 글자·손잡이·화살표는 밝게 남아 떠 보인다(QA 시트).
+    // 막힐 때 바탕과 같은 Disabled Color를 자식 그림에도 곱한다. Graphic.color가 아니라 CanvasRenderer 색을 쓰므로
+    // 글자 색을 코드로 바꾸는 곳(데모 잠금 버튼 등)과 섞이지 않는다. 모달이 뜨고 닫힐 때만 도는 드문 일이라 그때 찾는다.
+    private static readonly List<Selectable> s_selectables = new List<Selectable>();
+    private static readonly List<Graphic> s_graphics = new List<Graphic>();
+
+    private void TintSelectableChildren(bool blocked)
+    {
+        GetComponentsInChildren(true, s_selectables);
+        foreach (var selectable in s_selectables)
+        {
+            if (selectable.transition != Selectable.Transition.ColorTint)
+                continue;
+            Color tint = Color.white;
+            if (blocked)
+            {
+                var colors = selectable.colors;
+                tint = colors.disabledColor * colors.colorMultiplier;
+                tint.a = 1f;
+            }
+            selectable.GetComponentsInChildren(true, s_graphics);
+            foreach (var graphic in s_graphics)
+            {
+                if (IsSomeTargetGraphic(graphic))
+                    continue;
+                graphic.CrossFadeColor(tint, 0f, true, false);
+            }
+        }
+        s_selectables.Clear();
+        s_graphics.Clear();
+    }
+
+    // 다른 컨트롤의 바탕은 그 컨트롤의 Color Tint가 맡으므로 건드리지 않는다.
+    private static bool IsSomeTargetGraphic(Graphic graphic)
+    {
+        foreach (var selectable in s_selectables)
+        {
+            if (selectable.targetGraphic == graphic)
+                return true;
+        }
+        return false;
     }
 
     private void ApplyVisible()
