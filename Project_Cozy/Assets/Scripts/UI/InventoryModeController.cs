@@ -8,6 +8,7 @@ using UnityEngine;
 /// 모드의 골격(고르기·들고 다니기·잠금·종료)은 Gameplay의 <see cref="DecorationPlacementController"/>에 있고, 그쪽은 상점을 모른다.
 /// 상품 id·개수를 아는 쪽은 이 UI 컴포넌트다 — 상점의 구매를 상점 컨트롤러가 처리하는 것과 같은 층이다.
 /// 인벤토리 슬롯 클릭도 여기서 받는다. 콘텐츠 컨트롤러는 "칸이 눌렸다"만 알린다.
+/// 모드 밖에서 누른 칸은 설치 모드로 바로 든다(한 번 놓으면 끝, 하트 없음).
 ///
 /// 슬롯의 호버 색을 켜도 되는지(슬롯 입력 허용)는 여기 한 곳에서 정해 알린다 —
 /// 슬롯을 받는 모드이고, 수량 팝업으로 입력을 멈추지 않았을 때다. 이 값이 바뀔 수 있는 순간마다 <see cref="RefreshSlotInput"/>을 부른다.
@@ -157,7 +158,14 @@ public sealed class InventoryModeController : MonoBehaviour
 
     private void OnSlotClicked(ShopItemDefinition item)
     {
-        if (item == null || !IsSlotInputAllowed())
+        if (item == null)
+            return;
+        if (!IsInMode)
+        {
+            InstallFromInventory(item);
+            return;
+        }
+        if (!IsSlotInputAllowed())
             return;
 
         if (_mode == DecorationMode.Remove)
@@ -171,6 +179,29 @@ public sealed class InventoryModeController : MonoBehaviour
         if (_mode != DecorationMode.Move)
             return;
         ShopSystem.Instance?.MovePlacedAt(placedIndex, spot);
+    }
+
+    // 모드 밖에서 인벤토리 장식을 누르면 설치 모드로 그 장식을 바로 든다(QA 시트 기획 요청).
+    // [이동]을 거치지 않고 꺼내 놓는 길이라, 상점 구매처럼 한 번 놓으면 끝난다. 하트는 빠지지 않는다.
+    private void InstallFromInventory(ShopItemDefinition item)
+    {
+        if (_placement == null)
+            return;
+        if (item.decorationPrefab == null)
+        {
+            Debug.LogWarning(
+                $"[{nameof(InventoryModeController)}] '{item.id}'에 장식 프리팹이 없어 들 수 없습니다.",
+                this
+            );
+            return;
+        }
+
+        string id = item.id;
+        _placement.EnterInstall(
+            item.decorationPrefab,
+            item.placementKind,
+            spot => ShopSystem.Instance?.PlaceFromInventory(id, spot)
+        );
     }
 
     // 인벤토리 장식을 들어 화면에 놓는다. 하트 없이 놓인 목록에만 더한다. 칸은 놓는 순간에 줄어든다.

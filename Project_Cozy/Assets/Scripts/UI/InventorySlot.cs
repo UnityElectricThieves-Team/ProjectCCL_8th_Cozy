@@ -7,8 +7,8 @@ using UnityEngine.UI;
 /// <summary>
 /// 인벤토리 격자의 한 칸. 장식 하나의 그림과 보유 개수를 보여 주고, 눌리면 그 장식을 알린다.
 ///
-/// 칸을 누르는 것은 장식 이동·제거 모드에서만 뜻이 있다(Figma 이동/회수/제거 모드 "인벤토리 장식 좌클릭").
-/// 모드 밖에서 눌러도 받는 쪽(<see cref="InventoryModeController"/>)이 무시한다. 슬롯은 무엇을 할지 판단하지 않는다.
+/// 칸을 누르면 모드 밖에서는 그 장식을 설치 모드로 들고, 이동·제거 모드에서는 그 모드의 동작을 한다.
+/// 무엇을 할지는 받는 쪽(<see cref="InventoryModeController"/>)이 정하고, 슬롯은 판단하지 않는다.
 /// 루트 Button의 OnClick을 인스펙터로 <see cref="OnClicked"/>에 걸고, 알릴 곳은 <see cref="Bind"/>로 받는다(<see cref="ShopItemSlot"/>과 같은 방식).
 ///
 /// 모드 중 커서를 올리면 그림만 붉게 어두워진다(#640000 + 투명도 30%). 같은 그림을 그 색·알파로 위에 덮는 자식 Image(<see cref="_hoverTint"/>)다 —
