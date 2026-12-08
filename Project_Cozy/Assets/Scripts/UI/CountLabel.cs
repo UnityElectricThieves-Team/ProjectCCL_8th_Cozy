@@ -13,6 +13,7 @@ using UnityEngine.InputSystem;
 /// 숫자는 언어와 무관해 번역하지 않고, 폰트도 바꾸지 않는다(LocalizationManager를 거치지 않는다).
 /// 글자 색은 프리팹에서 순백이 아닌 중간 회색으로 둔다. 흰 바탕(브라우저 등) 위에서 흰 글자가 사라졌기 때문이다(2026-11-14 피드백).
 /// 순수 검정은 클릭 통과 구멍으로 처리되므로 쓰지 않는다.
+/// 캐릭터가 소녀일 때는 글자 앵커(부모)를 정해 둔 만큼 더 올린다. 소녀 그림이 커서 동물 높이에 두면 숫자가 소녀를 가린다.
 ///
 /// 값은 이벤트가 아니라 매 프레임 정수 비교로 따라간다. 스폰 기운에는 변경 이벤트가 없고, 친밀도는 복원이 이벤트를 울리지
 /// 않기 때문이다(.claude/rules/unity/character-affinity.md). 글자는 값이 바뀔 때만 다시 만든다.
@@ -32,6 +33,13 @@ public sealed class CountLabel : MonoBehaviour
     [SerializeField]
     private TMP_Text _label;
 
+    [Tooltip(
+        "캐릭터가 소녀일 때 글자 앵커(부모)를 프리팹 높이보다 더 올리는 양(캐릭터 로컬 단위). 소녀 그림이 동물보다 커서 "
+            + "같은 높이면 숫자가 소녀를 가린다. 구름(SpawnEnergy)에서는 쓰지 않는다."
+    )]
+    [SerializeField]
+    private float _girlExtraHeight = 2.5f;
+
     private SpawnPointManager _spawnPoint;
     private BaseCharacterController _character;
     private SpriteRenderer _box; // 자동 숨기기의 호버 판정 상자
@@ -41,6 +49,11 @@ public sealed class CountLabel : MonoBehaviour
 
     private CountVisibility _visibility = CountVisibility.AutoHide;
     private int _shownValue = -1;
+
+    // 캐릭터 글자는 앵커(부모)째로 옮긴다 — 글자 자신의 위치는 0으로 두는 규약(character-ground.md).
+    private Transform _anchor;
+    private Vector3 _anchorBasePosition;
+    private CharacterForm _appliedForm = CharacterForm.Animal;
 
     /// <summary>켜 있는 동안 모든 수치를 숨긴다. 튜토리얼이 자기 카운터와 숫자가 겹쳐 보이지 않게 건다.
     /// 설정값은 건드리지 않고, 매 프레임 보이기 판정에서 함께 본다.</summary>
@@ -63,6 +76,11 @@ public sealed class CountLabel : MonoBehaviour
         {
             _character = GetComponentInParent<BaseCharacterController>();
             _box = _character != null ? _character.GetComponentInChildren<SpriteRenderer>() : null;
+            if (_character != null && transform.parent != _character.transform)
+            {
+                _anchor = transform.parent;
+                _anchorBasePosition = _anchor.localPosition;
+            }
         }
     }
 
@@ -109,6 +127,8 @@ public sealed class CountLabel : MonoBehaviour
         if (!show)
             return;
 
+        FollowForm();
+
         int value =
             _source == Source.SpawnEnergy ? _spawnPoint.CumulativeEnergy : _character.Affinity.CumulativeAffinity;
         if (value == _shownValue)
@@ -117,6 +137,22 @@ public sealed class CountLabel : MonoBehaviour
         // TMP의 SetText(서식, float)는 할당이 없지만 1677만을 넘으면 float이라 끝자리가 틀린다(스폰 기운은 10억까지 간다).
         // 값이 바뀔 때만 오는 자리라 문자열 할당을 감수한다.
         _label.text = value.ToString();
+    }
+
+    // 소녀 그림은 동물보다 커서, 같은 높이에 두면 숫자가 소녀를 가린다. 폼이 바뀔 때만 앵커를 옮긴다.
+    // 폼에는 변경 이벤트가 없어 매 프레임 enum 하나를 비교한다(값을 따라가는 방식과 같다).
+    private void FollowForm()
+    {
+        if (_anchor == null)
+            return;
+        CharacterForm form = _character.CurrentForm;
+        if (form == _appliedForm)
+            return;
+        _appliedForm = form;
+        Vector3 p = _anchorBasePosition;
+        if (form == CharacterForm.Girl)
+            p.y += _girlExtraHeight;
+        _anchor.localPosition = p;
     }
 
     // Figma "구름/캐릭터 박스 안에 마우스 포인터 호버되었을 때만". 픽셀이 아니라 그림 상자로 본다.
