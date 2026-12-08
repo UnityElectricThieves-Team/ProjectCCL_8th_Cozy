@@ -462,6 +462,7 @@ GameObject:
   - component: {fileID: 3469273211190379021}
   - component: {fileID: 2017698029185863181}
   - component: {fileID: 5742679579499143991}
+  - component: {fileID: 5992287693769496219}
   m_Layer: 5
   m_Name: Button_Settings
   m_TagString: Untagged
@@ -571,6 +572,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5992287693769496219
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1037712523963566410}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c888009df50cef8468d798ad16743c80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
 --- !u!1 &3397868907856293841
 GameObject:
   m_ObjectHideFlags: 0
@@ -583,6 +596,7 @@ GameObject:
   - component: {fileID: 8066128063248547444}
   - component: {fileID: 2762345410874876587}
   - component: {fileID: 7538800476259282670}
+  - component: {fileID: 9166882605046841314}
   m_Layer: 5
   m_Name: Button_Shop
   m_TagString: Untagged
@@ -692,6 +706,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &9166882605046841314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3397868907856293841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c888009df50cef8468d798ad16743c80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
 --- !u!1 &4615125446390639979
 GameObject:
   m_ObjectHideFlags: 0
@@ -704,6 +730,7 @@ GameObject:
   - component: {fileID: 4995350283005206761}
   - component: {fileID: 7465934761459985339}
   - component: {fileID: 2376466156821913854}
+  - component: {fileID: 3286401835462092400}
   m_Layer: 5
   m_Name: Button_Collection
   m_TagString: Untagged
@@ -813,6 +840,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3286401835462092400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4615125446390639979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c888009df50cef8468d798ad16743c80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
 --- !u!1 &5418909966046139344
 GameObject:
   m_ObjectHideFlags: 0
@@ -825,6 +864,7 @@ GameObject:
   - component: {fileID: 2073879272360835566}
   - component: {fileID: 4133237757770183196}
   - component: {fileID: 2831104882724193386}
+  - component: {fileID: 4047177635729568050}
   m_Layer: 5
   m_Name: Button_Inventory
   m_TagString: Untagged
@@ -934,6 +974,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4047177635729568050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5418909966046139344}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c888009df50cef8468d798ad16743c80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
 --- !u!1 &6869307930418384677
 GameObject:
   m_ObjectHideFlags: 0
@@ -947,6 +999,7 @@ GameObject:
   - component: {fileID: 7944631275319702884}
   - component: {fileID: 3082879160675239825}
   - component: {fileID: 7744500079605615122}
+  - component: {fileID: 2568196854726326992}
   m_Layer: 5
   m_Name: Button_Camera
   m_TagString: Untagged
@@ -1070,6 +1123,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HoverTooltipSource
   _stringId: UIDemo.locked_notice
   _anchor: {fileID: 0}
+--- !u!114 &2568196854726326992
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6869307930418384677}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c888009df50cef8468d798ad16743c80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
 --- !u!1 &8044006358805364374
 GameObject:
   m_ObjectHideFlags: 0
@@ -1082,6 +1147,7 @@ GameObject:
   - component: {fileID: 3186937060738153024}
   - component: {fileID: 7669008921194138093}
   - component: {fileID: 3558607791224032184}
+  - component: {fileID: 5520835410528011086}
   m_Layer: 5
   m_Name: Button_Tutorial
   m_TagString: Untagged
@@ -1191,6 +1257,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5520835410528011086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8044006358805364374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c888009df50cef8468d798ad16743c80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
 --- !u!1 &8715797086525327547
 GameObject:
   m_ObjectHideFlags: 0

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 437913654028121791}
   - component: {fileID: 713940788855249391}
   - component: {fileID: 2134719097811043184}
+  - component: {fileID: 4130872350414967898}
   m_Layer: 5
   m_Name: "Button_\uC637\uC7A5"
   m_TagString: Untagged
@@ -136,6 +137,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HoverTooltipSource
   _stringId: UIDemo.locked_notice
   _anchor: {fileID: 0}
+--- !u!114 &4130872350414967898
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 262424931779325003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c888009df50cef8468d798ad16743c80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
 --- !u!1 &776575033233872706
 GameObject:
   m_ObjectHideFlags: 0
@@ -323,6 +336,7 @@ GameObject:
   - component: {fileID: 6590686689636236382}
   - component: {fileID: 864723394808471216}
   - component: {fileID: 4542299065252034301}
+  - component: {fileID: 1019440990580033780}
   m_Layer: 5
   m_Name: "Button_\uD68C\uC0C1"
   m_TagString: Untagged
@@ -446,6 +460,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HoverTooltipSource
   _stringId: UIDemo.locked_notice
   _anchor: {fileID: 0}
+--- !u!114 &1019440990580033780
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866331433211902815}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c888009df50cef8468d798ad16743c80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
 --- !u!1 &2277156342618024181
 GameObject:
   m_ObjectHideFlags: 0
@@ -459,6 +485,7 @@ GameObject:
   - component: {fileID: 6691848176372802589}
   - component: {fileID: 5933130077870850841}
   - component: {fileID: 1341735042835625636}
+  - component: {fileID: 1628645446792844384}
   m_Layer: 5
   m_Name: "Button_\uC0AC\uC9C4\uCCA9"
   m_TagString: Untagged
@@ -582,6 +609,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HoverTooltipSource
   _stringId: UIDemo.locked_notice
   _anchor: {fileID: 0}
+--- !u!114 &1628645446792844384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2277156342618024181}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c888009df50cef8468d798ad16743c80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
 --- !u!1 &3904815092677114842
 GameObject:
   m_ObjectHideFlags: 0
@@ -1556,6 +1595,7 @@ GameObject:
   - component: {fileID: 654635026211721591}
   - component: {fileID: 343176506041035681}
   - component: {fileID: 8051781468541298609}
+  - component: {fileID: 2877913569038625358}
   m_Layer: 5
   m_Name: "Button_\uADC0\uD658"
   m_TagString: Untagged
@@ -1679,6 +1719,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HoverTooltipSource
   _stringId: 
   _anchor: {fileID: 0}
+--- !u!114 &2877913569038625358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6499226407721103276}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c888009df50cef8468d798ad16743c80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
 --- !u!1 &7656286480734118876
 GameObject:
   m_ObjectHideFlags: 0

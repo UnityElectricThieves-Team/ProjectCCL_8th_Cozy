@@ -371,6 +371,7 @@ GameObject:
   - component: {fileID: 3876558031858914783}
   - component: {fileID: 7876121652565841592}
   - component: {fileID: 832887203416777596}
+  - component: {fileID: 5018287236264667979}
   m_Layer: 5
   m_Name: Button_Quit
   m_TagString: Untagged
@@ -492,6 +493,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &5018287236264667979
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 503388555037990262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c888009df50cef8468d798ad16743c80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
 --- !u!1 &533686161892959781
 GameObject:
   m_ObjectHideFlags: 0
@@ -504,6 +517,7 @@ GameObject:
   - component: {fileID: 7359087834343437130}
   - component: {fileID: 4226372956496830505}
   - component: {fileID: 3123195585882136021}
+  - component: {fileID: 8242183491672260638}
   m_Layer: 5
   m_Name: Button_Reset_Game
   m_TagString: Untagged
@@ -625,6 +639,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &8242183491672260638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 533686161892959781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c888009df50cef8468d798ad16743c80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
 --- !u!1 &616888431291765780
 GameObject:
   m_ObjectHideFlags: 0
@@ -719,6 +745,7 @@ GameObject:
   - component: {fileID: 1325936890450153618}
   - component: {fileID: 8217103258307828280}
   - component: {fileID: 4396005662502318697}
+  - component: {fileID: 649519977932529599}
   m_Layer: 5
   m_Name: Tab_Graphics
   m_TagString: Untagged
@@ -840,6 +867,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &649519977932529599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1119627492403991036}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c888009df50cef8468d798ad16743c80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
 --- !u!1 &2146493825455211156
 GameObject:
   m_ObjectHideFlags: 0
@@ -852,6 +891,7 @@ GameObject:
   - component: {fileID: 170821083849381219}
   - component: {fileID: 4150867588986488374}
   - component: {fileID: 150167033459219315}
+  - component: {fileID: 8996323570811172456}
   m_Layer: 5
   m_Name: Tab_General
   m_TagString: Untagged
@@ -973,6 +1013,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &8996323570811172456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2146493825455211156}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c888009df50cef8468d798ad16743c80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
 --- !u!1 &2164024888752346963
 GameObject:
   m_ObjectHideFlags: 0
@@ -1902,6 +1954,7 @@ GameObject:
   - component: {fileID: 2032793236420124756}
   - component: {fileID: 4077000847314451487}
   - component: {fileID: 5068577702924737998}
+  - component: {fileID: 3583623279648553227}
   m_Layer: 5
   m_Name: Tab_Sound
   m_TagString: Untagged
@@ -2023,6 +2076,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &3583623279648553227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4582120159491539278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c888009df50cef8468d798ad16743c80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
 --- !u!1 &4584054235588011963
 GameObject:
   m_ObjectHideFlags: 0
@@ -2035,6 +2100,7 @@ GameObject:
   - component: {fileID: 6539030918561390058}
   - component: {fileID: 8558627993984564113}
   - component: {fileID: 169371694003780996}
+  - component: {fileID: 3425882391623455993}
   m_Layer: 5
   m_Name: Button_Feedback
   m_TagString: Untagged
@@ -2156,6 +2222,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &3425882391623455993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4584054235588011963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c888009df50cef8468d798ad16743c80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
 --- !u!1 &4718203956127748391
 GameObject:
   m_ObjectHideFlags: 0
@@ -2358,6 +2436,7 @@ GameObject:
   - component: {fileID: 1164276528495629935}
   - component: {fileID: 3441620947674011951}
   - component: {fileID: 2839372444549737820}
+  - component: {fileID: 3707314271314560870}
   m_Layer: 5
   m_Name: Button_Credit
   m_TagString: Untagged
@@ -2479,6 +2558,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &3707314271314560870
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5708830595500689423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c888009df50cef8468d798ad16743c80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
 --- !u!1 &5954456398731009981
 GameObject:
   m_ObjectHideFlags: 0
@@ -3341,6 +3432,7 @@ GameObject:
   - component: {fileID: 5974548096979725897}
   - component: {fileID: 7417368269580264326}
   - component: {fileID: 8088098422793178817}
+  - component: {fileID: 5862296375195249092}
   m_Layer: 5
   m_Name: Button_Reset
   m_TagString: Untagged
@@ -3462,6 +3554,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &5862296375195249092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7958931337958801237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c888009df50cef8468d798ad16743c80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
 --- !u!1 &8522012466183613442
 GameObject:
   m_ObjectHideFlags: 0

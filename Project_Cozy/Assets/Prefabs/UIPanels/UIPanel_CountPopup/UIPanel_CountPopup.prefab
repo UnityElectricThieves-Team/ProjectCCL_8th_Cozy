@@ -163,6 +163,7 @@ GameObject:
   - component: {fileID: 2802170431419528786}
   - component: {fileID: 3124076341647079452}
   - component: {fileID: 5790228160649196343}
+  - component: {fileID: 7930114691661577150}
   m_Layer: 5
   m_Name: Btn_Prev
   m_TagString: Untagged
@@ -283,6 +284,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &7930114691661577150
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2466364099743398382}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c888009df50cef8468d798ad16743c80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
 --- !u!1 &4050581235540470656
 GameObject:
   m_ObjectHideFlags: 0
@@ -295,6 +308,7 @@ GameObject:
   - component: {fileID: 1139122969573411996}
   - component: {fileID: 8772040540973673117}
   - component: {fileID: 2912481337062986341}
+  - component: {fileID: 5810629693087351946}
   m_Layer: 5
   m_Name: Button_Confirm
   m_TagString: Untagged
@@ -416,6 +430,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &5810629693087351946
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4050581235540470656}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c888009df50cef8468d798ad16743c80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
 --- !u!1 &4611589013971469151
 GameObject:
   m_ObjectHideFlags: 0
@@ -428,6 +454,7 @@ GameObject:
   - component: {fileID: 1658454860368461228}
   - component: {fileID: 1218831514385142478}
   - component: {fileID: 6981850941987523119}
+  - component: {fileID: 4006039940428318781}
   m_Layer: 5
   m_Name: Btn_Next
   m_TagString: Untagged
@@ -548,6 +575,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &4006039940428318781
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4611589013971469151}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c888009df50cef8468d798ad16743c80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
 --- !u!1 &5429761665215001539
 GameObject:
   m_ObjectHideFlags: 0
@@ -985,6 +1024,7 @@ GameObject:
   - component: {fileID: 532809375357786202}
   - component: {fileID: 5030432757626622990}
   - component: {fileID: 8091970011320911233}
+  - component: {fileID: 874414326003907243}
   m_Layer: 5
   m_Name: Button_Cancel
   m_TagString: Untagged
@@ -1106,6 +1146,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &874414326003907243
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7541915463642516934}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c888009df50cef8468d798ad16743c80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
 --- !u!1 &8613784674227763794
 GameObject:
   m_ObjectHideFlags: 0

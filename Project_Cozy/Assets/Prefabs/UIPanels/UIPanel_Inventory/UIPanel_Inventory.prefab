@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6040790507254143687}
   - component: {fileID: 5996645782984570685}
   - component: {fileID: 7524235907184814326}
+  - component: {fileID: 141851365402946224}
   m_Layer: 5
   m_Name: "Button_\uC81C\uAC70"
   m_TagString: Untagged
@@ -148,6 +149,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HoverTooltipSource
   _stringId: UIInventory.tooltip.remove
   _anchor: {fileID: 0}
+--- !u!114 &141851365402946224
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1105587529285130186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c888009df50cef8468d798ad16743c80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
 --- !u!1 &1160629107174910880
 GameObject:
   m_ObjectHideFlags: 0
@@ -939,6 +952,7 @@ GameObject:
   - component: {fileID: 6839858969814239649}
   - component: {fileID: 1156294240819440839}
   - component: {fileID: 6426111586258034503}
+  - component: {fileID: 7622059065226087392}
   m_Layer: 5
   m_Name: "Button_\uD68C\uC218"
   m_TagString: Untagged
@@ -1074,6 +1088,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HoverTooltipSource
   _stringId: UIInventory.tooltip.retrieve
   _anchor: {fileID: 0}
+--- !u!114 &7622059065226087392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5362790072089045510}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c888009df50cef8468d798ad16743c80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
 --- !u!1 &6669551663428047475
 GameObject:
   m_ObjectHideFlags: 0
@@ -1087,6 +1113,7 @@ GameObject:
   - component: {fileID: 137678679635557141}
   - component: {fileID: 52247582993957926}
   - component: {fileID: 2221678719635598048}
+  - component: {fileID: 3681046762805910317}
   m_Layer: 5
   m_Name: "Button_\uC774\uB3D9"
   m_TagString: Untagged
@@ -1222,6 +1249,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HoverTooltipSource
   _stringId: UIInventory.tooltip.move
   _anchor: {fileID: 0}
+--- !u!114 &3681046762805910317
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6669551663428047475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c888009df50cef8468d798ad16743c80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
 --- !u!1 &7013983856269718719
 GameObject:
   m_ObjectHideFlags: 0
