@@ -9,6 +9,7 @@ using UnityEngine.InputSystem;
 ///
 /// 사용 조건: 같은 GameObject에 <see cref="Collider2D"/>가 필요하고,
 /// 검사 대상 sprite 텍스처는 임포트 설정에서 <b>Read/Write Enabled</b>가 켜져 있어야 한다 (GetPixel용).
+/// Sprite Atlas에 담긴 그림이면 아틀라스 쪽 Read/Write를 켜고, Tight Packing·Allow Rotation은 끈다.
 /// </summary>
 [DisallowMultipleComponent]
 public sealed class OpaqueHoverable : MonoBehaviour, IHoverable
@@ -160,9 +161,26 @@ public sealed class OpaqueHoverable : MonoBehaviour, IHoverable
         if (px < 0f || py < 0f || px >= sp.rect.width || py >= sp.rect.height)
             return false;
 
-        // sprite.rect는 텍스처 atlas 내 offset. 텍스처 픽셀 = rect 좌하단 + 스프라이트 내 좌표
-        int tx = Mathf.FloorToInt(sp.rect.x + px);
-        int ty = Mathf.FloorToInt(sp.rect.y + py);
+        // Tight 패킹이나 회전된 패킹은 아틀라스 안의 픽셀 위치를 사각형으로 셀 수 없다(textureRect가 예외).
+        // 그때는 콜라이더(그림 외곽선) 판정만으로 불투명으로 본다 — 아틀라스는 Tight Packing·Allow Rotation을 끈다.
+        if (
+            sp.packed && (sp.packingMode == SpritePackingMode.Tight || sp.packingRotation != SpritePackingRotation.None)
+        )
+            return true;
+
+        // 아틀라스는 셀의 투명 여백을 잘라 담는다. textureRectOffset = 잘린 왼쪽·아래 여백,
+        // textureRect = 텍스처(아틀라스) 안에 실제로 담긴 사각형. 아틀라스가 아니면 offset 0, textureRect == rect.
+        Vector2 trimOffset = sp.textureRectOffset;
+        Rect texRect = sp.textureRect;
+        float lx = px - trimOffset.x;
+        float ly = py - trimOffset.y;
+
+        // 잘려 나간 여백이면 투명
+        if (lx < 0f || ly < 0f || lx >= texRect.width || ly >= texRect.height)
+            return false;
+
+        int tx = Mathf.FloorToInt(texRect.x + lx);
+        int ty = Mathf.FloorToInt(texRect.y + ly);
 
         Texture2D tex = sp.texture;
         if (tex == null)
