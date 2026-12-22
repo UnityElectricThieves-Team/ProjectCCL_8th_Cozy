@@ -45,4 +45,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DecorationPlacementController
   _ghostShader: {fileID: 4800000, guid: be86872445aee464ea1aab20bff4ee37, type: 3}
-  _testPrefab: {fileID: 496522293083197305, guid: 91b019a551dd3514bb4b0d43544c6b60, type: 3}
+  _testPrefab: {fileID: 585403935864420135, guid: d5bdef5e839ff784195afbdc8d8145e6, type: 3}
