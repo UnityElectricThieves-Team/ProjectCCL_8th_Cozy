@@ -132,7 +132,7 @@
 - `unity/audio.md` — 오디오 규약(음원은 Assets에·StreamingAssets 아님, `Assets/Audio/BGM/`의 Streaming 프리셋, 곡 목록 `BgmCatalog`가 드롭다운 이름·순서의 정본, 믹서 구성, 볼륨만 손 뗄 때 저장하는 이유, 효과음 — `Assets/Audio/SFX/`의 기본 임포트·`SfxPlayer` 한 곳·`ButtonClickSfx`와 달지 않는 버튼·확정음은 결과를 아는 코드가·월드 효과음의 조건). 오디오 폴더·오디오 스크립트·설정 스크립트·Preset Manager 설정·`ButtonClickSfx`·`SfxPlayer` 프리팹을 열 때
 - `unity/settings.md` — 유저 설정 규약(값의 주인은 SettingsManager 하나·적용하는 쪽은 그것만 구독, 바뀐 값만 다시 건다, 기본값을 바꿀 때는 저장 키 이름도 바꾼다, OS 설정은 Gameplay 적용자가 Platform을 부른다). 설정 매니저·저장 형식·설정 UI 스크립트·설정 패널 프리팹·시작 프로그램 등록 코드를 열 때
 - `unity/tutorial.md` — 첫 실행 튜토리얼 규약(기존 시스템은 입구로만, 첫 실행 판정과 옛 플레이어 보호, 배선 누락과 진행 중 실패의 다른 처리, 튜토리얼 치즈는 치즈의 배리언트·대응표 밖, 안내 그림은 콜라이더 없는 월드 자식, 월드 딤과 메뉴 바 딤, 대사창·전면 클릭 판, 초기화 뒤 다음 실행에 시작). 튜토리얼 스크립트·튜토리얼 프리팹을 열 때
-- `unity/localization.md` — 다중 언어 규약(지원 언어 5개와 BCP 47 태그 저장, 번역 원본은 Figma, 키 기반 문자열·변수 이름 규칙, 번역 대상 범위, 미지원 언어 안내). UI·Contents 스크립트, 설정 스크립트, UI 패널 프리팹, 폰트를 열 때
+- `unity/localization.md` — 다중 언어 규약(지원 언어 5개와 BCP 47 태그 저장, 번역 원본은 구글 시트 `Cozy_Localization`, 키 기반 문자열·변수 이름 규칙, 번역 대상 범위, 미지원 언어 안내). UI·Contents 스크립트, 설정 스크립트, UI 패널 프리팹, 폰트를 열 때
 
 ---
 
