@@ -149,7 +149,7 @@ public sealed class BackgroundSystem : MonoBehaviour
     }
 
     /// <summary>
-    /// 현재 소유와 활성 배경을 파일에 기록한다. 쓰기 실패는 로그만 남기고 삼킨다 —
+    /// 현재 소유와 활성 배경을 파일에 기록한다. 쓰기 실패는 로그를 남기고 잠시 뒤 다시 쓴다(<see cref="UserDataSaveIO.RetrySeconds"/>) —
     /// 저장이 안 됐다고 구매나 사용 자체를 취소하면 이미 차감된 하트를 되돌릴 방법이 없어 더 이상해진다.
     /// </summary>
     private void Save()
@@ -157,10 +157,20 @@ public sealed class BackgroundSystem : MonoBehaviour
         try
         {
             UserDataSaveIO.Save(GameDataPaths.Backgrounds, _data);
+            CancelInvoke(nameof(Save));
         }
         catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
         {
             Debug.LogError($"[{nameof(BackgroundSystem)}] 배경 저장 실패: {e.Message}", this);
+            CancelInvoke(nameof(Save));
+            Invoke(nameof(Save), UserDataSaveIO.RetrySeconds);
         }
+    }
+
+    // 실패한 저장이 재시도를 기다리는 중에 게임을 끄면 마지막으로 한 번 더 쓴다.
+    private void OnApplicationQuit()
+    {
+        if (IsInvoking(nameof(Save)))
+            Save();
     }
 }

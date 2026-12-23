@@ -31,6 +31,12 @@ OS 의존 코드(Win32, WinAPI, DwmApi, LL Hook 등) 격리 레이어.
 - `WndProc` / LL Hook 콜백은 메시지 펌프 스레드에서 호출될 수 있다.
 - 콜백 내부에서 `UnityEngine` API 직접 호출 금지.
 - 패턴: 콜백에서 `ConcurrentQueue`로 enqueue → 메인 스레드 `Update`에서 dequeue.
+- **예외는 PC 종료·로그오프 신호(`WM_ENDSESSION`)다.** 이 메시지의 처리가 끝나면 Windows가 프로세스를 언제든 끝낼 수 있어 다음 `Update`를 기다릴 수 없다. `WindowManager`가 콜백 안에서 바로 `SessionEnding`을 울린다. 창 메시지는 창을 만든 스레드가 받고 Unity 창은 메인 스레드가 만들므로 안전하다. LL 훅 콜백에는 이 예외가 없다.
+
+### PC 종료·로그오프 때의 저장
+
+- Windows가 PC를 끄거나 로그오프하면서 게임을 끝낼 때는 `OnApplicationQuit`이 불리지 않는다(2026-12-23 빌드에서 확인). 바뀔 때마다 바로 저장하지 않고 **주기적으로 저장하는 값은 `WindowManager.SessionEnding`에서도 저장한다.** 지금은 스폰 기운(`SpawnPointManager`)뿐이다. 바뀔 때마다 저장하는 값은 잃을 것이 없어 구독하지 않는다.
+- 작업 관리자로 끝내거나 전원이 나가면 이 신호도 오지 않는다. 그때 마지막 주기만큼 잃는 것은 받아들인다.
 
 ### 입력 소스는 누른 순간만 알린다
 

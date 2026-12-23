@@ -26,9 +26,6 @@ public class InputInteractionManager : MonoBehaviour
     [SerializeField]
     private LayerMask interactableLayerMask = ~0;
 
-    [SerializeField]
-    private int maxOverlapHits = 5;
-
     [Tooltip(
         "When enabled, skips Physics2D overlap while the mouse pixel position is unchanged and no mouse button was pressed this frame. Turn off if interactables can move under a stationary cursor."
     )]
@@ -41,7 +38,8 @@ public class InputInteractionManager : MonoBehaviour
     [SerializeField]
     private WindowsCursorToUnityScreen _cursorSource;
 
-    private Collider2D[] hitBuffer;
+    // 겹친 콜라이더 수에 맞춰 스스로 늘어난다. 상한을 두면 배경 클릭 영역처럼 상호작용이 없는 콜라이더가 자리를 차지해 캐릭터가 빠질 수 있다.
+    private readonly List<Collider2D> hitBuffer = new List<Collider2D>();
     private IHoverable currentHover;
     private IClickable currentClickable;
     private IShiftRightClickable currentShiftRightClickable;
@@ -71,9 +69,6 @@ public class InputInteractionManager : MonoBehaviour
         {
             targetCamera = Camera.main;
         }
-
-        maxOverlapHits = Mathf.Max(1, maxOverlapHits);
-        hitBuffer = new Collider2D[maxOverlapHits];
 
         if (_cursorSource == null)
             _cursorSource = FindFirstObjectByType<WindowsCursorToUnityScreen>();

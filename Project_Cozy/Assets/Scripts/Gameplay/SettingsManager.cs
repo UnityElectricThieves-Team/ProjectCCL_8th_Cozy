@@ -20,7 +20,7 @@ using UnityEngine;
 /// 실제 적용은 각 소비자가 여기 값을 읽어 처리한다. 지금 연결된 소비자:
 /// 언어(<see cref="LocalizationManager"/>), 소녀 변신 금지·캐릭터 크기(<see cref="CharacterManager"/>가 캐릭터에 건다),
 /// 볼륨·음소거(<see cref="AudioVolumeApplier"/>), 배경음악 곡(<see cref="BgmPlayer"/>), 항상 위·자동 실행(<see cref="DesktopIntegrationApplier"/>),
-/// 관리자 모드(<see cref="SpawnPointManager"/>가 다른 앱 입력을 셀지 정한다), 전체 크기(<see cref="WorldZoomApplier"/>), UI 크기(<see cref="UIScaleApplier"/>),
+/// 관리자 모드(<see cref="SpawnPointManager"/>가 다른 앱 입력을 셀지 정하고, <see cref="DesktopIntegrationApplier"/>가 관리자 권한으로 다시 실행한다), 전체 크기(<see cref="WorldZoomApplier"/>), UI 크기(<see cref="UIScaleApplier"/>),
 /// 모니터(<see cref="MonitorApplier"/>), 구름·캐릭터 수치(<see cref="CountLabel"/>).
 ///
 /// 씬 단일 인스턴스(Singleton). <see cref="HeartSystem"/>과 같은 패턴.
@@ -68,8 +68,11 @@ public sealed class SettingsManager : MonoBehaviour
     public bool HasUnsavedGraphics =>
         _characterScaleStep != _data.characterScaleStep
         || _uiScaleStep != _data.uiScaleStep
-        || _worldZoomStep != _data.worldZoomStep
+        || _worldZoomStep != SavedWorldZoomStep
         || !_monitor.Equals(SavedMonitor);
+
+    // 파일에는 1.0배에서 떨어진 단계 수로 들어 있다(SettingsFileFormat).
+    private int SavedWorldZoomStep => GraphicsScaleSteps.WorldZoom.FromOffset(_data.worldZoomStep);
 
     private MonitorSelection SavedMonitor =>
         new MonitorSelection(
@@ -119,7 +122,7 @@ public sealed class SettingsManager : MonoBehaviour
             return;
         _data.characterScaleStep = _characterScaleStep;
         _data.uiScaleStep = _uiScaleStep;
-        _data.worldZoomStep = _worldZoomStep;
+        _data.worldZoomStep = GraphicsScaleSteps.WorldZoom.ToOffset(_worldZoomStep);
         _data.monitorDevice = _monitor.DeviceName;
         _data.monitorX = _monitor.Bounds.x;
         _data.monitorY = _monitor.Bounds.y;
@@ -136,7 +139,7 @@ public sealed class SettingsManager : MonoBehaviour
             return;
         _characterScaleStep = _data.characterScaleStep;
         _uiScaleStep = _data.uiScaleStep;
-        _worldZoomStep = _data.worldZoomStep;
+        _worldZoomStep = SavedWorldZoomStep;
         _monitor = SavedMonitor;
         GraphicsChanged?.Invoke();
     }
@@ -317,7 +320,7 @@ public sealed class SettingsManager : MonoBehaviour
         Sanitize();
         _characterScaleStep = _data.characterScaleStep;
         _uiScaleStep = _data.uiScaleStep;
-        _worldZoomStep = _data.worldZoomStep;
+        _worldZoomStep = SavedWorldZoomStep;
         _monitor = SavedMonitor;
 
         // 첫 실행만 OS 언어를 따른다. 바로 저장해 두어야 다음 실행부터는 사용자가 고른 언어(또는 이 값)를 그대로 쓴다.
@@ -363,7 +366,7 @@ public sealed class SettingsManager : MonoBehaviour
         // 단계 수를 줄이면 옛 파일의 단계 번호가 범위를 넘을 수 있다. 끝 단계로 자른다.
         _data.characterScaleStep = GraphicsScaleSteps.Character.Clamp(_data.characterScaleStep);
         _data.uiScaleStep = GraphicsScaleSteps.UI.Clamp(_data.uiScaleStep);
-        _data.worldZoomStep = GraphicsScaleSteps.WorldZoom.Clamp(_data.worldZoomStep);
+        _data.worldZoomStep = GraphicsScaleSteps.WorldZoom.ToOffset(SavedWorldZoomStep);
     }
 
     /// <summary>값이 바뀐 직후. 저장하고 방송한다.</summary>

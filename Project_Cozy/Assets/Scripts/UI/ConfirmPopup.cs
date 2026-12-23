@@ -11,7 +11,7 @@ using UnityEngine;
 /// <see cref="Confirm"/>/<see cref="Cancel"/>에 건다. 다만 "대답하면 무엇을 할지"는 부른 쪽마다 달라서 <see cref="Show"/>로
 /// 코드가 넘긴다 — 인스펙터 배선 규칙의 예외이고, 이유는 .claude/rules/unity/ui-panels.md.
 ///
-/// 대답 없이 닫히면(ESC, 헤더의 X) 취소로 친다. 그래야 질문(<see cref="Show"/>)이면 부른 쪽이 늘 둘 중 하나의 대답을 받는다.
+/// 대답 없이 닫히면(ESC) 취소로 친다. 그래야 질문(<see cref="Show"/>)이면 부른 쪽이 늘 둘 중 하나의 대답을 받는다.
 /// </summary>
 [RequireComponent(typeof(UIPanel))]
 [DisallowMultipleComponent]
@@ -77,7 +77,7 @@ public sealed class ConfirmPopup : MonoBehaviour
 
     /// <summary>
     /// 대답이 필요 없는 안내를 띄운다. [취소]를 숨기고 [확인]만 남긴다 — 버튼 배치는 프리팹의 레이아웃 그룹이 맞춘다.
-    /// [확인]·ESC·X 어느 쪽으로 닫혀도 할 일이 없다.
+    /// [확인]·ESC 어느 쪽으로 닫혀도 할 일이 없다.
     /// </summary>
     public void ShowNotice(string messageId)
     {
@@ -91,7 +91,7 @@ public sealed class ConfirmPopup : MonoBehaviour
 
     public void Cancel() => Answer(false);
 
-    // 대답 없이 닫혔다(ESC, X). 버튼으로 대답해 닫힌 경우는 이미 _waiting이 꺼져 있다.
+    // 대답 없이 닫혔다(ESC). 버튼으로 대답해 닫힌 경우는 이미 _waiting이 꺼져 있다.
     private void OnPanelClosed()
     {
         if (_waiting)

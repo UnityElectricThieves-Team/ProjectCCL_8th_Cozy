@@ -28,8 +28,10 @@ using UnityEngine;
 /// 마스크는 프리뷰 뷰포트를, 그림의 가로는 프리뷰 방 가운데(<see cref="ViewportScreenSettings.PreviewRoomCenterX"/>)를 따른다.
 /// 평소에 매 프레임 하는 일은 없다(프리팹 안의 파티클은 제 갈 길을 간다).
 ///
-/// 콜라이더를 붙이지 않는다. <see cref="WindowManager"/>가 커서 아래 콜라이더 유무로 클릭 통과를 끄기 때문에,
-/// 콜라이더가 있으면 배경 전체에서 바탕화면 클릭이 막힌다.
+/// "항상 위"(<see cref="SettingsManager.AlwaysOnTop"/>)가 꺼져 있을 때만 보이는 배경이 클릭을 받는다. 그때는 클릭이 뒤의 창으로 가면
+/// 게임이 그 창 뒤로 밀리기 때문이다. 켜져 있으면 밀릴 일이 없으므로 클릭을 통과시켜, 배경에 가려진 바탕화면을 누를 수 있게 한다.
+/// <see cref="WindowManager"/>는 커서 아래 콜라이더 유무로 클릭 통과를 정하므로, 화면에 보이는 배경 사각형에 콜라이더 하나를
+/// 맞춰 둔다. 아트 프리팹에는 여전히 콜라이더를 넣지 않는다 — 타일은 뷰포트 밖까지 뻗어 있다.
 ///
 /// 배경 프리팹 루트에 붙는다.
 /// </summary>
@@ -56,9 +58,12 @@ public sealed class BackgroundStage : MonoBehaviour
     // Tiled 층은 실행 중에 폭과 자리가 바뀌므로, 방 가운데 정렬은 매번 재지 않고 이 값으로 한다.
     private float _authoredCenterOffsetX;
 
+    private SettingsManager _settings;
+    private bool _blocksClicks; // "항상 위"가 꺼져 있어 배경이 클릭을 받아야 하는가
     private ViewportScreenSettings _viewportSettings;
     private BaseSpaceCameraFitter _cameraFitter;
     private SpriteMask _mask;
+    private BoxCollider2D _clickArea; // 화면에 보이는 배경 사각형. 켜져 있으면 클릭이 뒤의 창으로 통과하지 않는다
     private Transform _inactiveHolder; // 프리팹을 꺼진 채로 만들기 위한 꺼진 부모
     private GameObject _instance;
 
@@ -80,6 +85,11 @@ public sealed class BackgroundStage : MonoBehaviour
         // 범위를 두지 않으면 씬의 모든 VisibleInsideMask 렌더러가 이 마스크를 탄다. 배경의 정렬 범위만 자르게 한다(SetPrefab에서 채움).
         _mask.isCustomRangeActive = true;
         _mask.enabled = false;
+
+        var clickAreaObject = new GameObject("ClickArea");
+        clickAreaObject.transform.SetParent(transform, false);
+        _clickArea = clickAreaObject.AddComponent<BoxCollider2D>();
+        _clickArea.enabled = false;
 
         var holderObject = new GameObject("InactiveHolder");
         holderObject.transform.SetParent(transform, false);
@@ -104,6 +114,13 @@ public sealed class BackgroundStage : MonoBehaviour
             return;
         }
 
+        _settings = SettingsManager.Instance;
+        if (_settings != null)
+        {
+            _blocksClicks = !_settings.AlwaysOnTop;
+            _settings.Changed += OnSettingsChanged;
+        }
+
         _viewportSettings.ViewportConfirmed += OnViewportChanged;
         _viewportSettings.PreviewChanged += OnViewportChanged;
 
@@ -114,6 +131,8 @@ public sealed class BackgroundStage : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (_settings != null)
+            _settings.Changed -= OnSettingsChanged;
         if (_viewportSettings != null)
         {
             _viewportSettings.ViewportConfirmed -= OnViewportChanged;
@@ -183,11 +202,21 @@ public sealed class BackgroundStage : MonoBehaviour
 
             // 아트가 놓은 그대로의 가로 가운데를 Tiled 층이 바뀌기 전에 잰다.
             _authoredCenterOffsetX = 0f;
-            if (MeasureSpriteRange(false, out float minX, out float maxX, out _))
+            if (MeasureSpriteRange(false, out float minX, out float maxX, out _, out _))
                 _authoredCenterOffsetX = (minX + maxX) * 0.5f - _instance.transform.position.x;
         }
 
         Relayout();
+    }
+
+    // Changed는 어느 설정이 바뀌어도 울리므로 "항상 위"가 바뀌었을 때만 다시 맞춘다.
+    private void OnSettingsChanged()
+    {
+        bool blocksClicks = !_settings.AlwaysOnTop;
+        if (_blocksClicks == blocksClicks)
+            return;
+        _blocksClicks = blocksClicks;
+        FitClickArea();
     }
 
     private void OnViewportChanged(RectInt viewportPx)
@@ -210,6 +239,7 @@ public sealed class BackgroundStage : MonoBehaviour
         {
             if (_instance != null)
                 _instance.SetActive(false);
+            FitClickArea();
             return;
         }
 
@@ -233,7 +263,7 @@ public sealed class BackgroundStage : MonoBehaviour
         // Sliced 층이 있으면 가로는 그 층들의 지금 범위를 뷰포트 가운데에 맞춘다(폭이 뷰포트와 같으므로 양 끝이 뷰포트 변에 붙는다).
         // 아래 끝은 매번 잰다. Tiled 층은 가로만 바꾸므로 아래 끝에 영향이 없다.
         bool alignToViewport = _slicedRenderers.Count > 0;
-        if (MeasureSpriteRange(alignToViewport, out float minX, out float maxX, out float minY))
+        if (MeasureSpriteRange(alignToViewport, out float minX, out float maxX, out float minY, out _))
         {
             Vector3 pos = _instance.transform.position;
             float currentCenterX = alignToViewport ? (minX + maxX) * 0.5f : pos.x + _authoredCenterOffsetX;
@@ -245,8 +275,34 @@ public sealed class BackgroundStage : MonoBehaviour
 
         // 루트가 자리를 잡은 뒤에 Tiled 층을 뷰포트에 맞춘다(층의 기준 자리가 루트를 따라 움직이므로).
         FitTiledLayers();
+        FitClickArea();
 
         _instance.SetActive(true);
+    }
+
+    // 클릭 영역을 그림과 뷰포트가 겹치는 곳, 즉 화면에 보이는 배경에 맞춘다. 뷰포트가 배경보다 높으면 그 위 빈 곳은 계속 통과한다.
+    private void FitClickArea()
+    {
+        _clickArea.enabled = false;
+        if (!_blocksClicks || !_mask.enabled) // 마스크가 꺼져 있으면 보이는 배경이 없다
+            return;
+        if (!MeasureSpriteRange(false, out float minX, out float maxX, out float minY, out float maxY))
+            return;
+
+        Rect visible = Rect.MinMaxRect(
+            Mathf.Max(minX, _area.xMin),
+            Mathf.Max(minY, _area.yMin),
+            Mathf.Min(maxX, _area.xMax),
+            Mathf.Min(maxY, _area.yMax)
+        );
+        if (visible.width <= 0f || visible.height <= 0f)
+            return;
+
+        Transform areaTransform = _clickArea.transform;
+        areaTransform.position = new Vector3(visible.center.x, visible.center.y, areaTransform.position.z);
+        Vector3 scale = areaTransform.lossyScale;
+        _clickArea.size = new Vector2(visible.width / scale.x, visible.height / scale.y);
+        _clickArea.enabled = true;
     }
 
     // Tiled 층은 타일 장수를 늘이거나 줄여 늘 뷰포트를 덮게 한다. 뷰포트 밖은 마스크가 자른다.
@@ -313,13 +369,14 @@ public sealed class BackgroundStage : MonoBehaviour
     }
 
     // 스프라이트들을 합친 그림이 지금 월드 어디에 있는지 잰다. 파티클은 넣지 않는다 — 떠다니는 것이라 바닥의 기준이 될 수 없다.
-    // slicedOnlyForX면 가로 범위는 Sliced 층만으로 잰다(아래 끝은 늘 모든 층으로).
+    // slicedOnlyForX면 가로 범위는 Sliced 층만으로 잰다(세로 범위는 늘 모든 층으로).
     // renderer.bounds 대신 로컬 사각형을 직접 구하는 이유: 꺼진 오브젝트에서도 같은 값을 얻기 위해서다.
-    private bool MeasureSpriteRange(bool slicedOnlyForX, out float minX, out float maxX, out float minY)
+    private bool MeasureSpriteRange(bool slicedOnlyForX, out float minX, out float maxX, out float minY, out float maxY)
     {
         minX = float.MaxValue;
         maxX = float.MinValue;
         minY = float.MaxValue;
+        maxY = float.MinValue;
         for (int i = 0; i < _spriteRenderers.Count; i++)
         {
             SpriteRenderer renderer = _spriteRenderers[i];
@@ -343,6 +400,7 @@ public sealed class BackgroundStage : MonoBehaviour
                     maxX = Mathf.Max(maxX, p.x);
                 }
                 minY = Mathf.Min(minY, p.y);
+                maxY = Mathf.Max(maxY, p.y);
             }
         }
         return minY != float.MaxValue;

@@ -2,7 +2,8 @@ using TMPro;
 using UnityEngine;
 
 /// <summary>
-/// 튜토리얼의 월드 안내 그림 — 생선 커서 그림, 빨갛게 깜박이는 부채꼴(누를 버튼 자리), 그 옆 카운터 글자(<c>n/목표</c>).
+/// 튜토리얼의 월드 안내 그림 — 생선 커서 그림, 빨갛게 깜박이는 부채꼴(누를 버튼 자리), 그 옆 카운터 글자(<c>n/목표</c>),
+/// 생선 아래의 "좌클릭"·"우클릭" 글자.
 /// 튜토리얼 치즈 프리팹과 구름 프리팹에 꺼 둔 중첩 인스턴스로 들어 있고, <see cref="TutorialDirector"/>가 장면에 따라 부른다.
 /// 진행 판단은 하지 않는다 — 보여 달라는 모양과 숫자만 그린다.
 ///
@@ -13,12 +14,15 @@ using UnityEngine;
 /// - 프리팹에는 GameObject를 꺼 둔 채 저장한다(렌더러만 끄지 않음). 구름·캐릭터가 Awake에서 자식 SpriteRenderer를
 ///   찾는 코드가 꺼진 오브젝트를 건너뛰기 때문이다. 켜고 끄기는 이 컴포넌트가 맡는다.
 /// - 우클릭 모양은 좌클릭 부채꼴을 커서 그림 기준으로 좌우 반전한 것이다(Figma에는 좌클릭 그림만 있다).
-/// - 숫자만이라 번역하지 않고 폰트도 바꾸지 않는다(머리 위 수치와 같은 판단).
+/// - 카운터는 숫자만이라 번역하지 않고 폰트도 바꾸지 않는다(머리 위 수치와 같은 판단). 클릭 글자는 번역 표에서 찾고 언어를 따라 바뀐다.
 /// - 꺼져 있으면 Update가 돌지 않아 상주 비용이 없다.
 /// </summary>
 [DisallowMultipleComponent]
 public sealed class TutorialClickHint : MonoBehaviour
 {
+    private const string LeftClickLabelId = "UITutorial.hint.left_click";
+    private const string RightClickLabelId = "UITutorial.hint.right_click";
+
     [Tooltip("생선 커서 그림. 좌우 반전의 기준점이다.")]
     [SerializeField]
     private SpriteRenderer _cursor;
@@ -31,10 +35,16 @@ public sealed class TutorialClickHint : MonoBehaviour
     [SerializeField]
     private TMP_Text _counter;
 
+    [Tooltip("누를 버튼을 말로 알려 주는 글자(월드 TextMeshPro).")]
+    [SerializeField]
+    private TMP_Text _label;
+
     [Tooltip("부채꼴이 켜지고 꺼지는 간격(초).")]
     [SerializeField, Min(0.05f)]
     private float _blinkInterval = 0.4f;
 
+    private LocalizationManager _localization;
+    private bool _rightClick;
     private bool _initialized;
     private float _sectorLeftX;
     private float _blinkTimer;
@@ -42,6 +52,28 @@ public sealed class TutorialClickHint : MonoBehaviour
     private int _shownTarget = -1;
 
     private void Awake() => Initialize();
+
+    // 안내가 켜져 있는 동안만 언어 변경을 듣는다.
+    private void OnEnable()
+    {
+        _localization = LocalizationManager.Instance;
+        if (_localization != null)
+            _localization.LanguageChanged += RefreshLabel;
+    }
+
+    private void OnDisable()
+    {
+        if (_localization != null)
+            _localization.LanguageChanged -= RefreshLabel;
+    }
+
+    private void RefreshLabel()
+    {
+        if (_label == null || _localization == null)
+            return;
+        LocalizationManager.ApplyFont(_label);
+        _label.text = _localization.Get(_rightClick ? RightClickLabelId : LeftClickLabelId);
+    }
 
     // 프리팹에 저장한 부채꼴 위치(좌클릭)를 기억해 둔다. 우클릭은 커서 그림 기준으로 이 자리를 좌우로 뒤집는다.
     private void Initialize()
@@ -98,6 +130,9 @@ public sealed class TutorialClickHint : MonoBehaviour
             _sector.enabled = true;
         }
         _blinkTimer = 0f;
+
+        _rightClick = rightClick;
+        RefreshLabel();
     }
 
     [Roslyn.Utilities.PerformanceSensitive("per-frame")]

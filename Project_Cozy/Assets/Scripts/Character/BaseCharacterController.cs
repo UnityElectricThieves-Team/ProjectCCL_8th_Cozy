@@ -39,6 +39,19 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
     [SerializeField]
     private float _gravity = 1.296f;
 
+    [Header("Walk boundary")]
+    [SerializeField, Min(0f)]
+    [Tooltip(
+        "동물일 때 발에서 몸 옆면까지의 가로 거리(루트 배율 1 기준, 월드 단위). 거주 영역의 좌우 끝에서 이만큼 안쪽에 멈춘다."
+    )]
+    private float _animalHalfWidth = 0.9f;
+
+    [SerializeField, Min(0f)]
+    [Tooltip(
+        "소녀일 때 발에서 몸 옆면까지의 가로 거리(루트 배율 1 기준, 월드 단위). Idle 클립의 외곽선을 재서 넣는다."
+    )]
+    private float _girlHalfWidth = 1.4f;
+
     [Header("Modules")]
     [SerializeField]
     private StateModule _state = new StateModule();
@@ -296,9 +309,7 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
         Vector3 p = transform.position;
 
         float desiredX = p.x + deltaX;
-        // 경계는 발 한 점 기준이다 — 몸통 폭은 보지 않는다. 몸의 좌우 절반이 영역을 넘는 것은
-        // 알고 있는 한계이지 버그가 아니다(character-ground.md).
-        float allowedX = _hasLivingArea ? Mathf.Clamp(desiredX, _livingArea.xMin, _livingArea.xMax) : desiredX;
+        float allowedX = ClampToWalkRange(desiredX);
 
         p.x = allowedX;
         transform.position = p;
@@ -317,8 +328,8 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
     {
         if (_hasLivingArea)
         {
-            // MoveHorizontal과 같은 경계(발 한 점 기준)를 쓴다.
-            worldPos.x = Mathf.Clamp(worldPos.x, _livingArea.xMin, _livingArea.xMax);
+            // 가로는 MoveHorizontal과 같은 경계를 쓴다. 세로는 발 한 점 기준이다(character-ground.md).
+            worldPos.x = ClampToWalkRange(worldPos.x);
             worldPos.y = Mathf.Clamp(worldPos.y, _livingArea.yMin, _livingArea.yMax);
         }
         transform.position = new Vector3(worldPos.x, worldPos.y, transform.position.z);
@@ -342,9 +353,14 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
         Vector3 p = transform.position;
         if (p.x < _livingArea.xMin || p.x > _livingArea.xMax)
         {
-            p.x = Random.Range(_livingArea.xMin, _livingArea.xMax);
+            TryGetWalkRange(out float minX, out float maxX);
+            p.x = Random.Range(minX, maxX);
             p.y = _livingArea.yMin;
             transform.position = p;
+        }
+        else
+        {
+            KeepBodyInLivingArea();
         }
 
         // 세로는 접지 규칙이 정한다 — 공중에 있는 캐릭터를 바닥으로 끌어내리면 안 되고, 그 판정은 상태가 안다.
@@ -367,9 +383,26 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
             return false;
         }
 
-        minX = _livingArea.xMin;
-        maxX = _livingArea.xMax;
+        // 몸이 영역 밖으로 나가지 않게 반너비만큼 안쪽으로 좁힌다. 영역이 몸보다 좁으면 가운데 한 점이 된다.
+        float halfWidth = _visual.CurrentForm == CharacterForm.Girl ? _girlHalfWidth : _animalHalfWidth;
+        halfWidth = Mathf.Min(halfWidth * transform.localScale.x, _livingArea.width * 0.5f);
+        minX = _livingArea.xMin + halfWidth;
+        maxX = _livingArea.xMax - halfWidth;
         return true;
+    }
+
+    private float ClampToWalkRange(float x) =>
+        TryGetWalkRange(out float minX, out float maxX) ? Mathf.Clamp(x, minX, maxX) : x;
+
+    // 제자리에서 몸 너비가 달라졌을 때(변신, 크기 설정) 영역 끝에 걸친 몸을 안으로 들인다.
+    private void KeepBodyInLivingArea()
+    {
+        Vector3 p = transform.position;
+        float x = ClampToWalkRange(p.x);
+        if (Mathf.Approximately(x, p.x))
+            return;
+        p.x = x;
+        transform.position = p;
     }
 
     /// <summary>지금 커서가 이 캐릭터의 불투명 픽셀 위에 있는가.
@@ -405,6 +438,7 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
         if (form == CharacterForm.Girl && _girlTransformBanned)
             return;
         _visual.SetForm(form);
+        KeepBodyInLivingArea();
         // 폼 스왑이 실제로 일어났을 때만 잰다 — 애니메이터 오버라이드가 비어 있으면 VisualModule이 스왑을 건너뛴다.
         if (form == CharacterForm.Girl && _visual.CurrentForm == CharacterForm.Girl)
             _girlSince = Time.time;
@@ -437,7 +471,11 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
     /// 유저 설정의 캐릭터 크기 배율을 건다. 루트 스케일이라 발(루트)은 제자리에 남는다.
     /// 유저 설정에서 값을 읽어 걸어주는 것은 <see cref="CharacterManager"/>다.
     /// </summary>
-    public void SetUserScale(float multiplier) => _scale.UserMultiplier = multiplier;
+    public void SetUserScale(float multiplier)
+    {
+        _scale.UserMultiplier = multiplier;
+        KeepBodyInLivingArea();
+    }
 
     // ===== IStateOwner: Ground =====
 

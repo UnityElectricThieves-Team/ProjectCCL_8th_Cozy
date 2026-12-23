@@ -61,6 +61,14 @@ PrefabInstance:
       value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 5990119214145366604, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
+      propertyPath: _girlHalfWidth
+      value: 1.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 5990119214145366604, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
+      propertyPath: _state._petDuration
+      value: 2.466667
+      objectReference: {fileID: 0}
+    - target: {fileID: 5990119214145366604, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
       propertyPath: _visual._girlOverride
       value: 
       objectReference: {fileID: 22100000, guid: c711b445ed3b47f42a53e3a85004d72c, type: 2}

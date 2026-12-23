@@ -47,7 +47,7 @@
 
 **마우스로 만지는 새 월드 오브젝트의 판정은 `PolygonCollider2D` + `SpritePhysicsShapeSync`로 그림에서 가져옵니다** — 콜라이더 크기를 숫자로 적어 넣지 않습니다. 이유와 픽셀 검사와의 역할 분담은 [.claude/rules/unity/interaction-hit.md](.claude/rules/unity/interaction-hit.md)에 있고, 새 프리팹을 만드는 순간에는 발화하지 않아 여기 한 줄 둡니다.
 
-**새 장식 프리팹에는 콜라이더를 달지 않습니다** — 장식은 배경처럼 평소 클릭을 바탕화면으로 통과시켜야 하는 오브젝트라 위 판정 규약의 대상이 아닙니다. 콜라이더가 있으면 그 자리의 바탕화면이 눌리지 않습니다. 이유와 나머지 장식 규약은 [.claude/rules/unity/decoration-placement.md](.claude/rules/unity/decoration-placement.md)에 있고, 새 장식 프리팹을 만드는 순간에는 발화하지 않아 여기 한 줄 둡니다.
+**새 장식 프리팹에는 콜라이더를 달지 않습니다** — 장식은 스스로 클릭을 받지 않는 오브젝트라 위 판정 규약의 대상이 아닙니다("항상 위"가 꺼져 있을 때 배경 앞에 놓인 부분은 뒤의 배경이 클릭을 받습니다). 콜라이더가 있으면 그 자리의 바탕화면이 눌리지 않습니다. 이유와 나머지 장식 규약은 [.claude/rules/unity/decoration-placement.md](.claude/rules/unity/decoration-placement.md)에 있고, 새 장식 프리팹을 만드는 순간에는 발화하지 않아 여기 한 줄 둡니다.
 
 **새 장식 상품은 상품 정의의 배치 종류(바닥/자유)를 고릅니다** — 기준은 기획자 아이템 리스트의 "바닥 부착 여부"이고, 정하지 않았거나 리스트에 없으면 바닥(기본값)입니다. 이 분류만은 Figma보다 리스트가 정본입니다(§1의 좁은 예외). 이유와 리스트 위치는 [.claude/rules/unity/decoration-placement.md](.claude/rules/unity/decoration-placement.md)의 "움직일 수 있는 범위"에 있고, 생성 메뉴로 상품을 새로 만드는 순간에는 열 상품 에셋이 없어 발화하지 않으므로 여기 한 줄 둡니다.
 
@@ -55,7 +55,7 @@
 
 **새 배경은 아트가 만든 배경 프리팹을 그대로 상품에 연결합니다** — 개발 쪽에서 그림 크기를 다시 맞추지 않습니다. 되풀이되는 무늬 층은 같은 그림을 여러 장 놓지 않고 타일 한 장을 Draw Mode Tiled로 두며(그림 Mesh Type은 Full Rect), 코드가 타일 장수를 늘 뷰포트를 덮게 맞춥니다. 양 끝에 테두리가 있는 층은 Sliced로 두고, 코드가 그 가로를 뷰포트 폭에 맞춥니다. 그림의 아래 끝을 뷰포트 아래 변에 맞추고, 뷰포트 밖은 마스크로 자릅니다. 높이 표준은 500px이지만 배경마다 조금 달라도 됩니다. 나머지 배경 규약은 [.claude/rules/unity/background.md](.claude/rules/unity/background.md)에 있고, 같은 이유로 여기 한 줄 둡니다.
 
-**월드의 px 값(뷰포트·배경 높이·최소 크기 등)은 마스터 캔버스 기준 px이고, 화면에서는 작업 영역 폭 비율로 줄어듭니다** — UI의 CanvasScaler와 같은 배율입니다. 그래픽 탭의 전체 크기(줌)를 키우면 월드에만 그 배율이 더 곱해지고, UI는 따라가지 않습니다. 새로 px 크기 필드를 갖는 소비자를 만들 때는 [.claude/rules/unity/viewport-coordinates.md](.claude/rules/unity/viewport-coordinates.md)를 봅니다. 새 파일에는 발화할 규칙이 없어 여기 한 줄 둡니다. 프리팹의 월드 위치값은 ×100 하면 마스터 캔버스 px입니다.
+**월드의 px 값(뷰포트·배경 높이·최소 크기 등)은 마스터 캔버스 기준 px이고, 화면에서는 작업 영역 폭 비율로 줄어듭니다** — UI의 CanvasScaler와 같은 배율입니다. 그래픽 탭의 전체 크기(줌)를 바꾸면 월드에만 그 배율이 더 곱해지고, UI는 따라가지 않습니다. 새로 px 크기 필드를 갖는 소비자를 만들 때는 [.claude/rules/unity/viewport-coordinates.md](.claude/rules/unity/viewport-coordinates.md)를 봅니다. 새 파일에는 발화할 규칙이 없어 여기 한 줄 둡니다. 프리팹의 월드 위치값은 ×100 하면 마스터 캔버스 px입니다.
 
 **새 그림은 임포트 PPU를 Unity 기본값(100)으로 두고, 시트의 긴 변이 Max Size를 넘지 않게 합니다** — 월드 PPU가 코드 상수 100이라 그대로 두면 그림 1px = 마스터 캔버스 1px가 됩니다. 크기가 안 맞으면 PPU가 아니라 그림을 고칩니다. 지금은 캐릭터만 예외로, 베이스 프리팹 배율로 임시로 줄여 씁니다([character-ground.md](.claude/rules/unity/character-ground.md)). 새 그림을 임포트하는 순간에도 발화할 규칙이 없어 여기 한 줄 둡니다. 이유는 같은 viewport-coordinates.md에 있습니다.
 
@@ -67,7 +67,7 @@
 
 **Unity 파일은 고장 날 가능성으로 나눠 다룹니다** — 프리팹의 크기·위치·정렬·Raycast 같은 이미 있는 값은 사전작업 확인 뒤 Claude가 고칩니다. 구조·참조·씬·새 에셋·에셋 옮기기도 Claude가 고치되, YAML을 손으로 쓰지 않고 `unity` CLI로 열린 에디터 안에서만 고칩니다(옮기기 전에 경로에 기대는 곳을 찾아 알림). 어떤 경로로 고쳐도 깨지는 값(참조가 있는 그림의 스프라이트 모드, 키·id 글자, 그리는 순서, Animator, ProjectSettings 등)은 사용자가 Unity에서 고칩니다. C# 파일은 `.meta`와 함께 옮기되 Editor·Plugins 폴더 경계를 넘기지 않습니다. 등급표에 없는 Unity 파일 종류는 사용자가 고치는 쪽으로 봅니다. 정본은 [.claude/rules/unity/asset-editing.md](.claude/rules/unity/asset-editing.md)이고, 새로 만들기·옮기기처럼 파일을 열지 않는 순간에는 발화하지 않아 여기 한 줄 둡니다.
 
-**`unity` CLI로 열린 에디터에 붙어 확인(상태·컴파일·콘솔·Play·스크린샷·테스트)과 2등급 편집을 합니다** — ProjectSettings·빌드·패키지를 바꾸는 명령은 쓰지 않고, 에셋 삭제는 사용자 허락을 받습니다. `script eval`·`script run`은 실행할 코드를 메시지에 먼저 보여 줍니다. Pipeline 패키지의 Runtime 토글은 켜지 않습니다(빌드에 서버가 들어감). 이유와 나머지는 asset-editing.md의 "`unity` CLI로 열린 에디터 다루기" 절에 있고, CLI를 부르는 순간에는 열 파일이 없어 발화하지 않으므로 여기 한 줄 둡니다.
+**`unity` CLI로 열린 에디터에 붙어 확인(상태·컴파일·콘솔·Play·스크린샷·테스트)과 2등급 편집을 합니다** — ProjectSettings·패키지를 바꾸는 명령은 쓰지 않고, 에셋 삭제는 사용자 허락을 받습니다. 빌드는 사용자가 부탁하면 실행하고, Build Profile은 사용자가 바꾸라고 지시했을 때만 바꿉니다. `script eval`·`script run`은 실행할 코드를 메시지에 먼저 보여 줍니다. Pipeline 패키지의 Runtime 토글은 켜지 않습니다(빌드에 서버가 들어감). 이유와 나머지는 asset-editing.md의 "`unity` CLI로 열린 에디터 다루기" 절에 있고, CLI를 부르는 순간에는 열 파일이 없어 발화하지 않으므로 여기 한 줄 둡니다.
 
 **데모·출시처럼 플레이어에게 나눠 주는 빌드는 Development Build를 끄고 만듭니다** — 켜 두면 프로파일러용 포트를 열어 첫 실행 때 방화벽이 네트워크 허용을 묻고, 밸런스도 테스트 값이 나갑니다. 빌드할 때는 열리는 파일이 없어 여기 한 줄 둡니다.
 
@@ -126,13 +126,13 @@
 - `unity/character-shadow.md` — 캐릭터 그림자 규약. `ShadowProjector`·캐릭터 프리팹을 열 때
 - `unity/character-state-machine.md` — 캐릭터 상태 전이 확정안. **캐릭터 행동 로직의 유일한 본.** Character 스크립트·캐릭터 프리팹·Animator 자산을 열 때
 - `unity/interaction-hit.md` — 월드 오브젝트의 마우스 판정 규약(판정은 그림 외곽선에서, 콜라이더와 픽셀 검사의 역할 분담, 콜라이더 위치, 구름 연출 — 그림만 둥둥·판정은 offset으로 따라감·활성은 뒤의 빛 테두리·수치는 컴포넌트에, 구름 호버는 콜라이더만). Interaction 스크립트·`CloudController`·`CloudVisual`·캐릭터·구름 프리팹·캐릭터 그림 임포트 설정을 열 때
-- `unity/background.md` — 배경 규약(아트 프리팹을 그대로 씀, 그림 아래 끝을 뷰포트 아래 변에, 뷰포트 밖은 마스크로 자름, 콜라이더 금지). 배경 스크립트·`Background.prefab`·배경 프리팹·배경 아트를 열 때
+- `unity/background.md` — 배경 규약(아트 프리팹을 그대로 씀, 그림 아래 끝을 뷰포트 아래 변에, 뷰포트 밖은 마스크로 자름, "항상 위"가 꺼져 있을 때만 배경이 클릭을 받음·아트 프리팹에는 콜라이더 금지). 배경 스크립트·`Background.prefab`·배경 프리팹·배경 아트를 열 때
 - `unity/viewport-coordinates.md` — 월드 좌표 단위 규약(베이스 공간 px = 마스터 캔버스 기준 px, 폭 기준 배율, 월드 PPU 상수 100·앵커 불변, 저장 단위, 방 가운데 — 배경·장식의 가로 기준으로 뷰포트를 통째로 옮길 때만 따라감). 뷰포트·배경·장식 스크립트를 열 때
 - `unity/decoration-placement.md` — 장식 배치 모드(설치·이동·회수·제거)의 공통 골격, 고르기 판정, 설치 가능 판정과 색, 앞뒤 순서, 구매 시점과 저장, 회수 순번, 수량 팝업, 이동·회수·제거 모드의 패널 예외, 장식에 콜라이더를 달지 않는 이유, 인벤토리 갱신 시점, 상점 장식 칸의 실제 크기 표시, 자유 배치(배치 종류·지면 위 높이·분류의 정본인 기획자 리스트). 상점·인벤토리·장식 스크립트, 장식 프리팹, 장식 상품 에셋·상품 생성 메뉴를 열 때
 - `unity/audio.md` — 오디오 규약(음원은 Assets에·StreamingAssets 아님, `Assets/Audio/BGM/`의 Streaming 프리셋, 곡 목록 `BgmCatalog`가 드롭다운 이름·순서의 정본, 믹서 구성, 볼륨만 손 뗄 때 저장하는 이유, 효과음 — `Assets/Audio/SFX/`의 기본 임포트·`SfxPlayer` 한 곳·`ButtonClickSfx`와 달지 않는 버튼·확정음은 결과를 아는 코드가·월드 효과음의 조건). 오디오 폴더·오디오 스크립트·설정 스크립트·Preset Manager 설정·`ButtonClickSfx`·`SfxPlayer` 프리팹을 열 때
 - `unity/settings.md` — 유저 설정 규약(값의 주인은 SettingsManager 하나·적용하는 쪽은 그것만 구독, 바뀐 값만 다시 건다, 기본값을 바꿀 때는 저장 키 이름도 바꾼다, OS 설정은 Gameplay 적용자가 Platform을 부른다). 설정 매니저·저장 형식·설정 UI 스크립트·설정 패널 프리팹·시작 프로그램 등록 코드를 열 때
 - `unity/tutorial.md` — 첫 실행 튜토리얼 규약(기존 시스템은 입구로만, 첫 실행 판정과 옛 플레이어 보호, 배선 누락과 진행 중 실패의 다른 처리, 튜토리얼 치즈는 치즈의 배리언트·대응표 밖, 안내 그림은 콜라이더 없는 월드 자식, 월드 딤과 메뉴 바 딤, 대사창·전면 클릭 판, 초기화 뒤 다음 실행에 시작). 튜토리얼 스크립트·튜토리얼 프리팹을 열 때
-- `unity/localization.md` — 다중 언어 규약(지원 언어 5개와 BCP 47 태그 저장, 번역 원본은 Figma, 키 기반 문자열·변수 이름 규칙, 번역 대상 범위, 미지원 언어 안내). UI·Contents 스크립트, 설정 스크립트, UI 패널 프리팹, 폰트를 열 때
+- `unity/localization.md` — 다중 언어 규약(지원 언어 5개와 BCP 47 태그 저장, 번역 원본은 구글 시트 `Cozy_Localization`, 키 기반 문자열·변수 이름 규칙, 번역 대상 범위, 미지원 언어 안내). UI·Contents 스크립트, 설정 스크립트, UI 패널 프리팹, 폰트를 열 때
 
 ---
 

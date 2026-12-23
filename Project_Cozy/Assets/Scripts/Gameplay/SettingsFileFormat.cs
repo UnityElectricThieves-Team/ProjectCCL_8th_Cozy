@@ -86,7 +86,10 @@ public class SettingsFileFormat
     // ===== 그래픽 탭. 배율이 아니라 단계 번호를 저장한다 — 대응은 GraphicsScaleSteps. =====
     public int characterScaleStep = GraphicsScaleSteps.Character.DefaultIndex;
     public int uiScaleStep = GraphicsScaleSteps.UI.DefaultIndex;
-    public int worldZoomStep = GraphicsScaleSteps.WorldZoom.DefaultIndex;
+
+    /// <summary>전체 크기. 이 항목만 단계 번호가 아니라 1.0배에서 떨어진 단계 수다(-2 = 0.8배, 0 = 1.0배).
+    /// 하한이 1.0배이던 때의 단계 번호(0 = 1.0배)와 값이 같아서, 하한을 내린 뒤에도 옛 파일이 같은 배율로 읽힌다.</summary>
+    public int worldZoomStep = 0;
 
     // 그래픽 탭의 모니터. 장치 이름과 모니터 rect를 함께 들어, 한쪽이 바뀌어도 다시 찾을 수 있게 한다
     // (Docs/Development/MultiMonitorPreparation.md D3). 장치 이름이 비어 있으면 주 모니터 — 옛 파일도 저절로 주 모니터가 된다.

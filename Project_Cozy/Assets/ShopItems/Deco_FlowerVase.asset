@@ -17,4 +17,4 @@ MonoBehaviour:
   price: 10
   backgroundPrefab: {fileID: 0}
   decorationPrefab: {fileID: 7183578934633078786, guid: 8a0ea10ac0846084aab3121b1b7d9f8a, type: 3}
-  placementKind: 0
+  placementKind: 1

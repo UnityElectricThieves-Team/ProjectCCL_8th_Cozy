@@ -19,6 +19,7 @@ using UnityEngine.EventSystems;
 /// 고정 기능 (항상 ON):
 ///   - DWM 투명 배경 (WS_EX_LAYERED + DwmExtendFrameIntoClientArea)
 ///     ※ Unity 카메라 clear color가 검정(0,0,0)이어야 작동.
+///   - PC 종료·로그오프 신호 받기 (WndProc → <see cref="SessionEnding"/>)
 ///
 /// 토글 변경은 부팅 시 1회만 반영 (런타임 변경 미지원).
 /// 예외 — 런타임 영역 API: ApplyRegion / TryGetWorkAreaRect / AcquireClickThroughSuspend 등,
@@ -59,7 +60,7 @@ public class WindowManager : MonoBehaviour
         Tooltip(
             "OS 가장자리 리사이즈·상단 캡션 이동을 켠다. 창이 정적인 현행 모델에서는 "
                 + "쓰지 않는다(꺼둘 것) — 켜면 사용자가 창을 끌어 작업 영역과 어긋나게 만들 수 있다. "
-                + "이 토글을 끄면 WndProc 서브클래싱 전체가 설치되지 않는다."
+                + "꺼도 WndProc 서브클래싱은 설치된다(Windows 종료 신호를 받으려고). 창 크기·이동 처리만 빠진다."
         )
     ]
     private bool _resizable = true;
@@ -101,11 +102,18 @@ public class WindowManager : MonoBehaviour
     /// <summary>상단 중앙 이동 핸들 폭(px). 0 이하면 상단 전체 폭.</summary>
     public int CaptionWidthPx => _captionWidthPx;
 
-    /// <summary>사용자가 창을 직접 옮기거나 크기를 바꿀 수 있는가 = WndProc 히트테스트가 설치됐는가.
+    /// <summary>
+    /// Windows가 종료·로그오프로 이 프로그램을 곧 끝낸다. 이때는 OnApplicationQuit이 불리지 않아(2026-12-23 빌드에서 확인)
+    /// 미뤄 둔 저장이 있는 쪽이 여기서 바로 써야 한다. 메인 스레드에서 울리고, 구독자가 돌아온 뒤 프로세스가 언제든 끝날 수 있으므로
+    /// 다음 프레임이나 백그라운드로 미루지 않는다. Editor에서는 울리지 않는다.
+    /// </summary>
+    public static event Action SessionEnding;
+
+    /// <summary>사용자가 창을 직접 옮기거나 크기를 바꿀 수 있는가 = WndProc이 창 크기·이동을 처리하는가.
     /// 창이 정적인 현행 모델에서는 false다. 안내 UI는 이 값이 false면 그리지 않아야 한다 —
     /// 없는 조작을 있는 것처럼 그리면 "보이는 곳 = 잡히는 곳" 원칙이 깨진다.
     /// Editor에서는 Win32를 건드리지 않으므로 항상 false.</summary>
-    public bool IsWindowUserResizable => _wndProcInstalled;
+    public bool IsWindowUserResizable => _wndProcInstalled && _sResizable;
 
     // ===== Win32 상수 =====
     const int GWL_STYLE = -16;
@@ -137,6 +145,7 @@ public class WindowManager : MonoBehaviour
     const uint WM_NCHITTEST = 0x0084;
     const uint WM_GETMINMAXINFO = 0x0024;
     const uint WM_EXITSIZEMOVE = 0x0232;
+    const uint WM_ENDSESSION = 0x0016;
 
     // ===== Win32 구조체 =====
     [StructLayout(LayoutKind.Sequential)]
@@ -193,10 +202,11 @@ public class WindowManager : MonoBehaviour
     [DllImport("user32.dll")]
     static extern bool SetWindowPos(IntPtr hwnd, IntPtr hwndInsertAfter, int x, int y, int cx, int cy, uint uFlags);
 
-    [DllImport("user32.dll")]
+    // 창 프로시저를 다루는 두 함수는 Unicode판이어야 한다. ANSI판으로 바꿔 끼우면 창이 ANSI 창이 되어 한글 등 글자 메시지가 깨진다.
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     static extern IntPtr SetWindowLongPtr(IntPtr hwnd, int nIndex, IntPtr dwNewLong);
 
-    [DllImport("user32.dll")]
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     static extern IntPtr CallWindowProc(IntPtr lpPrevWndFunc, IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam);
 
     [DllImport("user32.dll")]
@@ -232,6 +242,7 @@ public class WindowManager : MonoBehaviour
         _sMaxW,
         _sMaxH;
     static bool _sAlwaysOnTopForExitSizeMove;
+    static bool _sResizable; // 꺼져 있으면 WndProc은 창 크기·이동 메시지를 건드리지 않는다
     static volatile bool _sResizeSuspended; // _resizeSuspendOwners가 비어 있지 않은가의 미러 — 메인 스레드만 쓴다
 
     // ===== 런타임 상태 =====
@@ -265,11 +276,9 @@ public class WindowManager : MonoBehaviour
         if (_maximizeToWorkArea)
             StartCoroutine(ApplyMaximizeAfterReady());
 
-        bool wantResizable = _resizable && !_maximizeToWorkArea;
-
+        _sResizable = _resizable && !_maximizeToWorkArea;
         _sAlwaysOnTopForExitSizeMove = _alwaysOnTop;
-        if (wantResizable)
-            InstallWndProc();
+        InstallWndProc();
     }
 
     /// <summary>
@@ -568,7 +577,7 @@ public class WindowManager : MonoBehaviour
         // Resizable이 같이 켜진 경우, 리사이즈/이동 핫존 위에서는 click-through OFF로 유지
         // (그렇지 않으면 OS가 마우스 메시지를 통과시켜 NCHITTEST가 안 옴 → 리사이즈·이동 불가).
         bool overResizeZone = false;
-        if (_wndProcInstalled && !_sResizeSuspended)
+        if (IsWindowUserResizable && !_sResizeSuspended)
         {
             var zone = HitTestCalculator.Calculate(
                 screenPt.x,
@@ -642,7 +651,7 @@ public class WindowManager : MonoBehaviour
         SetWindowLong(_hwnd, GWL_EXSTYLE, exStyle);
     }
 
-    // ===== WndProc 서브클래싱 (Resizable) =====
+    // ===== WndProc 서브클래싱 (종료 신호 + Resizable) =====
     void InstallWndProc()
     {
         _sEdge = _edgeThicknessPx;
@@ -676,6 +685,14 @@ public class WindowManager : MonoBehaviour
 
     static IntPtr SubclassedWndProc(IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam)
     {
+        if (msg == WM_ENDSESSION && wParam != IntPtr.Zero)
+            RaiseSessionEnding();
+
+        // 창이 정적일 때는 크기·이동 메시지를 원래 프로시저에 그대로 넘긴다.
+        // 여기서 처리하면 WM_GETMINMAXINFO가 창을 _maxSize에 가둬 큰 모니터를 다 덮지 못한다.
+        if (!_sResizable)
+            return CallWindowProc(_originalProc, hwnd, msg, wParam, lParam);
+
         switch (msg)
         {
             case WM_NCHITTEST:
@@ -698,6 +715,22 @@ public class WindowManager : MonoBehaviour
         }
 
         return CallWindowProc(_originalProc, hwnd, msg, wParam, lParam);
+    }
+
+    // WM_ENDSESSION의 wParam이 0이면 종료가 취소된 것이라 부르지 않는다. 앞서 오는 WM_QUERYENDSESSION은 물어보는 단계라 쓰지 않는다.
+    // 창을 만든 스레드가 이 메시지를 받고, Unity 창은 메인 스레드가 만든다. 그래서 큐로 넘기지 않고 여기서 바로 울린다 —
+    // 이 함수가 끝나면 프로세스가 끝날 수 있어 다음 Update를 기다릴 수 없다.
+    static void RaiseSessionEnding()
+    {
+        try
+        {
+            SessionEnding?.Invoke();
+        }
+        catch (Exception e)
+        {
+            // 예외가 네이티브 호출부로 새어 나가면 프로세스가 비정상 종료된다.
+            Debug.LogException(e);
+        }
     }
 
     static IntPtr HandleNCHitTest(IntPtr lParam)
