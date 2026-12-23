@@ -82,7 +82,7 @@ public class HeartSystem : MonoBehaviour
     }
 
     /// <summary>
-    /// 현재 보유량을 파일에 기록한다. 쓰기 실패(디스크 잠금 등)는 로그만 남기고 삼킨다 —
+    /// 현재 보유량을 파일에 기록한다. 쓰기 실패(디스크 잠금 등)는 로그를 남기고 잠시 뒤 다시 쓴다(<see cref="UserDataSaveIO.RetrySeconds"/>) —
     /// 저장이 안 됐다고 하트 적립·소비 자체가 취소되면 게임이 더 이상하게 동작한다.
     /// </summary>
     private void Save()
@@ -90,10 +90,20 @@ public class HeartSystem : MonoBehaviour
         try
         {
             UserDataSaveIO.Save(GameDataPaths.Hearts, new HeartFileFormat { hearts = CurrentHearts });
+            CancelInvoke(nameof(Save));
         }
         catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
         {
             Debug.LogError($"[{nameof(HeartSystem)}] 하트 저장 실패: {e.Message}", this);
+            CancelInvoke(nameof(Save));
+            Invoke(nameof(Save), UserDataSaveIO.RetrySeconds);
         }
+    }
+
+    // 실패한 저장이 재시도를 기다리는 중에 게임을 끄면 마지막으로 한 번 더 쓴다.
+    private void OnApplicationQuit()
+    {
+        if (IsInvoking(nameof(Save)))
+            Save();
     }
 }

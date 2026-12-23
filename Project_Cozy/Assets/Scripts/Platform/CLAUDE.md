@@ -14,7 +14,7 @@ Always-on-Top, borderless + resize, 클릭 투과, 비포커스 키/마우스 �
 ### Window/
 Windows 창의 외형, 입력 통과, 이동·리사이즈를 관리한다.
 
-- `Core/WindowManager.cs` — HWND와 WndProc의 단일 소유자. 사용 조건: 한 실행에서 하나만, 한 번만 만든다(동시에 둘 두거나 씬을 다시 불러 새로 만들지 않는다) — 창 프로시저 칸이 static이고 설치할 때마다 새 델리게이트를 만든다. DWM 투명화, Topmost, 클릭 통과, 영역 적용을 담당. Topmost는 유저 설정이 정한다 — 게임 쪽 적용자(`Gameplay/DesktopIntegrationApplier`)가 `SetTopmost`로 걸고, 인스펙터 값은 그 전까지의 부팅 기본값이다
+- `Core/WindowManager.cs` — HWND와 WndProc의 단일 소유자. 사용 조건: 한 실행에서 하나만, 한 번만 만든다(동시에 둘 두거나 씬을 다시 불러 새로 만들지 않는다) — 창 프로시저 칸이 static이고 설치할 때마다 새 델리게이트를 만든다. DWM 투명화, Topmost, 클릭 통과, 영역 적용을 담당. PC 종료·로그오프도 여기서 static 이벤트 `SessionEnding`으로 알린다(미뤄 둔 저장을 바로 쓰는 용도). 그래서 창 프로시저는 늘 설치하고, 창 크기·이동 처리는 `_resizable`이 켜졌을 때만 한다. Topmost는 유저 설정이 정한다 — 게임 쪽 적용자(`Gameplay/DesktopIntegrationApplier`)가 `SetTopmost`로 걸고, 인스펙터 값은 그 전까지의 부팅 기본값이다
 - `Input/WindowsCursorToUnityScreen.cs` — 클릭 통과 중에도 OS 커서를 Unity 화면 좌표로 제공
 - `HitTesting/HitTestCalculator.cs` — 마우스 좌표 → `ResizeHitZone` 판정 (순수 C#, EditMode 테스트 가능)
 - `HitTesting/ResizeHitZone.cs` — Caption 이동 + 8방향 리사이즈 판정값과 Win32 NCHITTEST 매핑

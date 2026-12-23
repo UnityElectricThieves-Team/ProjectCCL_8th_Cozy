@@ -22,6 +22,7 @@ using UnityEngine.InputSystem.Utilities; // .Call() extension method
 /// OutFocus 두 채널은 유저 설정 '관리자 모드'가 켜져 있을 때만 센다(<see cref="SettingsManager.AdministratorMode"/>).
 ///
 /// 저장은 값이 바뀔 때마다 하지 않고 <see cref="_saveIntervalSeconds"/>마다 한 번, 그리고 끝날 때 한 번 한다.
+/// 끝날 때는 게임 종료와 PC 종료·로그오프(<see cref="WindowManager.SessionEnding"/>) 둘 다다 — 뒤의 경우에는 OnApplicationQuit이 불리지 않는다.
 /// 하트·캐릭터 기록과 달리 스폰 기운은 타자를 칠 때마다 오르는 값이라, 즉시 저장하면 초당 여러 번 파일을 쓴다.
 /// 비정상 종료 때 잃는 것은 마지막 몇 초 동안의 입력뿐이다. <see cref="SaveScheduler"/>는 씬에 없어 쓰지 않는다.
 /// </summary>
@@ -68,7 +69,9 @@ public class SpawnPointManager : MonoBehaviour
         _lastSaveAt = Time.unscaledTime;
     }
 
-    private void OnApplicationQuit()
+    private void OnApplicationQuit() => SaveIfDirty();
+
+    private void SaveIfDirty()
     {
         if (_dirty)
             Save();
@@ -79,6 +82,7 @@ public class SpawnPointManager : MonoBehaviour
         // OutFocus 훅은 static 이벤트를 방송하므로 인스턴스 참조 없이 바로 구독한다.
         OutFocusKeyHook.KeyPressed += OnOutFocusKey;
         OutFocusMouseHook.ButtonPressed += OnOutFocusMouseButton;
+        WindowManager.SessionEnding += SaveIfDirty;
 
         // InFocus 키 — KeyControl만 통과시켜 마우스/게임패드 등 다른 ButtonControl 제외.
         _anyButtonSubscription = InputSystem.onAnyButtonPress.Call(ctrl =>
@@ -92,12 +96,12 @@ public class SpawnPointManager : MonoBehaviour
     {
         OutFocusKeyHook.KeyPressed -= OnOutFocusKey;
         OutFocusMouseHook.ButtonPressed -= OnOutFocusMouseButton;
+        WindowManager.SessionEnding -= SaveIfDirty;
         _anyButtonSubscription?.Dispose();
         _anyButtonSubscription = null;
 
         // 씬이 내려가거나 컴포넌트가 꺼질 때도 남은 값을 쓴다. 종료 시에는 OnApplicationQuit가 먼저 저장해 두 번 쓰지 않는다.
-        if (_dirty)
-            Save();
+        SaveIfDirty();
     }
 
     [Roslyn.Utilities.PerformanceSensitive("per-frame")]

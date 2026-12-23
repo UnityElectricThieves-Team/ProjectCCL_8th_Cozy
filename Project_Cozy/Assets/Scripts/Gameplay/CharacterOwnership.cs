@@ -617,7 +617,7 @@ public class CharacterOwnership : MonoBehaviour
     }
 
     /// <summary>
-    /// 현재 기록을 파일에 쓴다. 쓰기 실패는 로그만 남기고 삼킨다 — 저장이 안 됐다고 해금을 되돌리면
+    /// 현재 기록을 파일에 쓴다. 쓰기 실패는 로그를 남기고 잠시 뒤 다시 쓴다(<see cref="UserDataSaveIO.RetrySeconds"/>) — 저장이 안 됐다고 해금을 되돌리면
     /// 화면에 나온 캐릭터와 기록이 어긋나 더 이상해진다(ShopSystem과 같은 판단).
     /// </summary>
     private void Save()
@@ -625,11 +625,21 @@ public class CharacterOwnership : MonoBehaviour
         try
         {
             UserDataSaveIO.Save(GameDataPaths.CharacterOwnership, _data);
+            CancelInvoke(nameof(Save));
         }
         catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
         {
             Debug.LogError($"[{nameof(CharacterOwnership)}] 캐릭터 기록 저장 실패: {e.Message}", this);
+            CancelInvoke(nameof(Save));
+            Invoke(nameof(Save), UserDataSaveIO.RetrySeconds);
         }
+    }
+
+    // 실패한 저장이 재시도를 기다리는 중에 게임을 끄면 마지막으로 한 번 더 쓴다.
+    private void OnApplicationQuit()
+    {
+        if (IsInvoking(nameof(Save)))
+            Save();
     }
 
 #if UNITY_EDITOR
