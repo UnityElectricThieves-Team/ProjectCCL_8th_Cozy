@@ -68,8 +68,11 @@ public sealed class SettingsManager : MonoBehaviour
     public bool HasUnsavedGraphics =>
         _characterScaleStep != _data.characterScaleStep
         || _uiScaleStep != _data.uiScaleStep
-        || _worldZoomStep != _data.worldZoomStep
+        || _worldZoomStep != SavedWorldZoomStep
         || !_monitor.Equals(SavedMonitor);
+
+    // 파일에는 1.0배에서 떨어진 단계 수로 들어 있다(SettingsFileFormat).
+    private int SavedWorldZoomStep => GraphicsScaleSteps.WorldZoom.FromOffset(_data.worldZoomStep);
 
     private MonitorSelection SavedMonitor =>
         new MonitorSelection(
@@ -119,7 +122,7 @@ public sealed class SettingsManager : MonoBehaviour
             return;
         _data.characterScaleStep = _characterScaleStep;
         _data.uiScaleStep = _uiScaleStep;
-        _data.worldZoomStep = _worldZoomStep;
+        _data.worldZoomStep = GraphicsScaleSteps.WorldZoom.ToOffset(_worldZoomStep);
         _data.monitorDevice = _monitor.DeviceName;
         _data.monitorX = _monitor.Bounds.x;
         _data.monitorY = _monitor.Bounds.y;
@@ -136,7 +139,7 @@ public sealed class SettingsManager : MonoBehaviour
             return;
         _characterScaleStep = _data.characterScaleStep;
         _uiScaleStep = _data.uiScaleStep;
-        _worldZoomStep = _data.worldZoomStep;
+        _worldZoomStep = SavedWorldZoomStep;
         _monitor = SavedMonitor;
         GraphicsChanged?.Invoke();
     }
@@ -317,7 +320,7 @@ public sealed class SettingsManager : MonoBehaviour
         Sanitize();
         _characterScaleStep = _data.characterScaleStep;
         _uiScaleStep = _data.uiScaleStep;
-        _worldZoomStep = _data.worldZoomStep;
+        _worldZoomStep = SavedWorldZoomStep;
         _monitor = SavedMonitor;
 
         // 첫 실행만 OS 언어를 따른다. 바로 저장해 두어야 다음 실행부터는 사용자가 고른 언어(또는 이 값)를 그대로 쓴다.
@@ -363,7 +366,7 @@ public sealed class SettingsManager : MonoBehaviour
         // 단계 수를 줄이면 옛 파일의 단계 번호가 범위를 넘을 수 있다. 끝 단계로 자른다.
         _data.characterScaleStep = GraphicsScaleSteps.Character.Clamp(_data.characterScaleStep);
         _data.uiScaleStep = GraphicsScaleSteps.UI.Clamp(_data.uiScaleStep);
-        _data.worldZoomStep = GraphicsScaleSteps.WorldZoom.Clamp(_data.worldZoomStep);
+        _data.worldZoomStep = GraphicsScaleSteps.WorldZoom.ToOffset(SavedWorldZoomStep);
     }
 
     /// <summary>값이 바뀐 직후. 저장하고 방송한다.</summary>

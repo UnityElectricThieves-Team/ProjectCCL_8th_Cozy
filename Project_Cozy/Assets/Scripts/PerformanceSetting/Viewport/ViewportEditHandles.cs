@@ -12,7 +12,7 @@ using UnityEngine.InputSystem;
 ///
 /// 좌표 전제: 창=작업 영역, 카메라=보이는 영역(VisibleRect) 프레이밍이라 "화면 px = (베이스 px − 보이는 영역 원점) × 배율"이고,
 /// 그 배율은 Screen 크기와 보이는 영역 크기의 비율로 그때그때 구한다(MouseToBasePx/BaseToGui 계열). 줌 1이면 원점은 0이다.
-/// 히트 반경·inset 수치는 베이스 px라 작은 해상도에서는 화면상 작아진다.
+/// 히트 반경·inset 수치는 줌 1의 베이스 px라 작은 해상도에서는 화면상 작아진다. 줌은 곱해 되돌려 화면상 크기를 지킨다(ZoomedPx).
 /// 핸들의 시각 위치와 히트 판정은 같은 앵커 클램프(_edgeInsetPx)를 공유한다 —
 /// 프리뷰=화면 전체(기본값)일 때도 "보이는 곳 = 잡히는 곳"이 유지된다.
 ///
@@ -261,8 +261,8 @@ public class ViewportEditHandles : MonoBehaviour
 
     private DragZone HitTest(Vector2Int m, RectInt r)
     {
-        int c = _cornerGrabPx,
-            e = _edgeGrabPx;
+        int c = ZoomedPx(_cornerGrabPx),
+            e = ZoomedPx(_edgeGrabPx);
         Vector2Int bl = ClampAnchor(r.xMin, r.yMin);
         Vector2Int br = ClampAnchor(r.xMax, r.yMin);
         Vector2Int tl = ClampAnchor(r.xMin, r.yMax);
@@ -303,13 +303,18 @@ public class ViewportEditHandles : MonoBehaviour
     private Vector2Int ClampAnchor(int x, int y)
     {
         RectInt v = _viewportSettings.VisibleRect;
-        int xLo = v.xMin + _edgeInsetPx,
-            yLo = v.yMin + _edgeInsetPx;
+        int inset = ZoomedPx(_edgeInsetPx);
+        int xLo = v.xMin + inset,
+            yLo = v.yMin + inset;
         return new Vector2Int(
-            Mathf.Clamp(x, xLo, Mathf.Max(xLo, v.xMax - _edgeInsetPx)),
-            Mathf.Clamp(y, yLo, Mathf.Max(yLo, v.yMax - _edgeInsetPx))
+            Mathf.Clamp(x, xLo, Mathf.Max(xLo, v.xMax - inset)),
+            Mathf.Clamp(y, yLo, Mathf.Max(yLo, v.yMax - inset))
         );
     }
+
+    // 줌이 바뀌어도 화면에서 같은 크기로 잡히게, 줌 1에서 정한 px를 지금 보이는 영역의 px로 바꾼다.
+    private int ZoomedPx(int px) =>
+        Mathf.RoundToInt(px * (float)_viewportSettings.VisibleRect.width / _viewportSettings.BaseSpaceSize.x);
 
     private static bool Near(Vector2Int m, Vector2Int p, int radius) =>
         Mathf.Abs(m.x - p.x) <= radius && Mathf.Abs(m.y - p.y) <= radius;

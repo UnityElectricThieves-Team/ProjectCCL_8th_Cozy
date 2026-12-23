@@ -65,8 +65,9 @@ public class ViewportScreenSettings : MonoBehaviour
     private RectInt _viewport = new RectInt(0, 0, 0, 0); // 사용자가 고른 뷰포트. 보이는 영역보다 클 수 있다
 
     private RectInt _effectiveViewport; // 지금 적용된 뷰포트 = 미저장 뷰포트(없으면 _viewport)를 보이는 영역 안으로 맞춘 것
-    private float _zoom = 1f; // 전체 크기. 1 이상
-    private RectInt _visibleRect; // 카메라가 비추는 베이스 공간의 오른쪽 아래 부분
+    private bool _usesDefaultViewport; // 사용자가 화면 크기를 저장한 적이 없다 — 늘 보이는 영역 전체를 쓴다
+    private float _zoom = 1f; // 전체 크기
+    private RectInt _visibleRect; // 카메라가 비추는 범위. 오른쪽 아래가 베이스 공간과 같고, 줌이 1보다 작으면 베이스 공간보다 넓다(x가 음수)
     private RectInt _previewViewport;
     private RectInt _pendingViewport; // [완료]로 나왔지만 아직 [저장]하지 않은 뷰포트. _viewport처럼 보이는 영역보다 클 수 있다
     private bool _hasPendingViewport; // 미저장 뷰포트 또는 미저장 방 가운데가 있는가 — 둘이 플래그 하나를 함께 쓴다(방만 바뀐 [저장]도 빠지지 않게)
@@ -99,7 +100,7 @@ public class ViewportScreenSettings : MonoBehaviour
     /// <summary>편집 중 프리뷰 뷰포트. 편집 중이 아니면 Viewport와 동일.</summary>
     public RectInt PreviewViewport => _isEditing ? _previewViewport : _effectiveViewport;
 
-    /// <summary>카메라가 비추는 베이스 공간의 오른쪽 아래 부분(베이스 공간 px). 줌 1이면 베이스 공간 전체.
+    /// <summary>카메라가 비추는 범위(베이스 공간 px). 줌 1이면 베이스 공간 전체, 크면 그 오른쪽 아래 부분, 작으면 왼쪽·위로 더 넓다(x가 음수).
     /// 화면 전체가 이 사각형에 대응한다 — 화면 px와 베이스 px를 오갈 때 이걸 쓴다.</summary>
     public RectInt VisibleRect => _visibleRect;
 
@@ -180,11 +181,10 @@ public class ViewportScreenSettings : MonoBehaviour
 
         // 크기 0 = "베이스 공간 전체" 기본값 (§2.1.1 뷰포트 기본값).
         // 저장된 값이 Awake에 주입돼 있으면(ViewportSaveBinder) 그 값이 살아남는다.
-        bool usedDefaultViewport = false;
         if (_viewport.width <= 0 || _viewport.height <= 0)
         {
             _viewport = new RectInt(0, 0, _baseSpaceSize.x, _baseSpaceSize.y);
-            usedDefaultViewport = true;
+            _usesDefaultViewport = true;
         }
 
         RefreshEffectiveViewport();
@@ -196,7 +196,7 @@ public class ViewportScreenSettings : MonoBehaviour
         {
             _roomCenterX = _effectiveViewport.xMin + _effectiveViewport.width * 0.5f;
             _hasRoomCenterX = true;
-            ViewportSaved?.Invoke(usedDefaultViewport ? new RectInt(0, 0, 0, 0) : _viewport);
+            ViewportSaved?.Invoke(_usesDefaultViewport ? new RectInt(0, 0, 0, 0) : _viewport);
         }
 
         _ready = true;
@@ -229,6 +229,7 @@ public class ViewportScreenSettings : MonoBehaviour
         _hasPendingWorkAreaPx = false;
 
         _viewport = viewport;
+        _usesDefaultViewport = false; // 크기 0이면 ready 전이므로 Start가 다시 정한다
 
         // ready 전엔 보이는 영역을 아직 모른다 — Start가 맞추고 적용한다.
         if (!_ready)
@@ -324,15 +325,15 @@ public class ViewportScreenSettings : MonoBehaviour
     }
 
     /// <summary>
-    /// 전체 크기(줌)를 바꾼다. 1 미만은 1로 올린다 — 마스터 캔버스(아트 기준) 밖이 보이면 안 되기 때문이다.
-    /// 카메라가 비추는 범위를 오른쪽 아래 기준으로 1/zoom로 줄이고, 뷰포트를 그 안으로 맞춰 <see cref="ViewportConfirmed"/>를 울린다.
+    /// 전체 크기(줌)를 바꾼다. 범위는 GraphicsScaleSteps가 정하고, 여기서는 0으로 나누지 않게만 막는다.
+    /// 카메라가 비추는 범위를 오른쪽 아래 기준으로 1/zoom배로 바꾸고(1보다 작으면 넓어진다), 뷰포트를 그 안으로 맞춰 <see cref="ViewportConfirmed"/>를 울린다.
     /// 줄어든 뷰포트는 저장하지 않는다 — 줌을 되돌리면 고른 뷰포트(미저장 뷰포트 포함)가 그대로 돌아온다(작업 영역이 바뀔 때와 같은 규칙).
     /// 값을 넣는 쪽은 Gameplay의 WorldZoomApplier다 — 이 클래스는 설정을 모른다.
     /// ready 전에 불리면 값만 들고 있다가 Start의 첫 적용에 쓴다.
     /// </summary>
     public void SetZoom(float zoom)
     {
-        zoom = Mathf.Max(1f, zoom);
+        zoom = Mathf.Max(0.1f, zoom);
         if (Mathf.Approximately(_zoom, zoom))
             return;
         _zoom = zoom;
@@ -426,7 +427,7 @@ public class ViewportScreenSettings : MonoBehaviour
         // 방 가운데도 함께 본다 — 옮긴 뒤 변을 끌어 사각형만 원래대로 돌려 놓으면 방만 바뀌어 있다.
         // 방은 정수 거리만 더해지고 시작값은 x.5 단위라 float를 그대로 비교해도 된다.
         _hasPendingViewport =
-            !_previewViewport.Equals(ClampToVisible(_viewport)) || _previewRoomCenterX != _roomCenterX;
+            !_previewViewport.Equals(ClampToVisible(SavedViewport)) || _previewRoomCenterX != _roomCenterX;
         RefreshEffectiveViewport();
         ExitEdit();
     }
@@ -441,6 +442,7 @@ public class ViewportScreenSettings : MonoBehaviour
         {
             // 방 가운데를 먼저 바꾼다 — 아래 신호를 듣는 저장 바인더·배경·장식이 RoomCenterX로 새 값을 읽는다.
             _viewport = _pendingViewport;
+            _usesDefaultViewport = false;
             _roomCenterX = _pendingRoomCenterX;
             _hasPendingViewport = false;
             ViewportSaved?.Invoke(_viewport);
@@ -538,7 +540,7 @@ public class ViewportScreenSettings : MonoBehaviour
             _cameraFitter.Frame(_visibleRect, _baseSpaceSize);
     }
 
-    // 보이는 영역 = 베이스 공간의 오른쪽 아래를 1/zoom 크기로 잘라낸 것. 오른쪽 아래 모서리(메뉴 바·지면)가 기준점이다.
+    // 보이는 영역 = 베이스 공간을 오른쪽 아래 기준으로 1/zoom배 한 것. 오른쪽 아래 모서리(메뉴 바·지면)가 기준점이다.
     private void RefreshVisibleRect()
     {
         int w = Mathf.RoundToInt(_baseSpaceSize.x / _zoom);
@@ -546,8 +548,11 @@ public class ViewportScreenSettings : MonoBehaviour
         _visibleRect = new RectInt(_baseSpaceSize.x - w, 0, w, h);
     }
 
+    // 화면 크기를 저장한 적이 없으면 보이는 영역 전체다. 줌을 줄여도 전체 화면으로 쓰던 사람의 왼쪽·위가 비지 않게 하려는 것이다.
+    private RectInt SavedViewport => _usesDefaultViewport ? _visibleRect : _viewport;
+
     private void RefreshEffectiveViewport() =>
-        _effectiveViewport = ClampToVisible(_hasPendingViewport ? _pendingViewport : _viewport);
+        _effectiveViewport = ClampToVisible(_hasPendingViewport ? _pendingViewport : SavedViewport);
 
     /// <summary>지금 적용된 뷰포트(미저장 값일 수 있다)를 알린다. 창·카메라는 건드리지 않는다 —
     /// 뷰포트는 렌더링이 아니라 게임플레이 규칙의 기준이기 때문이다.</summary>
