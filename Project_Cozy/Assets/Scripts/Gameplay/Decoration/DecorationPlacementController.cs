@@ -101,7 +101,7 @@ public sealed class DecorationPlacementController : MonoBehaviour
     private bool _leftPressedOverUi;
     private bool _rightPressedInMode;
     private bool _escPressedInMode;
-    private int _unpausedFrame = -1; // 입력 정지를 푼 프레임. 이 프레임의 눌림은 기록하지 않는다
+    private int _pressesClearedFrame = -1; // 눌림 기록을 비운 프레임. 이 프레임의 눌림은 기록하지 않는다
 
     private readonly List<Bounds> _obstacles = new();
     private readonly List<Rect> _blockedAreas = new();
@@ -261,7 +261,7 @@ public sealed class DecorationPlacementController : MonoBehaviour
         }
         else
         {
-            _unpausedFrame = Time.frameCount;
+            ClearPresses();
         }
     }
 
@@ -360,7 +360,7 @@ public sealed class DecorationPlacementController : MonoBehaviour
     {
         Mouse mouse = Mouse.current;
         Keyboard keyboard = Keyboard.current;
-        bool record = Time.frameCount != _unpausedFrame;
+        bool record = Time.frameCount != _pressesClearedFrame;
 
         if (mouse != null && record)
         {
@@ -624,8 +624,11 @@ public sealed class DecorationPlacementController : MonoBehaviour
 
     // ── 공통 ───────────────────────────────────────────────
 
+    // 비운 프레임의 눌림은 더 받지 않는다. 빠르게 눌렀다 떼면 누름과 뗌이 한 프레임에 함께 들어와서, 모드를 켠 구매 버튼 클릭이
+    // 같은 프레임에 모드 안의 새 클릭으로 한 번 더 읽혀 바로 설치되기 때문이다.
     private void ClearPresses()
     {
+        _pressesClearedFrame = Time.frameCount;
         _leftPressedInMode = _leftPressedOverUi = _rightPressedInMode = _escPressedInMode = false;
         _pressedIndex = -1;
     }
