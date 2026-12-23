@@ -7,7 +7,7 @@
   "UISettings.button.adjust": { "ko-KR": "조정", "en-US": "Adjust Game Window", "ja-JP": "調整", "zh-Hans": "调整", "zh-Hant": "調整" },
   "UISettings.row.readjust_window": { "ko-KR": "화면 다시 맞추기", "en-US": "Refit to Screen", "ja-JP": "画面に合わせ直す", "zh-Hans": "重新适配屏幕", "zh-Hant": "重新適配螢幕" },
   "UISettings.button.apply": { "ko-KR": "적용", "en-US": "Apply", "ja-JP": "適用", "zh-Hans": "应用", "zh-Hant": "套用" },
-  "UISettings.viewport_edit.guide": { "ko-KR": "안쪽을 끌면 옮기고, 모서리와 변을 끌면 크기를 바꿔요.", "en-US": "Drag inside to move. Drag the edges or corners to resize.", "ja-JP": "内側をドラッグすると移動、角や辺をドラッグするとサイズを変更できます。", "zh-Hans": "拖动内部可移动，拖动边缘或角落可调整大小。", "zh-Hant": "拖曳內部可移動，拖曳邊緣或角落可調整大小。" },
+  "UISettings.viewport_edit.guide": { "ko-KR": "안쪽을 끌면 위치를 옮기고, 테두리를 끌면 크기를 바꿀 수 있어요.", "en-US": "Drag inside to move. Drag the edges or corners to resize.", "ja-JP": "内側をドラッグすると移動、角や辺をドラッグするとサイズを変更できます。", "zh-Hans": "拖动内部可移动，拖动边缘或角落可调整大小。", "zh-Hant": "拖曳內部可移動，拖曳邊緣或角落可調整大小。" },
   "UISettings.viewport_edit.done": { "ko-KR": "완료", "en-US": "Done", "ja-JP": "完了", "zh-Hans": "完成", "zh-Hant": "完成" },
   "UISettings.button.save": { "ko-KR": "저장", "en-US": "Save", "ja-JP": "保存", "zh-Hans": "保存", "zh-Hant": "儲存" },
   "UISettings.button.reset": { "ko-KR": "초기화", "en-US": "Reset", "ja-JP": "リセット", "zh-Hans": "重置", "zh-Hant": "重設" },
@@ -138,6 +138,8 @@
   "UITutorial.dialogue.s5_2": { "ko-KR": "휴- 구해줘서 고마워!", "en-US": "Phew— thanks for saving me!", "ja-JP": "ふぅ〜、助けてくれてありがとう！", "zh-Hans": "呼～谢谢你救了我！", "zh-Hant": "呼～謝謝你救了我！" },
   "UITutorial.dialogue.s5_3": { "ko-KR": "아 맞아! 저 구름 안에 다른 애들도 갇혀 있었어!", "en-US": "Oh, right! The others are trapped in that cloud too!", "ja-JP": "あっ、そうだ！あの雲の中に、ほかの子たちも閉じ込められてたの！", "zh-Hans": "啊，对了！那朵云里还关着其他小伙伴！", "zh-Hant": "啊，對了！那朵雲裡還關著其他小夥伴！" },
   "UITutorial.dialogue.s5_4": { "ko-KR": "저 친구들도 구해줘!", "en-US": "Please save them too!", "ja-JP": "あの子たちも助けてあげて！", "zh-Hans": "也救救她们吧！", "zh-Hant": "也救救她們吧！" },
+  "UITutorial.hint.left_click": { "ko-KR": "좌클릭", "en-US": "Left-click", "ja-JP": "左クリック", "zh-Hans": "左键点击", "zh-Hant": "左鍵點擊" },
+  "UITutorial.hint.right_click": { "ko-KR": "우클릭", "en-US": "Right-click", "ja-JP": "右クリック", "zh-Hans": "右键点击", "zh-Hant": "右鍵點擊" },
   "UITutorial.notice.replay": { "ko-KR": "오른쪽 아래 물음표 버튼을 누르면 튜토리얼을 언제든 다시 볼 수 있어요!", "en-US": "You can replay the tutorial anytime with the question mark button in the bottom right!", "ja-JP": "右下の「？」ボタンを押すと、いつでもチュートリアルをもう一度見られます！", "zh-Hans": "点击右下角的问号按钮，随时可以重温教程！", "zh-Hant": "點擊右下角的問號按鈕，隨時可以重溫教學！" },
 
   "UIPlacement.guide.install": { "ko-KR": "설치", "en-US": "Place", "ja-JP": "設置", "zh-Hans": "放置", "zh-Hant": "放置" },

@@ -9,7 +9,7 @@ using UnityEngine;
 /// ◀▶ 줄은 설정의 <see cref="SettingsStepper"/>를 그대로 쓴다. 단계 수 = 최대 개수, 단계 번호 = 고른 개수 − 1이다.
 /// 스테퍼가 끝 단계에서 버튼을 숨기므로 "1일 때 왼쪽 없음, max일 때 오른쪽 없음"(Figma 메모)이 저절로 맞는다. 시작 값은 1이다.
 ///
-/// 대답 규칙은 <see cref="ConfirmPopup"/>과 같다 — 대답 없이 닫히면(ESC, X) 취소, 팝업을 먼저 닫고 콜백, 열리지 못하면 곧바로 취소.
+/// 대답 규칙은 <see cref="ConfirmPopup"/>과 같다 — 대답 없이 닫히면(ESC) 취소, 팝업을 먼저 닫고 콜백, 열리지 못하면 곧바로 취소.
 /// [확인]·[취소]·◀▶ 버튼 OnClick과 스테퍼의 값 변경 이벤트는 인스펙터로 건다. 대답하면 할 일만 부른 쪽이 코드로 넘긴다
 /// (인스펙터 배선 규칙의 예외, .claude/rules/unity/ui-panels.md 확인 팝업 절).
 /// </summary>
@@ -92,7 +92,7 @@ public sealed class CountPopup : MonoBehaviour
 
     public void Cancel() => Answer(false);
 
-    // 대답 없이 닫혔다(ESC, X). 버튼으로 대답해 닫힌 경우는 이미 _waiting이 꺼져 있다.
+    // 대답 없이 닫혔다(ESC). 버튼으로 대답해 닫힌 경우는 이미 _waiting이 꺼져 있다.
     private void OnPanelClosed()
     {
         if (_waiting)

@@ -101,50 +101,48 @@ public class UIPanel : MonoBehaviour
             return;
         _isBlocked = blocked;
         ApplyVisible();
-        TintSelectableChildren(blocked);
+        TintAll(blocked);
     }
 
-    // Color Tint는 컨트롤의 바탕(targetGraphic) 하나만 칠해서, 막혀도 그 위의 글자·손잡이·화살표는 밝게 남아 떠 보인다(QA 시트).
-    // 막힐 때 바탕과 같은 Disabled Color를 자식 그림에도 곱한다. Graphic.color가 아니라 CanvasRenderer 색을 쓰므로
-    // 글자 색을 코드로 바꾸는 곳(데모 잠금 버튼 등)과 섞이지 않는다. 모달이 뜨고 닫힐 때만 도는 드문 일이라 그때 찾는다.
+    // 막힌 패널 전체에 곱하는 색. 검은 막(알파 0.4)을 한 겹 덮은 것과 같은 밝기다.
+    // 실제로 반투명 막을 덮지 않는 것은, 창이 바탕화면과 합성되어 그 자리에 바탕화면이 비치기 때문이다.
+    private static readonly Color s_blockedTint = new Color(0.6f, 0.6f, 0.6f, 1f);
     private static readonly List<Selectable> s_selectables = new List<Selectable>();
     private static readonly List<Graphic> s_graphics = new List<Graphic>();
 
-    private void TintSelectableChildren(bool blocked)
+    // 컨트롤마다 Disabled Color로 흐리게 하면 버튼·스위치·글자의 진하기가 제각각이라 일부만 떠 보인다(QA 시트 36행).
+    // 그래서 패널 안의 모든 그림과 글자에 같은 색을 곱한다. Graphic.color가 아니라 CanvasRenderer 색을 쓰므로
+    // 글자 색을 코드로 바꾸는 곳(데모 잠금 버튼 등)과 섞이지 않는다. 모달이 뜨고 닫힐 때만 도는 드문 일이라 그때 찾는다.
+    // CanvasGroup이 꺼지며 컨트롤이 스스로 거는 Disabled Color를 덮어써야 하므로 ApplyVisible 뒤에 부른다.
+    private void TintAll(bool blocked)
     {
         GetComponentsInChildren(true, s_selectables);
-        foreach (var selectable in s_selectables)
+        GetComponentsInChildren(true, s_graphics);
+        foreach (var graphic in s_graphics)
         {
-            if (selectable.transition != Selectable.Transition.ColorTint)
+            Selectable owner = FindTintOwner(graphic);
+            // 풀릴 때 컨트롤의 바탕은 그 컨트롤이 자기 상태(보통·꺼짐)의 색으로 스스로 되돌린다.
+            if (!blocked && owner != null)
                 continue;
-            Color tint = Color.white;
-            if (blocked)
-            {
-                var colors = selectable.colors;
-                tint = colors.disabledColor * colors.colorMultiplier;
-                tint.a = 1f;
-            }
-            selectable.GetComponentsInChildren(true, s_graphics);
-            foreach (var graphic in s_graphics)
-            {
-                if (IsSomeTargetGraphic(graphic))
-                    continue;
-                graphic.CrossFadeColor(tint, 0f, true, false);
-            }
+            Color tint = blocked ? s_blockedTint : Color.white;
+            // 원래 꺼져 있던 버튼(데모 잠금 등)은 막힌 동안에도 꺼진 것으로 보이게 한다.
+            if (blocked && owner != null && !owner.interactable)
+                tint *= owner.colors.disabledColor * owner.colors.colorMultiplier;
+            graphic.CrossFadeColor(tint, 0f, true, false);
         }
         s_selectables.Clear();
         s_graphics.Clear();
     }
 
-    // 다른 컨트롤의 바탕은 그 컨트롤의 Color Tint가 맡으므로 건드리지 않는다.
-    private static bool IsSomeTargetGraphic(Graphic graphic)
+    /// <summary>이 그림을 바탕(targetGraphic)으로 삼아 Color Tint를 거는 컨트롤. 없으면 null.</summary>
+    private static Selectable FindTintOwner(Graphic graphic)
     {
         foreach (var selectable in s_selectables)
         {
-            if (selectable.targetGraphic == graphic)
-                return true;
+            if (selectable.targetGraphic == graphic && selectable.transition == Selectable.Transition.ColorTint)
+                return selectable;
         }
-        return false;
+        return null;
     }
 
     private void ApplyVisible()

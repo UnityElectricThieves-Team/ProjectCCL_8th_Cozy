@@ -56,8 +56,8 @@ public class ViewportEditHandles : MonoBehaviour
     private int _edgeInsetPx = 12;
 
     [Header("시각")]
-    [SerializeField, Tooltip("레퍼런스 사양 — 주황")]
-    private Color _accent = new Color(1f, 0.58f, 0.10f, 0.95f);
+    [SerializeField, Tooltip("테두리·모서리 점·변 바의 색. 안내 문구 글자색과 같은 초록(#548436)")]
+    private Color _accent = new Color32(0x54, 0x84, 0x36, 0xFF);
 
     [SerializeField]
     private Color _dim = new Color(0.05f, 0.07f, 0.10f, 0.35f);
