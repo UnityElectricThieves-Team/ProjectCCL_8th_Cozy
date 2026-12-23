@@ -139,8 +139,11 @@ ProjectSettings의 게임 버전 한 줄은 사용자가 "버전을 올리자"�
 
 - **확인:** `unity status`(연결·Safe Mode 확인), `unity recompile`(컴파일 에러 확인), `unity command console`(콘솔 읽기), `editor.playmode`(Play 시작·정지), `capture`(스크린샷), `test`(테스트 실행), `scene get_hierarchy`·`component get_fields` 같은 읽기 명령.
 - **편집:** `gameobject`·`component`·`prefab`·`asset`·`scene save`·`material` 명령을 2등급 범위 안에서 씁니다. 편집 절차(사전작업, 묶음, 편집 후 단계)는 위 2등급 절을 따릅니다.
+- **빌드:** 사용자가 빌드를 부탁하면 Claude가 `build` 명령으로 만듭니다.
+  - 결과물은 `Project_Cozy/Builds/` 아래 새 폴더에 둡니다. 폴더 이름은 `YYMMDD_dev_build`(Development Build) 또는 `YYMMDD_release_build`(일반 빌드)입니다. 같은 이름이 이미 있으면 덮어쓰지 않고 사용자에게 묻습니다.
+  - Build Profile(씬 목록, 스크립팅 define, 플랫폼 전환 등)은 사용자가 바꾸라고 지시했을 때만 바꾸고, 그때는 지시한 범위 안에서 다시 묻지 않고 진행합니다. 지시가 없으면 지금 설정 그대로 빌드합니다. 프로필은 그 뒤의 모든 빌드에 영향을 주는데, 빌드를 부탁받은 것만으로는 바꿔도 된다는 뜻이 아니기 때문입니다.
 - **쓰지 않는 것:**
-  - `settings`(ProjectSettings는 3등급), `build`, `package`(패키지 추가·삭제는 사용자와 따로 정합니다), `editor invoke_menu`·`editor quit`, `scene open`·`scene create`(사용자가 보던 씬이 바뀝니다).
+  - `settings`(ProjectSettings는 3등급), `package`(패키지 추가·삭제는 사용자와 따로 정합니다), `editor invoke_menu`·`editor quit`, `scene open`·`scene create`(사용자가 보던 씬이 바뀝니다).
   - `asset delete`는 되돌릴 수 없어서, 지울 에셋 목록을 보여 주고 사용자가 허락한 뒤에만 씁니다.
 - **`script eval`·`script run`은 2등급 편집과 Play 중 조작에 씁니다.** 실행할 코드는 메시지에 먼저 보여 주고, 허락을 기다리지 않고 실행합니다. 읽는 코드인지 바꾸는 코드인지가 명령 이름에 드러나지 않아서, 사용자가 나중에라도 볼 수 있게 남기려는 것입니다.
   - 편집 코드가 손대는 범위는 2등급 안이어야 합니다. 3등급 값을 코드로 우회해 바꾸지 않습니다.
