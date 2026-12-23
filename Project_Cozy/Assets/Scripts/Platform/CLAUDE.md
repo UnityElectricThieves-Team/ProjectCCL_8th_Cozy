@@ -21,9 +21,16 @@ Windows 창의 외형, 입력 통과, 이동·리사이즈를 관리한다.
 - `Registry/`와 `Editor/` — 선택적 서비스 등록 데이터와 편집 도구. 현행 핵심 부팅 경로에서는 미사용
 
 ### Startup/
-Windows 로그인 시 자동 실행.
+Windows 로그인 시 자동 실행. 두 경로 중 어느 쪽을 쓸지는 게임 쪽 적용자(`Gameplay/DesktopIntegrationApplier`)가 관리자 모드를 보고 정한다.
 
-- `StartupRegistration.cs` — 현재 사용자의 시작 프로그램 레지스트리(HKCU\…\Run)에 실행 파일 경로를 등록·해제하는 static 클래스. 언제 부를지는 모른다(설정 판단은 게임 쪽 적용자). `Window/Registry/`(서비스 등록 데이터)와 이름이 비슷하지만 Windows 레지스트리와는 무관한 다른 것이다
+- `StartupRegistration.cs` — 현재 사용자의 시작 프로그램 레지스트리(HKCU\…\Run)에 실행 파일 경로를 등록·해제하는 static 클래스. 이 경로로 띄운 프로그램은 관리자 권한을 받지 못한다. `Window/Registry/`(서비스 등록 데이터)와 이름이 비슷하지만 Windows 레지스트리와는 무관한 다른 것이다
+- `ElevatedStartupTask.cs` — 로그인 때 관리자 권한으로 띄우는 작업 스케줄러 작업을 schtasks.exe로 등록·해제하는 static 클래스. 등록하려면 관리자 권한이 필요하다. schtasks가 느려서 백그라운드에서 부른 순서대로 돈다
+
+### Process/
+이 프로세스의 권한과 실행 개수.
+
+- `ProcessElevation.cs` — 관리자 권한으로 도는지(`IsElevated`) 알려 주고, 관리자 권한으로 다시 실행한다(`RelaunchElevated`, UAC 창). 다시 실행한 뒤 지금 실행을 끝내는 것은 부른 쪽이 한다. 에디터에서는 권한을 늘 false로 보고 다시 실행하지 않는다
+- `SingleInstanceGuard.cs` — 첫 씬을 불러오기 전에 이름 붙은 뮤텍스를 잡아 게임이 하나만 돌게 한다. 둘째 실행은 저장 파일을 읽기 전에 바로 끝난다. 관리자 권한으로 다시 실행한 프로세스는 옛 프로세스가 끝날 때까지 기다린다
 
 ### Display/
 모니터 목록.

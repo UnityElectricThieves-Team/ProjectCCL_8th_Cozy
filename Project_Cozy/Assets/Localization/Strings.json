@@ -32,7 +32,7 @@
   "UISettings.row.music": { "ko-KR": "음악", "en-US": "Music", "ja-JP": "音楽", "zh-Hans": "音乐", "zh-Hant": "音樂" },
   "UISettings.row.mute": { "ko-KR": "음소거", "en-US": "Mute", "ja-JP": "ミュート", "zh-Hans": "静音", "zh-Hant": "靜音" },
   "UISettings.row.something_size": { "ko-KR": "(00) 크기", "en-US": "(00) Size", "ja-JP": "(00)サイズ", "zh-Hans": "(00)大小", "zh-Hant": "(00)大小" },
-  "UISettings.tooltip.admin_mode": { "ko-KR": "게임에 관리자 권한을 부여해요. 다른 작업 중에도 마우스·키보드 입력이 누적돼요.", "en-US": "Runs the game as administrator, so your mouse and keyboard input still counts while you use other apps.", "ja-JP": "ゲームを管理者権限で実行します。ほかの作業中もマウスやキーボードの入力がカウントされます。", "zh-Hans": "以管理员权限运行游戏，使用其他程序时也能累积鼠标和键盘输入。", "zh-Hant": "以系統管理員權限執行遊戲，使用其他程式時也能累積滑鼠和鍵盤輸入。" },
+  "UISettings.tooltip.admin_mode": { "ko-KR": "게임에 관리자 권한을 부여해요. 다른 작업 중에도 마우스·키보드 입력이 누적돼요. 관리자 권한으로 실행되는 게임을 할 때는 이 설정을 켜야 입력을 받을 수 있어요.", "en-US": "Runs the game as administrator, so your mouse and keyboard input still counts while you use other apps. Some games run as administrator, and input can't be counted during them unless this is on.", "ja-JP": "ゲームを管理者権限で実行します。ほかの作業中もマウスやキーボードの入力がカウントされます。管理者権限で動くゲームのプレイ中は、この設定をオンにしないと入力を受け取れません。", "zh-Hans": "以管理员权限运行游戏，使用其他程序时也能累积鼠标和键盘输入。游玩以管理员权限运行的游戏时，需开启此设置才能接收输入。", "zh-Hant": "以系統管理員權限執行遊戲，使用其他程式時也能累積滑鼠和鍵盤輸入。遊玩以系統管理員權限執行的遊戲時，需開啟此設定才能接收輸入。" },
   "UISettings.tooltip.auto_start": { "ko-KR": "PC가 시작되면 자동으로 게임을 실행해요.", "en-US": "Starts the game automatically when your PC turns on.", "ja-JP": "PCの起動時にゲームを自動で起動します。", "zh-Hans": "电脑开机时自动启动游戏。", "zh-Hant": "電腦開機時自動啟動遊戲。" },
   "UISettings.tooltip.girl_transform_ban": { "ko-KR": "고양이들이 소녀로 변신하지 못하도록 막아요.", "en-US": "Keeps the cats from turning into girls.", "ja-JP": "猫たちが少女に変身しないようにします。", "zh-Hans": "让猫咪们不再变身成少女。", "zh-Hant": "讓貓咪們不再變身成少女。" },
   "UISettings.tooltip.cloud_count": { "ko-KR": "구름에 모인 기운 수치를 표시할 방법을 변경해요.", "en-US": "Changes how the energy stored in the cloud is shown.", "ja-JP": "雲にたまったエネルギーの表示方法を変更します。", "zh-Hans": "更改云朵能量数值的显示方式。", "zh-Hant": "變更雲朵能量數值的顯示方式。" },
@@ -47,6 +47,7 @@
   "UISettings.button.reset_game": { "ko-KR": "게임 초기화", "en-US": "Reset Game", "ja-JP": "ゲームを初期化", "zh-Hans": "重置游戏", "zh-Hant": "重設遊戲" },
   "UISettings.popup.quit": { "ko-KR": "게임을 종료할까요?", "en-US": "Quit the game?", "ja-JP": "ゲームを終了しますか？", "zh-Hans": "要退出游戏吗？", "zh-Hant": "要結束遊戲嗎？" },
   "UISettings.popup.reset_game": { "ko-KR": "정말 게임을 초기화할까요?\n하트·캐릭터·구매 기록이 모두 사라져요.", "en-US": "Are you sure you want to reset the game?\nAll hearts, characters, and purchases will be lost.", "ja-JP": "本当にゲームを初期化しますか？\nハート・キャラクター・購入履歴がすべて消えます。", "zh-Hans": "确定要重置游戏吗？\n爱心、角色和购买记录都将消失。", "zh-Hant": "確定要重設遊戲嗎？\n愛心、角色和購買紀錄都將消失。" },
+  "UISettings.popup.admin_mode_off": { "ko-KR": "다음 실행부터 일반 권한으로 켜져요.", "en-US": "The game will run without administrator rights from the next launch.", "ja-JP": "次回の起動から通常の権限で実行されます。", "zh-Hans": "下次启动时将以普通权限运行。", "zh-Hant": "下次啟動時將以一般權限執行。" },
 
   "UIShop.title": { "ko-KR": "상점", "en-US": "Shop", "ja-JP": "ショップ", "zh-Hans": "商店", "zh-Hant": "商店" },
   "UIShop.tab.decoration": { "ko-KR": "장식", "en-US": "Decoration", "ja-JP": "インテリア", "zh-Hans": "装饰", "zh-Hant": "裝飾" },

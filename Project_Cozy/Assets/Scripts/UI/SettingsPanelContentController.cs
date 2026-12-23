@@ -32,6 +32,7 @@ public sealed class SettingsPanelContentController : MonoBehaviour
     private const string QuitMessageId = "UISettings.popup.quit";
     private const string ResetGameMessageId = "UISettings.popup.reset_game";
     private const string DemoLockedMessageId = "UIDemo.locked_notice";
+    private const string AdministratorModeOffMessageId = "UISettings.popup.admin_mode_off";
 
     [Header("탭 배경 이미지")]
     [Tooltip("활성/비활성 그림을 바꿔 낄 탭 배경 이미지. 탭 글자는 이 이미지의 자식에서 찾는다.")]
@@ -281,10 +282,16 @@ public sealed class SettingsPanelContentController : MonoBehaviour
             _settings.AutoStart = on;
     }
 
+    // 관리자 권한으로 도는 중에 끄면 지금 실행은 그대로 두고 다음 실행부터 일반 권한이라고 알린다.
+    // 켤 때의 관리자 권한 다시 실행은 DesktopIntegrationApplier가 한다(설정 값을 구독하는 쪽).
+    // 매니저 값과 같으면(RefreshControls가 밀어넣은 값) 아무것도 하지 않는다.
     public void OnAdministratorModeChanged(bool on)
     {
-        if (_settings != null)
-            _settings.AdministratorMode = on;
+        if (_settings == null || on == _settings.AdministratorMode)
+            return;
+        _settings.AdministratorMode = on;
+        if (!on && ProcessElevation.IsElevated && ConfirmPopup.Instance != null)
+            ConfirmPopup.Instance.ShowNotice(AdministratorModeOffMessageId);
     }
 
     // 켜는 순간에만 먼저 묻는다(Figma "'On'을 클릭하면 바뀌기 전 '소녀 변신 금지 팝업'이 먼저 뜸").
