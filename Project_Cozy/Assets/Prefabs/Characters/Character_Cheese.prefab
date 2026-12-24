@@ -73,6 +73,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 22100000, guid: 70b06847be45b2542b8c42620b68796b, type: 2}
     - target: {fileID: 5990119214145366604, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
+      propertyPath: _visual._animalOverride
+      value: 
+      objectReference: {fileID: 22100000, guid: a5b3e0f03ca8d0d4aa86c4fa9d217601, type: 2}
+    - target: {fileID: 5990119214145366604, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
       propertyPath: _state._idleActionDuration
       value: 2.4
       objectReference: {fileID: 0}

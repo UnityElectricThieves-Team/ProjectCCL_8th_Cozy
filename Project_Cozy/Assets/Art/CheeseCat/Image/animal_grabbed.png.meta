@@ -1,0 +1,1053 @@
+fileFormatVersion: 2
+guid: 15efaa3c18685f54c8abdc8d41338efe
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2011316556694382220
+    second: animal_grabbed_0
+  - first:
+      213: -5438035949331189489
+    second: animal_grabbed_1
+  - first:
+      213: 7553481848714273000
+    second: animal_grabbed_2
+  - first:
+      213: 4544725600146646378
+    second: animal_grabbed_3
+  - first:
+      213: -2261878508730015009
+    second: animal_grabbed_4
+  - first:
+      213: -5894216739870933174
+    second: animal_grabbed_5
+  - first:
+      213: 4793447398108054373
+    second: animal_grabbed_6
+  - first:
+      213: 7474275894573445499
+    second: animal_grabbed_7
+  - first:
+      213: 4299760515658236757
+    second: animal_grabbed_8
+  - first:
+      213: 4661803400864691732
+    second: animal_grabbed_9
+  - first:
+      213: -313980879043825473
+    second: animal_grabbed_10
+  - first:
+      213: -427460083361474282
+    second: animal_grabbed_11
+  - first:
+      213: 268644123107061913
+    second: animal_grabbed_12
+  - first:
+      213: -2220634540524901752
+    second: animal_grabbed_13
+  - first:
+      213: 2895503732538719683
+    second: animal_grabbed_14
+  - first:
+      213: -5963442775559606693
+    second: animal_grabbed_15
+  - first:
+      213: 7250461000141158458
+    second: animal_grabbed_16
+  - first:
+      213: -8144610580548561891
+    second: animal_grabbed_17
+  - first:
+      213: -5548043035966034198
+    second: animal_grabbed_18
+  - first:
+      213: -842732599978147090
+    second: animal_grabbed_19
+  - first:
+      213: -5758556808190895111
+    second: animal_grabbed_20
+  - first:
+      213: 2445401941971860341
+    second: animal_grabbed_21
+  - first:
+      213: 5187565863663779195
+    second: animal_grabbed_22
+  - first:
+      213: -5909955216224180329
+    second: animal_grabbed_23
+  - first:
+      213: -1724142155730403126
+    second: animal_grabbed_24
+  - first:
+      213: -4999477167152206859
+    second: animal_grabbed_25
+  - first:
+      213: -5372645801535707878
+    second: animal_grabbed_26
+  - first:
+      213: 5008106504949515648
+    second: animal_grabbed_27
+  - first:
+      213: 4266451217275069388
+    second: animal_grabbed_28
+  - first:
+      213: 9100226031538825103
+    second: animal_grabbed_29
+  - first:
+      213: 3534906462159812649
+    second: animal_grabbed_30
+  - first:
+      213: -7512231775775649269
+    second: animal_grabbed_31
+  - first:
+      213: 331463901292807748
+    second: animal_grabbed_32
+  - first:
+      213: -3451579538568818557
+    second: animal_grabbed_33
+  - first:
+      213: 1185342077887468848
+    second: animal_grabbed_34
+  - first:
+      213: -4873483986440684033
+    second: animal_grabbed_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: animal_grabbed_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1008
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da9f2409d598e694d8e2f324199fb232
+      internalID: -2011316556694382220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_1
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 1008
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9a8b70c64173b44aa7bea53ff9ccf63
+      internalID: -5438035949331189489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_2
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1008
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0847716ab855f1d46a66e969f12c9580
+      internalID: 7553481848714273000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_3
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1008
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f95dd3f11c20fc647880cec8f118e44c
+      internalID: 4544725600146646378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_4
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1008
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68cd285f77fe9cf429cbab004fed7807
+      internalID: -2261878508730015009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_5
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1008
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46d4e21c96ca7b34c8465a01d9d2f731
+      internalID: -5894216739870933174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_6
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1008
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24ec081cd66ebf742873a1ea6785473b
+      internalID: 4793447398108054373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_7
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 1008
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc56f96adb99b6f4f8e5d095837b3328
+      internalID: 7474275894573445499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_8
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1008
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3b63a59beb17a94eac62bcbf82356c5
+      internalID: 4299760515658236757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 672
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 603ce4928f4378d4a9405ba67185439e
+      internalID: 4661803400864691732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_10
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 672
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2569a3650aeb654e985373d7567fe95
+      internalID: -313980879043825473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 672
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab83243c2f3bd6f4db1ec4c17d9a81da
+      internalID: -427460083361474282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_12
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 672
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 045dc5db3364e3241adea4012f84012e
+      internalID: 268644123107061913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_13
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 672
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c483205df3c57b4d869f53ef4a3d47f
+      internalID: -2220634540524901752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_14
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 672
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a9bd7c135835b8458411372d67c3526
+      internalID: 2895503732538719683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_15
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 672
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de42a5c431869d9418d0d1a21e3d5ca4
+      internalID: -5963442775559606693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_16
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 672
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bf80037d001dc6459d0df23a17b27b5
+      internalID: 7250461000141158458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_17
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 672
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b554e3f3c130d8a4ab30ae61e11d2430
+      internalID: -8144610580548561891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 336
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddef284a524c7d544b4292508b644bac
+      internalID: -5548043035966034198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_19
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 336
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f3c65241387a4d42a4fec9600e0a8c5
+      internalID: -842732599978147090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_20
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 336
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e20ff808e7516446aff5a64de2af4e2
+      internalID: -5758556808190895111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_21
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 336
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea54a5a182f26bd46bd4b3ca54aa7b72
+      internalID: 2445401941971860341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 336
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62d77c0660184fa45bddb610261942e6
+      internalID: 5187565863663779195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_23
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 336
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eac36ccc07584974f86369cf352e5f2f
+      internalID: -5909955216224180329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_24
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 336
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6558634b62e86ae478be02083a004b90
+      internalID: -1724142155730403126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_25
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 336
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2e817da9d61c0e4ebf07d8a69bcab41
+      internalID: -4999477167152206859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_26
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 336
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bdddf37302f5634ab5ed6148ec87d24
+      internalID: -5372645801535707878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e1acff30495ace43abac847063205dd
+      internalID: 5008106504949515648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_28
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 268d9fc939ca6b844b29dd67edcaa0e4
+      internalID: 4266451217275069388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_29
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb5f7ad43fd5a6549a90fc3852e35c5c
+      internalID: 9100226031538825103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_30
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cbafa8f6d5af114b998bd9954c5f997
+      internalID: 3534906462159812649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_31
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3727bf2094ae6d144904470c83ce6976
+      internalID: -7512231775775649269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_32
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23ab6ebd0f1c19047abd14aa57415e53
+      internalID: 331463901292807748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_33
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1139f2c134a43a44daba8e3bd9aae592
+      internalID: -3451579538568818557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_34
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 0
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54cf1dbc375e540448789672efbd9b27
+      internalID: 1185342077887468848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_grabbed_35
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 192
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.4464762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29e226f9009b3954d86de04f9fb3ffc6
+      internalID: -4873483986440684033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 818ba658a7985824eb57ed685731c30a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      animal_grabbed_0: -2011316556694382220
+      animal_grabbed_1: -5438035949331189489
+      animal_grabbed_10: -313980879043825473
+      animal_grabbed_11: -427460083361474282
+      animal_grabbed_12: 268644123107061913
+      animal_grabbed_13: -2220634540524901752
+      animal_grabbed_14: 2895503732538719683
+      animal_grabbed_15: -5963442775559606693
+      animal_grabbed_16: 7250461000141158458
+      animal_grabbed_17: -8144610580548561891
+      animal_grabbed_18: -5548043035966034198
+      animal_grabbed_19: -842732599978147090
+      animal_grabbed_2: 7553481848714273000
+      animal_grabbed_20: -5758556808190895111
+      animal_grabbed_21: 2445401941971860341
+      animal_grabbed_22: 5187565863663779195
+      animal_grabbed_23: -5909955216224180329
+      animal_grabbed_24: -1724142155730403126
+      animal_grabbed_25: -4999477167152206859
+      animal_grabbed_26: -5372645801535707878
+      animal_grabbed_27: 5008106504949515648
+      animal_grabbed_28: 4266451217275069388
+      animal_grabbed_29: 9100226031538825103
+      animal_grabbed_3: 4544725600146646378
+      animal_grabbed_30: 3534906462159812649
+      animal_grabbed_31: -7512231775775649269
+      animal_grabbed_32: 331463901292807748
+      animal_grabbed_33: -3451579538568818557
+      animal_grabbed_34: 1185342077887468848
+      animal_grabbed_35: -4873483986440684033
+      animal_grabbed_4: -2261878508730015009
+      animal_grabbed_5: -5894216739870933174
+      animal_grabbed_6: 4793447398108054373
+      animal_grabbed_7: 7474275894573445499
+      animal_grabbed_8: 4299760515658236757
+      animal_grabbed_9: 4661803400864691732
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

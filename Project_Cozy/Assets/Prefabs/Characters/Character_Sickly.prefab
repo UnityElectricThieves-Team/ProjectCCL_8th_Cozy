@@ -72,6 +72,14 @@ PrefabInstance:
       propertyPath: _visual._girlOverride
       value: 
       objectReference: {fileID: 22100000, guid: c711b445ed3b47f42a53e3a85004d72c, type: 2}
+    - target: {fileID: 5990119214145366604, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
+      propertyPath: _visual._animalOverride
+      value: 
+      objectReference: {fileID: 22100000, guid: 066cf1daa51c37f438b22dad2364d338, type: 2}
+    - target: {fileID: 5990119214145366604, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
+      propertyPath: _state._idleActionDuration
+      value: 2.4
+      objectReference: {fileID: 0}
     - target: {fileID: 8019377413400777602, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
       propertyPath: m_SpriteTilingProperty.pivot.y
       value: 0.3528
