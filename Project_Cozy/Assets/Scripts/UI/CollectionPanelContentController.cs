@@ -16,7 +16,7 @@ using UnityEngine.UI;
 /// <c>CharacterId</c>가 빈 항목은 잠글 근거가 없어 해금된 것처럼 보여준다.
 ///
 /// 항목 그림은 에셋이 아니라 Base64 문자열이라 런타임에 디코드해야 한다(<see cref="PhotoSprite"/>).
-/// 툴의 "메인" 사진은 중앙 일러스트, "서브" 사진은 좌측 썸네일(얼굴)이다. 서브가 없으면 썸네일도 메인을 쓴다.
+/// 툴의 "메인" 사진은 중앙 일러스트, "서브" 사진은 좌측 썸네일(얼굴), "고양이" 사진은 우측 아래의 동물 모습이다. 서브가 없으면 썸네일도 메인을 쓴다.
 /// 같은 사진은 한 장만 만들어 돌려쓰고, 만든 스프라이트는 <see cref="OnDestroy"/>에서 텍스처까지 함께 정리한다.
 /// 사진이 없거나 깨지면 프리팹에 넣어 둔 그림을 기본 그림으로 보여 준다.
 ///
@@ -36,6 +36,10 @@ public sealed class CollectionPanelContentController : MonoBehaviour
     [Tooltip("중앙 풀 일러스트. 프리팹에 넣어 둔 그림은 사진이 없거나 깨진 항목에 보여 줄 기본 그림이 된다.")]
     [SerializeField]
     private Image _illustration;
+
+    [Tooltip("오른쪽 아래 동물 모습 그림. 프리팹에 넣어 둔 그림은 사진이 없거나 깨진 항목에 보여 줄 기본 그림이 된다.")]
+    [SerializeField]
+    private Image _animalIllustration;
 
     [SerializeField]
     private TMP_Text _nameText;
@@ -92,12 +96,15 @@ public sealed class CollectionPanelContentController : MonoBehaviour
     private LocalizationManager _localization;
     private CharacterOwnership _ownership;
     private Sprite _defaultIllustration;
+    private Sprite _defaultAnimalIllustration;
 
     private void Awake()
     {
         // 사진으로 덮기 전에 프리팹의 그림을 기본 그림으로 잡아 둔다.
         if (_illustration != null)
             _defaultIllustration = _illustration.sprite;
+        if (_animalIllustration != null)
+            _defaultAnimalIllustration = _animalIllustration.sprite;
 
         // CharacterOwnership은 실행 순서가 앞서(-99) 이 시점에 Instance와 기록이 준비돼 있다.
         _ownership = CharacterOwnership.Instance;
@@ -183,6 +190,11 @@ public sealed class CollectionPanelContentController : MonoBehaviour
                     $"[{nameof(CollectionPanelContentController)}] 도감 항목 '{entry.Name}'에 공개-메인 사진이 없습니다.",
                     this
                 );
+            if (entry.ProfilePictureBase64_Animal == null)
+                Debug.LogWarning(
+                    $"[{nameof(CollectionPanelContentController)}] 도감 항목 '{entry.Name}'에 공개-고양이 사진이 없습니다.",
+                    this
+                );
 
             var slot = Instantiate(_slotPrefab, _listContent);
             slot.Bind(entry, GetThumbnail(entry), Select);
@@ -207,6 +219,14 @@ public sealed class CollectionPanelContentController : MonoBehaviour
     {
         var picture = GetPicture(first);
         return picture != null ? picture : GetPicture(second);
+    }
+
+    private void ShowPicture(Image target, PhotoData photo, Sprite fallback)
+    {
+        if (target == null)
+            return;
+        var picture = GetPicture(photo);
+        target.sprite = picture != null ? picture : fallback;
     }
 
     /// <summary>사진을 처음 필요할 때 디코드해 캐시한다. 사진이 없으면 null.</summary>
@@ -261,11 +281,8 @@ public sealed class CollectionPanelContentController : MonoBehaviour
             return;
         }
 
-        if (_illustration != null)
-        {
-            var picture = GetPicture(entry.ProfilePictureBase64_Main);
-            _illustration.sprite = picture != null ? picture : _defaultIllustration;
-        }
+        ShowPicture(_illustration, entry.ProfilePictureBase64_Main, _defaultIllustration);
+        ShowPicture(_animalIllustration, entry.ProfilePictureBase64_Animal, _defaultAnimalIllustration);
 
         ShowFieldButton(entry);
 

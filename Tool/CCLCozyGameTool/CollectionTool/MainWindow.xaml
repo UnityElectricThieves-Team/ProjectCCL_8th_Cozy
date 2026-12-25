@@ -296,6 +296,15 @@
                                     <Button Content="업로드" Margin="0,6,0,0" Style="{StaticResource SecondaryButtonStyle}" Click="UploadSub_Click"/>
                                     <Button Content="제거" Margin="0,4,0,0" Style="{StaticResource SecondaryButtonStyle}" Click="ClearSub_Click"/>
                                 </StackPanel>
+                                <StackPanel Margin="0,14,10,0">
+                                    <TextBlock Text="공개-고양이" Style="{StaticResource PhotoSlotLabelStyle}"/>
+                                    <Border BorderBrush="{StaticResource BorderBrush2}" BorderThickness="1" CornerRadius="8"
+                                            Width="120" Height="120" Background="{StaticResource PhotoSlotBrush}" ClipToBounds="True">
+                                        <Image x:Name="AnimalImage" Stretch="UniformToFill"/>
+                                    </Border>
+                                    <Button Content="업로드" Margin="0,6,0,0" Style="{StaticResource SecondaryButtonStyle}" Click="UploadAnimal_Click"/>
+                                    <Button Content="제거" Margin="0,4,0,0" Style="{StaticResource SecondaryButtonStyle}" Click="ClearAnimal_Click"/>
+                                </StackPanel>
                             </UniformGrid>
 
                             <Button x:Name="ApplyButton" Content="저장" Margin="0,22,0,0" HorizontalAlignment="Right"

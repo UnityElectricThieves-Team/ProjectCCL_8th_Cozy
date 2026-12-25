@@ -28,8 +28,9 @@ public static class CharacterAtlasBuilder
     private const string SheetFolderName = "Image";
 
     // 담긴 그림은 쓰든 안 쓰든 빌드에 들어가므로, 게임이 쓰지 않는 그림은 뺀다.
-    // 도감 썸네일은 이름으로, 애니메이션이 쓰지 않는 시트는 아래 목록으로 거른다.
+    // 도감에 넣는 그림(썸네일과 collection_으로 시작하는 것)은 이름으로, 애니메이션이 쓰지 않는 시트는 아래 목록으로 거른다.
     private const string ThumbnailSuffix = "thumbnail";
+    private const string CollectionPicturePrefix = "collection_";
 
     private static readonly string[] UnusedSheets = { "Assets/Art/Hera/Image/special_idle_spare.png" };
 
@@ -63,6 +64,7 @@ public static class CharacterAtlasBuilder
             .GetFiles(sheetFolder, "*.png")
             .Select(path => path.Replace('\\', '/'))
             .Where(path => !Path.GetFileNameWithoutExtension(path).EndsWith(ThumbnailSuffix))
+            .Where(path => !Path.GetFileName(path).StartsWith(CollectionPicturePrefix))
             .Where(path => !UnusedSheets.Contains(path))
             .OrderBy(path => path, System.StringComparer.Ordinal)
             .ToList();
