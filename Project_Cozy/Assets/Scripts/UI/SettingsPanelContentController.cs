@@ -104,6 +104,9 @@ public sealed class SettingsPanelContentController : MonoBehaviour
     [SerializeField]
     private Toggle _girlTransformBannedToggle;
 
+    [SerializeField]
+    private Toggle _particleEffectsToggle;
+
     [Header("그래픽 탭")]
     [Tooltip(
         "그래픽 탭 내용 루트에 붙은 컨트롤러. 저장하지 않은 그래픽 변경이 있으면 패널 닫기·탭 이동 전에 물어본다."
@@ -332,6 +335,12 @@ public sealed class SettingsPanelContentController : MonoBehaviour
         );
     }
 
+    public void OnParticleEffectsChanged(bool on)
+    {
+        if (_settings != null)
+            _settings.ParticleEffects = on;
+    }
+
     // ===== 일반 탭 아래 버튼. OnClick()에 인스펙터로 건다. [버그&피드백]은 데모에서 볼 수 없다는 안내만 띄운다. =====
 
     public void OnFeedbackClicked()
@@ -431,6 +440,8 @@ public sealed class SettingsPanelContentController : MonoBehaviour
             _administratorModeToggle.isOn = _settings.AdministratorMode;
         if (_girlTransformBannedToggle != null)
             _girlTransformBannedToggle.isOn = _settings.GirlTransformBanned;
+        if (_particleEffectsToggle != null)
+            _particleEffectsToggle.isOn = _settings.ParticleEffects;
 
         // 슬라이더 값 대입이 되돌려 보내는 SetVolume은 같은 값이라 무시된다(dirty가 생기지 않는다).
         if (_masterVolumeSlider != null)

@@ -71,6 +71,7 @@ public class SettingsFileFormat
     public bool autoStart = false;
     public bool administratorMode = false;
     public bool girlTransformBanned = false;
+    public bool particleEffects = true;
 
     // ===== 소리 탭. 볼륨은 0~1 슬라이더 값 그대로(데시벨 변환은 AudioVolumeApplier가 한다). =====
     public float masterVolume = 1f;

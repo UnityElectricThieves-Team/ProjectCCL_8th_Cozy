@@ -21,6 +21,7 @@
   "UISettings.row.auto_start": { "ko-KR": "자동 실행", "en-US": "Auto-Start", "ja-JP": "自動起動", "zh-Hans": "开机自启", "zh-Hant": "開機時啟動" },
   "UISettings.row.admin_mode": { "ko-KR": "관리자 모드", "en-US": "Admin Mode", "ja-JP": "管理者モード", "zh-Hans": "管理员模式", "zh-Hant": "管理員模式" },
   "UISettings.row.girl_transform_ban": { "ko-KR": "소녀 변신 금지", "en-US": "Disable Girl Form", "ja-JP": "少女への変身禁止", "zh-Hans": "禁止变成少女", "zh-Hant": "禁止變成少女" },
+  "UISettings.row.particle_effects": { "ko-KR": "파티클 효과", "en-US": "Particle Effects", "ja-JP": "パーティクル効果", "zh-Hans": "粒子效果", "zh-Hant": "粒子效果" },
   "UISettings.row.screen_size": { "ko-KR": "화면 크기", "en-US": "Screen Size", "ja-JP": "画面サイズ", "zh-Hans": "画面大小", "zh-Hant": "畫面大小" },
   "UISettings.row.world_size": { "ko-KR": "전체 크기", "en-US": "Overall Size", "ja-JP": "全体サイズ", "zh-Hans": "整体大小", "zh-Hant": "整體大小" },
   "UISettings.row.ui_size": { "ko-KR": "UI 크기", "en-US": "UI Size", "ja-JP": "UIサイズ", "zh-Hans": "界面大小", "zh-Hant": "介面大小" },

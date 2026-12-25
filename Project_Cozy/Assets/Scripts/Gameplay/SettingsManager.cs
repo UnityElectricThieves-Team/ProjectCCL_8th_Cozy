@@ -21,7 +21,7 @@ using UnityEngine;
 /// 언어(<see cref="LocalizationManager"/>), 소녀 변신 금지·캐릭터 크기(<see cref="CharacterManager"/>가 캐릭터에 건다),
 /// 볼륨·음소거(<see cref="AudioVolumeApplier"/>), 배경음악 곡(<see cref="BgmPlayer"/>), 항상 위·자동 실행(<see cref="DesktopIntegrationApplier"/>),
 /// 관리자 모드(<see cref="SpawnPointManager"/>가 다른 앱 입력을 셀지 정하고, <see cref="DesktopIntegrationApplier"/>가 관리자 권한으로 다시 실행한다), 전체 크기(<see cref="WorldZoomApplier"/>), UI 크기(<see cref="UIScaleApplier"/>),
-/// 모니터(<see cref="MonitorApplier"/>), 구름·캐릭터 수치(<see cref="CountLabel"/>).
+/// 모니터(<see cref="MonitorApplier"/>), 파티클 효과(<see cref="BackgroundStage"/>), 구름·캐릭터 수치(<see cref="CountLabel"/>).
 ///
 /// 씬 단일 인스턴스(Singleton). <see cref="HeartSystem"/>과 같은 패턴.
 /// </summary>
@@ -233,6 +233,19 @@ public sealed class SettingsManager : MonoBehaviour
             if (_data.girlTransformBanned == value)
                 return;
             _data.girlTransformBanned = value;
+            Commit();
+        }
+    }
+
+    /// <summary>배경 프리팹에 든 파티클(별똥별 등)을 보일지. 적용하는 쪽은 <see cref="BackgroundStage"/>.</summary>
+    public bool ParticleEffects
+    {
+        get => _data.particleEffects;
+        set
+        {
+            if (_data.particleEffects == value)
+                return;
+            _data.particleEffects = value;
             Commit();
         }
     }
