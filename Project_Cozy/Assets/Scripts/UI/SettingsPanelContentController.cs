@@ -150,10 +150,16 @@ public sealed class SettingsPanelContentController : MonoBehaviour
         "UISettings.option.count_hidden",
     };
 
+    // 무작위 재생 중 닫힌 드롭다운에 보일 글자. {0}은 고른 항목 이름, {1}은 지금 나오는 곡 이름.
+    // 항목 이름·곡 이름과 한 줄로 이어지는 글자라, 그 둘처럼 번역하지 않는다(audio.md).
+    private const string NowPlayingFormat = "{0}. Now Playing: {1}";
+
     private SettingsTab _tab = SettingsTab.General;
     private SettingsManager _settings;
     private LocalizationManager _localization;
     private UIPanel _panel;
+    private BgmPlayer _bgmPlayer;
+    private TMP_Text _bgmCaption; // 닫힌 배경음악 드롭다운의 글자
 
     private void OnEnable() => SetTab(_tab); // 다시 열릴 때 현재 탭으로 복원
 
@@ -168,6 +174,10 @@ public sealed class SettingsPanelContentController : MonoBehaviour
 
         // 첫 RefreshControls보다 먼저 만들어야 저장된 곡 위치가 옵션 수에 잘리지 않는다.
         BuildBgmTrackOptions();
+        // 프리팹은 씬의 재생기를 참조할 수 없어 한 번만 찾는다.
+        _bgmPlayer = FindFirstObjectByType<BgmPlayer>();
+        if (_bgmPlayer != null)
+            _bgmPlayer.NowPlayingChanged += RefreshBgmCaption;
 
         // 저장하지 않은 그래픽 변경이 있으면 X·ESC·메뉴 버튼 어느 쪽으로 닫든 먼저 묻는다(UIManager.Close가 이 질문을 거친다).
         _panel = GetComponentInParent<UIPanel>();
@@ -187,6 +197,7 @@ public sealed class SettingsPanelContentController : MonoBehaviour
             return;
         }
 
+        TakeOverBgmCaption();
         RefreshControls();
         _settings.Changed += RefreshControls;
     }
@@ -203,6 +214,8 @@ public sealed class SettingsPanelContentController : MonoBehaviour
             _settings.Changed -= RefreshControls;
         if (_localization != null)
             _localization.LanguageChanged -= RefreshCountVisibilityLabels;
+        if (_bgmPlayer != null)
+            _bgmPlayer.NowPlayingChanged -= RefreshBgmCaption;
     }
 
     private void RefreshCountVisibilityLabels()
@@ -458,6 +471,35 @@ public sealed class SettingsPanelContentController : MonoBehaviour
             if (index >= 0 && index < _bgmTrackDropdown.options.Count)
                 _bgmTrackDropdown.value = index;
         }
+        RefreshBgmCaption();
+    }
+
+    // 닫힌 드롭다운의 글자를 드롭다운에서 떼어 여기서만 쓴다. 드롭다운은 처음 켜질 때와 값이 바뀔 때 고른 항목 이름으로
+    // 되돌려 놓아서, 그대로 두면 소리 탭을 처음 열 때 지금 나오는 곡이 지워진다.
+    private void TakeOverBgmCaption()
+    {
+        if (_bgmTrackDropdown == null)
+            return;
+        _bgmCaption = _bgmTrackDropdown.captionText;
+        _bgmTrackDropdown.captionText = null;
+    }
+
+    // 무작위를 골랐으면 닫힌 드롭다운에 지금 나오는 곡까지 보인다. 펼친 목록의 항목은 options의 글자라 그대로다.
+    // 길어서 칸을 넘는 글자는 캡션에 붙은 MarqueeText가 흘린다.
+    private void RefreshBgmCaption()
+    {
+        if (_settings == null || _bgmCatalog == null || _bgmCaption == null)
+            return;
+        var selected = _bgmCatalog.Resolve(_settings.BgmTrackId);
+        if (selected == null)
+            return;
+
+        string caption = selected.displayName;
+        if (selected.id == BgmCatalog.RandomId && _bgmPlayer != null && _bgmPlayer.NowPlaying != null)
+            caption = string.Format(NowPlayingFormat, caption, _bgmPlayer.NowPlaying.displayName);
+        // 같은 글자를 다시 넣지 않는다. 새 문자열이 들어가면 흐르던 글자가 처음으로 돌아간다.
+        if (_bgmCaption.text != caption)
+            _bgmCaption.text = caption;
     }
 
     // 탭 버튼의 OnClick()에 인스펙터로 거는 진입점. 인스펙터는 enum 인자를 넘길 수 없어 버튼별로 나눈다.

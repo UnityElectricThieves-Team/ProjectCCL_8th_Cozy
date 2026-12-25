@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 /// <summary>
@@ -23,7 +24,13 @@ public sealed class BgmPlayer : MonoBehaviour
 
     private AudioSource _source;
     private SettingsManager _settings;
-    private BgmCatalog.Entry _current;
+    private BgmCatalog.Entry _current; // 설정에서 고른 항목. 곡이거나 무작위다
+
+    /// <summary>지금 흘러나오는 곡. 무작위를 골랐어도 실제로 튼 곡이다. 트는 곡이 없으면 null.</summary>
+    public BgmCatalog.Entry NowPlaying { get; private set; }
+
+    /// <summary><see cref="NowPlaying"/>이 바뀐 직후 울린다.</summary>
+    public event Action NowPlayingChanged;
 
     private void Awake() => _source = GetComponent<AudioSource>();
 
@@ -68,11 +75,10 @@ public sealed class BgmPlayer : MonoBehaviour
 
         if (entry == null || entry.clip == null)
         {
-            _source.Stop();
-            _source.clip = null;
+            Play(null, loop: false);
             return;
         }
-        Play(entry.clip, loop: true);
+        Play(entry, loop: true);
     }
 
     private void PlayNextWhenEnded()
@@ -81,13 +87,20 @@ public sealed class BgmPlayer : MonoBehaviour
             PlayRandom();
     }
 
-    private void PlayRandom() => Play(_catalog.PickRandomClip(_source.clip), loop: false);
+    private void PlayRandom() => Play(_catalog.PickRandom(NowPlaying), loop: false);
 
-    private void Play(AudioClip clip, bool loop)
+    // track이 null이면 멈춘다.
+    private void Play(BgmCatalog.Entry track, bool loop)
     {
+        _source.Stop();
         _source.loop = loop;
-        _source.clip = clip;
-        if (clip != null)
+        _source.clip = track?.clip;
+        if (track != null)
             _source.Play();
+
+        if (track == NowPlaying)
+            return;
+        NowPlaying = track;
+        NowPlayingChanged?.Invoke();
     }
 }

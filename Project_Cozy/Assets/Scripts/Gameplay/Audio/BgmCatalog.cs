@@ -57,20 +57,20 @@ public sealed class BgmCatalog : ScriptableObject
     /// 음원이 있는 곡 중 하나를 무작위로 고른다. 같은 곡이 이어지지 않게 <paramref name="except"/>는 뺀다.
     /// 고를 곡이 그것뿐이면 그대로 돌려준다.
     /// </summary>
-    public AudioClip PickRandomClip(AudioClip except)
+    public Entry PickRandom(Entry except)
     {
-        AudioClip picked = null;
+        Entry picked = null;
         int seen = 0;
         foreach (var entry in _entries)
         {
-            if (entry.clip == null || entry.clip == except)
+            if (entry.clip == null || entry == except)
                 continue;
             // 앞에서부터 보며 n번째 후보를 1/n 확률로 바꿔 든다. 목록을 따로 만들지 않고도 고르게 뽑힌다.
             seen++;
             if (UnityEngine.Random.Range(0, seen) == 0)
-                picked = entry.clip;
+                picked = entry;
         }
-        return picked != null ? picked : except;
+        return picked ?? except;
     }
 
     /// <summary><see cref="Resolve"/>와 같은 규칙으로 고른 곡의 위치. 목록이 비어 있으면 -1.</summary>
