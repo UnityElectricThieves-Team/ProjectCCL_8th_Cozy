@@ -5,7 +5,7 @@
   "UISettings.tab.sound": { "ko-KR": "소리", "en-US": "Audio", "ja-JP": "サウンド", "zh-Hans": "声音", "zh-Hant": "音量" },
   "UISettings.save_notice": { "ko-KR": "설정을 바꾼 뒤 꼭 저장해주세요!", "en-US": "Don't forget to save your changes!", "ja-JP": "設定を変えたら、忘れずに保存してくださいね！", "zh-Hans": "更改设置后，别忘了保存哦！", "zh-Hant": "變更設定後，別忘了儲存喔！" },
   "UISettings.button.adjust": { "ko-KR": "조정", "en-US": "Adjust", "ja-JP": "調整", "zh-Hans": "调整", "zh-Hant": "調整" },
-  "UISettings.row.readjust_window": { "ko-KR": "화면 다시 맞추기", "en-US": "Refit to Screen", "ja-JP": "画面に合わせ直す", "zh-Hans": "重新适配屏幕", "zh-Hant": "重新調整至螢幕大小" },
+  "UISettings.row.readjust_window": { "ko-KR": "화면 다시 맞추기", "en-US": "Refit to Screen", "ja-JP": "画面に合わせ直す", "zh-Hans": "重新适配屏幕大小", "zh-Hant": "重新調整至螢幕大小" },
   "UISettings.button.apply": { "ko-KR": "적용", "en-US": "Apply", "ja-JP": "適用", "zh-Hans": "应用", "zh-Hant": "套用" },
   "UISettings.viewport_edit.guide": { "ko-KR": "안쪽을 끌면 위치를 옮기고, 테두리를 끌면 크기를 바꿀 수 있어요.", "en-US": "Drag inside the window to move it, or drag an edge to resize it.", "ja-JP": "内側をドラッグして移動、枠をドラッグしてサイズを変更できます。", "zh-Hans": "拖动窗口内部可移动窗口，拖动边框可调整大小。", "zh-Hant": "拖曳視窗內部可移動視窗，拖曳邊框可調整大小。" },
   "UISettings.viewport_edit.done": { "ko-KR": "완료", "en-US": "Apply", "ja-JP": "完了", "zh-Hans": "完成", "zh-Hant": "完成" },
