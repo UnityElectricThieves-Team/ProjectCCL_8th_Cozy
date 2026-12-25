@@ -23,6 +23,10 @@ public sealed class VisualModule
     [SerializeField]
     private AnimatorOverrideController _girlOverride;
 
+    [Tooltip("동물 폼 그림이 왼쪽을 보고 그려졌으면 켠다. 소녀 폼 그림은 늘 오른쪽을 본다고 본다.")]
+    [SerializeField]
+    private bool _animalArtFacesLeft = true;
+
     [Header("Startup")]
     [SerializeField]
     private CharacterForm _startForm = CharacterForm.Animal;
@@ -35,6 +39,7 @@ public sealed class VisualModule
     private SpriteRenderer _spriteRenderer;
     private int _stateHash;
 
+    private bool _faceLeft;
     private bool _isBusy;
     private float _oneShotEndsAt;
     private bool _oneShotPendingLengthMeasure;
@@ -84,11 +89,21 @@ public sealed class VisualModule
         ApplyForm(form);
     }
 
-    /// <summary>좌우 반전. flipX 조작은 이 한 곳에 모은다.</summary>
+    /// <summary>캐릭터가 화면에서 바라볼 쪽을 정한다. 그림을 뒤집을지는 폼에 따라 <see cref="ApplyFacing"/>이 정한다.</summary>
     public void SetFacing(bool faceLeft)
     {
-        if (_spriteRenderer != null)
-            _spriteRenderer.flipX = faceLeft;
+        _faceLeft = faceLeft;
+        ApplyFacing();
+    }
+
+    /// <summary>좌우 반전. flipX 조작은 이 한 곳에 모은다. 두 폼의 원본 그림이 서로 반대쪽을 보므로,
+    /// 바라볼 쪽이 그대로여도 폼이 바뀌면 다시 불러야 한다.</summary>
+    private void ApplyFacing()
+    {
+        if (_spriteRenderer == null)
+            return;
+        bool artFacesLeft = CurrentForm == CharacterForm.Animal && _animalArtFacesLeft;
+        _spriteRenderer.flipX = _faceLeft != artFacesLeft;
     }
 
     /// <summary>진행 중인 OneShot을 즉시 취소.</summary>
@@ -150,6 +165,7 @@ public sealed class VisualModule
         }
         _animator.runtimeAnimatorController = ov;
         CurrentForm = form;
+        ApplyFacing();
         // 같은 base를 공유하는 오버라이드 간 교체라 파라미터가 유지될 수도 있으나,
         // 혹시 리셋되는 경우를 대비해 현재 시각 상태를 새 컨트롤러에 다시 적용(보험).
         _animator.SetInteger(_stateHash, (int)CurrentState);
