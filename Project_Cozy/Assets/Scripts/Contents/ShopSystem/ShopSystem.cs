@@ -36,6 +36,10 @@ public sealed class ShopSystem : MonoBehaviour
 
     private ShopInventoryFileFormat _inventory = new();
 
+    // 이번에 내릴 칸 번호. 회수·제거가 부를 때마다 비우고 다시 채운다.
+    private readonly List<int> _selected = new();
+    private readonly List<int> _propsOnSelected = new();
+
     // 지금까지 찍은 회수 순번의 최댓값. 저장하지 않고 불러올 때 recallOrder에서 계산한다.
     private long _lastRecallOrder;
 
@@ -103,9 +107,51 @@ public sealed class ShopSystem : MonoBehaviour
     /// </summary>
     public IReadOnlyList<PlacedDecorationData> Placed => _inventory.placed;
 
+    /// <summary>상점 목록에서 id의 장식을 찾는다. 없으면 null. 상품이 수십 개 수준이고 목록이 바뀔 때만 불리므로 선형 탐색으로 충분하다.</summary>
+    public ShopItemDefinition FindDecoration(string id)
+    {
+        IReadOnlyList<ShopItemDefinition> items = AvailableDecorations;
+        for (int i = 0; i < items.Count; i++)
+        {
+            if (items[i] != null && items[i].id == id)
+                return items[i];
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// 놓인 목록의 칸 placedIndex가 가구 위에 있으면 그 가구의 칸 번호를 돌려준다. 아니면 false와 -1.
+    ///
+    /// 저장된 번호가 맞아도, 두 장식이 지금 그릴 수 있고 역할이 여전히 소품과 가구일 때만 인정한다. 역할을 바꾼 옛 소품이 바닥에
+    /// 그려져 있다가 옛 가구와 함께 사라지는 일을 막는다. 그리기·이동·회수·제거가 모두 이 판정 하나를 쓴다.
+    /// </summary>
+    public bool TryGetSupportIndex(int placedIndex, out int supportIndex)
+    {
+        supportIndex = -1;
+        PlacedDecorationData prop = _inventory.placed[placedIndex];
+        if (prop.supportPlacedId == 0 || !HasDrawableRole(prop, DecorationSupportRole.Prop))
+            return false;
+
+        for (int i = 0; i < _inventory.placed.Count; i++)
+        {
+            PlacedDecorationData support = _inventory.placed[i];
+            if (support.placedId != prop.supportPlacedId || !HasDrawableRole(support, DecorationSupportRole.Support))
+                continue;
+            supportIndex = i;
+            return true;
+        }
+        return false;
+    }
+
+    private bool HasDrawableRole(PlacedDecorationData placed, DecorationSupportRole role)
+    {
+        ShopItemDefinition item = FindDecoration(placed.itemId);
+        return item != null && item.supportRole == role && item.TryGetDecorationSize(out _);
+    }
+
     /// <summary>
     /// 장식을 사서 spot 자리(방 가운데에서 잰 가로 거리와 지면 위 높이, <see cref="DecorationSpot"/>)에 놓는다. 설치 모드에서 자리를 확정한 순간에 부른다.
-    /// 받은 값을 그대로 적는다 — 장식 종류(바닥/자유)는 모른다. 바닥 장식의 높이는 읽는 쪽(바인더)이 0으로 정리한다.
+    /// 받은 값을 그대로 적는다 — 장식 종류(바닥/자유)는 모른다. 높이는 읽는 쪽(바인더)이 종류와 가구에 맞춰 정리한다.
     /// 하트 차감, 개수 증가, 놓인 목록 추가, 저장을 한 번에 하고 마지막에 <see cref="OwnedChanged"/>를 울린다 —
     /// 지불과 인도가 함께 파일에 남아야 거래가 성립한다. 잔액이 모자라면 아무것도 바꾸지 않고 false.
     /// </summary>
@@ -123,14 +169,7 @@ public sealed class ShopSystem : MonoBehaviour
         }
 
         _inventory.ownedCounts[item.id] = GetCount(item.id) + 1;
-        _inventory.placed.Add(
-            new PlacedDecorationData
-            {
-                itemId = item.id,
-                xFromRoomCenter = spot.XFromRoomCenterPx,
-                elevation = spot.ElevationPx,
-            }
-        );
+        AddPlaced(item.id, spot);
         Save();
         OwnedChanged?.Invoke();
         return true;
@@ -161,35 +200,94 @@ public sealed class ShopSystem : MonoBehaviour
         OwnedChanged?.Invoke();
     }
 
-    /// <summary>
-    /// 놓인 장식 중 <paramref name="shouldRecall"/>이 true인 것을 인벤토리로 회수한다 — 놓인 목록에서 빼고 회수 순번을 찍어 저장한다.
-    /// 가진 개수는 그대로라, 빠진 만큼 남은 개수(<see cref="GetUnplacedCount"/>)가 는다. 하트는 돌려주지 않는다(산 것을 거두는 것뿐이다).
-    /// 회수한 것이 있으면 <see cref="OwnedChanged"/>를 울리고 개수를 돌려준다.
-    /// </summary>
-    public int RecallPlaced(Predicate<PlacedDecorationData> shouldRecall)
+    private void AddPlaced(string id, DecorationSpot spot)
     {
-        // RemoveAll은 빠지는 항목을 알려 주지 않아 회수 순번을 찍을 수 없다. 뒤에서부터 돌며 직접 뺀다.
-        int recalled = 0;
-        for (int i = _inventory.placed.Count - 1; i >= 0; i--)
-        {
-            var placed = _inventory.placed[i];
-            if (!shouldRecall(placed))
-                continue;
+        var placed = new PlacedDecorationData { itemId = id };
+        WriteSpot(placed, spot);
+        _inventory.placed.Add(placed);
+    }
 
-            _inventory.placed.RemoveAt(i);
-            MarkRecalled(placed.itemId);
-            recalled++;
+    // 자리와, 어느 가구 위인지를 적는다.
+    private void WriteSpot(PlacedDecorationData placed, DecorationSpot spot)
+    {
+        placed.xFromRoomCenter = spot.XFromRoomCenterPx;
+        placed.elevation = spot.ElevationPx;
+        placed.supportPlacedId = spot.HasSupport ? EnsurePlacedId(spot.SupportPlacedIndex) : 0;
+    }
+
+    // 가구의 번호. 없으면 새로 준다. 가구가 사라진 소품에 남은 번호까지 피해서 정해야 끊긴 관계가 새 가구에 붙지 않는다.
+    private int EnsurePlacedId(int supportIndex)
+    {
+        PlacedDecorationData support = _inventory.placed[supportIndex];
+        if (support.placedId != 0)
+            return support.placedId;
+
+        int last = 0;
+        for (int i = 0; i < _inventory.placed.Count; i++)
+            last = Mathf.Max(last, _inventory.placed[i].placedId, _inventory.placed[i].supportPlacedId);
+        support.placedId = last + 1;
+        return support.placedId;
+    }
+
+    /// <summary>
+    /// 놓인 장식 중 <paramref name="shouldRecall"/>(놓인 목록의 칸 번호를 받는다)이 true인 것과 그 위의 소품을 인벤토리로 회수한다 — 놓인 목록에서 빼고 회수 순번을 찍어 저장한다.
+    /// 가진 개수는 그대로라, 빠진 만큼 남은 개수(<see cref="GetUnplacedCount"/>)가 는다. 하트는 돌려주지 않는다(산 것을 거두는 것뿐이다).
+    /// 회수한 것이 있으면 <see cref="OwnedChanged"/>를 울리고, 딸려 내려온 소품까지 센 개수를 돌려준다.
+    /// </summary>
+    public int RecallPlaced(Predicate<int> shouldRecall)
+    {
+        // 판정을 모두 마친 뒤에 뺀다. 판정하며 바로 빼면 칸 번호가 밀리고, 가구가 먼저 빠진 소품이 "바닥에 있다"고 읽혀 화면에 남는다.
+        _selected.Clear();
+        for (int i = 0; i < _inventory.placed.Count; i++)
+        {
+            if (shouldRecall(i))
+                _selected.Add(i);
         }
-        if (recalled == 0)
+        if (_selected.Count == 0)
             return 0;
 
+        int recalled = TakeDownWithProps(removeSelected: false);
         Save();
         OwnedChanged?.Invoke();
         return recalled;
     }
 
+    // 고른 칸(_selected)의 장식을 놓인 목록에서 빼고, 그 위의 소품도 함께 내린다. 내린 개수를 돌려준다.
+    // 고른 장식은 인자에 따라 영구히 없애거나 회수하지만, 딸린 소품은 늘 회수다 — 가구를 없앴다고 산 소품까지 잃으면 안 된다.
+    private int TakeDownWithProps(bool removeSelected)
+    {
+        _propsOnSelected.Clear();
+        for (int i = 0; i < _inventory.placed.Count; i++)
+        {
+            if (!_selected.Contains(i) && TryGetSupportIndex(i, out int support) && _selected.Contains(support))
+                _propsOnSelected.Add(i);
+        }
+
+        for (int i = _inventory.placed.Count - 1; i >= 0; i--)
+        {
+            bool selected = _selected.Contains(i);
+            if (!selected && !_propsOnSelected.Contains(i))
+                continue;
+
+            string id = _inventory.placed[i].itemId;
+            _inventory.placed.RemoveAt(i);
+            if (selected && removeSelected)
+                DecreaseCount(id, 1);
+            else
+                MarkRecalled(id);
+        }
+        return _selected.Count + _propsOnSelected.Count;
+    }
+
+    private void TakeDownWithProps(int placedIndex, bool removeSelected)
+    {
+        _selected.Clear();
+        _selected.Add(placedIndex);
+        TakeDownWithProps(removeSelected);
+    }
+
     /// <summary>
-    /// 놓인 목록의 칸 번호 placedIndex에 있는 장식 하나를 인벤토리로 회수한다. 회수 모드에서 장식을 고른 순간에 부른다.
+    /// 놓인 목록의 칸 번호 placedIndex에 있는 장식 하나를, 가구면 그 위의 소품까지 인벤토리로 회수한다. 회수 모드에서 장식을 고른 순간에 부른다.
     /// 회수 순번을 찍고 저장한 뒤 <see cref="OwnedChanged"/>를 울린다. 하트는 돌려주지 않는다. 범위 밖이면 아무것도 바꾸지 않고 false.
     /// </summary>
     public bool RecallPlacedAt(int placedIndex)
@@ -197,9 +295,7 @@ public sealed class ShopSystem : MonoBehaviour
         if (placedIndex < 0 || placedIndex >= _inventory.placed.Count)
             return false;
 
-        string id = _inventory.placed[placedIndex].itemId;
-        _inventory.placed.RemoveAt(placedIndex);
-        MarkRecalled(id);
+        TakeDownWithProps(placedIndex, removeSelected: false);
         Save();
         OwnedChanged?.Invoke();
         return true;
@@ -207,6 +303,7 @@ public sealed class ShopSystem : MonoBehaviour
 
     /// <summary>
     /// 놓인 목록의 칸 번호 placedIndex에 있는 장식을 spot 자리(방 가운데에서 잰 가로 거리와 지면 위 높이)로 옮긴다. 이동 모드에서 새 자리를 확정한 순간에 부른다.
+    /// 가구면 그 위의 소품도 같은 만큼 옮긴다.
     /// 저장하고 <see cref="OwnedChanged"/>를 울린다. 범위 밖이면 아무것도 바꾸지 않고 false.
     /// </summary>
     public bool MovePlacedAt(int placedIndex, DecorationSpot spot)
@@ -214,11 +311,38 @@ public sealed class ShopSystem : MonoBehaviour
         if (placedIndex < 0 || placedIndex >= _inventory.placed.Count)
             return false;
 
-        _inventory.placed[placedIndex].xFromRoomCenter = spot.XFromRoomCenterPx;
-        _inventory.placed[placedIndex].elevation = spot.ElevationPx;
+        PlacedDecorationData placed = _inventory.placed[placedIndex];
+        float movedX = spot.XFromRoomCenterPx - (placed.xFromRoomCenter ?? spot.XFromRoomCenterPx); // 옛 자리를 덮어쓰기 전에 잰다
+        WriteSpot(placed, spot);
+        ShiftProps(placedIndex, movedX);
+        ClearStaleSupport(placedIndex);
         Save();
         OwnedChanged?.Invoke();
         return true;
+    }
+
+    // 가구를 옮긴 만큼 그 위의 소품도 옮긴다. 높이는 바인더가 가구에서 구하므로 가로만 옮긴다.
+    private void ShiftProps(int supportIndex, float movedX)
+    {
+        for (int i = 0; i < _inventory.placed.Count; i++)
+        {
+            if (TryGetSupportIndex(i, out int support) && support == supportIndex)
+                _inventory.placed[i].xFromRoomCenter += movedX;
+        }
+    }
+
+    // 이 가구를 가리키지만 관계를 인정받지 못해 따라오지 못한 소품에서 번호를 지운다.
+    // 남겨 두면 나중에 역할을 되돌렸을 때 관계가 살아나, 소품이 옛 가로 자리에서 공중에 뜬다.
+    private void ClearStaleSupport(int supportIndex)
+    {
+        int id = _inventory.placed[supportIndex].placedId;
+        if (id == 0)
+            return;
+        for (int i = 0; i < _inventory.placed.Count; i++)
+        {
+            if (_inventory.placed[i].supportPlacedId == id && !TryGetSupportIndex(i, out _))
+                _inventory.placed[i].supportPlacedId = 0;
+        }
     }
 
     /// <summary>
@@ -230,14 +354,7 @@ public sealed class ShopSystem : MonoBehaviour
         if (GetUnplacedCount(id) <= 0)
             return false;
 
-        _inventory.placed.Add(
-            new PlacedDecorationData
-            {
-                itemId = id,
-                xFromRoomCenter = spot.XFromRoomCenterPx,
-                elevation = spot.ElevationPx,
-            }
-        );
+        AddPlaced(id, spot);
         Save();
         OwnedChanged?.Invoke();
         return true;
@@ -246,6 +363,7 @@ public sealed class ShopSystem : MonoBehaviour
     /// <summary>
     /// 놓인 목록의 칸 번호 placedIndex에 있는 장식 하나를 영구히 없앤다. 제거 모드에서 놓인 장식을 고른 순간에 부른다.
     /// 놓인 목록에서 빼고 가진 개수를 하나 줄인 뒤 저장하고 <see cref="OwnedChanged"/>를 울린다. 하트는 돌려주지 않는다(기획).
+    /// 가구면 그 위의 소품은 없애지 않고 인벤토리로 회수한다.
     /// 범위 밖이면 아무것도 바꾸지 않고 false.
     /// </summary>
     public bool RemovePlacedAt(int placedIndex)
@@ -253,9 +371,7 @@ public sealed class ShopSystem : MonoBehaviour
         if (placedIndex < 0 || placedIndex >= _inventory.placed.Count)
             return false;
 
-        string id = _inventory.placed[placedIndex].itemId;
-        _inventory.placed.RemoveAt(placedIndex);
-        DecreaseCount(id, 1);
+        TakeDownWithProps(placedIndex, removeSelected: true);
         Save();
         OwnedChanged?.Invoke();
         return true;

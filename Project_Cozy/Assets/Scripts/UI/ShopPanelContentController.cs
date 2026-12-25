@@ -280,7 +280,7 @@ public sealed class ShopPanelContentController : MonoBehaviour
         // 성공하면 OwnedChanged가 울려 Refresh와 장식 레이어 갱신으로 이어진다.
         placement.EnterInstall(
             item.decorationPrefab,
-            item.placementKind,
+            item.PlacementTraits,
             spot =>
             {
                 // 구매가 실제로 확정됐을 때만 확정음. 구매 버튼 자체는 설치 모드에 들어갈 뿐이라 클릭음이다(audio.md).

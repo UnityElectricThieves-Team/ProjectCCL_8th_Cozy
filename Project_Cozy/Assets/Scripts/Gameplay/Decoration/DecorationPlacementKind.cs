@@ -7,7 +7,7 @@
 /// </summary>
 public enum DecorationPlacementKind
 {
-    /// <summary>바닥에 붙은 채로 움직인다.</summary>
+    /// <summary>바닥에 붙은 채로 움직인다. 소품(<see cref="DecorationSupportRole.Prop"/>)이면 가구 위에도 올라간다.</summary>
     Floor = 0,
 
     /// <summary>우측 메뉴창을 뺀 어디로든. 그림 아래 끝은 지면 밑으로 내려가지 않는다.</summary>

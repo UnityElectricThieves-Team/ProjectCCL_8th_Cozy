@@ -199,7 +199,7 @@ public sealed class InventoryModeController : MonoBehaviour
         string id = item.id;
         _placement.EnterInstall(
             item.decorationPrefab,
-            item.placementKind,
+            item.PlacementTraits,
             spot => ShopSystem.Instance?.PlaceFromInventory(id, spot)
         );
     }
@@ -219,7 +219,7 @@ public sealed class InventoryModeController : MonoBehaviour
         string id = item.id;
         _placement.CarryFromInventory(
             item.decorationPrefab,
-            item.placementKind,
+            item.PlacementTraits,
             spot =>
             {
                 if (_mode == DecorationMode.Move)
