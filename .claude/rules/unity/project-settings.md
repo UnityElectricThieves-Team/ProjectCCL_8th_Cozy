@@ -7,7 +7,7 @@ paths:
 
 ## 누가 고치는가
 
-ProjectSettings는 사용자가 Unity에서 고친다. 예외는 사용자가 올리자고 할 때의 게임 버전 한 줄뿐이다. 이유와 절차는 [asset-editing.md](asset-editing.md)가 정본이다.
+ProjectSettings는 사용자가 Unity에서 고친다. 예외는 게임 버전 한 줄뿐이다. 이유와 절차는 [asset-editing.md](asset-editing.md)가 정본이다.
 
 ## 동시 작업 위험
 

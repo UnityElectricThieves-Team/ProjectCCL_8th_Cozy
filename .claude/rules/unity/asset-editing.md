@@ -126,10 +126,10 @@ Claude가 직접 고쳐도 되는 것과 사용자가 Unity에서 고칠 것을 
 
 ### 예외: 게임 버전
 
-ProjectSettings의 게임 버전 한 줄은 사용자가 "버전을 올리자"고 말했을 때만 Claude가 고칩니다. ProjectSettings는 늘 로드되어 있어 사전작업만으로는 확실하지 않으므로 확인 단계를 둡니다.
+ProjectSettings의 게임 버전 한 줄은 Claude가 고칩니다. 플레이어나 팀에 보여 줄 빌드를 새로 만들 때마다 끝자리를 하나 올립니다(0.1.1 → 0.1.2, 2026-12-25 결정). 앞의 두 자리는 사용자가 말했을 때만 바꿉니다. ProjectSettings는 늘 로드되어 있어 사전작업만으로는 확실하지 않으므로 확인 단계를 둡니다.
 
 1. 사전작업에 Project Settings 창 닫기를 더합니다.
-2. 고친 뒤 편집 후 단계를 거치고, 사용자에게 Player Settings에 새 버전이 보이는지 확인을 부탁합니다. Unity가 켜진 채 밖에서 바뀐 ProjectSettings를 다시 읽는지는 확인되지 않았기 때문입니다.
+2. 고친 뒤 `unity recompile`로 에셋을 다시 읽히고, `PlayerSettings.bundleVersion`을 `script eval`로 읽어 새 버전인지 확인합니다. Unity가 켜진 채 밖에서 바뀐 ProjectSettings를 다시 읽지 않을 수 있기 때문입니다.
 3. 안 보이면 Unity가 옛 값을 들고 있는 것이니, 사용자가 Player Settings에 직접 입력합니다.
 4. 커밋은 새 버전을 확인한 뒤에 하고, [project-settings.md](project-settings.md)대로 다른 작업과 분리합니다.
 
