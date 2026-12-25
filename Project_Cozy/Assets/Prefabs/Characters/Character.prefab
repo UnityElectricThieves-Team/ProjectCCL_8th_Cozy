@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 335920670771497088}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.03, y: 2.95, z: 0}
+  m_LocalPosition: {x: 0.03, y: 3.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -85,6 +85,8 @@ MonoBehaviour:
   _holdInput: {fileID: 0}
   _hoverGate: {fileID: 0}
   _gravity: 2.16
+  _animalHalfWidth: 0.9
+  _girlHalfWidth: 1.4
   _state:
     _idleActionProbability: 0.1
     _idleActionDuration: 1.2
@@ -95,12 +97,11 @@ MonoBehaviour:
     _walkSpeed: 0.4
     _runSpeed: 0.6
     _walkMinDistance: 0.2
-    _idleThresholdSeconds: 1800
-    _logStateChanges: 1
   _visual:
     _visualStateParameter: VisualState
     _animalOverride: {fileID: 22100000, guid: 252592adae4fe0444b2ac9671a9c2c00, type: 2}
     _girlOverride: {fileID: 22100000, guid: dc96266d532d3d84c8c16520cd609833, type: 2}
+    _animalArtFacesLeft: 1
     _startForm: 0
     _startState: 0
   _scale:
@@ -569,6 +570,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CountLabel
   _source: 1
   _label: {fileID: 7511013896788931336}
+  _girlExtraHeight: 2.2
 --- !u!1 &7770905970032606799
 GameObject:
   m_ObjectHideFlags: 0
