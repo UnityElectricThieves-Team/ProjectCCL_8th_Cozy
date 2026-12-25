@@ -11,6 +11,8 @@ using UnityEngine.U2D;
 /// 아틀라스는 프레임마다 여백을 잘라 담아서 빌드의 텍스처 메모리가 크게 준다. 빌드에는 원본 시트 대신 아틀라스가 들어간다.
 ///
 /// <c>Assets/Art/&lt;이름&gt;/Image</c>의 시트를 <c>Assets/Art/&lt;이름&gt;/&lt;이름&gt;.spriteatlasv2</c>에 담는다.
+/// 동물 시트(<c>animal_</c>로 시작)는 <c>&lt;이름&gt;_Animal.spriteatlasv2</c>에 따로 담는다. 소녀 그림은 변신할 때만 불러오는데,
+/// 한 아틀라스에 섞이면 동물 그림 한 장만 써도 소녀 그림까지 함께 메모리에 올라오기 때문이다(character-girl-form.md).
 /// 시트를 더하거나 뺐을 때 메뉴로 갱신한다. 에디터를 켜는 것만으로 에셋이 바뀌지 않게 자동으로는 돌지 않는다.
 /// 아틀라스 에셋만 지우면 다음 갱신 때 다시 생긴다.
 /// 흰 고양이 기본 시트(Assets/Assets/ProtoTypeCharacter)는 작아서 묶어도 거의 줄지 않아 넣지 않았다.
@@ -29,6 +31,8 @@ public static class CharacterAtlasBuilder
 
     // 담긴 그림은 쓰든 안 쓰든 빌드에 들어가므로, 게임이 쓰지 않는 그림은 뺀다.
     // 도감에 넣는 그림(썸네일과 collection_으로 시작하는 것)은 이름으로, 애니메이션이 쓰지 않는 시트는 아래 목록으로 거른다.
+    private const string AnimalSheetPrefix = "animal_";
+    private const string AnimalAtlasSuffix = "_Animal";
     private const string ThumbnailSuffix = "thumbnail";
     private const string CollectionPicturePrefix = "collection_";
 
@@ -53,10 +57,14 @@ public static class CharacterAtlasBuilder
             if (!AssetDatabase.IsValidFolder(sheetFolder))
                 continue;
 
-            string atlasPath = $"{characterFolder}/{Path.GetFileName(characterFolder)}.spriteatlasv2";
-            UpdateAtlas(atlasPath, CollectSheets(sheetFolder));
+            string atlasName = $"{characterFolder}/{Path.GetFileName(characterFolder)}";
+            ILookup<bool, string> sheets = CollectSheets(sheetFolder).ToLookup(IsAnimalSheet);
+            UpdateAtlas($"{atlasName}.spriteatlasv2", sheets[false].ToList());
+            UpdateAtlas($"{atlasName}{AnimalAtlasSuffix}.spriteatlasv2", sheets[true].ToList());
         }
     }
+
+    private static bool IsAnimalSheet(string path) => Path.GetFileName(path).StartsWith(AnimalSheetPrefix);
 
     private static List<string> CollectSheets(string sheetFolder)
     {

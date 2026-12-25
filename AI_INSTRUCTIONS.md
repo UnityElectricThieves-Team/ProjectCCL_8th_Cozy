@@ -61,6 +61,8 @@
 
 **캐릭터 시트를 더하거나 빼면 메뉴 `Cozy/Art/캐릭터 아틀라스 갱신`을 누릅니다** — 빠뜨려도 그림은 정상으로 나오고 메모리만 더 쓰기 때문에 알아채기 어렵습니다. 이유와 나머지 아틀라스 규약은 [.claude/rules/unity/interaction-hit.md](.claude/rules/unity/interaction-hit.md)에 있고, 새 그림을 넣는 순간에는 발화하지 않아 여기 한 줄 둡니다.
 
+**캐릭터의 소녀 그림은 씬이나 프리팹에서 직접 참조하지 않습니다** — 소녀 클립 세트는 `Assets/Resources/GirlForms/`에 두고 프리팹에는 경로만 적습니다. 직접 참조하면 오류 없이 수십 MB가 늘 메모리에 올라옵니다. 새 동물 시트의 이름은 `animal_`로 시작합니다. 이유는 [.claude/rules/unity/character-girl-form.md](.claude/rules/unity/character-girl-form.md)에 있고, 새 캐릭터를 만드는 순간에는 발화하지 않아 여기 한 줄 둡니다.
+
 **장식 상품을 더하거나 빼거나 장식 프리팹의 그림을 바꾸면 메뉴 `Cozy/Art/장식 아틀라스 갱신`을 누릅니다** — 그림을 바꾼 장식이 가구(Support)면 상품 정의의 윗면 높이도 다시 맞춥니다. 이유는 위와 같고, 규약은 [.claude/rules/unity/decoration-placement.md](.claude/rules/unity/decoration-placement.md)에 있습니다.
 
 **마우스 커서는 한 곳에서만 걸고, 그 그림은 Cursor 타입으로 임포트합니다. 클릭 통과 중인 곳에서 OS 화살표가 보이는 것은 클릭이 바탕화면으로 간다는 신호라 고치지 않습니다** — 지금 어디서 거는지와 이유는 [.claude/rules/unity/ui-panels.md](.claude/rules/unity/ui-panels.md)의 마우스 커서 절에 있고, 커서 그림·창 코드·새 커서 코드를 다룰 때는 발화하지 않아 여기 한 줄 둡니다.
@@ -128,6 +130,7 @@
 - `unity/character-ownership.md` — 캐릭터 보유·배치 기록 규약(캐릭터는 씬에 두지 않음, 보유한 캐릭터는 모두 만들고 귀환은 숨기기, id는 저장 키라 불변, 첫 실행은 캐릭터 없이 튜토리얼로 시작, 등장은 뷰포트 확정 후, 해금은 구름 클릭·기준은 도감 정의(튜토리얼 해금만 예외), 도감은 `CharacterId`로 기록을 읽고, 귀환·소환은 `CharacterOwnership`의 메서드로만, 튜토리얼 동안 소녀 변신 금지를 잠시 푸는 정본). `CharacterOwnership`·`CharacterManager`·`CloudController`, 도감 컨트롤러·도감 데이터 모델, GameScene, 캐릭터·구름 프리팹을 열 때
 - `unity/character-affinity.md` — 캐릭터 친밀도 규약(누적값 하나·줄지 않음, 오르는 경로의 정본 — 튜토리얼의 시작값·올리기 포함, 저장은 CharacterOwnership이 오를 때마다, 복원은 이벤트 없이, 하트는 저장된 친밀도 기준). 친밀도 모듈·하트 지급·캐릭터 기록·상태 글자 스크립트를 열 때
 - `unity/character-shadow.md` — 캐릭터 그림자 규약. `ShadowProjector`·캐릭터 프리팹을 열 때
+- `unity/character-girl-form.md` — 소녀 그림을 변신할 때만 불러오는 규약(씬·프리팹은 소녀 그림을 직접 참조하지 않음, 클립 세트는 `Resources/GirlForms/`, 동물·소녀 아틀라스 분리)과 변신 가능 반짝임. `VisualModule`·`TransformState`·`ReadyGlow`·캐릭터 프리팹·아틀라스 빌더·캐릭터 그림을 열 때
 - `unity/character-state-machine.md` — 캐릭터 상태 전이 확정안. **캐릭터 행동 로직의 유일한 본.** Character 스크립트·캐릭터 프리팹·Animator 자산을 열 때
 - `unity/interaction-hit.md` — 월드 오브젝트의 마우스 판정 규약(판정은 그림 외곽선에서, 콜라이더와 픽셀 검사의 역할 분담, 콜라이더 위치, 캐릭터 그림을 아틀라스로 묶는 이유와 갱신 메뉴, 구름 연출 — 그림만 둥둥·판정은 offset으로 따라감·활성은 뒤의 빛 테두리·수치는 컴포넌트에, 구름 호버는 콜라이더만). Interaction 스크립트·`CloudController`·`CloudVisual`·캐릭터·구름 프리팹·캐릭터 그림 임포트 설정·`CharacterAtlasBuilder`를 열 때
 - `unity/background.md` — 배경 규약(아트 프리팹을 그대로 씀, 그림 아래 끝을 뷰포트 아래 변에, 뷰포트 밖은 마스크로 자름, "항상 위"가 꺼져 있을 때만 배경이 클릭을 받음·아트 프리팹에는 콜라이더 금지, 설정에서 파티클 끄기). 배경 스크립트·`Background.prefab`·배경 프리팹·배경 아트를 열 때

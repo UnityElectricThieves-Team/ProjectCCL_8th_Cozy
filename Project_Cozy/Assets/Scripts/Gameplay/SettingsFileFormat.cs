@@ -43,6 +43,19 @@ public enum CountVisibility
     Hidden,
 }
 
+/// <summary>소녀로 변신할 수 있는 고양이를 언제 반짝이게 할지. 설정 패널 드롭다운의 옵션 순서와 같아야 한다.</summary>
+public enum ReadyGlowMode
+{
+    /// <summary>변신할 수 있게 되면 반짝이고, 그 고양이를 좌클릭하면 멈춘다.</summary>
+    UntilClicked,
+
+    /// <summary>변신할 수 있는 고양이에 마우스를 올린 동안만 반짝인다. 좌클릭해도 멈추지 않는다.</summary>
+    OnHover,
+
+    /// <summary>반짝이지 않는다.</summary>
+    Off,
+}
+
 /// <summary>
 /// 유저 환경 설정의 저장 데이터 컨테이너. <see cref="HeartFileFormat"/>과 같은 패턴이며,
 /// <see cref="SettingsManager"/>가 런타임 상태로 그대로 들고 쓴다.
@@ -72,6 +85,9 @@ public class SettingsFileFormat
     public bool administratorMode = false;
     public bool girlTransformBanned = false;
     public bool particleEffects = true;
+
+    /// <summary>변신 가능 반짝임. 패널의 '소녀 변신 가능 시 반짝임'.</summary>
+    public ReadyGlowMode readyGlowMode = ReadyGlowMode.UntilClicked;
 
     // ===== 소리 탭. 볼륨은 0~1 슬라이더 값 그대로(데시벨 변환은 AudioVolumeApplier가 한다). =====
     public float masterVolume = 1f;

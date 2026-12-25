@@ -15,7 +15,8 @@ using UnityEngine;
 ///
 /// 그래픽 탭의 [저장]으로 화면을 저장하거나 저장하지 않은 변경(뷰포트·줌)을 버리면(<see cref="ViewportScreenSettings.Committed"/>) 지금 뷰포트에 온전히 들어가지 않는 장식을
 /// 인벤토리로 회수한다. 뷰포트를 줄인 경우와 전체 크기(줌)를 키운 경우가 모두 여기로 온다. 판정에 장식 그림의 크기가 필요한데, 상품 id를 프리팹으로 바꾸는 곳이 여기라 여기서 한다.
-/// 판정 상자는 설치 모드와 같은 그림 전체(투명 여백 포함)다. 확인 팝업은 띄우지 않는다.
+/// 판정 상자는 설치 모드와 같은 그림 전체(투명 여백 포함)다. 회수할 것이 있는지 먼저 묻는 확인 팝업은 [저장] 버튼 쪽이 띄우고,
+/// 그 판단에 쓸 <see cref="WouldRecallOnSave"/>만 여기서 답한다 — 물어본 것과 실제로 회수하는 것이 어긋나지 않게 같은 판정을 쓴다.
 ///
 /// 장식의 지면 위 높이는 여기 <see cref="ElevationOf"/> 한 곳에서 정리한다 — 가구 위 소품이면 가구에서 구하고, 바닥 장식이면 저장 값과 상관없이 0이다.
 /// 종류의 주인은 저장 값이 아니라 상품 정의라서, 종류를 바닥으로 되돌린 상품이 떠 있게 그려지면 안 된다. 소품 높이를 가구에서 매번 구하는 것도 같은 이유다 —
@@ -121,6 +122,18 @@ public sealed class DecorationBinder : MonoBehaviour
     {
         _savedViewport = viewport;
         _system.RecallPlaced(_isOutsideSavedViewport);
+    }
+
+    /// <summary>지금 화면 그대로 [저장]하면 인벤토리로 회수될 장식이 있는가. 아무것도 바꾸지 않는다.</summary>
+    public bool WouldRecallOnSave()
+    {
+        if (_system == null || _viewportSettings == null || _cameraFitter == null)
+            return false;
+        _savedViewport = _viewportSettings.Viewport;
+        for (int i = 0; i < _system.Placed.Count; i++)
+            if (IsOutsideSavedViewport(i))
+                return true;
+        return false;
     }
 
     // 그림의 가로 중앙은 방 가운데에서 xFromRoomCenter만큼, 아래 끝은 지면(뷰포트 아래 변)에서 높이(ElevationOf)만큼 떨어져 있다.

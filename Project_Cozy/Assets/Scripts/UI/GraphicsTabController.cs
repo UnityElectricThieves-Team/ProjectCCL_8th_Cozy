@@ -20,6 +20,7 @@ public sealed class GraphicsTabController : MonoBehaviour
 {
     private const string UnsavedMessageId = "UISettings.popup.graphics_unsaved";
     private const string ResetMessageId = "UISettings.popup.graphics_reset";
+    private const string RecallMessageId = "UISettings.popup.graphics_recall";
     private const string MonitorOptionId = "UISettings.option.monitor";
 
     [SerializeField]
@@ -39,6 +40,7 @@ public sealed class GraphicsTabController : MonoBehaviour
 
     private SettingsManager _settings;
     private ViewportScreenSettings _viewport;
+    private DecorationBinder _decorations;
     private MonitorApplier _monitorApplier;
     private LocalizationManager _localization;
 
@@ -146,12 +148,27 @@ public sealed class GraphicsTabController : MonoBehaviour
         );
     }
 
-    // [저장] 버튼. 크기 단계(전체 크기 포함)와 화면 크기 조정을 함께 확정한다.
-    // 뷰포트 쪽 확정이 뒤에 와야 한다 — 확정 신호로 장식을 회수할 때 줌이 이미 저장된 값이어야 해서다.
-    // 바꾼 것이 없어 실제로 저장되지 않아도 확정음을 낸다 — 누른 반응을 주려는 것이다(audio.md). 그래서 [저장]에는 ButtonClickSfx를 달지 않는다.
+    // [저장] 버튼. 화면 밖으로 나가 인벤토리로 들어갈 장식이 있으면 먼저 묻는다(Figma 그래픽 저장 팝업).
+    // 이 버튼에는 ButtonClickSfx가 없으므로, 묻기만 할 때의 클릭음은 여기서 낸다. 팝업의 [확인]은 자기 클릭음을 내서 확정음을 겹치지 않는다.
     public void Save()
     {
+        if (_decorations == null)
+            _decorations = FindFirstObjectByType<DecorationBinder>();
+        if (_decorations != null && ConfirmPopup.Instance != null && _decorations.WouldRecallOnSave())
+        {
+            SfxPlayer.Play(SfxCue.Click);
+            ConfirmPopup.Instance.Show(RecallMessageId, CommitAll);
+            return;
+        }
         SfxPlayer.Play(SfxCue.Confirm);
+        CommitAll();
+    }
+
+    // 크기 단계(전체 크기 포함)와 화면 크기 조정을 함께 확정한다.
+    // 뷰포트 쪽 확정이 뒤에 와야 한다 — 확정 신호로 장식을 회수할 때 줌이 이미 저장된 값이어야 해서다.
+    // 바꾼 것이 없어 실제로 저장되지 않아도 확정음을 낸다 — 누른 반응을 주려는 것이다(audio.md). 그래서 [저장]에는 ButtonClickSfx를 달지 않는다.
+    private void CommitAll()
+    {
         if (_settings != null)
             _settings.CommitGraphics();
         if (FindViewport() != null)

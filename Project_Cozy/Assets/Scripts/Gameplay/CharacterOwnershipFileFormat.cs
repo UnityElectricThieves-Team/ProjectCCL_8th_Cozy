@@ -28,4 +28,10 @@ public class CharacterRecord
 
     /// <summary>누적 친밀도. 줄어들지 않는다. 이 필드가 없던 옛 파일은 0으로 읽힌다.</summary>
     public int cumulativeAffinity;
+
+    /// <summary>소녀로 변신한 적이 있는가. 도감 알림을 처음 한 번만 켜려고 기억한다. 이 필드가 없던 옛 파일은 false라, 다음 변신 때 알림이 한 번 뜬다.</summary>
+    public bool girlRevealed;
+
+    /// <summary>처음 소녀가 된 것을 도감에서 아직 보지 않았는가. 보기 전에 게임을 꺼도 알림이 남게 저장한다.</summary>
+    public bool girlNoticePending;
 }

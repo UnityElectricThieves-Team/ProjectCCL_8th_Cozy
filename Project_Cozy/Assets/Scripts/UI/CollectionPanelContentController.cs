@@ -95,6 +95,7 @@ public sealed class CollectionPanelContentController : MonoBehaviour
     private CollectionEntrySlot _selected;
     private LocalizationManager _localization;
     private CharacterOwnership _ownership;
+    private UIPanel _panel;
     private Sprite _defaultIllustration;
     private Sprite _defaultAnimalIllustration;
 
@@ -118,6 +119,10 @@ public sealed class CollectionPanelContentController : MonoBehaviour
 
         BuildSlots(CollectionDataRuntime.Load());
 
+        _panel = GetComponentInParent<UIPanel>();
+        if (_panel != null)
+            _panel.Opened += OnPanelOpened;
+
         // 상세의 항목 이름(나이·키 등)이 언어를 따르므로, 언어가 바뀌면 고른 항목을 다시 그린다.
         _localization = LocalizationManager.Instance;
         if (_localization != null)
@@ -128,6 +133,8 @@ public sealed class CollectionPanelContentController : MonoBehaviour
     {
         if (_ownership != null)
             _ownership.RecordChanged -= OnRecordChanged;
+        if (_panel != null)
+            _panel.Opened -= OnPanelOpened;
         if (_localization != null)
             _localization.LanguageChanged -= OnLanguageChanged;
         foreach (var sprite in _pictures.Values)
@@ -150,7 +157,34 @@ public sealed class CollectionPanelContentController : MonoBehaviour
                 _slots[i].SetThumbnail(GetThumbnail(_slots[i].Entry));
 
         if (_selected != null && _selected.Entry.CharacterId == characterId)
+        {
             ShowDetail(_selected.Entry);
+            MarkSelectedSeen(); // 도감을 열어 보고 있는 캐릭터가 처음 소녀가 됐으면 알릴 것이 없다
+        }
+    }
+
+    // 처음 소녀가 된 캐릭터가 있으면 그 캐릭터의 도감을 먼저 보여 준다(Figma 도감 댓글).
+    private void OnPanelOpened()
+    {
+        string noticeId = _ownership != null ? _ownership.FindPendingGirlNotice() : null;
+        if (noticeId != null)
+            Select(FindSlot(noticeId));
+        MarkSelectedSeen();
+    }
+
+    private CollectionEntrySlot FindSlot(string characterId)
+    {
+        for (int i = 0; i < _slots.Count; i++)
+            if (_slots[i].Entry.CharacterId == characterId)
+                return _slots[i];
+        return null;
+    }
+
+    // 닫힌 채로 첫 항목이 골라져 있는 것은 본 것이 아니므로, 패널이 열려 있을 때만 알림을 지운다.
+    private void MarkSelectedSeen()
+    {
+        if (_ownership != null && _selected != null && _panel != null && _panel.IsOpen)
+            _ownership.ClearGirlNotice(_selected.Entry.CharacterId);
     }
 
     private void BuildSlots(CollectionBoolData data)
@@ -253,6 +287,7 @@ public sealed class CollectionPanelContentController : MonoBehaviour
         _selected.SetSelected(true);
 
         ShowDetail(slot.Entry);
+        MarkSelectedSeen();
     }
 
     private void ShowDetail(CollectionData entry)

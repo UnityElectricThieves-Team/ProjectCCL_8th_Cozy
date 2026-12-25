@@ -55,7 +55,7 @@ PrefabInstance:
     - target: {fileID: 5591664294296824350, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 6154214498544668118, guid: d26ebe40fda759d43946f5fde57f932f, type: 3}
+      objectReference: {fileID: 6690722049564105806, guid: 0013c3ea7844b48428911277f90d25ae, type: 3}
     - target: {fileID: 5591664294296824350, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
       propertyPath: m_SortingOrder
       value: 11
@@ -69,28 +69,32 @@ PrefabInstance:
       value: 2.4
       objectReference: {fileID: 0}
     - target: {fileID: 5990119214145366604, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
-      propertyPath: _visual._girlOverride
-      value: 
-      objectReference: {fileID: 22100000, guid: e8fde42ac53b21e42b8d71fdd326afcd, type: 2}
-    - target: {fileID: 5990119214145366604, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
       propertyPath: _visual._animalOverride
       value: 
       objectReference: {fileID: 22100000, guid: deb886658aecfc54e8290efeb56391d6, type: 2}
+    - target: {fileID: 5990119214145366604, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
+      propertyPath: _visual._girlOverridePath
+      value: GirlForms/Hera_Override
+      objectReference: {fileID: 0}
     - target: {fileID: 5990119214145366604, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
       propertyPath: _state._idleActionDuration
       value: 2.4
       objectReference: {fileID: 0}
     - target: {fileID: 8019377413400777602, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
+      propertyPath: m_SpriteTilingProperty.pivot.x
+      value: 0.30666667
+      objectReference: {fileID: 0}
+    - target: {fileID: 8019377413400777602, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
       propertyPath: m_SpriteTilingProperty.pivot.y
-      value: 0.3528
+      value: 0.3958889
       objectReference: {fileID: 0}
     - target: {fileID: 8019377413400777602, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
-      value: 12.8
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8019377413400777602, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.y
-      value: 7.2
+      value: 2.88
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
