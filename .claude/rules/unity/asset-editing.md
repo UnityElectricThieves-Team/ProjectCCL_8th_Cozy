@@ -81,6 +81,7 @@ Claude가 직접 고쳐도 되는 것과 사용자가 Unity에서 고칠 것을 
   - 씬의 값과 구조. 씬 인스턴스 루트의 RectTransform 값도 여기서 맞춥니다.
   - `.mat`의 값(`material set_properties`).
   - **캐릭터 아틀라스(`.spriteatlasv2`)는 갱신 메뉴와 같은 `CharacterAtlasBuilder.UpdateAll()`로만 고칩니다.** Claude는 `script eval`로 부릅니다. YAML과 인스펙터 설정은 손으로 바꾸지 않습니다. 다음 갱신 때 빌더의 값으로 덮이기 때문입니다. 이 메서드가 거는 아틀라스의 Read/Write와 크기 설정은 3등급(그림 임포트 설정)의 예외입니다. 묶는 이유는 [interaction-hit.md](interaction-hit.md)의 "캐릭터 그림은 아틀라스로 묶습니다" 절(2026-12-25 결정).
+  - **장식 아틀라스도 같습니다.** `DecorationAtlasBuilder.UpdateAll()`로만 고칩니다. 묶는 이유는 [decoration-placement.md](decoration-placement.md)의 "장식 그림은 아틀라스 하나로 묶는다" 절.
   - 스프라이트별 피벗과, **참조가 하나도 없는 그림의** 스프라이트 모드·텍스처 종류. 참조가 있는지는 그 그림의 guid를 Assets 전체에서 grep해 확인합니다(새로 받은 그림이 보통 여기에 듭니다).
   - 오브젝트·컴포넌트 켜고 끄기. 그 오브젝트와 부모에 붙은 스크립트를 먼저 읽고, Awake 등록·CanvasGroup 숨김·첫 Start 같은 전제를 깨지 않는지 확인한 뒤에 바꿉니다.
   - 프리팹 에셋 안의 구조는 전용 명령이 거의 없어서(`prefab save_contents`는 이름 바꾸기와 켜고 끄기뿐) `script run`·`script eval`로 `PrefabUtility`를 부릅니다. 실행할 코드는 아래 CLI 절대로 메시지에 먼저 보여 줍니다.

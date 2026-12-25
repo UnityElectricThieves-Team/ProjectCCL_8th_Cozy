@@ -16,6 +16,8 @@ paths:
   - "Project_Cozy/Assets/Shaders/SpriteTintOverlay.shader"
   - "Project_Cozy/Assets/ShopItems/Deco_*.asset"
   - "Project_Cozy/Assets/Editor/ShopItemGenerator.cs"
+  - "Project_Cozy/Assets/Editor/DecorationAtlasBuilder.cs"
+  - "Project_Cozy/Assets/Art/Common/Props/**"
 ---
 
 # 장식 배치 모드 규약 (설치 / 이동 / 회수 / 제거)
@@ -154,6 +156,14 @@ paths:
 
 - **놓인 장식과 들고 다니는 장식에는 콜라이더를 달지 않습니다.** 콜라이더가 있으면 `WindowManager`가 그 위의 클릭을 가로채서, 장식이 놓인 자리의 바탕화면이 눌리지 않게 됩니다. 장식은 스스로 클릭을 받지 않습니다. "항상 위"가 꺼져 있을 때 배경 앞에 놓인 부분은 뒤의 배경이 클릭을 받아 바탕화면으로 가지 않습니다([background.md](background.md)).
 - 그래서 장식은 [interaction-hit.md](interaction-hit.md)(마우스로 만지는 오브젝트는 그림 외곽선 콜라이더로 판정)의 적용 대상이 아닙니다. 배치 모드 안에서 장식을 고르거나 겹침을 판정할 때는, 모드가 클릭 통과를 멈춘 상태에서 사각형 계산으로 합니다.
+
+## 장식 그림은 아틀라스 하나로 묶는다
+
+장식 시트는 압축하지 않은 채로 늘 메모리에 있는데, 그림 사이 여백과 상품이 아닌 그림까지 함께 자리를 차지합니다. 그래서 상품이 쓰는 그림만 여백을 잘라 Sprite Atlas에 담습니다. 담는 방법과 설정값의 정본은 `Assets/Editor/DecorationAtlasBuilder.cs`입니다.
+
+- **장식 상품을 더하거나 빼거나, 장식 프리팹의 그림을 바꾸면 메뉴 `Cozy/Art/장식 아틀라스 갱신`을 누르고, 로그에 그 그림이 있는지 봅니다.** 빠뜨려도 그림은 정상으로 나오고 메모리만 더 씁니다. 빠진 그림 하나 때문에 그 시트가 통째로 다시 빌드에 들어갑니다.
+- 압축은 하지 않습니다. 원본 시트가 압축되지 않은 그림이라, 압축하면 화질이 달라질 수 있기 때문입니다.
+- 상점·인벤토리의 아이콘은 따로 받은 그림이라 담지 않습니다.
 
 ## 인벤토리는 "아직 안 놓은 것"만 보여준다
 
