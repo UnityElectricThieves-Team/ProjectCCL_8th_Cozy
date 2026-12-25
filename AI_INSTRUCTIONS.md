@@ -59,6 +59,8 @@
 
 **새 그림은 임포트 PPU를 Unity 기본값(100)으로 두고, 시트의 긴 변이 Max Size를 넘지 않게 합니다** — 월드 PPU가 코드 상수 100이라 그대로 두면 그림 1px = 마스터 캔버스 1px가 됩니다. 크기가 안 맞으면 PPU가 아니라 그림을 고칩니다. 지금은 캐릭터만 예외로, 베이스 프리팹 배율로 임시로 줄여 씁니다([character-ground.md](.claude/rules/unity/character-ground.md)). 새 그림을 임포트하는 순간에도 발화할 규칙이 없어 여기 한 줄 둡니다. 이유는 같은 viewport-coordinates.md에 있습니다.
 
+**캐릭터 시트를 더하거나 빼면 메뉴 `Cozy/Art/캐릭터 아틀라스 갱신`을 누릅니다** — 빠뜨려도 그림은 정상으로 나오고 메모리만 더 쓰기 때문에 알아채기 어렵습니다. 이유와 나머지 아틀라스 규약은 [.claude/rules/unity/interaction-hit.md](.claude/rules/unity/interaction-hit.md)에 있고, 새 그림을 넣는 순간에는 발화하지 않아 여기 한 줄 둡니다.
+
 **마우스 커서는 한 곳에서만 걸고, 그 그림은 Cursor 타입으로 임포트합니다. 클릭 통과 중인 곳에서 OS 화살표가 보이는 것은 클릭이 바탕화면으로 간다는 신호라 고치지 않습니다** — 지금 어디서 거는지와 이유는 [.claude/rules/unity/ui-panels.md](.claude/rules/unity/ui-panels.md)의 마우스 커서 절에 있고, 커서 그림·창 코드·새 커서 코드를 다룰 때는 발화하지 않아 여기 한 줄 둡니다.
 
 **새 배경음악은 `Assets/Audio/BGM/`에, 효과음은 `Assets/Audio/SFX/`에 넣습니다** — 배경음악 폴더에만 Streaming 임포트 프리셋이 자동으로 걸려서, 배경음악을 다른 곳에 넣으면 곡 전체가 메모리에 풀려 상주합니다. 짧은 효과음은 일부러 기본 임포트를 씁니다. **새로 만드는 버튼(새 프리팹이든 기존 프리팹에 더하는 버튼이든)에는 `ButtonClickSfx`를 달고, Navigation은 None, Selected Color는 흰색으로 둡니다**(기본값이면 누른 뒤 어두운 색이 남습니다 — [ui-panels.md](.claude/rules/unity/ui-panels.md)). `ButtonClickSfx`를 달지 않는 버튼의 기준(확정음을 코드가 내는 버튼 등)과 이유, 곡 목록 규약은 [.claude/rules/unity/audio.md](.claude/rules/unity/audio.md)에 있고, 새 음원이나 새 버튼을 만드는 순간에는 발화하지 않아 여기 한 줄 둡니다.
@@ -119,13 +121,13 @@
 - `figma.md` — `paths` 없음, 항상 로드. 기획 원본인 Figma 파일을 어떤 도구로 읽는지. **Figma MCP는 쓰지 않고, 사용자 브라우저로만 읽는다**
 - `docs-conventions.md` — 문서·`AI_INSTRUCTIONS.md`·`CLAUDE.md`·`AGENTS.md`·rules를 쓸 때
 - `unity/csharp.md`, `unity/scenes.md`, `unity/prefabs.md`, `unity/ui-panels.md`, `unity/platform.md`, `unity/project-settings.md` — 해당 파일을 열 때
-- `unity/asset-editing.md` — 누가 어떤 Unity 파일을 고치는가(고장 날 가능성 기준의 세 등급, 사전작업 확인, 저장·에셋이 기대는 C# 바꾸기, 파일 옮기기, git 되돌리기, 게임 버전·TMP 폰트 예외, `unity` CLI로 열린 에디터의 확인·편집 범위). Assets 아래 YAML 에셋·`.meta`, ProjectSettings를 열 때
+- `unity/asset-editing.md` — 누가 어떤 Unity 파일을 고치는가(고장 날 가능성 기준의 세 등급, 사전작업 확인, 저장·에셋이 기대는 C# 바꾸기, 파일 옮기기, git 되돌리기, 게임 버전·TMP 폰트 예외, 캐릭터 아틀라스는 갱신 메서드로만, `unity` CLI로 열린 에디터의 확인·편집 범위). Assets 아래 YAML 에셋·`.meta`, ProjectSettings를 열 때
 - `unity/character-ground.md` — 캐릭터 지면·발 규약. Character 스크립트·캐릭터 프리팹·캐릭터 스프라이트 임포트 설정을 열 때
 - `unity/character-ownership.md` — 캐릭터 보유·배치 기록 규약(캐릭터는 씬에 두지 않음, 보유한 캐릭터는 모두 만들고 귀환은 숨기기, id는 저장 키라 불변, 첫 실행은 캐릭터 없이 튜토리얼로 시작, 등장은 뷰포트 확정 후, 해금은 구름 클릭·기준은 도감 정의(튜토리얼 해금만 예외), 도감은 `CharacterId`로 기록을 읽고, 귀환·소환은 `CharacterOwnership`의 메서드로만, 튜토리얼 동안 소녀 변신 금지를 잠시 푸는 정본). `CharacterOwnership`·`CharacterManager`·`CloudController`, 도감 컨트롤러·도감 데이터 모델, GameScene, 캐릭터·구름 프리팹을 열 때
 - `unity/character-affinity.md` — 캐릭터 친밀도 규약(누적값 하나·줄지 않음, 오르는 경로의 정본 — 튜토리얼의 시작값·올리기 포함, 저장은 CharacterOwnership이 오를 때마다, 복원은 이벤트 없이, 하트는 저장된 친밀도 기준). 친밀도 모듈·하트 지급·캐릭터 기록·상태 글자 스크립트를 열 때
 - `unity/character-shadow.md` — 캐릭터 그림자 규약. `ShadowProjector`·캐릭터 프리팹을 열 때
 - `unity/character-state-machine.md` — 캐릭터 상태 전이 확정안. **캐릭터 행동 로직의 유일한 본.** Character 스크립트·캐릭터 프리팹·Animator 자산을 열 때
-- `unity/interaction-hit.md` — 월드 오브젝트의 마우스 판정 규약(판정은 그림 외곽선에서, 콜라이더와 픽셀 검사의 역할 분담, 콜라이더 위치, 구름 연출 — 그림만 둥둥·판정은 offset으로 따라감·활성은 뒤의 빛 테두리·수치는 컴포넌트에, 구름 호버는 콜라이더만). Interaction 스크립트·`CloudController`·`CloudVisual`·캐릭터·구름 프리팹·캐릭터 그림 임포트 설정을 열 때
+- `unity/interaction-hit.md` — 월드 오브젝트의 마우스 판정 규약(판정은 그림 외곽선에서, 콜라이더와 픽셀 검사의 역할 분담, 콜라이더 위치, 캐릭터 그림을 아틀라스로 묶는 이유와 갱신 메뉴, 구름 연출 — 그림만 둥둥·판정은 offset으로 따라감·활성은 뒤의 빛 테두리·수치는 컴포넌트에, 구름 호버는 콜라이더만). Interaction 스크립트·`CloudController`·`CloudVisual`·캐릭터·구름 프리팹·캐릭터 그림 임포트 설정·`CharacterAtlasBuilder`를 열 때
 - `unity/background.md` — 배경 규약(아트 프리팹을 그대로 씀, 그림 아래 끝을 뷰포트 아래 변에, 뷰포트 밖은 마스크로 자름, "항상 위"가 꺼져 있을 때만 배경이 클릭을 받음·아트 프리팹에는 콜라이더 금지). 배경 스크립트·`Background.prefab`·배경 프리팹·배경 아트를 열 때
 - `unity/viewport-coordinates.md` — 월드 좌표 단위 규약(베이스 공간 px = 마스터 캔버스 기준 px, 폭 기준 배율, 월드 PPU 상수 100·앵커 불변, 저장 단위, 방 가운데 — 배경·장식의 가로 기준으로 뷰포트를 통째로 옮길 때만 따라감). 뷰포트·배경·장식 스크립트를 열 때
 - `unity/decoration-placement.md` — 장식 배치 모드(설치·이동·회수·제거)의 공통 골격, 고르기 판정, 설치 가능 판정과 색, 앞뒤 순서, 구매 시점과 저장, 회수 순번, 수량 팝업, 이동·회수·제거 모드의 패널 예외, 장식에 콜라이더를 달지 않는 이유, 인벤토리 갱신 시점, 상점 장식 칸의 실제 크기 표시, 자유 배치(배치 종류·지면 위 높이·분류의 정본인 기획자 리스트). 상점·인벤토리·장식 스크립트, 장식 프리팹, 장식 상품 에셋·상품 생성 메뉴를 열 때

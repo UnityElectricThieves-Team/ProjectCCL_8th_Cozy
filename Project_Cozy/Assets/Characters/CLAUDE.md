@@ -14,7 +14,8 @@ Characters/
 
 | 무엇 | 어디 | 누가 만든다 |
 |---|---|---|
-| 스프라이트 시트·클립 | `Assets/Art/<이름>/` (`Image/`, `Clip/`) | 아트 |
+| 스프라이트 시트·클립 | `Assets/Art/<아트 폴더 이름>/` (`Image/`, `Clip/`) | 아트 |
+| 시트를 묶은 아틀라스 | `Assets/Art/<아트 폴더 이름>/<아트 폴더 이름>.spriteatlasv2` — 그 폴더의 시트로 만들어져 함께 옮기고 함께 갱신하므로 아트 폴더에 둔다 | 개발 (갱신 메뉴) |
 | 오버라이드 컨트롤러 (폼별 클립 세트), 개발이 만든 임시 대체 클립 | `Assets/Assets/Animations/AnimationSystem/<이름>_Override`, `<이름>_Girl_Placeholder` | 개발 |
 | 프리팹 | `Assets/Prefabs/Characters/Character_<이름>.prefab` | 개발 |
 
@@ -24,7 +25,7 @@ Characters/
 
 ## 새 캐릭터를 붙이는 순서
 
-1. **시트 임포트 설정을 맞춘다.** PPU는 100 그대로 두고, Max Size는 시트 긴 변 이상으로 두고([viewport-coordinates.md](../../../.claude/rules/unity/viewport-coordinates.md)), Read/Write를 켠다. Read/Write는 마우스 판정이 픽셀을 읽기 때문에 필요하다([Interaction/CLAUDE.md](../Scripts/Interaction/CLAUDE.md)의 `OpaqueHoverable`). 잘려 오지 않은 시트만 칸 단위 격자로 자른다. 피벗은 같은 프리팹의 다른 폼과 발 위치가 맞게 넣는다. 이미 클립이 걸린 채 온 시트의 피벗을 바꾸는 법은 [character-ground.md](../../../.claude/rules/unity/character-ground.md)의 "폼이 둘이면 피벗에서 발까지의 거리를 맞춥니다" 절을 따른다.
+1. **시트 임포트 설정을 맞춘다.** PPU는 100 그대로 두고, Max Size는 시트 긴 변 이상으로 두고([viewport-coordinates.md](../../../.claude/rules/unity/viewport-coordinates.md)), Read/Write를 켠다. Read/Write는 마우스 판정이 픽셀을 읽기 때문에 필요하다([Interaction/CLAUDE.md](../Scripts/Interaction/CLAUDE.md)의 `OpaqueHoverable`). 아틀라스로 묶은 시트는 아틀라스의 픽셀을 읽지만, 갱신 메뉴를 누르기 전이거나 아틀라스를 뺐을 때는 원본 시트를 읽으므로 시트 쪽도 계속 켠다. **시트를 더하거나 뺐으면 메뉴 `Cozy/Art/캐릭터 아틀라스 갱신`을 누르고 로그에 그 시트가 있는지 본다.** 폴더는 저절로 찾는다(정본은 [interaction-hit.md](../../../.claude/rules/unity/interaction-hit.md)의 "캐릭터 그림은 아틀라스로 묶습니다" 절). 잘려 오지 않은 시트만 칸 단위 격자로 자른다. 피벗은 같은 프리팹의 다른 폼과 발 위치가 맞게 넣는다. 이미 클립이 걸린 채 온 시트의 피벗을 바꾸는 법은 [character-ground.md](../../../.claude/rules/unity/character-ground.md)의 "폼이 둘이면 피벗에서 발까지의 거리를 맞춥니다" 절을 따른다.
 2. **오버라이드 컨트롤러를 만든다.** 베이스는 `BaseCharacterAnimatorController`이고, 그 캐릭터에 있는 클립만 채운다. 클립이 없는 칸은 비워 둔다. 다른 캐릭터의 클립으로 채우면 그 상태에서 다른 캐릭터 그림이 튀어나온다.
    예외로, 동물 폼 그림이 아직 없는 캐릭터(지금은 치즈·헤라·메이드·병약)는 동물 오버라이드를 덮지 않아 베이스의 흰 고양이 클립으로 나온다. 흰 고양이가 튀어나오는 것을 알고 둔 임시 상태이고, 그림이 오면 그 캐릭터의 동물 오버라이드를 만들어 바꾼다.
    또 하나의 예외로, 소녀 폼 동작이 일부만 온 병약은 없는 칸(걷기·잠·들기·낙하·특수 대기)을 자기 idle 0번 그림 한 장짜리 클립(`Sickly_Girl_Placeholder`)으로 채운다. 국기님이 "일단"으로 정한 임시 상태이고(2026-11-22), 그림이 오면 그 칸을 진짜 클립으로 바꾸고 이 클립을 지운다. 자기 그림이라 위에서 막으려는 "다른 캐릭터 그림이 튀어나옴"이 생기지 않는다. 아트 폴더가 아니라 `AnimationSystem/`에 두는 것은, 아트가 진짜 클립을 같은 폴더에 넣을 때 개발이 만든 임시 클립과 섞이지 않게 하려는 것이다.

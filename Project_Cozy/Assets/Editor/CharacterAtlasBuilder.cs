@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.U2D;
 using UnityEngine;
@@ -7,88 +10,85 @@ using UnityEngine.U2D;
 /// 캐릭터 애니메이션 시트를 Sprite Atlas로 묶는다. 시트 셀은 투명 여백이 80% 넘게 차지하는데,
 /// 아틀라스는 프레임마다 여백을 잘라 담아서 빌드의 텍스처 메모리가 크게 준다. 빌드에는 원본 시트 대신 아틀라스가 들어간다.
 ///
+/// <c>Assets/Art/&lt;이름&gt;/Image</c>의 시트를 <c>Assets/Art/&lt;이름&gt;/&lt;이름&gt;.spriteatlasv2</c>에 담는다.
+/// 시트를 더하거나 뺐을 때 메뉴로 갱신한다. 에디터를 켜는 것만으로 에셋이 바뀌지 않게 자동으로는 돌지 않는다.
+/// 아틀라스 에셋만 지우면 다음 갱신 때 다시 생긴다.
 /// 흰 고양이 기본 시트(Assets/Assets/ProtoTypeCharacter)는 작아서 묶어도 거의 줄지 않아 넣지 않았다.
-/// 목록의 아틀라스가 없으면 에디터가 켜질 때(컴파일 뒤 포함) 만든다. 아틀라스를 빼려면 목록에서 지운 뒤 에셋을 지운다.
+///
 /// 설정 이유:
 /// - Tight Packing·Allow Rotation 끔 — <see cref="OpaqueHoverable"/>이 아틀라스 안 픽셀을 사각형으로 찾는다.
 /// - Read/Write 켬 — 같은 픽셀 판정이 아틀라스 텍스처를 읽는다.
 /// - 필터·sRGB·압축은 원본 시트 임포트 설정과 같게. 페이지 크기는 <see cref="PageSize"/>.
 /// </summary>
-[InitializeOnLoad]
-internal static class CharacterAtlasBuilder
+public static class CharacterAtlasBuilder
 {
-    // 아틀라스 경로와 담을 것(폴더 또는 시트). 담긴 그림은 쓰든 안 쓰든 빌드에 들어가므로,
-    // 쓰지 않는 시트가 섞인 폴더는 시트를 하나씩 적는다(Hera의 special_idle_spare).
-    private static readonly (string atlas, string[] sources)[] Atlases =
-    {
-        ("Assets/Art/CheeseCat/CheeseCat.spriteatlasv2", new[] { "Assets/Art/CheeseCat/Image" }),
-        (
-            "Assets/Art/Hera/Hera.spriteatlasv2",
-            new[]
-            {
-                "Assets/Art/Hera/Image/falling_loop.png",
-                "Assets/Art/Hera/Image/grabbed.png",
-                "Assets/Art/Hera/Image/idle.png",
-                "Assets/Art/Hera/Image/petting.png",
-                "Assets/Art/Hera/Image/sleep_loop.png",
-                "Assets/Art/Hera/Image/special_idle.png",
-                "Assets/Art/Hera/Image/walk_loop.png",
-            }
-        ),
-        ("Assets/Art/MaidGirl/MaidGirl.spriteatlasv2", new[] { "Assets/Art/MaidGirl/Image" }),
-        ("Assets/Art/SicklyGirl/SicklyGirl.spriteatlasv2", new[] { "Assets/Art/SicklyGirl/Image" }),
-    };
+    // 이 아래에서 Image 폴더를 가진 것이 캐릭터다. 목록으로 적지 않는 것은, 새 캐릭터를 더하는 것을 잊어도
+    // 빠지지 않게 하려는 것이다. 그래서 캐릭터가 아닌 그림은 Art/<이름>/Image에 두지 않는다.
+    private const string ArtRoot = "Assets/Art";
+    private const string SheetFolderName = "Image";
 
-    static CharacterAtlasBuilder()
-    {
-        EditorApplication.delayCall += CreateMissing;
-    }
+    // 담긴 그림은 쓰든 안 쓰든 빌드에 들어가므로, 게임이 쓰지 않는 그림은 뺀다.
+    // 도감 썸네일은 이름으로, 애니메이션이 쓰지 않는 시트는 아래 목록으로 거른다.
+    private const string ThumbnailSuffix = "thumbnail";
 
-    [MenuItem("Cozy/Art/캐릭터 아틀라스 만들기")]
-    private static void CreateMissing()
-    {
-        foreach (var (atlasPath, sources) in Atlases)
-        {
-            if (AssetDatabase.LoadMainAssetAtPath(atlasPath) == null)
-            {
-                Create(atlasPath, sources);
-                continue;
-            }
-            // 이미 있는 아틀라스도 페이지 크기가 다르면 설정을 다시 건다(처음 만든 치즈는 8192였다)
-            var importer = (SpriteAtlasImporter)AssetImporter.GetAtPath(atlasPath);
-            if (importer.GetPlatformSettings("DefaultTexturePlatform").maxTextureSize != PageSize)
-                Configure(importer, atlasPath);
-        }
-    }
+    private static readonly string[] UnusedSheets = { "Assets/Art/Hera/Image/special_idle_spare.png" };
 
     // 아틀라스 한 장(페이지)의 최대 변. 넘치면 페이지가 늘어난다.
     // 8192로 두면 치즈가 8192x8192 한 장에 들어가 62%가 빈칸이었다(2의 거듭제곱 정사각으로 키우기 때문).
     // 프레임 하나(최대 1280x720)는 2048 안에 들어가므로 그림이 줄지 않고, 마지막 페이지의 빈칸만 남는다.
     private const int PageSize = 2048;
 
-    private static void Create(string atlasPath, string[] sourcePaths)
+    [MenuItem("Cozy/Art/캐릭터 아틀라스 갱신")]
+    public static void UpdateAll()
     {
-        var sources = new Object[sourcePaths.Length];
-        for (int i = 0; i < sourcePaths.Length; i++)
+        // 폴더나 파일 이름이 바뀌면 제외가 풀려 안 쓰는 시트가 빌드에 들어가므로 알린다
+        foreach (string unused in UnusedSheets)
+            if (!File.Exists(unused))
+                Debug.LogWarning($"[{nameof(CharacterAtlasBuilder)}] 제외 목록의 시트가 없다: {unused}");
+
+        foreach (string characterFolder in AssetDatabase.GetSubFolders(ArtRoot))
         {
-            sources[i] = AssetDatabase.LoadMainAssetAtPath(sourcePaths[i]);
-            if (sources[i] == null)
-            {
-                Debug.LogWarning(
-                    $"[{nameof(CharacterAtlasBuilder)}] 담을 것이 없어 아틀라스를 만들지 않았다: {sourcePaths[i]}"
-                );
-                return;
-            }
+            string sheetFolder = $"{characterFolder}/{SheetFolderName}";
+            if (!AssetDatabase.IsValidFolder(sheetFolder))
+                continue;
+
+            string atlasPath = $"{characterFolder}/{Path.GetFileName(characterFolder)}.spriteatlasv2";
+            UpdateAtlas(atlasPath, CollectSheets(sheetFolder));
+        }
+    }
+
+    private static List<string> CollectSheets(string sheetFolder)
+    {
+        return Directory
+            .GetFiles(sheetFolder, "*.png")
+            .Select(path => path.Replace('\\', '/'))
+            .Where(path => !Path.GetFileNameWithoutExtension(path).EndsWith(ThumbnailSuffix))
+            .Where(path => !UnusedSheets.Contains(path))
+            .OrderBy(path => path, System.StringComparer.Ordinal)
+            .ToList();
+    }
+
+    // 있던 아틀라스도 매번 새로 써서, 지금 시트 목록과 설정에 늘 맞춘다. meta는 그대로라 guid는 바뀌지 않는다.
+    private static void UpdateAtlas(string atlasPath, List<string> sheets)
+    {
+        if (sheets.Count == 0)
+        {
+            Debug.LogWarning($"[{nameof(CharacterAtlasBuilder)}] 담을 시트가 없어 갱신하지 않았다: {atlasPath}");
+            return;
         }
 
         var atlas = new SpriteAtlasAsset();
-        atlas.Add(sources);
+        atlas.Add(sheets.Select(AssetDatabase.LoadMainAssetAtPath).ToArray());
         SpriteAtlasAsset.Save(atlas, atlasPath);
         AssetDatabase.ImportAsset(atlasPath);
-        Configure((SpriteAtlasImporter)AssetImporter.GetAtPath(atlasPath), atlasPath);
+        Configure((SpriteAtlasImporter)AssetImporter.GetAtPath(atlasPath));
+
+        // 안 쓰는 시트가 섞이지 않았는지 사람이 볼 수 있게 이름까지 남긴다
+        string names = string.Join(", ", sheets.Select(Path.GetFileNameWithoutExtension));
+        Debug.Log($"[{nameof(CharacterAtlasBuilder)}] {atlasPath}에 시트 {sheets.Count}장을 담았다: {names}");
     }
 
-    private static void Configure(SpriteAtlasImporter importer, string atlasPath)
+    private static void Configure(SpriteAtlasImporter importer)
     {
         importer.includeInBuild = true;
         importer.packingSettings = new SpriteAtlasPackingSettings
@@ -113,7 +113,5 @@ internal static class CharacterAtlasBuilder
         platform.textureCompression = TextureImporterCompression.Compressed;
         importer.SetPlatformSettings(platform);
         importer.SaveAndReimport();
-
-        Debug.Log($"[{nameof(CharacterAtlasBuilder)}] 아틀라스 설정을 걸었다: {atlasPath}");
     }
 }
