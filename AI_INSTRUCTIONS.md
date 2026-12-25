@@ -61,7 +61,7 @@
 
 **마우스 커서는 한 곳에서만 걸고, 그 그림은 Cursor 타입으로 임포트합니다. 클릭 통과 중인 곳에서 OS 화살표가 보이는 것은 클릭이 바탕화면으로 간다는 신호라 고치지 않습니다** — 지금 어디서 거는지와 이유는 [.claude/rules/unity/ui-panels.md](.claude/rules/unity/ui-panels.md)의 마우스 커서 절에 있고, 커서 그림·창 코드·새 커서 코드를 다룰 때는 발화하지 않아 여기 한 줄 둡니다.
 
-**새 배경음악은 `Assets/Audio/BGM/`에, 효과음은 `Assets/Audio/SFX/`에 넣습니다** — 배경음악 폴더에만 Streaming 임포트 프리셋이 자동으로 걸려서, 배경음악을 다른 곳에 넣으면 곡 전체가 메모리에 풀려 상주합니다. 짧은 효과음은 일부러 기본 임포트를 씁니다. **새로 만드는 버튼(새 프리팹이든 기존 프리팹에 더하는 버튼이든)에는 `ButtonClickSfx`를 답니다.** 달지 않는 버튼의 기준(확정음을 코드가 내는 버튼 등)과 이유, 곡 목록 규약은 [.claude/rules/unity/audio.md](.claude/rules/unity/audio.md)에 있고, 새 음원이나 새 버튼을 만드는 순간에는 발화하지 않아 여기 한 줄 둡니다.
+**새 배경음악은 `Assets/Audio/BGM/`에, 효과음은 `Assets/Audio/SFX/`에 넣습니다** — 배경음악 폴더에만 Streaming 임포트 프리셋이 자동으로 걸려서, 배경음악을 다른 곳에 넣으면 곡 전체가 메모리에 풀려 상주합니다. 짧은 효과음은 일부러 기본 임포트를 씁니다. **새로 만드는 버튼(새 프리팹이든 기존 프리팹에 더하는 버튼이든)에는 `ButtonClickSfx`를 달고, Navigation은 None, Selected Color는 흰색으로 둡니다**(기본값이면 누른 뒤 어두운 색이 남습니다 — [ui-panels.md](.claude/rules/unity/ui-panels.md)). `ButtonClickSfx`를 달지 않는 버튼의 기준(확정음을 코드가 내는 버튼 등)과 이유, 곡 목록 규약은 [.claude/rules/unity/audio.md](.claude/rules/unity/audio.md)에 있고, 새 음원이나 새 버튼을 만드는 순간에는 발화하지 않아 여기 한 줄 둡니다.
 
 **새 TMP 폰트 에셋은 Multi Atlas Textures를 켭니다** — Dynamic 아틀라스가 한 장뿐이면 꽉 찬 뒤 처음 나오는 글자가 네모(□)가 되고, 한글 UI는 빌드에서도 한 번 실행 중에 한계를 넘습니다. 이유와 메모리 비용은 [.claude/rules/unity/localization.md](.claude/rules/unity/localization.md)의 폰트 절에 있고, 새 에셋을 만드는 순간에는 발화하지 않아 여기 한 줄 둡니다.
 

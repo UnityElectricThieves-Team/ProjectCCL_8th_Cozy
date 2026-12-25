@@ -68,6 +68,19 @@ public sealed class SettingsPanelContentController : MonoBehaviour
     [SerializeField]
     private GameObject _graphicsFooter;
 
+    [Header("켜진 탭과 본문을 잇는 띠")]
+    [Tooltip(
+        "본문 칸의 위 테두리를 켜진 탭 폭만큼 덮는 띠. 본문 칸이 탭보다 나중에 그려져, 덮지 않으면 켜진 탭 아래에 선이 남는다."
+    )]
+    [SerializeField]
+    private GameObject _generalTabOpening;
+
+    [SerializeField]
+    private GameObject _graphicsTabOpening;
+
+    [SerializeField]
+    private GameObject _soundTabOpening;
+
     [Header("일반 탭 컨트롤")]
     [Tooltip("저장된 값을 밀어넣을 대상. 컨트롤 → 매니저 방향은 각 컨트롤의 OnValueChanged에 인스펙터로 건다.")]
     [SerializeField]
@@ -319,9 +332,8 @@ public sealed class SettingsPanelContentController : MonoBehaviour
         );
     }
 
-    // ===== 일반 탭 아래 버튼. OnClick()에 인스펙터로 건다. [버그&피드백]·[크레딧]은 데모에서 볼 수 없다는 안내만 띄운다. =====
+    // ===== 일반 탭 아래 버튼. OnClick()에 인스펙터로 건다. [버그&피드백]은 데모에서 볼 수 없다는 안내만 띄운다. =====
 
-    // 두 버튼을 하나로 합치지 않는다 — 정식판에서 구글 폼·엔딩 크레딧으로 갈라질 때 프리팹을 다시 고치지 않게.
     public void OnFeedbackClicked()
     {
         if (ConfirmPopup.Instance != null)
@@ -330,8 +342,8 @@ public sealed class SettingsPanelContentController : MonoBehaviour
 
     public void OnCreditClicked()
     {
-        if (ConfirmPopup.Instance != null)
-            ConfirmPopup.Instance.ShowNotice(DemoLockedMessageId);
+        if (CreditsPanel.Instance != null)
+            CreditsPanel.Instance.Show();
     }
 
     public void OnQuitClicked()
@@ -475,6 +487,12 @@ public sealed class SettingsPanelContentController : MonoBehaviour
             _soundRoot.SetActive(tab == SettingsTab.Sound);
         if (_graphicsFooter != null)
             _graphicsFooter.SetActive(tab == SettingsTab.Graphics);
+        if (_generalTabOpening != null)
+            _generalTabOpening.SetActive(tab == SettingsTab.General);
+        if (_graphicsTabOpening != null)
+            _graphicsTabOpening.SetActive(tab == SettingsTab.Graphics);
+        if (_soundTabOpening != null)
+            _soundTabOpening.SetActive(tab == SettingsTab.Sound);
         UpdateTabVisuals();
     }
 

@@ -137,7 +137,7 @@
   "UITutorial.hint.left_click": { "ko-KR": "좌클릭", "en-US": "Left-click", "ja-JP": "左クリック", "zh-Hans": "左键点击", "zh-Hant": "按左鍵" },
   "UITutorial.hint.right_click": { "ko-KR": "우클릭", "en-US": "Right-click", "ja-JP": "右クリック", "zh-Hans": "右键点击", "zh-Hant": "按右鍵" },
   "UITutorial.notice.replay": { "ko-KR": "오른쪽 아래 물음표 버튼으로 언제든 튜토리얼을 다시 볼 수 있어요!", "en-US": "Click the question mark in the bottom-right corner to replay the tutorial anytime!", "ja-JP": "右下の「？」ボタンでいつでもチュートリアルを見直せます！", "zh-Hans": "点击右下角的「？」按钮，随时都能重看新手教程！", "zh-Hant": "點選右下角的「？」按鈕，隨時都能重看新手教學！" },
-  "UITutorial.heading.befriend": { "ko-KR": "소녀와 친해지기", "en-US": "Befriend the Girls", "ja-JP": "少女と仲良くなる", "zh-Hans": "和少女交朋友", "zh-Hant": "和少女交朋友" },
+  "UITutorial.heading.befriend": { "ko-KR": "소녀와 친해지기", "en-US": "Get to Know the Girls", "ja-JP": "少女と仲良くなる", "zh-Hans": "和少女交朋友", "zh-Hant": "和少女交朋友" },
   "UITutorial.heading.decorate": { "ko-KR": "공간 꾸미기", "en-US": "Decorate Your Space", "ja-JP": "お部屋を飾る", "zh-Hans": "装扮空间", "zh-Hant": "佈置空間" },
   "UITutorial.rescue.title": { "ko-KR": "구출하기", "en-US": "Rescue a Girl", "ja-JP": "少女を助ける", "zh-Hans": "救出少女", "zh-Hant": "救出少女" },
   "UITutorial.rescue.body": { "ko-KR": "키를 누르거나 어디든 클릭해 구름에 기운을 모아요.\n다른 창에서도 모으려면 ‘<color=#385E29>관리자 모드</color>’를 켜요.\n기운이 다 차면 구름이 반짝여요.\n이때 <color=#385E29>구름을 좌클릭</color>해 소녀를 구출해요!", "en-US": "Press a key or click anywhere to charge the cloud.\nTurn on <color=#385E29>Admin Mode</color> to add energy from other windows.\nThe cloud sparkles when full.\n<color=#385E29>Left-click the cloud</color> to rescue a girl!", "ja-JP": "キーを押すか、好きな場所をクリックして雲にエネルギーをためます。\n他のウィンドウでもためるには「<color=#385E29>管理者モード</color>」をオンに。\n満タンになると雲がキラキラ光ります。\n<color=#385E29>雲を左クリック</color>して少女を助けましょう！", "zh-Hans": "按任意键或点击任意位置，给云朵积攒能量。\n开启「<color=#385E29>管理员模式</color>」，在其他窗口也能积攒。\n能量满时，云朵会闪闪发光。\n这时<color=#385E29>左键点击云朵</color>，救出少女吧！", "zh-Hant": "按任意鍵或點選任意位置，幫雲朵累積能量。\n開啟「<color=#385E29>管理員模式</color>」，在其他視窗也能累積。\n能量集滿時，雲朵會閃閃發光。\n這時<color=#385E29>用左鍵點選雲朵</color>，救出少女吧！" },
@@ -171,5 +171,14 @@
   "UIPlacement.remove_count.confirm": { "ko-KR": "삭제", "en-US": "Discard", "ja-JP": "処分", "zh-Hans": "丢弃", "zh-Hant": "丟棄" },
   "UIDemo.locked_notice": { "ko-KR": "데모에서는 아직 볼 수 없어요!", "en-US": "Not available in the demo yet!", "ja-JP": "体験版ではまだ見られません！", "zh-Hans": "试玩版暂未开放！", "zh-Hant": "試玩版尚未開放！" },
   "UIPopup.button.confirm": { "ko-KR": "확인", "en-US": "Confirm", "ja-JP": "決定", "zh-Hans": "确认", "zh-Hant": "確認" },
-  "UIPopup.button.cancel": { "ko-KR": "취소", "en-US": "Cancel", "ja-JP": "キャンセル", "zh-Hans": "取消", "zh-Hant": "取消" }
+  "UIPopup.button.cancel": { "ko-KR": "취소", "en-US": "Cancel", "ja-JP": "キャンセル", "zh-Hans": "取消", "zh-Hant": "取消" },
+  "UICredits.title": { "ko-KR": "크레딧", "en-US": "Credits", "ja-JP": "クレジット", "zh-Hans": "制作人员", "zh-Hant": "製作群" },
+  "UICredits.role.planning": { "ko-KR": "기획", "en-US": "Game Design", "ja-JP": "企画", "zh-Hans": "策划", "zh-Hant": "企劃" },
+  "UICredits.role.development": { "ko-KR": "개발", "en-US": "Programming", "ja-JP": "プログラム", "zh-Hans": "程序", "zh-Hant": "程式" },
+  "UICredits.role.character_art": { "ko-KR": "캐릭터 아트", "en-US": "Character Art", "ja-JP": "キャラクターアート", "zh-Hans": "角色美术", "zh-Hant": "角色美術" },
+  "UICredits.role.ui_art": { "ko-KR": "UI 아트", "en-US": "UI Art", "ja-JP": "UIアート", "zh-Hans": "界面美术", "zh-Hant": "介面美術" },
+  "UICredits.role.environment_art": { "ko-KR": "배경 및 장식 아트", "en-US": "Background Art", "ja-JP": "背景・装飾アート", "zh-Hans": "场景与装饰美术", "zh-Hant": "場景與裝飾美術" },
+  "UICredits.role.sound": { "ko-KR": "사운드", "en-US": "Sound", "ja-JP": "サウンド", "zh-Hans": "音频", "zh-Hant": "音訊" },
+  "UICredits.tools": { "ko-KR": "사용한 도구", "en-US": "Made with", "ja-JP": "使用ツール", "zh-Hans": "使用工具", "zh-Hant": "使用工具" },
+  "UICredits.thanks": { "ko-KR": "플레이해 주셔서 감사합니다!", "en-US": "Thank you for playing!", "ja-JP": "遊んでくれてありがとう！", "zh-Hans": "感谢您的游玩！", "zh-Hant": "感謝您的遊玩！" }
 }
