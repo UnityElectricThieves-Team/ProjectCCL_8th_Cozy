@@ -18,11 +18,19 @@ using UnityEngine;
 /// 프레임 루프를 기다려 시스템 전역 입력이 끊긴다. 그래서 훅을 전용 스레드에서 설치하고 그 스레드가
 /// OS 메시지 루프를 유지한다 — 콜백이 프레임과 무관하게 즉시 처리됨.
 ///
+/// 콜백이 제때 답하지 못하면 Windows가 알리지 않고 훅을 떼어 버린다. 그래서 같은 스레드가 <see cref="RehookIntervalMs"/>마다
+/// 훅을 다시 건다.
+///
 /// 싱글톤 <c>Instance</c>·공개 이벤트는 타입별로 달라서 각 서브클래스가 보유한다.
 /// </summary>
 public abstract class OutFocusLowLevelHook : MonoBehaviour
 {
     const uint WM_QUIT = 0x0012;
+    const uint WM_TIMER = 0x0113;
+
+    // 훅을 다시 거는 간격. 훅이 떨어지면 길어야 이만큼 입력을 놓친다.
+    // 훅이 살아 있는지 묻는 API가 없어서 확인하지 않고 늘 다시 건다. 떼고 거는 두 번의 호출뿐이라 비용은 거의 없다.
+    const uint RehookIntervalMs = 10_000;
 
     delegate IntPtr LowLevelHookProc(int nCode, IntPtr wParam, IntPtr lParam);
 
@@ -68,6 +76,12 @@ public abstract class OutFocusLowLevelHook : MonoBehaviour
 
     [DllImport("user32.dll")]
     static extern bool PostThreadMessage(uint idThread, uint msg, IntPtr wParam, IntPtr lParam);
+
+    [DllImport("user32.dll", SetLastError = true)]
+    static extern UIntPtr SetTimer(IntPtr hWnd, UIntPtr nIDEvent, uint uElapse, IntPtr lpTimerFunc);
+
+    [DllImport("user32.dll", SetLastError = true)]
+    static extern bool KillTimer(IntPtr hWnd, UIntPtr uIDEvent);
 
     [DllImport("kernel32.dll")]
     static extern uint GetCurrentThreadId();
@@ -135,19 +149,42 @@ public abstract class OutFocusLowLevelHook : MonoBehaviour
         _hookThreadId = GetCurrentThreadId();
 
         var module = System.Diagnostics.Process.GetCurrentProcess().MainModule;
-        _hookId = SetWindowsHookEx(HookId, _proc, GetModuleHandle(module.ModuleName), 0);
+        IntPtr moduleHandle = GetModuleHandle(module.ModuleName);
+        InstallHook(moduleHandle);
+
+        // 창 없는 타이머 — 만료되면 이 스레드의 메시지 큐에 WM_TIMER가 들어온다.
+        UIntPtr rehookTimer = SetTimer(IntPtr.Zero, UIntPtr.Zero, RehookIntervalMs, IntPtr.Zero);
 
         while (GetMessage(out MSG msg, IntPtr.Zero, 0, 0) > 0)
         {
+            if (msg.message == WM_TIMER)
+            {
+                // 먼저 떼고 건다. 반대로 하면 잠깐 둘 다 걸려 같은 입력을 두 번 셀 수 있다.
+                // 떨어져 있던 동안 놓친 keyup은 자식이 스스로 회복하므로 상태를 비우지 않는다(비우면 누르고 있던 키를 한 번 더 센다).
+                RemoveHook();
+                InstallHook(moduleHandle);
+                continue;
+            }
+
             TranslateMessage(ref msg);
             DispatchMessage(ref msg);
         }
 
-        if (_hookId != IntPtr.Zero)
-        {
-            UnhookWindowsHookEx(_hookId);
-            _hookId = IntPtr.Zero;
-        }
+        KillTimer(IntPtr.Zero, rehookTimer);
+        RemoveHook();
+    }
+
+    // 실패하면 _hookId가 비고, 다음 간격에 다시 시도한다.
+    void InstallHook(IntPtr moduleHandle) => _hookId = SetWindowsHookEx(HookId, _proc, moduleHandle, 0);
+
+    void RemoveHook()
+    {
+        if (_hookId == IntPtr.Zero)
+            return;
+
+        // Windows가 이미 떼어 냈으면 실패를 돌려주지만, 떼려던 것이니 결과를 보지 않는다.
+        UnhookWindowsHookEx(_hookId);
+        _hookId = IntPtr.Zero;
     }
 #endif
 

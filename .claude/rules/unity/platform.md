@@ -46,6 +46,12 @@ OS 의존 코드(Win32, WinAPI, DwmApi, LL Hook 등) 격리 레이어.
 - LL 훅은 받은 메시지에 반복 표시가 없으므로 눌린 키 상태를 직접 들고, 그 상태는 훅 스레드에서만 고친다. keyup을 놓치면 그 키를 1회 덜 셀 수 있지만 덜 세는 쪽으로만 틀리므로 받아들인다.
 - 아직 이 약속을 따르지 않는 소스가 있다 — [Platform/CLAUDE.md](../../../Project_Cozy/Assets/Scripts/Platform/CLAUDE.md)의 Input 절 참조.
 
+### OutFocus 훅은 주기적으로 다시 건다
+
+- 훅 콜백이 제때 답하지 못하면 Windows가 알리지 않고 훅을 떼어 버린다. 그러면 다른 창을 쓰는 동안의 입력이 더는 세어지지 않는데, 오류도 없어서 플레이어는 이유를 알 수 없다(민준 피드백, 2026-12-10).
+- 훅이 살아 있는지 묻는 API가 없다. 마지막 입력 시각(`GetLastInputInfo`)과 비교하는 방법은 키보드와 마우스를 구분하지 못해 버렸다. 그래서 확인하지 않고 `OutFocusLowLevelHook`이 일정 간격으로 떼었다 다시 건다.
+- 다시 거는 것도 훅을 건 그 스레드에서 한다. 콜백은 훅을 건 스레드에서 불리므로, 다른 스레드에서 걸면 그쪽으로 옮겨 간다.
+
 ### OutFocus 훅의 static 이벤트는 `BeforeSceneLoad` 이후에 구독한다
 
 - OutFocus 훅(`OutFocusKeyHook`·`OutFocusMouseHook`)은 도메인 리로드를 끈 에디터를 위해 `SubsystemRegistration` 단계에서 자기 static 이벤트를 비운다.
