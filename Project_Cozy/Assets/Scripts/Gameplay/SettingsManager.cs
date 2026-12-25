@@ -249,7 +249,7 @@ public sealed class SettingsManager : MonoBehaviour
         }
     }
 
-    /// <summary><see cref="BgmCatalog"/>의 곡 id. 빈 문자열이면 목록의 첫 곡.</summary>
+    /// <summary><see cref="BgmCatalog"/>의 곡 id. 빈 문자열이면 목록의 첫 곡, <see cref="BgmCatalog.RandomId"/>면 무작위 재생.</summary>
     public string BgmTrackId
     {
         get => _data.bgmTrackId;

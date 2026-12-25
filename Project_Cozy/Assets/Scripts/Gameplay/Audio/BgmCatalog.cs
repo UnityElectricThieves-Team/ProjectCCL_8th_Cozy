@@ -12,6 +12,9 @@ using UnityEngine;
 /// 곡은 파일 경로가 아니라 <see cref="AudioClip"/>을 직접 참조한다 — 경로 문자열은 파일을 옮기거나
 /// 이름을 바꾸면 조용히 끊기지만, 참조는 Unity가 따라간다.
 ///
+/// id가 <see cref="RandomId"/>인 항목은 곡이 아니라 "한 곡이 끝날 때마다 무작위로 다음 곡" 선택지다. 음원은 비워 둔다.
+/// 곡과 같은 목록에 두어, 드롭다운에 보일 이름과 자리도 다른 곡처럼 여기서 정한다.
+///
 /// 우클릭 Create → Cozy/Audio/Bgm Catalog.
 /// </summary>
 [CreateAssetMenu(menuName = "Cozy/Audio/Bgm Catalog")]
@@ -30,6 +33,9 @@ public sealed class BgmCatalog : ScriptableObject
         public AudioClip clip;
     }
 
+    /// <summary>무작위 재생 항목의 id. 설정 파일에 저장되므로 바꾸지 않는다.</summary>
+    public const string RandomId = "random";
+
     [SerializeField]
     private Entry[] _entries = Array.Empty<Entry>();
 
@@ -45,6 +51,26 @@ public sealed class BgmCatalog : ScriptableObject
     {
         int index = IndexOf(id);
         return index < 0 ? null : _entries[index];
+    }
+
+    /// <summary>
+    /// 음원이 있는 곡 중 하나를 무작위로 고른다. 같은 곡이 이어지지 않게 <paramref name="except"/>는 뺀다.
+    /// 고를 곡이 그것뿐이면 그대로 돌려준다.
+    /// </summary>
+    public AudioClip PickRandomClip(AudioClip except)
+    {
+        AudioClip picked = null;
+        int seen = 0;
+        foreach (var entry in _entries)
+        {
+            if (entry.clip == null || entry.clip == except)
+                continue;
+            // 앞에서부터 보며 n번째 후보를 1/n 확률로 바꿔 든다. 목록을 따로 만들지 않고도 고르게 뽑힌다.
+            seen++;
+            if (UnityEngine.Random.Range(0, seen) == 0)
+                picked = entry.clip;
+        }
+        return picked != null ? picked : except;
     }
 
     /// <summary><see cref="Resolve"/>와 같은 규칙으로 고른 곡의 위치. 목록이 비어 있으면 -1.</summary>
