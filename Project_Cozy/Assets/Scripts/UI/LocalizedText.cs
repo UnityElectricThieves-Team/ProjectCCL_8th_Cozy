@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -17,6 +18,13 @@ public sealed class LocalizedText : MonoBehaviour
     [Tooltip("번역 표의 stringID. 예: UISettings.tab.general")]
     [SerializeField]
     private string _stringId;
+
+    [Tooltip("테두리 견본 재질. 비우면 폰트의 기본 재질을 쓴다. 언어가 바뀌어 폰트가 달라져도 이 테두리를 이어받는다.")]
+    [SerializeField]
+    private Material _outlineStyle;
+
+    // 폰트마다 글자 그림이 달라 재질을 함께 쓸 수 없다. 폰트와 견본 한 쌍에 하나만 만들어 나눠 쓴다.
+    private static readonly Dictionary<(TMP_FontAsset font, Material style), Material> s_outlineMaterials = new();
 
     private TMP_Text _text;
     private LocalizationManager _localization;
@@ -47,6 +55,25 @@ public sealed class LocalizedText : MonoBehaviour
     private void Refresh()
     {
         LocalizationManager.ApplyFont(_text);
+        if (_outlineStyle != null)
+            _text.fontSharedMaterial = OutlineMaterialFor(_text.font, _outlineStyle);
         _text.text = _localization.Get(_stringId);
+    }
+
+    private static Material OutlineMaterialFor(TMP_FontAsset font, Material style)
+    {
+        if (style.GetTexture(ShaderUtilities.ID_MainTex) == font.atlasTexture)
+            return style; // 견본이 이 폰트로 만든 재질이다
+
+        if (s_outlineMaterials.TryGetValue((font, style), out Material material) && material != null)
+            return material;
+
+        material = new Material(font.material) { name = font.name + " - " + style.name };
+        material.shaderKeywords = style.shaderKeywords;
+        material.SetColor(ShaderUtilities.ID_OutlineColor, style.GetColor(ShaderUtilities.ID_OutlineColor));
+        material.SetFloat(ShaderUtilities.ID_OutlineWidth, style.GetFloat(ShaderUtilities.ID_OutlineWidth));
+        material.SetFloat(ShaderUtilities.ID_FaceDilate, style.GetFloat(ShaderUtilities.ID_FaceDilate));
+        s_outlineMaterials[(font, style)] = material;
+        return material;
     }
 }
