@@ -13,11 +13,14 @@ MonoBehaviour:
   m_Name: BgmCatalog
   m_EditorClassIdentifier: Assembly-CSharp::BgmCatalog
   _entries:
+  - id: random
+    displayName: Random
+    clip: {fileID: 0}
   - id: cozy-song
-    displayName: cozy song
+    displayName: CozySong
     clip: {fileID: 8300000, guid: e009597de9ffdff4aaa9a25f11251d6c, type: 3}
   - id: cozy-song-2
-    displayName: cozy song2
+    displayName: CozySong2
     clip: {fileID: 8300000, guid: 5075c0993925b0945b840d4e66cd8412, type: 3}
   - id: celestial-awakening
     displayName: Celestial Awakening
@@ -40,6 +43,3 @@ MonoBehaviour:
   - id: warm-christmas
     displayName: Warm Christmas
     clip: {fileID: 8300000, guid: e11a8141cf862da43b993c25335d60ef, type: 3}
-  - id: random
-    displayName: Random
-    clip: {fileID: 0}

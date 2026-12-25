@@ -5,7 +5,7 @@ using UnityEngine;
 /// 게임에 들어 있는 배경음악 목록. 게임 내내 바뀌지 않는 정의 데이터만 담는다 —
 /// 지금 어떤 곡을 고르고 있는지는 유저 설정(<see cref="SettingsManager"/>)이 곡 id로 든다.
 ///
-/// 첫 항목이 기본 곡이다. 설정 패널 배경음악 드롭다운은 시작할 때 이 목록의 순서와 이름으로 옵션을 만든다 —
+/// 음원이 있는 첫 항목이 기본 곡이다. 설정 패널 배경음악 드롭다운은 시작할 때 이 목록의 순서와 이름으로 옵션을 만든다 —
 /// 곡을 추가하거나 순서를 바꿀 때 고칠 곳은 여기 하나뿐이다.
 /// 곡마다 .asset을 나누지 않고 한 에셋에 모은 것은, 이 순서를 한 곳에서 보이게 하려는 것이다.
 ///
@@ -44,8 +44,8 @@ public sealed class BgmCatalog : ScriptableObject
     public Entry this[int index] => _entries[index];
 
     /// <summary>
-    /// 저장된 곡 id를 실제로 틀 곡으로 바꾼다. id가 비었거나 목록에 없으면(곡이 빠졌거나 파일을 손으로 고친 경우) 첫 곡,
-    /// 목록이 비어 있으면 null. "없는 id면 첫 곡" 판단은 여기 한 곳에서만 한다.
+    /// 저장된 곡 id를 실제로 틀 곡으로 바꾼다. id가 비었거나 목록에 없으면(곡이 빠졌거나 파일을 손으로 고친 경우)
+    /// 음원이 있는 첫 곡, 목록이 비어 있으면 null. "없는 id면 첫 곡" 판단은 여기 한 곳에서만 한다.
     /// </summary>
     public Entry Resolve(string id)
     {
@@ -84,6 +84,10 @@ public sealed class BgmCatalog : ScriptableObject
                 if (_entries[i].id == id)
                     return i;
         }
+        // 목록 맨 위의 Random은 곡이 아니므로 기본 곡이 되지 않게 건너뛴다.
+        for (int i = 0; i < _entries.Length; i++)
+            if (_entries[i].clip != null)
+                return i;
         return 0;
     }
 }
