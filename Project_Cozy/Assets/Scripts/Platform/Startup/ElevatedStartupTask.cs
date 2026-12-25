@@ -27,8 +27,9 @@ public static class ElevatedStartupTask
     private static readonly object Gate = new object();
     private static Task _last = Task.CompletedTask;
 
-    // 작업 스케줄러 목록에 보이는 이름. 시작 프로그램 레지스트리 값 이름과 맞춘다.
-    private static string TaskName => UnityEngine.Application.productName;
+    // 작업 스케줄러 목록에 보이는 이름. 작업 이름에는 ':'처럼 파일 이름에 못 쓰는 글자를 쓸 수 없어 바꿔 넣는다.
+    private static string TaskName =>
+        string.Join("_", UnityEngine.Application.productName.Split(Path.GetInvalidFileNameChars()));
 
     /// <summary>지금 실행 파일을 로그인 때 관리자 권한으로 띄우는 작업을 만든다. 이미 있으면 지금 경로로 덮어쓴다.</summary>
     public static void Register()
@@ -38,7 +39,11 @@ public static class ElevatedStartupTask
         string user = Environment.UserDomainName + "\\" + Environment.UserName;
         string xml = BuildTaskXml(exePath, user);
         string name = TaskName;
-        Enqueue(() => RegisterNow(name, xml));
+        Enqueue(() =>
+        {
+            RegisterNow(name, xml);
+            DeleteNow(GameDataPaths.LegacyProductName);
+        });
 #endif
     }
 
@@ -47,9 +52,15 @@ public static class ElevatedStartupTask
     {
 #if !UNITY_EDITOR
         string name = TaskName;
-        Enqueue(() => RunSchtasks(name, $"/Delete /TN \"{name}\" /F", ignoreMissing: true));
+        Enqueue(() =>
+        {
+            DeleteNow(name);
+            DeleteNow(GameDataPaths.LegacyProductName);
+        });
 #endif
     }
+
+    private static void DeleteNow(string name) => RunSchtasks(name, $"/Delete /TN \"{name}\" /F", ignoreMissing: true);
 
     private static void Enqueue(Action work)
     {

@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 using UnityEngine;
 
@@ -16,11 +17,16 @@ using UnityEngine;
 /// </summary>
 public static class GameDataPaths
 {
+    /// <summary>정식 이름을 정하기 전의 Product Name. 그때 만든 저장 폴더와 자동 실행 등록을 찾을 때만 쓴다.</summary>
+    public const string LegacyProductName = "Project_Cozy";
+
     // ── 배포 데이터 (읽기 전용, 암호화) ──
     public static string CollectionData => StreamingAssetsPaths.GetPath("CollectionData/collection.dat");
 
     // ── 유저 데이터 (쓰기) ──
-    private static string SaveRoot => Path.Combine(Application.persistentDataPath, "SaveData");
+    // persistentDataPath는 Product Name을 따라가므로, 이름을 바꾸면 저장 폴더도 바뀐다.
+    private static string _saveRoot;
+    private static string SaveRoot => _saveRoot ??= PrepareSaveRoot();
 
     // 저장 방식이 모드에 따라 갈리므로 확장자도 함께 갈린다 (UserDataSaveIO와 짝).
 #if UNITY_EDITOR
@@ -36,4 +42,33 @@ public static class GameDataPaths
     public static string Viewport => Path.Combine(SaveRoot, "viewport" + UserDataExtension);
     public static string Settings => Path.Combine(SaveRoot, "settings" + UserDataExtension);
     public static string Tutorial => Path.Combine(SaveRoot, "tutorial" + UserDataExtension);
+
+    // 새 폴더가 아직 없고 옛 이름의 폴더가 있으면 한 번 복사해 진행을 이어받는다. 옛 폴더는 지우지 않는다.
+    private static string PrepareSaveRoot()
+    {
+        string root = Path.Combine(Application.persistentDataPath, "SaveData");
+        string companyRoot = Path.GetDirectoryName(Application.persistentDataPath);
+        string legacyRoot = Path.Combine(companyRoot, LegacyProductName, "SaveData");
+        if (Directory.Exists(root) || !Directory.Exists(legacyRoot))
+            return root;
+
+        try
+        {
+            // 복사하다 끊기면 일부만 있는 폴더가 진짜로 보이므로, 임시 폴더에 다 옮긴 뒤 이름을 바꾼다.
+            string temp = root + ".tmp";
+            if (Directory.Exists(temp))
+                Directory.Delete(temp, true);
+            Directory.CreateDirectory(temp);
+            foreach (string file in Directory.GetFiles(legacyRoot))
+                File.Copy(file, Path.Combine(temp, Path.GetFileName(file)));
+            Directory.Move(temp, root);
+            return root;
+        }
+        catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+        {
+            // 빈 새 폴더로 시작하면 다음부터 이어받지 못한다. 이번 실행은 옛 폴더를 쓰고 다음에 다시 시도한다.
+            Debug.LogWarning($"[{nameof(GameDataPaths)}] 옛 저장을 옮기지 못해 옛 폴더를 씁니다: {e.Message}");
+            return legacyRoot;
+        }
+    }
 }

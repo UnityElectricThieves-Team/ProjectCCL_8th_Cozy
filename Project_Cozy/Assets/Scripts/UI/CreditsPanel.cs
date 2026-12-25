@@ -12,7 +12,10 @@ public sealed class CreditsPanel : MonoBehaviour
 {
     public static CreditsPanel Instance { get; private set; }
 
-    [SerializeField, Tooltip("게임 이름을 채울 글자. 이름은 버전 표시와 같은 곳(VersionLabel.GameTitle)에서 가져온다.")]
+    [
+        SerializeField,
+        Tooltip("게임 이름을 채울 글자. 이름은 버전 표시와 같은 곳(Player Settings의 Product Name)에서 가져온다.")
+    ]
     private TMP_Text _gameTitle;
 
     private UIPanel _panel;
@@ -27,7 +30,7 @@ public sealed class CreditsPanel : MonoBehaviour
         Instance = this;
         _panel = GetComponent<UIPanel>();
         if (_gameTitle != null)
-            _gameTitle.text = VersionLabel.GameTitle;
+            _gameTitle.text = Application.productName;
     }
 
     private void OnDestroy()
