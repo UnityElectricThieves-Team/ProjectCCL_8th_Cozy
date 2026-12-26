@@ -49,4 +49,4 @@ Unity 컴파일에 Roslyn 분석기가 걸려 있다. 컴파일은 통과하지�
 
 - 컨트롤러·AI·친밀도 등 게임 로직은 `Project_Cozy/Assets/Scripts/` 아래에.
 - OS 의존 코드(Win32 / WinAPI / P/Invoke)는 **반드시** `Project_Cozy/Assets/Scripts/Platform/`에 (자세한 규칙은 platform.md).
-- 캐릭터 자산 폴더(`Assets/Characters/`)에 스크립트를 두지 않는다.
+- 캐릭터 자산 폴더(`Assets/Art/Characters/`)에 스크립트를 두지 않는다.

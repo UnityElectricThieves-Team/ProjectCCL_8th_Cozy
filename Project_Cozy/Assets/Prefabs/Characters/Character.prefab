@@ -100,7 +100,7 @@ MonoBehaviour:
   _visual:
     _visualStateParameter: VisualState
     _animalOverride: {fileID: 22100000, guid: 252592adae4fe0444b2ac9671a9c2c00, type: 2}
-    _girlOverridePath: GirlForms/White_Girl_Override
+    _girlOverridePath: GirlForms/WhiteCat_Override
     _animalArtFacesLeft: 1
     _startForm: 0
     _startState: 0
@@ -481,6 +481,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ReadyGlow
   _source: {fileID: 5591664294296824350}
   _owner: {fileID: 5990119214145366604}
+  _sizeRatio: 1.08
   _periodSeconds: 1.2
   _peakAlpha: 0.8
 --- !u!1 &7592741081836303986

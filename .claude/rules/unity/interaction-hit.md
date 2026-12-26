@@ -5,8 +5,8 @@ paths:
   - "Project_Cozy/Assets/Scripts/Animation/CloudVisual.cs"
   - "Project_Cozy/Assets/Prefabs/Characters/*.prefab"
   - "Project_Cozy/Assets/Prefabs/Cloud.prefab"
-  - "Project_Cozy/Assets/Assets/ProtoTypeCharacter/**"
-  - "Project_Cozy/Assets/Art/**"
+  - "Project_Cozy/Assets/Art/Characters/**"
+  - "Project_Cozy/Assets/Art/World/**"
   - "Project_Cozy/Assets/Editor/CharacterAtlasBuilder.cs"
 ---
 
@@ -37,8 +37,8 @@ paths:
 - **캐릭터마다 동물 아틀라스와 소녀 아틀라스를 따로 둡니다.** 소녀 그림을 변신할 때만 올리기 위해서입니다. 이유와 이름 규칙은 [character-girl-form.md](character-girl-form.md).
 - **에디터가 저절로 갱신하지는 않습니다.** 에디터를 켜는 것만으로 에셋이 바뀌면, 다른 작업의 커밋에 섞여 들어갑니다.
 - **픽셀 검사가 아틀라스의 픽셀을 읽습니다.** 그래서 아틀라스의 Read/Write를 켜고, 픽셀 자리를 사각형으로 셀 수 있게 Allow Rotation과 Tight Packing을 끕니다.
-- **게임이 쓰지 않는 그림은 담지 않습니다.** 담긴 그림은 쓰든 안 쓰든 빌드에 들어갑니다. 도감에 넣는 그림(이름이 `thumbnail`로 끝나거나 `collection_`으로 시작하는 것)은 이름으로 걸러지고, 안 쓰는 시트가 새로 생기면 빌더의 제외 목록에 더합니다.
-- **`Assets/Art/<이름>/Image` 폴더는 캐릭터만 씁니다.** 빌더가 이 폴더를 찾아 캐릭터로 봅니다. `<이름>` 폴더의 이름을 바꾸면 아틀라스 파일 이름과 빌더의 제외 목록도 함께 바꿉니다. 그대로 두고 갱신하면 같은 시트가 두 아틀라스에 담깁니다.
+- **게임이 쓰지 않는 그림은 담지 않습니다.** 담긴 그림은 쓰든 안 쓰든 빌드에 들어갑니다. `Image` 폴더의 그림은 모두 담기므로, 도감 툴에 올리는 원본은 `Collection` 폴더에 두고 안 쓰는 시트는 `Art/Old`로 옮깁니다([art-assets.md](art-assets.md)).
+- **빌더는 `Assets/Art/Characters/<이름>/Image`가 있는 폴더를 캐릭터로 봅니다.** `<이름>` 폴더의 이름을 바꾸면 아틀라스 파일 이름도 함께 바꿉니다. 그대로 두고 갱신하면 같은 시트가 두 아틀라스에 담깁니다.
 - **프레임 한 칸이 아틀라스 페이지보다 크면 안 됩니다.** 페이지 크기는 빌더에서 확인합니다.
 - 흰 고양이 기본 시트는 담지 않습니다. 작아서 묶어도 거의 줄지 않습니다.
 

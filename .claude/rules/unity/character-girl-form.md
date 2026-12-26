@@ -7,7 +7,7 @@ paths:
   - "Project_Cozy/Assets/Editor/CharacterAtlasBuilder.cs"
   - "Project_Cozy/Assets/Prefabs/Characters/**"
   - "Project_Cozy/Assets/Resources/GirlForms/**"
-  - "Project_Cozy/Assets/Art/*/Image/**"
+  - "Project_Cozy/Assets/Art/Characters/*/Image/**"
 ---
 
 # 소녀 그림 불러오기와 변신 가능 반짝임

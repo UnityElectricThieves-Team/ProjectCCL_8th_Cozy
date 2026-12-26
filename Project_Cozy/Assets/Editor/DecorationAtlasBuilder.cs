@@ -20,7 +20,7 @@ using UnityEngine.U2D;
 /// </summary>
 public static class DecorationAtlasBuilder
 {
-    private const string AtlasPath = "Assets/Art/Common/Props/Decorations.spriteatlasv2";
+    private const string AtlasPath = "Assets/Art/Decorations/Decorations.spriteatlasv2";
 
     // 한 페이지의 최대 변. 가장 큰 장식(팝콘, 982x1345)보다 커야 그림이 줄지 않는다.
     private const int PageSize = 2048;

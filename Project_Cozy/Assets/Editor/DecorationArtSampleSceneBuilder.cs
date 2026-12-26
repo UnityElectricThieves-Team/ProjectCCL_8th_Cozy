@@ -12,7 +12,7 @@ using UnityEngine.SceneManagement;
 public static class DecorationArtSampleSceneBuilder
 {
     private const string ComparisonMenu = "Cozy/Art/장식과 캐릭터 크기 비교 테스트 씬 만들기";
-    private const string DecorationRoot = "Assets/Resources/Decorations";
+    private const string DecorationRoot = "Assets/Prefabs/Decorations";
     private const string SceneFolder = "Assets/Scenes/ArtSample";
     private const float GapPixels = 80f;
     private const float PixelsPerUnit = 100f;
@@ -21,15 +21,19 @@ public static class DecorationArtSampleSceneBuilder
     public static void CreateComparisonScene()
     {
         var paths = FindDecorationPaths();
-        if (paths.Count == 0) throw new InvalidOperationException("장식 프리팹이 없습니다.");
-        var pose = AssetDatabase.LoadAllAssetsAtPath("Assets/Art/CheeseCat/Image/idle.png")
-            .OfType<Sprite>().Single(s => s.name == "idle_0");
+        if (paths.Count == 0)
+            throw new InvalidOperationException("장식 프리팹이 없습니다.");
+        var pose = AssetDatabase
+            .LoadAllAssetsAtPath("Assets/Art/Characters/Cheese/Image/idle.png")
+            .OfType<Sprite>()
+            .Single(s => s.name == "idle_0");
         var character = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Characters/Character.prefab");
         using var controller = new SerializedObject(character.GetComponent<BaseCharacterController>());
         Vector3 scale = controller.FindProperty("_scale._baseScale").vector3Value;
         Bounds silhouette = GetSilhouette(pose, scale);
 
-        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            return;
         Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         var rows = paths.GroupBy(Theme).OrderBy(group => group.Key);
         var lineups = new List<Transform>();
@@ -80,7 +84,7 @@ public static class DecorationArtSampleSceneBuilder
         FrameSceneView(camera);
     }
 
-    private static string DecorationName(string path) => Path.GetFileName(Path.GetDirectoryName(path));
+    private static string DecorationName(string path) => Path.GetFileNameWithoutExtension(path);
 
     private static string Theme(string path)
     {
@@ -93,19 +97,25 @@ public static class DecorationArtSampleSceneBuilder
     private static Bounds GetSilhouette(Sprite pose, Vector3 scale)
     {
         Rect rect = pose.rect;
-        int width = (int)rect.width, height = (int)rect.height;
+        int width = (int)rect.width,
+            height = (int)rect.height;
         Color[] pixels = pose.texture.GetPixels((int)rect.x, (int)rect.y, width, height);
-        int left = width, right = 0, bottom = height, top = 0;
+        int left = width,
+            right = 0,
+            bottom = height,
+            top = 0;
         for (int y = 0; y < height; y++)
         for (int x = 0; x < width; x++)
         {
-            if (pixels[y * width + x].a < 0.1f) continue;
+            if (pixels[y * width + x].a < 0.1f)
+                continue;
             left = Mathf.Min(left, x);
             right = Mathf.Max(right, x + 1);
             bottom = Mathf.Min(bottom, y);
             top = Mathf.Max(top, y + 1);
         }
-        if (left >= right) throw new InvalidOperationException("치즈의 대기 프레임이 비어 있습니다.");
+        if (left >= right)
+            throw new InvalidOperationException("치즈의 대기 프레임이 비어 있습니다.");
         Vector3 Point(int x, int y) => Vector3.Scale(new Vector2(x, y) - pose.pivot, scale) / pose.pixelsPerUnit;
         var bounds = new Bounds();
         bounds.SetMinMax(Point(left, bottom), Point(right, top));
@@ -140,9 +150,7 @@ public static class DecorationArtSampleSceneBuilder
         var paths = new List<string>();
         foreach (string guid in AssetDatabase.FindAssets("t:Prefab", new[] { DecorationRoot }))
         {
-            string path = AssetDatabase.GUIDToAssetPath(guid);
-            if (Path.GetFileName(path) == "decoration.prefab")
-                paths.Add(path);
+            paths.Add(AssetDatabase.GUIDToAssetPath(guid));
         }
         paths.Sort(StringComparer.Ordinal);
         return paths;
