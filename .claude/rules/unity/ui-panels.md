@@ -2,6 +2,7 @@
 paths:
   - "Project_Cozy/Assets/Prefabs/UIPanels/**"
   - "Project_Cozy/Assets/Scripts/UI/**/*.cs"
+  - "Project_Cozy/Assets/Art/UI/Cursors/**"
 ---
 
 # UI 패널 규칙

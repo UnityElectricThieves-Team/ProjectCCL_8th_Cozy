@@ -144,8 +144,6 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
     public float RunSpeed => _state.RunSpeed;
     public float WalkMinDistance => _state.WalkMinDistance;
     public float Gravity => _gravity;
-    public float WakeUpDuration => _state.WakeUpDuration;
-    public float LandDuration => _state.LandDuration;
     public float TransformDuration => _state.TransformDuration;
     public float IdleActionDuration => _state.IdleActionDuration;
     public float PetDuration => _state.PetDuration;

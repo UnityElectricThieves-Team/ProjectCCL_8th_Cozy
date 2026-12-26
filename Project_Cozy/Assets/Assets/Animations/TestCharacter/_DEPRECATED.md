@@ -4,7 +4,7 @@
 
 develop-kk의 캐릭터 애니메이션은 다음 구조로 대체되었습니다:
 - `Animations/AnimationSystem/BaseCharacterAnimatorController` — 13-state 중립 베이스
-- `White_Cat_Override` / `White_Girl_Override` — 폼(동물/소녀)별 AnimatorOverrideController
+- `WhiteCat_Animal_Override` / `Resources/GirlForms/WhiteCat_Override` — 폼(동물/소녀)별 AnimatorOverrideController
 
 주의:
 - **새 작업에 사용하지 마세요.**

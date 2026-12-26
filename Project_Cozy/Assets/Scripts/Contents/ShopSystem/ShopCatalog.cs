@@ -7,7 +7,7 @@ using UnityEngine;
 /// 씬을 얇게 쓰는 원칙(루트 AI_INSTRUCTIONS.md §2)이 깨진다. 이 에셋으로 빼면 씬은 이 에셋을 가리키기만 하고, 상품 추가는 에셋에서 끝난다.
 ///
 /// 여기 늘어놓은 순서는 상점 진열 순서와 무관하다 — 진열 순서는 상점이 따로 정한다.
-/// 아트 폴더에서 상품을 한꺼번에 만들어 이 목록에 넣는 메뉴는 <c>Editor/ShopItemGenerator.cs</c>에 있다.
+/// 프리팹 폴더에서 상품을 한꺼번에 만들어 이 목록에 넣는 메뉴는 <c>Editor/ShopItemGenerator.cs</c>에 있다.
 /// </summary>
 [CreateAssetMenu(menuName = "Cozy/Shop/Shop Catalog")]
 public sealed class ShopCatalog : ScriptableObject

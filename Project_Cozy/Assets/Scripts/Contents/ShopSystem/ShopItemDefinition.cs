@@ -37,14 +37,10 @@ public class ShopItemDefinition : ScriptableObject
     /// <summary>지금 빌드에서 구매에 드는 하트 수. 가격을 보여 주거나 빼는 곳은 <see cref="price"/>가 아니라 이 값을 쓴다.</summary>
     public int CurrentPrice => GameBalance.TestShopPrice ?? price;
 
-    [Tooltip(
-        "배경 전용. 사용 중일 때 화면에 깔리는 프리팹(Resources/Backgrounds/<이름>/background.prefab). 장식은 비워 둔다."
-    )]
+    [Tooltip("배경 전용. 사용 중일 때 화면에 깔리는 프리팹(Prefabs/Backgrounds/<이름>.prefab). 장식은 비워 둔다.")]
     public GameObject backgroundPrefab;
 
-    [Tooltip(
-        "장식 전용. 설치하면 화면에 놓이는 프리팹(Resources/Decorations/<이름>/decoration.prefab). 배경은 비워 둔다."
-    )]
+    [Tooltip("장식 전용. 설치하면 화면에 놓이는 프리팹(Prefabs/Decorations/<이름>.prefab). 배경은 비워 둔다.")]
     public GameObject decorationPrefab;
 
     [Tooltip(

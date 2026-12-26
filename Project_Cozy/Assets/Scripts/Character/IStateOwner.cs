@@ -9,8 +9,6 @@ public interface IStateOwner
     float WalkSpeed { get; }
     float RunSpeed { get; }
     float Gravity { get; }
-    float WakeUpDuration { get; }
-    float LandDuration { get; }
     float TransformDuration { get; }
     float IdleActionDuration { get; }
     float PetDuration { get; }

@@ -3,8 +3,8 @@ paths:
   - "Project_Cozy/Assets/Scripts/Gameplay/Background/**/*.cs"
   - "Project_Cozy/Assets/Scripts/Contents/ShopSystem/Background*.cs"
   - "Project_Cozy/Assets/Prefabs/Background.prefab"
-  - "Project_Cozy/Assets/Resources/Backgrounds/**"
-  - "Project_Cozy/Assets/Art/Environment/**"
+  - "Project_Cozy/Assets/Prefabs/Backgrounds/**"
+  - "Project_Cozy/Assets/Art/Backgrounds/**"
 ---
 
 # 배경 규약
@@ -13,7 +13,7 @@ paths:
 
 ## 배경은 아트가 만든 프리팹 하나입니다
 
-배경 상품 하나는 아트가 만든 배경 프리팹 하나입니다(`Resources/Backgrounds/<이름>/background.prefab`). 한 배경이 그림 여러 층(하늘·방 등)과 파티클(별똥별 등)을 함께 담을 수 있어야 해서, 그림 한 장을 받는 방식을 버렸습니다.
+배경 상품 하나는 아트가 만든 배경 프리팹 하나입니다(`Prefabs/Backgrounds/<상품 이름>.prefab`). 한 배경이 그림 여러 층(하늘·방 등)과 파티클(별똥별 등)을 함께 담을 수 있어야 해서, 그림 한 장을 받는 방식을 버렸습니다.
 
 **프리팹은 아트 작업물을 거의 그대로 씁니다.** 개발 쪽에서 그림 크기를 바꾸지 않습니다. 배경 높이의 표준은 마스터 캔버스 기준 500px(베이스 공간 px — 정의는 [viewport-coordinates.md](viewport-coordinates.md))이지만, 배경마다 조금씩 달라도 됩니다. 크기나 비율이 이상하면 코드로 메우지 않고 아트에 수정을 요청합니다.
 
@@ -25,8 +25,8 @@ paths:
 
 Sliced와 Tiled는 그림 임포트의 Mesh Type이 Full Rect여야 제대로 그려집니다. Tight면 Unity가 경고를 띄우고 무늬가 틀어집니다.
 
-- 상품은 배경 프리팹을 직접 참조합니다. `Resources/`에 있는 것은 아트가 처음 넣은 자리일 뿐이고, 경로 문자열로 읽지 않습니다. 장식과 같은 이유입니다([decoration-placement.md](decoration-placement.md)).
-- 상점 썸네일(`icon`)은 배경 프리팹과 따로 둡니다. 썸네일은 상점 카드 비율에 맞춘 작은 그림이라 배경 원본으로 대신할 수 없습니다. 썸네일 파일 이름과 자리는 장식과 같은 폴더 규약을 따릅니다([decoration-placement.md](decoration-placement.md)의 상품 목록 항목).
+- 상품은 배경 프리팹을 직접 참조합니다. 경로 문자열로 읽지 않습니다. 이유는 [art-assets.md](art-assets.md)에 있습니다.
+- 상점 썸네일(`icon`)은 배경 프리팹과 따로 둡니다. 썸네일은 상점 카드 비율에 맞춘 작은 그림이라 배경 원본으로 대신할 수 없습니다. 썸네일의 파일 이름과 자리는 [art-assets.md](art-assets.md)에 있습니다.
 
 ## 배경은 뷰포트 아래 변에 붙습니다
 

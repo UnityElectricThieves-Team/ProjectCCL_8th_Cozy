@@ -2,8 +2,8 @@
 paths:
   - "Project_Cozy/Assets/Scripts/Character/**/*.cs"
   - "Project_Cozy/Assets/Prefabs/Characters/*.prefab"
-  - "Project_Cozy/Assets/Assets/ProtoTypeCharacter/**"
-  - "Project_Cozy/Assets/Art/*/Image/**"
+  - "Project_Cozy/Assets/Art/Characters/*/Image/**"
+  - "Project_Cozy/Assets/Art/Characters/WhiteCat/**"
 ---
 
 # 캐릭터 지면·발 규약

@@ -129,12 +129,13 @@ Claude가 직접 고쳐도 되는 것과 사용자가 Unity에서 고칠 것을 
 
 ### 예외: 게임 버전
 
-ProjectSettings의 게임 버전 한 줄은 Claude가 고칩니다. 플레이어나 팀에 보여 줄 빌드를 새로 만들 때마다 끝자리를 하나 올립니다(0.1.1 → 0.1.2, 2026-12-25 결정). 앞의 두 자리는 사용자가 말했을 때만 바꿉니다. ProjectSettings는 늘 로드되어 있어 사전작업만으로는 확실하지 않으므로 확인 단계를 둡니다.
+ProjectSettings의 게임 버전 한 줄은 Claude가 고칩니다. 플레이어나 팀에 보여 줄 빌드를 새로 만들 때마다 끝자리를 하나 올립니다(0.1.1 → 0.1.2, 2026-12-25 결정). 앞의 두 자리는 사용자가 말했을 때만 바꿉니다. 주요 배포 버전이라 가운데 자리를 올릴 때는 끝자리를 0으로 되돌립니다(0.1.14 → 0.2.0). 태그에 날짜를 붙이는 방식은 [git.md](../git.md)에 있습니다. ProjectSettings는 늘 로드되어 있어 사전작업만으로는 확실하지 않으므로 확인 단계를 둡니다.
 
 1. 사전작업에 Project Settings 창 닫기를 더합니다.
 2. 고친 뒤 `unity recompile`로 에셋을 다시 읽히고, `PlayerSettings.bundleVersion`을 `script eval`로 읽어 새 버전인지 확인합니다. Unity가 켜진 채 밖에서 바뀐 ProjectSettings를 다시 읽지 않을 수 있기 때문입니다.
 3. 안 보이면 Unity가 옛 값을 들고 있는 것이니, 사용자가 Player Settings에 직접 입력합니다.
 4. 커밋은 새 버전을 확인한 뒤에 하고, [project-settings.md](project-settings.md)대로 다른 작업과 분리합니다.
+5. 팀이나 플레이어에게 줄 빌드면 확인한 뒤 `main`에 합치고 태그를 답니다. 순서는 [git.md](../git.md)의 "버전을 `main`에 기록할 때" 절에 있습니다.
 
 ## `unity` CLI로 열린 에디터 다루기
 
@@ -161,7 +162,7 @@ ProjectSettings의 게임 버전 한 줄은 Claude가 고칩니다. 플레이어
 - **1등급 파일**(C#, 문서, Strings.json 등)은 Claude가 `.meta`와 함께 옮깁니다. 경로 문자열로 기대는 곳은 grep으로 찾아 함께 고칩니다. C# 파일은 Editor·Plugins 경계를 넘기지 않습니다.
 - **Unity 에셋**(프리팹, ScriptableObject, 그림·오디오, 씬, Animator, 설정 에셋 등, 그 에셋이 든 폴더 포함)은 Claude가 CLI의 `asset move`·`asset rename`으로 옮기거나, 사용자가 Unity의 Project 창에서 옮깁니다. 둘 다 Unity가 `.meta`(guid)와 빌드 목록을 함께 챙깁니다. 셸이나 파일 도구로 옮기지는 않습니다.
   - 옮기기 전에 Claude가 그 경로·파일 이름·폴더 이름에 기대는 곳을 grep으로 찾아 알립니다. Unity가 옮겨도 이런 문자열은 따라오지 않습니다. 대상은 코드, `.claude/rules`의 paths와 `AI_INSTRUCTIONS.md`·`AGENTS.md`·CLAUDE.md 링크(경로가 바뀌면 그 규칙이 오류 없이 더는 로드되지 않습니다), ProjectSettings의 경로 문자열(예: Preset Manager의 BGM 폴더 필터 — 고치는 일은 3등급이라 값만 안내), 폰트 에셋이면 `Strings.json`의 `fonts` 키와 stringID의 `font`입니다.
-  - 예: 상품 생성 메뉴는 장식·배경 폴더와 상품 목록 에셋의 경로, 폴더 안 파일 이름을 상수로 들고 있습니다. 목록 에셋을 옮기면 메뉴가 옛 경로에 두 번째 목록을 새로 만들고, 씬은 옮긴 목록을 계속 가리켜, 이후 새 상품이 상점에서 조용히 빠집니다.
+  - 예: 상품 생성 메뉴는 장식·배경의 프리팹 폴더와 썸네일 폴더, 상품 목록 에셋의 경로를 상수로 들고 있습니다. 목록 에셋을 옮기면 메뉴가 옛 경로에 두 번째 목록을 새로 만들고, 씬은 옮긴 목록을 계속 가리켜, 이후 새 상품이 상점에서 조용히 빠집니다.
   - 기대는 코드는 1등급이라 Claude가 함께 고치고, 저장 키가 바뀌는 경우가 생기면 위의 "살릴지 버릴지"를 따릅니다.
   - 오디오를 BGM 폴더로 옮겨도 Streaming 프리셋은 처음 임포트할 때만 걸립니다(audio.md).
 
