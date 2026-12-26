@@ -15,6 +15,7 @@ Always-on-Top, borderless + resize, 클릭 투과, 비포커스 키/마우스 �
 Windows 창의 외형, 입력 통과, 이동·리사이즈를 관리한다.
 
 - `Core/WindowManager.cs` — HWND와 WndProc의 단일 소유자. 사용 조건: 한 실행에서 하나만, 한 번만 만든다(동시에 둘 두거나 씬을 다시 불러 새로 만들지 않는다) — 창 프로시저 칸이 static이고 설치할 때마다 새 델리게이트를 만든다. DWM 투명화, Topmost, 클릭 통과, 영역 적용을 담당. PC 종료·로그오프도 여기서 static 이벤트 `SessionEnding`으로 알린다(미뤄 둔 저장을 바로 쓰는 용도). 그래서 창 프로시저는 늘 설치하고, 창 크기·이동 처리는 `_resizable`이 켜졌을 때만 한다. Topmost는 유저 설정이 정한다 — 게임 쪽 적용자(`Gameplay/DesktopIntegrationApplier`)가 `SetTopmost`로 걸고, 인스펙터 값은 그 전까지의 부팅 기본값이다
+- `Core/GameForeground.cs` — 게임 창이 지금 앞에 있는지(`IsInFront`). OutFocus 훅과 프레임 정책이 함께 쓴다. `Application.isFocused`만 보면 안 되는 이유는 [platform.md](../../../../.claude/rules/unity/platform.md)
 - `Input/WindowsCursorToUnityScreen.cs` — 클릭 통과 중에도 OS 커서를 Unity 화면 좌표로 제공
 - `HitTesting/HitTestCalculator.cs` — 마우스 좌표 → `ResizeHitZone` 판정 (순수 C#, EditMode 테스트 가능)
 - `HitTesting/ResizeHitZone.cs` — Caption 이동 + 8방향 리사이즈 판정값과 Win32 NCHITTEST 매핑
@@ -41,8 +42,8 @@ Windows 로그인 시 자동 실행. 두 경로 중 어느 쪽을 쓸지는 게�
 포커스 상태와 무관한 입력 수집.
 
 - `GlobalKeyInput.cs` — 전역 키 입력 소스. `WH_KEYBOARD_LL` + `InputSystem.onAnyButtonPress`를 단일 이벤트 `KeyPressed(Key)`로 추상화 — 포커스 유무에 따라 두 OS 경로가 상호 배타적으로 fire하지만 소비자는 그 차이를 모름. LL 훅 경로는 keydown마다 보고한다(**자동 반복 포함** — 누른 순간만 알린다는 platform.md 약속을 아직 따르지 않음). 모디파이어/조합키/keyup 미지원(필요 시 KeyEvent 형태로 확장). (이전 명칭: `GlobalKeyboardHook` — `[MovedFrom]`으로 prefab 호환) 사용 조건: 콜백 보관 칸이 static이다 — 동시에 켜진 인스턴스를 둘 이상 두지 않는다(소비자마다 붙이지 않는다).
-- `OutFocusKeyHook.cs` — 게임 창이 포커스를 잃은 상태에서 들어오는 키 입력만 **static 이벤트** `KeyPressed(Key)`로 방송(소비자는 참조 없이 구독). 누른 순간만 방송하고 자동 반복은 훅이 거른다. `WH_KEYBOARD_LL` 등록 + 메인 스레드에서 게임 창이 앞에 없을 때만 통과(판정은 부모 `OutFocusLowLevelHook`). 키 매핑은 `Win32KeyMap`에 위임. *OutFocus 전용* 추상화 — 포커스 무관 통합 소스는 `GlobalKeyInput`. 사용 조건: 실행 중에 컴포넌트나 그 GameObject를 껐다 켜지 않는다 — 끌 때 훅 종료 대기가 시간을 넘기면 옛 훅이 남을 수 있고, 그 뒤 다시 켜면 옛 훅의 칸이 덮인다.
-- `OutFocusLowLevelHook.cs` — 위아래 두 OutFocus 훅의 공통 부모. 훅 등록·해제, 훅 스레드, 주기적으로 다시 걸기, 게임 창이 앞에 있는지 판정을 맡는다(이유는 [platform.md](../../../../.claude/rules/unity/platform.md)).
+- `OutFocusKeyHook.cs` — 게임 창이 포커스를 잃은 상태에서 들어오는 키 입력만 **static 이벤트** `KeyPressed(Key)`로 방송(소비자는 참조 없이 구독). 누른 순간만 방송하고 자동 반복은 훅이 거른다. `WH_KEYBOARD_LL` 등록 + 메인 스레드에서 게임 창이 앞에 없을 때만 통과(판정은 `GameForeground`). 키 매핑은 `Win32KeyMap`에 위임. *OutFocus 전용* 추상화 — 포커스 무관 통합 소스는 `GlobalKeyInput`. 사용 조건: 실행 중에 컴포넌트나 그 GameObject를 껐다 켜지 않는다 — 끌 때 훅 종료 대기가 시간을 넘기면 옛 훅이 남을 수 있고, 그 뒤 다시 켜면 옛 훅의 칸이 덮인다.
+- `OutFocusLowLevelHook.cs` — 위아래 두 OutFocus 훅의 공통 부모. 훅 등록·해제, 훅 스레드, 주기적으로 다시 걸기를 맡고, 게임 창이 앞에 없을 때만 보고한다(이유는 [platform.md](../../../../.claude/rules/unity/platform.md)).
 - `OutFocusMouseHook.cs` — OutFocus 마우스 버튼 down 3종(left/right/middle)을 **static 이벤트** `ButtonPressed(MouseButton)`로 방송. `WH_MOUSE_LL` 등록 + 같은 포커스 판정. 이동·휠·up·xbutton은 다루지 않는다. 사용 조건: 실행 중에 컴포넌트나 그 GameObject를 껐다 켜지 않는다 — 끌 때 훅 종료 대기가 시간을 넘기면 옛 훅이 남을 수 있고, 그 뒤 다시 켜면 옛 훅의 칸이 덮인다.
 - `UserInputClock.cs` — 포커스 무관하게 마지막 버튼 입력(키·마우스) 시각만 드는 static 클래스. `SecondsSinceLastInput` 하나를 내준다. 캐릭터 수면의 무입력 판정은 이것을 쓴다. `GlobalKeyInput`과 달리 어떤 키인지는 알리지 않는다. 관리자 모드로 거르지 않는다.
 - `Win32KeyMap.cs` — Win32 가상 키코드 → `UnityEngine.InputSystem.Key` 매핑. 순수 로직(`UnityEngine` 의존 없음 → EditMode 테스트 가능). LL 훅 경로에서 vkCode를 `Key`로 바꿀 때 쓴다.
