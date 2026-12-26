@@ -7,6 +7,7 @@ paths:
   - "Project_Cozy/Assets/Localization/**"
   - "Project_Cozy/Assets/Prefabs/UIPanels/**/*.prefab"
   - "Project_Cozy/Assets/Fonts/**"
+  - "Tool/FontSubset/**"
 ---
 
 # 다중 언어(로컬라이제이션) 규약
