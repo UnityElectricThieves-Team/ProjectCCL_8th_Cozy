@@ -20,7 +20,7 @@ using UnityEngine;
 /// 실제 적용은 각 소비자가 여기 값을 읽어 처리한다. 지금 연결된 소비자:
 /// 언어(<see cref="LocalizationManager"/>), 소녀 변신 금지·변신 가능 반짝임·캐릭터 크기(<see cref="CharacterManager"/>가 캐릭터에 건다),
 /// 볼륨·음소거(<see cref="AudioVolumeApplier"/>), 배경음악 곡(<see cref="BgmPlayer"/>), 항상 위·자동 실행(<see cref="DesktopIntegrationApplier"/>),
-/// 관리자 모드(<see cref="SpawnPointManager"/>가 다른 앱 입력을 셀지 정하고, <see cref="DesktopIntegrationApplier"/>가 관리자 권한으로 다시 실행한다), 전체 크기(<see cref="WorldZoomApplier"/>), UI 크기(<see cref="UIScaleApplier"/>),
+/// 관리자 모드(<see cref="DesktopIntegrationApplier"/>가 관리자 권한으로 다시 실행한다), 전체 크기(<see cref="WorldZoomApplier"/>), UI 크기(<see cref="UIScaleApplier"/>),
 /// 모니터(<see cref="MonitorApplier"/>), 파티클 효과(<see cref="BackgroundStage"/>), 구름·캐릭터 수치(<see cref="CountLabel"/>).
 ///
 /// 씬 단일 인스턴스(Singleton). <see cref="HeartSystem"/>과 같은 패턴.

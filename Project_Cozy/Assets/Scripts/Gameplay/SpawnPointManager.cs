@@ -19,7 +19,8 @@ using UnityEngine.InputSystem.Utilities; // .Call() extension method
 ///
 /// 중복 카운트 안전: InputSystem은 창 비활성 시 자체적으로 fire 안 하고, OutFocus 훅은 <c>Application.isFocused</c>로 게이트 → 두 경로가 자연 배타적.
 ///
-/// OutFocus 두 채널은 유저 설정 '관리자 모드'가 켜져 있을 때만 센다(<see cref="SettingsManager.AdministratorMode"/>).
+/// OutFocus 두 채널은 유저 설정 '관리자 모드'와 상관없이 늘 센다. 관리자 모드는 관리자 권한으로 도는 프로그램이 앞에 있을 때도
+/// 훅이 입력을 받게 할 뿐이다(<see cref="DesktopIntegrationApplier"/>).
 ///
 /// 저장은 값이 바뀔 때마다 하지 않고 <see cref="_saveIntervalSeconds"/>마다 한 번, 그리고 끝날 때 한 번 한다.
 /// 끝날 때는 게임 종료와 PC 종료·로그오프(<see cref="WindowManager.SessionEnding"/>) 둘 다다 — 뒤의 경우에는 OnApplicationQuit이 불리지 않는다.
@@ -142,20 +143,7 @@ public class SpawnPointManager : MonoBehaviour
         }
     }
 
-    private void OnOutFocusKey(Key _)
-    {
-        if (CountsOutFocusInput)
-            Increment();
-    }
+    private void OnOutFocusKey(Key _) => Increment();
 
-    private void OnOutFocusMouseButton(MouseButton _)
-    {
-        if (CountsOutFocusInput)
-            Increment();
-    }
-
-    // 유저 설정 '관리자 모드' = 다른 앱을 쓰는 중에 들어온 입력도 스폰 기운으로 셀지. Windows 관리자 권한과는 무관하다.
-    // 매니저가 없는 씬(테스트 등)에서는 예전처럼 센다. 캐릭터 수면 판정은 이 설정과 상관없이 포커스 밖 입력을 센다.
-    private static bool CountsOutFocusInput =>
-        SettingsManager.Instance == null || SettingsManager.Instance.AdministratorMode;
+    private void OnOutFocusMouseButton(MouseButton _) => Increment();
 }
