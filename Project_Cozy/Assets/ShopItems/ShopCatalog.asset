@@ -19,7 +19,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: cbb343da1cfe5464c93f7750ab9a458c, type: 2}
   - {fileID: 11400000, guid: 2a026ce49b92667469e854d2f2396028, type: 2}
   - {fileID: 11400000, guid: dfd419666e64da1439850d94c527c90f, type: 2}
-  - {fileID: 11400000, guid: 645600fc52bbfaf4b8e6295b89e3ca26, type: 2}
   - {fileID: 11400000, guid: 9f1a8b69ecb953d40a04835201d834ba, type: 2}
   - {fileID: 11400000, guid: 44d5476862d3b2641aee707217613db4, type: 2}
   - {fileID: 11400000, guid: 51384112e0e0abd4783ab89875c0f4c3, type: 2}
@@ -50,6 +49,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 679a3736b7ad5f14caa42e0a24cc371c, type: 2}
   - {fileID: 11400000, guid: 540769d280dabf7458b73ff16b3fdfd2, type: 2}
   - {fileID: 11400000, guid: 290c08412b862ab41be9fcff5b517375, type: 2}
+  - {fileID: 11400000, guid: 7a8e110ba90b46b4abdd13fb08cd79b4, type: 2}
   backgrounds:
   - {fileID: 11400000, guid: 610208c9cefb3454b89b7e7cee57d71a, type: 2}
   - {fileID: 11400000, guid: 1ae018ae6e44a9340b9684851a3211a5, type: 2}

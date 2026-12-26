@@ -10,13 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6111ad88a1bd97647bb7ebdd01ee283e, type: 3}
-  m_Name: Deco_OldFashionedTheater_PopcornBucket
+  m_Name: Deco_CozyLoveseat
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemDefinition
-  id: deco_oldfashionedtheater_popcornbucket
-  icon: {fileID: 21300000, guid: 1f0e85701110dde4d9b45bec58113455, type: 3}
+  id: deco_cozyloveseat
+  icon: {fileID: 21300000, guid: 725bb39b2e8bb0e459cf649ebe902e49, type: 3}
   price: 10
   backgroundPrefab: {fileID: 0}
-  decorationPrefab: {fileID: 2036766477601679473, guid: f57afccad7f8c4c41836a87838ba8883, type: 3}
+  decorationPrefab: {fileID: 3542988648502508076, guid: 61683c74fff298b4e98c426428dde794, type: 3}
   placementKind: 0
-  supportRole: 1
-  surfaceInsetPx: 0
