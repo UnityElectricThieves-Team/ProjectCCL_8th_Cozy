@@ -3,9 +3,14 @@
     "Hakgyoansim Nadeuri TTF L SDF": { "scale": 1, "characterSpacing": 0, "boldSpacing": 7, "lineHeight": 1.02 },
     "Hakgyoansim Nadeuri TTF B SDF": { "scale": 1, "characterSpacing": 0, "boldSpacing": 7, "lineHeight": 1.02 },
     "NotoSansCJKkr-Regular SDF": { "scale": 0.85, "characterSpacing": 0, "boldSpacing": 0, "lineHeight": 1.2 },
-    "NotoSansJP-Regular SDF": { "scale": 0.8, "characterSpacing": 0, "boldSpacing": 0, "lineHeight": 1.275 },
-    "NotoSansSC-Regular SDF": { "scale": 0.8, "characterSpacing": 0, "boldSpacing": 0, "lineHeight": 1.275 },
-    "NotoSansTC-Regular SDF": { "scale": 0.8, "characterSpacing": 0, "boldSpacing": 0, "lineHeight": 1.275 }
+    "BalsamiqSans-Regular SDF": { "scale": 0.85, "characterSpacing": 0, "boldSpacing": 0, "lineHeight": 1.2 },
+    "BalsamiqSans-Bold SDF": { "scale": 0.85, "characterSpacing": 0, "boldSpacing": 0, "lineHeight": 1.2 },
+    "ZenMaruGothic-Medium SDF": { "scale": 0.8, "characterSpacing": 0, "boldSpacing": 0, "lineHeight": 1.275 },
+    "ZenMaruGothic-Bold SDF": { "scale": 0.8, "characterSpacing": 0, "boldSpacing": 0, "lineHeight": 1.275 },
+    "CozyYuanSC-Regular SDF": { "scale": 0.8, "characterSpacing": 0, "boldSpacing": 0, "lineHeight": 1.275 },
+    "CozyYuanSC-Bold SDF": { "scale": 0.8, "characterSpacing": 0, "boldSpacing": 0, "lineHeight": 1.275 },
+    "GenSenRounded2TW-M SDF": { "scale": 0.8, "characterSpacing": 0, "boldSpacing": 0, "lineHeight": 1.275 },
+    "GenSenRounded2TW-B SDF": { "scale": 0.8, "characterSpacing": 0, "boldSpacing": 0, "lineHeight": 1.275 }
   },
   "strings": {
   "UISettings.title": { "ko-KR": "옵션", "en-US": "Options", "ja-JP": "オプション", "zh-Hans": "选项", "zh-Hant": "選項" },
