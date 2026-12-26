@@ -7,7 +7,7 @@ using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.InputSystem.Utilities;
 
 /// <summary>
-/// 캐릭터 상태 머신 + Sleep 정책. 11개 <see cref="CharacterState"/> 중 지속적 상태를 State 클래스로 다룬다.
+/// 캐릭터 상태 머신 + Sleep 정책. <see cref="CharacterState"/>마다 State 클래스 하나를 둔다(들어가는 코드가 없는 Interact는 빼고).
 /// 순수 C# <see cref="SerializableAttribute"/> 클래스 — <see cref="BaseCharacterController"/>가 <c>[SerializeField]</c>로 nested 보유.
 ///
 /// State 전환은 두 경로:
@@ -45,18 +45,7 @@ public sealed class StateModule
     private float _petDuration = 1.2f;
 
     [Tooltip(
-        "취침에서 깨어나 대기로 넘어가기까지의 기상 모션 시간(초).\n"
-            + "이 동안에는 쓰담·잡기 같은 외부 요청을 모두 무시한다."
-    )]
-    [SerializeField]
-    private float _wakeUpDuration = 0.6f;
-
-    [Tooltip("낙하 후 착지 모션 시간(초).\n" + "이 동안에는 쓰담·잡기 같은 외부 요청을 모두 무시한다.")]
-    [SerializeField]
-    private float _landDuration = 0.4f;
-
-    [Tooltip(
-        "변신 이펙트 시간(초). 중간 지점에서 동물↔소녀 폼이 바뀐다.\n"
+        "변신에 걸리는 시간(초). 중간 지점에서 동물↔소녀 폼이 바뀐다.\n"
             + "이 동안에는 쓰담·잡기 같은 외부 요청을 모두 무시한다."
     )]
     [SerializeField]
@@ -89,6 +78,7 @@ public sealed class StateModule
     private BaseCharacterState _current;
 
     private IDisposable _anyButtonSubscription;
+    private int _wokeUpFrame = -1;
 
     /// <summary>
     /// 사용자가 잠들 만큼 오래 입력하지 않았는가. 수면 정책의 판정식은 이것 하나다.
@@ -99,8 +89,6 @@ public sealed class StateModule
     public float WalkSpeed => _walkSpeed;
     public float RunSpeed => _runSpeed;
     public float WalkMinDistance => _walkMinDistance;
-    public float WakeUpDuration => _wakeUpDuration;
-    public float LandDuration => _landDuration;
     public float TransformDuration => _transformDuration;
     public float IdleActionDuration => _idleActionDuration;
     public float PetDuration => _petDuration;
@@ -125,11 +113,9 @@ public sealed class StateModule
         RegisterState(new WalkState());
         RegisterState(new RunState());
         RegisterState(new SleepState());
-        RegisterState(new WakeUpState());
         RegisterState(new PetState());
         RegisterState(new GrabbedState());
         RegisterState(new FallState());
-        RegisterState(new LandState());
         RegisterState(new TransformState());
         RegisterState(new IdleActionState());
     }
@@ -228,11 +214,8 @@ public sealed class StateModule
 
     // ===== Request* API =====
 
-    /// <summary>기획서 §🛡️ "상태 잠금" — 이 상태들 중에는 외부 Request* 모두 무시 (모션 중단 방지).</summary>
-    private bool IsLockedState =>
-        CurrentStateId == CharacterState.WakeUp
-        || CurrentStateId == CharacterState.Land
-        || CurrentStateId == CharacterState.Transform;
+    /// <summary>기획서 §🛡️ "상태 잠금" — 이 상태에서는 외부 Request* 모두 무시 (모션 중단 방지).</summary>
+    private bool IsLockedState => CurrentStateId == CharacterState.Transform;
 
     public void RequestSleep()
     {
@@ -253,7 +236,8 @@ public sealed class StateModule
     {
         if (CurrentStateId != CharacterState.Sleep)
             return;
-        ChangeState(CharacterState.WakeUp);
+        _wokeUpFrame = Time.frameCount;
+        ChangeState(CharacterState.Idle);
     }
 
     public void RequestFall()
@@ -307,6 +291,10 @@ public sealed class StateModule
             // 수면 중 우클릭은 기상(RecordInput→RequestWakeUp) 입력으로 처리되게 변신 금지(경합 제거).
             if (CurrentStateId == CharacterState.Sleep)
                 return false;
+            // 같은 우클릭이 여기(기상)와 InputInteractionManager(변신 요청) 두 곳으로 온다. 두 Update의 순서가 정해져 있지 않아,
+            // 먼저 깬 뒤에 변신 요청이 오면 클릭 한 번에 둘 다 된다. 그래서 깨어난 프레임에는 받지 않는다.
+            if (Time.frameCount == _wokeUpFrame)
+                return false;
             return true;
         }
     }
@@ -322,7 +310,7 @@ public sealed class StateModule
     // ===== State 전환 =====
 
     /// <summary>
-    /// 지금 상태와 같아도 나갔다가 다시 들어간다. 잠금 상태(WakeUp/Land/Transform)도 끊는다 — 진행 중이던 변신은 취소된다.
+    /// 지금 상태와 같아도 나갔다가 다시 들어간다. 잠금 상태(Transform)도 끊는다 — 진행 중이던 변신은 취소된다.
     /// 숨었던 캐릭터가 다시 켜질 때만 쓴다. 꺼지면 그림 쪽 상태가 초기화되는데 이 상태 머신은 옛 상태를 들고 있어서,
     /// 같은 상태라며 건너뛰면 그림과 상태가 어긋나고 낙하 속도 같은 상태 안의 값도 이어진다.
     /// 이유는 .claude/rules/unity/character-state-machine.md "낙하와 최초 등장".
@@ -366,7 +354,7 @@ public sealed class StateModule
     ///
     /// **기상은 캐릭터를 향하지 않은 입력에만 시킨다.** 확정안은 자는 캐릭터를 좌클릭하면
     /// 깨우는 대신 쓰담이 뜨도록 정하고 있다. 쓰담 모션이 끝나면 대기로 나오므로 결과적으로는
-    /// 일어나지만, 기상 모션을 거치지 않는다는 점이 다르다.</summary>
+    /// 일어난다.</summary>
     private void RecordInput(bool aimedAtCharacter)
     {
         if (aimedAtCharacter)

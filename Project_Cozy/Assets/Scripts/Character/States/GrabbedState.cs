@@ -41,7 +41,7 @@ public sealed class GrabbedState : BaseCharacterState
         owner.SetWorldPosition(world + _grabOffset);
 
         // 놓으면 무조건 낙하다 — 발이 이미 바닥에 있었는지 따지지 않는다(확정안).
-        // 바닥에 붙은 채 놓으면 Fall이 같은 프레임에 접지를 보고 Land로 넘어간다.
+        // 바닥에 붙은 채 놓으면 Fall이 같은 프레임에 접지를 보고 Idle로 넘어간다.
         if (mouse.leftButton.wasReleasedThisFrame)
             owner.ChangeState(CharacterState.Fall);
     }

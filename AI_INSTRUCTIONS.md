@@ -133,7 +133,7 @@
 - `unity/character-ownership.md` — 캐릭터 보유·배치 기록 규약(캐릭터는 씬에 두지 않음, 보유한 캐릭터는 모두 만들고 귀환은 숨기기, id는 저장 키라 불변, 첫 실행은 캐릭터 없이 튜토리얼로 시작, 등장은 뷰포트 확정 후, 해금은 구름 클릭·기준은 도감 정의(튜토리얼 해금만 예외), 도감은 `CharacterId`로 기록을 읽고, 귀환·소환은 `CharacterOwnership`의 메서드로만, 튜토리얼 동안 소녀 변신 금지를 잠시 푸는 정본). `CharacterOwnership`·`CharacterManager`·`CloudController`, 도감 컨트롤러·도감 데이터 모델, GameScene, 캐릭터·구름 프리팹을 열 때
 - `unity/character-affinity.md` — 캐릭터 친밀도 규약(누적값 하나·줄지 않음, 오르는 경로의 정본 — 튜토리얼의 시작값·올리기 포함, 저장은 CharacterOwnership이 오를 때마다, 복원은 이벤트 없이, 하트는 저장된 친밀도 기준). 친밀도 모듈·하트 지급·캐릭터 기록·상태 글자 스크립트를 열 때
 - `unity/character-shadow.md` — 캐릭터 그림자 규약. `ShadowProjector`·캐릭터 프리팹을 열 때
-- `unity/character-girl-form.md` — 소녀 그림을 변신할 때만 불러오는 규약(씬·프리팹은 소녀 그림을 직접 참조하지 않음, 클립 세트는 `Resources/GirlForms/`, 동물·소녀 아틀라스 분리)과 변신 가능 반짝임. `VisualModule`·`TransformState`·`ReadyGlow`·캐릭터 프리팹·아틀라스 빌더·캐릭터 그림을 열 때
+- `unity/character-girl-form.md` — 소녀 그림을 변신할 때만 불러오는 규약(씬·프리팹은 소녀 그림을 직접 참조하지 않음, 클립 세트는 `Resources/GirlForms/`, 동물·소녀 아틀라스 분리, 재생되는 칸을 비우면 고양이가 보임·변신은 대기 동작으로 그림)과 변신 가능 반짝임. `VisualModule`·`TransformState`·`ReadyGlow`·캐릭터 프리팹·아틀라스 빌더·캐릭터 그림을 열 때
 - `unity/character-state-machine.md` — 캐릭터 상태 전이 확정안. **캐릭터 행동 로직의 유일한 본.** Character 스크립트·캐릭터 프리팹·Animator 자산을 열 때
 - `unity/interaction-hit.md` — 월드 오브젝트의 마우스 판정 규약(판정은 그림 외곽선에서, 콜라이더와 픽셀 검사의 역할 분담, 콜라이더 위치, 캐릭터 그림을 아틀라스로 묶는 이유와 갱신 메뉴, 구름 연출 — 그림만 둥둥·판정은 offset으로 따라감·활성은 뒤의 빛 테두리·수치는 컴포넌트에, 구름 호버는 콜라이더만). Interaction 스크립트·`CloudController`·`CloudVisual`·캐릭터·구름 프리팹·캐릭터 그림 임포트 설정·`CharacterAtlasBuilder`를 열 때
 - `unity/background.md` — 배경 규약(아트 프리팹을 그대로 씀, 그림 아래 끝을 뷰포트 아래 변에, 뷰포트 밖은 마스크로 자름, "항상 위"가 꺼져 있을 때만 배경이 클릭을 받음·아트 프리팹에는 콜라이더 금지, 설정에서 파티클 끄기). 배경 스크립트·`Background.prefab`·배경 프리팹·배경 아트를 열 때
