@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemDefinition
   id: deco_wallclock
   icon: {fileID: 21300000, guid: debe0e8f9608a4344a4e13ed3908b2ca, type: 3}
-  price: 10
+  price: 800
   backgroundPrefab: {fileID: 0}
   decorationPrefab: {fileID: 8990236333250002774, guid: cea6fdf2506d5f84d8a7f85a6b8c714d, type: 3}
   placementKind: 1
+  supportRole: 0
+  surfaceInsetPx: 0

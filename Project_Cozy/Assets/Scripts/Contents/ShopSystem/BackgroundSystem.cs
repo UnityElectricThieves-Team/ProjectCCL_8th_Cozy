@@ -107,7 +107,7 @@ public sealed class BackgroundSystem : MonoBehaviour
     {
         if (item == null || _data.ownedIds.Contains(item.id))
             return false;
-        if (HeartSystem.Instance == null || !HeartSystem.Instance.TrySpend(item.price))
+        if (HeartSystem.Instance == null || !HeartSystem.Instance.TrySpend(item.CurrentPrice))
             return false;
 
         _data.ownedIds.Add(item.id);

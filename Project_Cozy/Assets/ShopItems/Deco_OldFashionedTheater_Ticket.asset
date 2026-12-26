@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemDefinition
   id: deco_oldfashionedtheater_ticket
   icon: {fileID: 21300000, guid: 2a383169bf984da4ca83f719036143bb, type: 3}
-  price: 10
+  price: 200
   backgroundPrefab: {fileID: 0}
   decorationPrefab: {fileID: 3763390619189374649, guid: 3b2017e9725538c46b26875f3369ff88, type: 3}
   placementKind: 0

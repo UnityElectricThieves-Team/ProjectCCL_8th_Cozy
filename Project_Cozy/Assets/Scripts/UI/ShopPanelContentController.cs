@@ -249,7 +249,7 @@ public sealed class ShopPanelContentController : MonoBehaviour
     // 문화권에 따라 결과가 달라지지 않도록 문자열 비교는 Ordinal로 한다.
     private static int CompareForDisplay(ShopItemDefinition a, ShopItemDefinition b)
     {
-        int byPrice = a.price.CompareTo(b.price);
+        int byPrice = a.CurrentPrice.CompareTo(b.CurrentPrice);
         return byPrice != 0 ? byPrice : string.CompareOrdinal(a.id, b.id);
     }
 
@@ -262,7 +262,7 @@ public sealed class ShopPanelContentController : MonoBehaviour
 
         // 하트가 모자라면 모드에 들어가지 않는다. 확정 순간에 다시 확인하는 것은 ShopSystem이 한다.
         var hearts = HeartSystem.Instance;
-        if (hearts == null || hearts.CurrentHearts < item.price)
+        if (hearts == null || hearts.CurrentHearts < item.CurrentPrice)
             return;
 
         var placement = DecorationPlacementController.Instance;

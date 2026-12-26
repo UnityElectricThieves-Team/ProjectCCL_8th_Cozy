@@ -156,7 +156,7 @@ public sealed class InventoryPanelContentController : MonoBehaviour
         if (byRecall != 0)
             return byRecall;
 
-        int byPrice = a.price.CompareTo(b.price);
+        int byPrice = a.CurrentPrice.CompareTo(b.CurrentPrice);
         return byPrice != 0 ? byPrice : string.CompareOrdinal(a.id, b.id);
     }
 

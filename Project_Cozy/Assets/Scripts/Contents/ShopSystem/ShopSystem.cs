@@ -159,7 +159,7 @@ public sealed class ShopSystem : MonoBehaviour
     {
         if (item == null)
             return false;
-        if (HeartSystem.Instance == null || !HeartSystem.Instance.TrySpend(item.price))
+        if (HeartSystem.Instance == null || !HeartSystem.Instance.TrySpend(item.CurrentPrice))
         {
             Debug.LogWarning(
                 $"[{nameof(ShopSystem)}] '{item.id}' 설치를 확정했지만 하트가 모자라 사지 못했습니다.",

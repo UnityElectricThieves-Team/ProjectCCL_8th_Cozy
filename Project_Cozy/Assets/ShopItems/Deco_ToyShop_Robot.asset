@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemDefinition
   id: deco_toyshop_robot
   icon: {fileID: 21300000, guid: b6445393f17f26d4da5e0e83cd29c99b, type: 3}
-  price: 10
+  price: 1000
   backgroundPrefab: {fileID: 0}
   decorationPrefab: {fileID: 8986050050192396784, guid: 820e6e8b98cd1cb47a41c8069ea77d51, type: 3}
   placementKind: 0

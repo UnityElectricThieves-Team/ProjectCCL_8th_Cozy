@@ -71,6 +71,15 @@ public static class GameBalance
     /// </summary>
     public static readonly int[] TestUnlockEnergy = UsesTestValues ? new[] { 20, 100, 150, 200, 250 } : null;
 
+    // ===== 상점 =====
+
+    /// <summary>
+    /// 테스트 때 모든 상품에 똑같이 쓰는 가격(하트). 상점을 빨리 시험하려고 낮췄다.
+    /// 출시 때는 null이고 상품 정의(<see cref="ShopItemDefinition.price"/>)의 값을 그대로 쓴다 —
+    /// 상품마다 다른 값이라 해금 기운처럼 정의 쪽에 둔다.
+    /// </summary>
+    public static readonly int? TestShopPrice = UsesTestValues ? 10 : null;
+
     // ===== 튜토리얼 =====
 
     /// <summary>튜토리얼에서 구름을 이만큼 좌클릭하면 우클릭 안내로 넘어간다. 기획 10번.

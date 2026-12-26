@@ -109,8 +109,8 @@ public sealed class BackgroundItemSlot : MonoBehaviour
 
         if (!owned)
         {
-            bool affordable = hearts >= _item.price;
-            SetLabel(_item.price.ToString(), affordable ? AffordableColor : UnaffordableColor);
+            bool affordable = hearts >= _item.CurrentPrice;
+            SetLabel(_item.CurrentPrice.ToString(), affordable ? AffordableColor : UnaffordableColor);
             if (_heartIcon != null)
                 _heartIcon.SetActive(true);
             if (_buttonImage != null && (_buyableSprite != null || _notBuyableSprite != null))

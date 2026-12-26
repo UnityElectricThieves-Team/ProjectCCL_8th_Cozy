@@ -29,8 +29,13 @@ public class ShopItemDefinition : ScriptableObject
     [Tooltip("상품 아이콘(png import된 Sprite).")]
     public Sprite icon;
 
-    [Tooltip("구매에 드는 하트 수.")]
+    [Tooltip(
+        "출시 가격(하트 수). 에디터와 Development Build는 이 값 대신 GameBalance의 테스트 가격을 쓴다. 기준은 장식배경 시트(.claude/rules/unity/decoration-placement.md)."
+    )]
     public int price;
+
+    /// <summary>지금 빌드에서 구매에 드는 하트 수. 가격을 보여 주거나 빼는 곳은 <see cref="price"/>가 아니라 이 값을 쓴다.</summary>
+    public int CurrentPrice => GameBalance.TestShopPrice ?? price;
 
     [Tooltip(
         "배경 전용. 사용 중일 때 화면에 깔리는 프리팹(Resources/Backgrounds/<이름>/background.prefab). 장식은 비워 둔다."

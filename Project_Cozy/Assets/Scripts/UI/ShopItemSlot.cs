@@ -75,7 +75,7 @@ public sealed class ShopItemSlot : MonoBehaviour
 
         RefreshOwned();
         if (_buttonLabel != null)
-            _buttonLabel.text = item.price.ToString();
+            _buttonLabel.text = item.CurrentPrice.ToString();
         if (_preview != null && item.icon != null)
             _preview.sprite = item.icon;
 
@@ -122,7 +122,7 @@ public sealed class ShopItemSlot : MonoBehaviour
     }
 
     /// <summary>이 슬롯이 표시 중인 상품 가격(컨트롤러가 구매 가능 여부 계산에 쓴다).</summary>
-    public int Price => _item != null ? _item.price : 0;
+    public int Price => _item != null ? _item.CurrentPrice : 0;
 
     private void HandleBuyClicked() => _onBuy?.Invoke(_item);
 

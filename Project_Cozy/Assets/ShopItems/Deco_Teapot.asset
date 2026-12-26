@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemDefinition
   id: deco_teapot
   icon: {fileID: 21300000, guid: b11e06a837657bc44ba004f18fda9952, type: 3}
-  price: 10
+  price: 400
   backgroundPrefab: {fileID: 0}
   decorationPrefab: {fileID: 755796453174640524, guid: 7c7a7141903a19e44adbaf77b87a2e1d, type: 3}
   placementKind: 0
