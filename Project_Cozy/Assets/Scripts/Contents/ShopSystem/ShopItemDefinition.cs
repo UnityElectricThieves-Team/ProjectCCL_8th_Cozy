@@ -46,4 +46,36 @@ public class ShopItemDefinition : ScriptableObject
         "장식 전용. Floor = 바닥에 붙음, Anywhere = 우측 메뉴창 빼고 어디든. 기준은 기획자 아이템 리스트의 '바닥 부착 여부'(.claude/rules/unity/decoration-placement.md)."
     )]
     public DecorationPlacementKind placementKind = DecorationPlacementKind.Floor;
+
+    [Tooltip(
+        "장식 전용. 가구 위에 올리기에서 맡는 쪽. Prop = 가구 위에 올라가는 쪽, Support = 받치는 쪽. 정하지 않았으면 None."
+    )]
+    public DecorationSupportRole supportRole = DecorationSupportRole.None;
+
+    [Tooltip(
+        "Support 전용. 그림 상자의 위 끝에서 몇 px 아래가 물건이 놓이는 면인가. 원본 그림이 아니라 화면에 놓인 크기(베이스 px) 기준이다. 그림이나 프리팹 배율을 바꾸면 다시 맞춘다."
+    )]
+    public float surfaceInsetPx;
+
+    /// <summary>배치 모드와 장식 레이어에 넘길 성질 묶음.</summary>
+    public DecorationPlacementTraits PlacementTraits => new(placementKind, supportRole, surfaceInsetPx);
+
+    /// <summary>
+    /// 화면에 놓인 장식의 크기(월드 길이, 투명 여백 포함). 놓인 렌더러 없이 프리팹만으로 재는 곳이 모두 이 식을 쓴다.
+    /// 프리팹이나 그림이 없으면 false — 화면에 그릴 수 없는 장식이라는 뜻이기도 하다.
+    /// </summary>
+    public bool TryGetDecorationSize(out Vector2 size)
+    {
+        size = default;
+        if (decorationPrefab == null)
+            return false;
+        SpriteRenderer renderer = decorationPrefab.GetComponentInChildren<SpriteRenderer>();
+        if (renderer == null || renderer.sprite == null)
+            return false;
+
+        Vector3 spriteSize = renderer.sprite.bounds.size;
+        Vector3 scale = renderer.transform.lossyScale;
+        size = new Vector2(spriteSize.x * Mathf.Abs(scale.x), spriteSize.y * Mathf.Abs(scale.y));
+        return true;
+    }
 }

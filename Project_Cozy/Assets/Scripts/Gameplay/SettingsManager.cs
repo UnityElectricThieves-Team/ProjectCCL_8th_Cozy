@@ -18,10 +18,10 @@ using UnityEngine;
 ///
 /// 설정 패널과 이 매니저 사이의 일치, 그리고 저장·복원까지만 책임진다.
 /// 실제 적용은 각 소비자가 여기 값을 읽어 처리한다. 지금 연결된 소비자:
-/// 언어(<see cref="LocalizationManager"/>), 소녀 변신 금지·캐릭터 크기(<see cref="CharacterManager"/>가 캐릭터에 건다),
+/// 언어(<see cref="LocalizationManager"/>), 소녀 변신 금지·변신 가능 반짝임·캐릭터 크기(<see cref="CharacterManager"/>가 캐릭터에 건다),
 /// 볼륨·음소거(<see cref="AudioVolumeApplier"/>), 배경음악 곡(<see cref="BgmPlayer"/>), 항상 위·자동 실행(<see cref="DesktopIntegrationApplier"/>),
 /// 관리자 모드(<see cref="SpawnPointManager"/>가 다른 앱 입력을 셀지 정하고, <see cref="DesktopIntegrationApplier"/>가 관리자 권한으로 다시 실행한다), 전체 크기(<see cref="WorldZoomApplier"/>), UI 크기(<see cref="UIScaleApplier"/>),
-/// 모니터(<see cref="MonitorApplier"/>), 구름·캐릭터 수치(<see cref="CountLabel"/>).
+/// 모니터(<see cref="MonitorApplier"/>), 파티클 효과(<see cref="BackgroundStage"/>), 구름·캐릭터 수치(<see cref="CountLabel"/>).
 ///
 /// 씬 단일 인스턴스(Singleton). <see cref="HeartSystem"/>과 같은 패턴.
 /// </summary>
@@ -237,6 +237,32 @@ public sealed class SettingsManager : MonoBehaviour
         }
     }
 
+    /// <summary>배경 프리팹에 든 파티클(별똥별 등)을 보일지. 적용하는 쪽은 <see cref="BackgroundStage"/>.</summary>
+    public bool ParticleEffects
+    {
+        get => _data.particleEffects;
+        set
+        {
+            if (_data.particleEffects == value)
+                return;
+            _data.particleEffects = value;
+            Commit();
+        }
+    }
+
+    /// <summary>소녀로 변신할 수 있는 고양이를 언제 반짝이게 할지. 적용하는 쪽은 <see cref="CharacterManager"/>.</summary>
+    public ReadyGlowMode ReadyGlowMode
+    {
+        get => _data.readyGlowMode;
+        set
+        {
+            if (_data.readyGlowMode == value)
+                return;
+            _data.readyGlowMode = value;
+            Commit();
+        }
+    }
+
     public bool Muted
     {
         get => _data.muted;
@@ -249,7 +275,7 @@ public sealed class SettingsManager : MonoBehaviour
         }
     }
 
-    /// <summary><see cref="BgmCatalog"/>의 곡 id. 빈 문자열이면 목록의 첫 곡.</summary>
+    /// <summary><see cref="BgmCatalog"/>의 곡 id. 빈 문자열이면 목록의 첫 곡, <see cref="BgmCatalog.RandomId"/>면 무작위 재생.</summary>
     public string BgmTrackId
     {
         get => _data.bgmTrackId;
@@ -355,6 +381,8 @@ public sealed class SettingsManager : MonoBehaviour
             _data.spawnerCountVisibility = defaults.spawnerCountVisibility;
         if (!Enum.IsDefined(typeof(CountVisibility), _data.affinityVisibility))
             _data.affinityVisibility = defaults.affinityVisibility;
+        if (!Enum.IsDefined(typeof(ReadyGlowMode), _data.readyGlowMode))
+            _data.readyGlowMode = defaults.readyGlowMode;
         // Clamp01은 NaN을 그대로 돌려주므로 NaN은 따로 기본값으로 되돌린다. 그대로 두면 믹서에 NaN이 들어간다.
         _data.masterVolume = float.IsNaN(_data.masterVolume)
             ? defaults.masterVolume

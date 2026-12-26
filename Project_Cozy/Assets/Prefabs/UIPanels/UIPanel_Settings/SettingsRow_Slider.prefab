@@ -205,6 +205,14 @@ PrefabInstance:
       propertyPath: m_AnchorMin.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6619283746501928374, guid: 82c8e353f8f208c48aa9ce7c8ac41879, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6619283746501928374, guid: 82c8e353f8f208c48aa9ce7c8ac41879, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7286343860583366859, guid: 82c8e353f8f208c48aa9ce7c8ac41879, type: 3}
       propertyPath: m_Name
       value: Slider
@@ -212,8 +220,36 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7286343860583366859, guid: 82c8e353f8f208c48aa9ce7c8ac41879, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 896086676812984773}
   m_SourcePrefab: {fileID: 100100000, guid: 82c8e353f8f208c48aa9ce7c8ac41879, type: 3}
+--- !u!1 &2844584884253298877 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7286343860583366859, guid: 82c8e353f8f208c48aa9ce7c8ac41879, type: 3}
+  m_PrefabInstance: {fileID: 4784992980210978934}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &896086676812984773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2844584884253298877}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
+  m_IgnoreLayout: 0
+  m_MinWidth: 400
+  m_MinHeight: 40
+  m_PreferredWidth: 400
+  m_PreferredHeight: 40
+  m_FlexibleWidth: -1
+  m_FlexibleHeight: -1
+  m_LayoutPriority: 1
 --- !u!224 &8572179922514891349 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3787868116265648675, guid: 82c8e353f8f208c48aa9ce7c8ac41879, type: 3}

@@ -38,7 +38,7 @@ public sealed class CountLabel : MonoBehaviour
             + "같은 높이면 숫자가 소녀를 가린다. 구름(SpawnEnergy)에서는 쓰지 않는다."
     )]
     [SerializeField]
-    private float _girlExtraHeight = 2.5f;
+    private float _girlExtraHeight = 2.2f;
 
     private SpawnPointManager _spawnPoint;
     private BaseCharacterController _character;

@@ -18,3 +18,5 @@ MonoBehaviour:
   backgroundPrefab: {fileID: 0}
   decorationPrefab: {fileID: 2218882726664100176, guid: a2de564dd81c51844b681574a4ad9cd0, type: 3}
   placementKind: 0
+  supportRole: 2
+  surfaceInsetPx: 5

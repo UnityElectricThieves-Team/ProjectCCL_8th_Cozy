@@ -99,16 +99,19 @@ namespace Assets.Scripts.Contents.CollectionSystem.Model
         public string Hobby { get; set; } = string.Empty;
 
         // 게임에서 메인은 도감 가운데 큰 그림, 서브는 왼쪽 목록 썸네일(얼굴)이다. 서브가 없으면 썸네일도 메인을 쓴다.
+        // 고양이는 오른쪽 아래의 동물 모습 그림이다.
         // 사진은 디코드하면 압축 없이 메모리에 올라가므로(가로×세로×4바이트) 긴 변 1024px 안쪽으로 넣는다.
         // (1024px는 기획 값이 아니라 상주 메모리를 아끼려고 개발 쪽에서 정한 기준이다.)
 
-        // 모으기 전 보여줄 사진
+        // 모으기 전 보여줄 사진. 잠긴 화면은 그림 없이 안내 문구만 보여주므로 목록 썸네일(서브)만 넣으면 된다.
+        // 메인은 서브가 없을 때 썸네일로 대신 쓰인다.
         public PhotoData ProfilePictureBase64_Main_Hidden { get; set; } = null;
         public PhotoData ProfilePictureBase64_Sub_Hidden { get; set; } = null;
 
         //모은 후 보여줄 사진
         public PhotoData ProfilePictureBase64_Main { get; set; } = null;
         public PhotoData ProfilePictureBase64_Sub { get; set; } = null;
+        public PhotoData ProfilePictureBase64_Animal { get; set; } = null;
         public PhotoBookData PhotoBook { get; set; } = new PhotoBookData();
         public MemoryData Memory { get; set; } = new MemoryData();
     }

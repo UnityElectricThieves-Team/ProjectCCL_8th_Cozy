@@ -12,6 +12,7 @@ paths:
   - "Project_Cozy/Assets/**/*.shadergraph"
   - "Project_Cozy/Assets/**/*.inputactions"
   - "Project_Cozy/Assets/**/*.scenetemplate"
+  - "Project_Cozy/Assets/**/*.spriteatlasv2"
   - "Project_Cozy/Assets/**/*.meta"
   - "Project_Cozy/ProjectSettings/**"
 ---
@@ -79,6 +80,8 @@ Claude가 직접 고쳐도 되는 것과 사용자가 Unity에서 고칠 것을 
   - 에셋 옮기기·이름 바꾸기(아래 "파일 옮기기").
   - 씬의 값과 구조. 씬 인스턴스 루트의 RectTransform 값도 여기서 맞춥니다.
   - `.mat`의 값(`material set_properties`).
+  - **캐릭터 아틀라스(`.spriteatlasv2`)는 갱신 메뉴와 같은 `CharacterAtlasBuilder.UpdateAll()`로만 고칩니다.** Claude는 `script eval`로 부릅니다. YAML과 인스펙터 설정은 손으로 바꾸지 않습니다. 다음 갱신 때 빌더의 값으로 덮이기 때문입니다. 이 메서드가 거는 아틀라스의 Read/Write와 크기 설정은 3등급(그림 임포트 설정)의 예외입니다. 묶는 이유는 [interaction-hit.md](interaction-hit.md)의 "캐릭터 그림은 아틀라스로 묶습니다" 절(2026-12-25 결정).
+  - **장식 아틀라스도 같습니다.** `DecorationAtlasBuilder.UpdateAll()`로만 고칩니다. 묶는 이유는 [decoration-placement.md](decoration-placement.md)의 "장식 그림은 아틀라스 하나로 묶는다" 절.
   - 스프라이트별 피벗과, **참조가 하나도 없는 그림의** 스프라이트 모드·텍스처 종류. 참조가 있는지는 그 그림의 guid를 Assets 전체에서 grep해 확인합니다(새로 받은 그림이 보통 여기에 듭니다).
   - 오브젝트·컴포넌트 켜고 끄기. 그 오브젝트와 부모에 붙은 스크립트를 먼저 읽고, Awake 등록·CanvasGroup 숨김·첫 Start 같은 전제를 깨지 않는지 확인한 뒤에 바꿉니다.
   - 프리팹 에셋 안의 구조는 전용 명령이 거의 없어서(`prefab save_contents`는 이름 바꾸기와 켜고 끄기뿐) `script run`·`script eval`로 `PrefabUtility`를 부릅니다. 실행할 코드는 아래 CLI 절대로 메시지에 먼저 보여 줍니다.
@@ -126,10 +129,10 @@ Claude가 직접 고쳐도 되는 것과 사용자가 Unity에서 고칠 것을 
 
 ### 예외: 게임 버전
 
-ProjectSettings의 게임 버전 한 줄은 사용자가 "버전을 올리자"고 말했을 때만 Claude가 고칩니다. ProjectSettings는 늘 로드되어 있어 사전작업만으로는 확실하지 않으므로 확인 단계를 둡니다.
+ProjectSettings의 게임 버전 한 줄은 Claude가 고칩니다. 플레이어나 팀에 보여 줄 빌드를 새로 만들 때마다 끝자리를 하나 올립니다(0.1.1 → 0.1.2, 2026-12-25 결정). 앞의 두 자리는 사용자가 말했을 때만 바꿉니다. ProjectSettings는 늘 로드되어 있어 사전작업만으로는 확실하지 않으므로 확인 단계를 둡니다.
 
 1. 사전작업에 Project Settings 창 닫기를 더합니다.
-2. 고친 뒤 편집 후 단계를 거치고, 사용자에게 Player Settings에 새 버전이 보이는지 확인을 부탁합니다. Unity가 켜진 채 밖에서 바뀐 ProjectSettings를 다시 읽는지는 확인되지 않았기 때문입니다.
+2. 고친 뒤 `unity recompile`로 에셋을 다시 읽히고, `PlayerSettings.bundleVersion`을 `script eval`로 읽어 새 버전인지 확인합니다. Unity가 켜진 채 밖에서 바뀐 ProjectSettings를 다시 읽지 않을 수 있기 때문입니다.
 3. 안 보이면 Unity가 옛 값을 들고 있는 것이니, 사용자가 Player Settings에 직접 입력합니다.
 4. 커밋은 새 버전을 확인한 뒤에 하고, [project-settings.md](project-settings.md)대로 다른 작업과 분리합니다.
 

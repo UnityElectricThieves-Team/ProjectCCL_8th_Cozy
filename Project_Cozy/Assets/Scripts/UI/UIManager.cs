@@ -40,6 +40,7 @@ public class UIManager : MonoBehaviour
     // 누른 패널을 찾는 레이캐스트용. 클릭마다 새로 만들지 않고 재사용한다.
     private PointerEventData _pressData;
     private readonly List<RaycastResult> _pressHits = new();
+    private int _lastOpenedFrame = -1; // 새 패널을 연 프레임. 같은 프레임의 누름이 그 패널을 뒤로 보내지 않게 본다
 
     private bool IsSuspended => _suspendOwners.Count > 0;
 
@@ -90,7 +91,10 @@ public class UIManager : MonoBehaviour
         bool wasOpen = _open.Remove(panel); // 열려 있었으면 순서만 뺐다가
         _open.Add(panel); // 리스트 끝(최상단)으로 다시 넣는다
         if (!wasOpen)
+        {
             panel.Open();
+            _lastOpenedFrame = Time.frameCount;
+        }
         panel.transform.SetAsLastSibling(); // 형제 순서 = 그리기 순서. 맨 뒤 형제 = 맨 앞에 그려짐.
         RefreshModalBlock();
     }
@@ -201,9 +205,11 @@ public class UIManager : MonoBehaviour
     // 패널 루트에 IPointerDownHandler를 달면 버튼·탭이 이벤트를 먼저 가져가 본문 클릭을 놓친다.
     // 포커스는 보지 않는다 — 창 밖에서 들어온 첫 클릭 프레임엔 아직 포커스가 없을 수 있다.
     // 패널을 숨기는 동안(장식 배치 모드·뷰포트 편집)에는 하지 않는다. 남은 패널(인벤토리·수량 팝업)은 하나뿐이거나 모달이라 앞뒤를 가릴 일이 없다.
+    // 누르고 떼는 일이 한 프레임에 끝나면 버튼이 새 패널을 먼저 열고 여기로 온다. 그때 버튼이 있던 패널을
+    // 앞으로 가져오면 방금 연 패널이 가려지므로 건너뛴다(크레딧 창은 설정 창과 크기가 같아 아예 안 보였다).
     private void BringPressedPanelToFront()
     {
-        if (IsSuspended)
+        if (IsSuspended || _lastOpenedFrame == Time.frameCount)
             return;
 
         var mouse = Mouse.current;

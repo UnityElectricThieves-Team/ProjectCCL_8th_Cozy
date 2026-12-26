@@ -9,6 +9,7 @@ using UnityEngine.InputSystem;
 ///
 /// 사용 조건: 같은 GameObject에 <see cref="Collider2D"/>가 필요하고,
 /// 검사 대상 sprite 텍스처는 임포트 설정에서 <b>Read/Write Enabled</b>가 켜져 있어야 한다 (GetPixel용).
+/// Sprite Atlas에 담긴 그림이면 아틀라스 쪽도 Read/Write를 켜고(시트도 계속 켠다), Tight Packing·Allow Rotation은 끈다.
 /// </summary>
 [DisallowMultipleComponent]
 public sealed class OpaqueHoverable : MonoBehaviour, IHoverable
@@ -156,13 +157,40 @@ public sealed class OpaqueHoverable : MonoBehaviour, IHoverable
         float px = local.x * ppu + sp.pivot.x;
         float py = local.y * ppu + sp.pivot.y;
 
+        return IsOpaqueAt(sp, new Vector2(px, py), _alphaThreshold);
+    }
+
+    /// <summary>스프라이트의 한 픽셀이 불투명한가. <paramref name="pixel"/>은 여백이 잘리기 전 칸의 왼쪽 아래를
+    /// (0,0)으로 센다. 아틀라스에 담겼든 원본 시트든 같은 좌표를 쓴다.</summary>
+    private static bool IsOpaqueAt(Sprite sp, Vector2 pixel, float alphaThreshold)
+    {
+        float px = pixel.x;
+        float py = pixel.y;
+
         // 스프라이트 rect 밖이면 false (콜라이더 안이어도 스프라이트 영역 밖일 수 있음)
         if (px < 0f || py < 0f || px >= sp.rect.width || py >= sp.rect.height)
             return false;
 
-        // sprite.rect는 텍스처 atlas 내 offset. 텍스처 픽셀 = rect 좌하단 + 스프라이트 내 좌표
-        int tx = Mathf.FloorToInt(sp.rect.x + px);
-        int ty = Mathf.FloorToInt(sp.rect.y + py);
+        // Tight 패킹이나 회전된 패킹은 아틀라스 안의 픽셀 위치를 사각형으로 셀 수 없다(textureRect가 예외).
+        // 그때는 콜라이더(그림 외곽선) 판정만으로 불투명으로 본다 — 아틀라스는 Tight Packing·Allow Rotation을 끈다.
+        if (
+            sp.packed && (sp.packingMode == SpritePackingMode.Tight || sp.packingRotation != SpritePackingRotation.None)
+        )
+            return true;
+
+        // 아틀라스는 셀의 투명 여백을 잘라 담는다. textureRectOffset = 잘린 왼쪽·아래 여백,
+        // textureRect = 텍스처(아틀라스나 시트) 안에 실제로 담긴 사각형. 잘린 여백이 없으면 offset은 0이다.
+        Vector2 trimOffset = sp.textureRectOffset;
+        Rect texRect = sp.textureRect;
+        float lx = px - trimOffset.x;
+        float ly = py - trimOffset.y;
+
+        // 잘려 나간 여백이면 투명
+        if (lx < 0f || ly < 0f || lx >= texRect.width || ly >= texRect.height)
+            return false;
+
+        int tx = Mathf.FloorToInt(texRect.x + lx);
+        int ty = Mathf.FloorToInt(texRect.y + ly);
 
         Texture2D tex = sp.texture;
         if (tex == null)
@@ -171,7 +199,7 @@ public sealed class OpaqueHoverable : MonoBehaviour, IHoverable
             return false;
 
         // 텍스처가 Read/Write 비활성이면 GetPixel이 UnityException — 호출 시점에 명확한 에러가 뜬다
-        return tex.GetPixel(tx, ty).a > _alphaThreshold;
+        return tex.GetPixel(tx, ty).a > alphaThreshold;
     }
 
 #if UNITY_EDITOR

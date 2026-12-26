@@ -74,6 +74,15 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
     // 거주 영역과 같은 방식이다 — 캐릭터는 이 값이 유저 설정에서 왔다는 것을 모른다.
     private bool _girlTransformBanned;
 
+    // 변신 가능 반짝임을 언제 보일지. 밖에서 SetReadyGlowMode로 주입한다.
+    private ReadyGlowMode _readyGlowMode = ReadyGlowMode.UntilClicked;
+
+    // 변신할 수 있게 된 뒤 좌클릭했는가. 동물로 돌아와 변신 조건을 다시 세기 시작하면 풀린다.
+    private bool _readyGlowDismissed;
+
+    /// <summary>소녀가 된 직후 울린다. 도감 알림처럼 "처음 소녀가 된 순간"을 기록하는 쪽이 듣는다.</summary>
+    public event System.Action BecameGirl;
+
     // 잡기(꾹 누르기) 막기. 밖에서 SetGrabBlocked로 주입한다(기본은 허용). 튜토리얼이 쓰담 장면 동안 건다 —
     // 쓰담하다 잡히면 낙하가 되어 우클릭 변신이 거부되기 때문이다. 쓰담은 막지 않는다.
     private bool _grabBlocked;
@@ -250,6 +259,9 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
     /// 쓰담은 모션이 끝나면 스스로 Idle로 돌아가므로 짝이 되는 "종료" 메서드가 없다.</summary>
     public void OnPetInput()
     {
+        // 친밀도를 올리기 전에 본다 — 이 클릭으로 막 변신할 수 있게 됐으면, 반짝임은 그 다음 클릭에 멈춰야 한다.
+        if (IsReadyForGirl)
+            _readyGlowDismissed = true;
         _affinity.AddOnPet();
         // 친밀도가 상한에 닿아도 낸다 — 클릭에 대한 반응이라, 조용해지면 고장처럼 보인다(audio.md).
         SfxPlayer.Play(SfxCue.Pet);
@@ -290,6 +302,24 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
         && _visual.CurrentForm == CharacterForm.Animal
         && _affinity.CanHumanTransform
         && _state.CanEnterTransform;
+
+    // 변신 조건을 채운 동물인가. 자는 중·낙하 중처럼 지금 잠깐 변신할 수 없는 상태는 따지지 않는다 —
+    // 반짝임이 그때마다 꺼졌다 켜지면 산만하다.
+    private bool IsReadyForGirl =>
+        !_girlTransformBanned
+        && _visual.CurrentForm == CharacterForm.Animal
+        && _affinity.CanHumanTransform
+        && _state.CurrentStateId != CharacterState.Transform;
+
+    /// <summary>지금 변신 가능 반짝임을 보일 것인가. 그리는 쪽(<see cref="ReadyGlow"/>)이 매 프레임 묻는다.</summary>
+    public bool ShowsReadyGlow =>
+        IsReadyForGirl
+        && _readyGlowMode switch
+        {
+            ReadyGlowMode.UntilClicked => !_readyGlowDismissed,
+            ReadyGlowMode.OnHover => IsPointerOnSelf,
+            _ => false,
+        };
 
     /// <summary>소녀 → 동물 변신 요청. 조건 없이 받는다(잠금·공중·수면 중이면 StateModule이 거부한다).
     /// 이미 동물이면 무시한다. CharacterInteractionRelay.OnShiftRightClick에서 호출.</summary>
@@ -432,6 +462,10 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
 
     public CharacterForm CurrentForm => _visual.CurrentForm;
 
+    public void PrepareForm(CharacterForm form) => _visual.PrepareForm(form);
+
+    public bool IsFormReady(CharacterForm form) => _visual.IsFormReady(form);
+
     public void SetForm(CharacterForm form)
     {
         // 동물→소녀 변신 도중에 금지가 걸리면, 이펙트 중간의 폼 스왑이 소녀를 되살린다. 여기서 막는다.
@@ -441,9 +475,19 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
         KeepBodyInLivingArea();
         // 폼 스왑이 실제로 일어났을 때만 잰다 — 애니메이터 오버라이드가 비어 있으면 VisualModule이 스왑을 건너뛴다.
         if (form == CharacterForm.Girl && _visual.CurrentForm == CharacterForm.Girl)
+        {
             _girlSince = Time.time;
+            BecameGirl?.Invoke();
+        }
         if (form == CharacterForm.Animal && _visual.CurrentForm == CharacterForm.Animal)
-            _affinity.RestartTransformCount();
+            RestartTransformCount();
+    }
+
+    // 변신 조건을 다시 세기 시작하면 반짝임도 새로 시작한다.
+    private void RestartTransformCount()
+    {
+        _affinity.RestartTransformCount();
+        _readyGlowDismissed = false;
     }
 
     /// <summary>
@@ -457,9 +501,12 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
         if (banned && _visual.CurrentForm == CharacterForm.Girl)
         {
             _visual.SetForm(CharacterForm.Animal);
-            _affinity.RestartTransformCount();
+            RestartTransformCount();
         }
     }
+
+    /// <summary>변신 가능 반짝임을 언제 보일지 정한다. 유저 설정에서 값을 읽어 걸어주는 것은 <see cref="CharacterManager"/>다.</summary>
+    public void SetReadyGlowMode(ReadyGlowMode mode) => _readyGlowMode = mode;
 
     /// <summary>잡기(꾹 누르기)를 막거나 푼다. 쓰담은 그대로 받는다. 튜토리얼이 건다.</summary>
     public void SetGrabBlocked(bool blocked) => _grabBlocked = blocked;

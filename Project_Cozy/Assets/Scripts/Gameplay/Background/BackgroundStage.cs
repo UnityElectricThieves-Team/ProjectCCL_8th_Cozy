@@ -33,6 +33,9 @@ using UnityEngine;
 /// <see cref="WindowManager"/>는 커서 아래 콜라이더 유무로 클릭 통과를 정하므로, 화면에 보이는 배경 사각형에 콜라이더 하나를
 /// 맞춰 둔다. 아트 프리팹에는 여전히 콜라이더를 넣지 않는다 — 타일은 뷰포트 밖까지 뻗어 있다.
 ///
+/// 설정의 "파티클 효과"(<see cref="SettingsManager.ParticleEffects"/>)가 꺼져 있으면 프리팹 안의 파티클 오브젝트를 끈다.
+/// 렌더러만 끄면 보이지 않는 파티클을 계속 계산하므로 오브젝트째 끈다.
+///
 /// 배경 프리팹 루트에 붙는다.
 /// </summary>
 [DisallowMultipleComponent]
@@ -54,12 +57,15 @@ public sealed class BackgroundStage : MonoBehaviour
     private readonly List<SpriteRenderer> _slicedRenderers = new(); // 가로를 뷰포트 폭에 맞출 층(_spriteRenderers에도 들어 있다)
     private readonly List<TiledLayer> _tiledLayers = new(); // 타일 장수를 뷰포트에 맞출 층(_spriteRenderers에도 들어 있다)
 
+    private readonly List<GameObject> _particleObjects = new(); // 아트가 켜 둔 파티클 오브젝트. 설정에 따라 끄고 켠다
+
     // 아트가 놓은 그대로일 때 그림 전체의 가로 가운데가 인스턴스 루트에서 얼마나 떨어져 있는가(월드 길이).
     // Tiled 층은 실행 중에 폭과 자리가 바뀌므로, 방 가운데 정렬은 매번 재지 않고 이 값으로 한다.
     private float _authoredCenterOffsetX;
 
     private SettingsManager _settings;
     private bool _blocksClicks; // "항상 위"가 꺼져 있어 배경이 클릭을 받아야 하는가
+    private bool _showsParticles = true;
     private ViewportScreenSettings _viewportSettings;
     private BaseSpaceCameraFitter _cameraFitter;
     private SpriteMask _mask;
@@ -118,6 +124,8 @@ public sealed class BackgroundStage : MonoBehaviour
         if (_settings != null)
         {
             _blocksClicks = !_settings.AlwaysOnTop;
+            _showsParticles = _settings.ParticleEffects;
+            ApplyParticles(); // 이 Start보다 먼저 깔린 배경이 있을 수 있다
             _settings.Changed += OnSettingsChanged;
         }
 
@@ -151,6 +159,7 @@ public sealed class BackgroundStage : MonoBehaviour
         _spriteRenderers.Clear();
         _slicedRenderers.Clear();
         _tiledLayers.Clear();
+        _particleObjects.Clear();
 
         if (prefab != null)
         {
@@ -181,8 +190,11 @@ public sealed class BackgroundStage : MonoBehaviour
                 else if (renderers[i] is ParticleSystemRenderer particle)
                 {
                     particle.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
+                    if (particle.gameObject.activeSelf)
+                        _particleObjects.Add(particle.gameObject);
                 }
             }
+            ApplyParticles();
 
             if (renderers.Length > 0)
             {
@@ -209,14 +221,26 @@ public sealed class BackgroundStage : MonoBehaviour
         Relayout();
     }
 
-    // Changed는 어느 설정이 바뀌어도 울리므로 "항상 위"가 바뀌었을 때만 다시 맞춘다.
+    // Changed는 어느 설정이 바뀌어도 울리므로 여기서 쓰는 값이 바뀌었을 때만 다시 맞춘다.
     private void OnSettingsChanged()
     {
+        if (_showsParticles != _settings.ParticleEffects)
+        {
+            _showsParticles = _settings.ParticleEffects;
+            ApplyParticles();
+        }
+
         bool blocksClicks = !_settings.AlwaysOnTop;
         if (_blocksClicks == blocksClicks)
             return;
         _blocksClicks = blocksClicks;
         FitClickArea();
+    }
+
+    private void ApplyParticles()
+    {
+        for (int i = 0; i < _particleObjects.Count; i++)
+            _particleObjects[i].SetActive(_showsParticles);
     }
 
     private void OnViewportChanged(RectInt viewportPx)

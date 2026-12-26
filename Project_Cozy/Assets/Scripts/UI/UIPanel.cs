@@ -57,6 +57,9 @@ public class UIPanel : MonoBehaviour
     /// </summary>
     public Func<bool> CanClose;
 
+    /// <summary>열린 직후 울린다. 패널은 CanvasGroup으로 숨겨 다시 열려도 OnEnable이 불리지 않으므로, 열 때마다 할 일이 있는 쪽이 듣는다.</summary>
+    public event Action Opened;
+
     /// <summary>닫힌 직후 울린다. 확인 팝업이 "대답 없이 닫힘(ESC·X)"을 취소로 처리하는 데 쓴다.</summary>
     public event Action Closed;
 
@@ -78,6 +81,7 @@ public class UIPanel : MonoBehaviour
     {
         _isOpen = true;
         ApplyVisible();
+        Opened?.Invoke();
     }
 
     public virtual void Close()

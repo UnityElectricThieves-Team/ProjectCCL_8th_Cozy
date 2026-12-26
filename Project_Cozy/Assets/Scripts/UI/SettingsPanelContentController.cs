@@ -68,6 +68,19 @@ public sealed class SettingsPanelContentController : MonoBehaviour
     [SerializeField]
     private GameObject _graphicsFooter;
 
+    [Header("켜진 탭과 본문을 잇는 띠")]
+    [Tooltip(
+        "본문 칸의 위 테두리를 켜진 탭 폭만큼 덮는 띠. 본문 칸이 탭보다 나중에 그려져, 덮지 않으면 켜진 탭 아래에 선이 남는다."
+    )]
+    [SerializeField]
+    private GameObject _generalTabOpening;
+
+    [SerializeField]
+    private GameObject _graphicsTabOpening;
+
+    [SerializeField]
+    private GameObject _soundTabOpening;
+
     [Header("일반 탭 컨트롤")]
     [Tooltip("저장된 값을 밀어넣을 대상. 컨트롤 → 매니저 방향은 각 컨트롤의 OnValueChanged에 인스펙터로 건다.")]
     [SerializeField]
@@ -90,6 +103,17 @@ public sealed class SettingsPanelContentController : MonoBehaviour
 
     [SerializeField]
     private Toggle _girlTransformBannedToggle;
+
+    [SerializeField]
+    private Toggle _particleEffectsToggle;
+
+    [Tooltip("소녀 변신 가능 시 반짝임. 소녀 변신 금지가 켜져 있으면 고를 수 없게 흐려진다.")]
+    [SerializeField]
+    private TMP_Dropdown _readyGlowDropdown;
+
+    [Tooltip("그 줄의 이름 글자. 고를 수 없는 동안 함께 흐려진다.")]
+    [SerializeField]
+    private TMP_Text _readyGlowRowLabel;
 
     [Header("그래픽 탭")]
     [Tooltip(
@@ -134,10 +158,31 @@ public sealed class SettingsPanelContentController : MonoBehaviour
         "UISettings.option.count_hidden",
     };
 
+    // 변신 가능 반짝임 드롭다운의 옵션 문구. ReadyGlowMode 순서와 같아야 한다.
+    private static readonly string[] ReadyGlowOptionIds =
+    {
+        "UISettings.option.ready_glow_until_click",
+        "UISettings.option.ready_glow_hover",
+        "UISettings.option.ready_glow_off",
+    };
+
+    // 고를 수 없는 줄의 글자색. 줄 이름은 밝은 패널 위, 고른 값은 어두워진 나무판 위라 따로 둔다.
+    // 불투명 색이다 — 반투명은 바탕화면이 비친다(ui-panels.md).
+    private static readonly Color DisabledRowText = new Color32(0xAE, 0x9A, 0x6A, 0xFF);
+    private static readonly Color DisabledCaptionText = new Color32(0xE6, 0xCF, 0xA6, 0xFF);
+    private Color _readyGlowLabelColor;
+    private Color _readyGlowCaptionColor;
+
+    // 무작위 재생 중 닫힌 드롭다운에 보일 글자. {0}은 고른 항목 이름, {1}은 지금 나오는 곡 이름.
+    // 항목 이름·곡 이름과 한 줄로 이어지는 글자라, 그 둘처럼 번역하지 않는다(audio.md).
+    private const string NowPlayingFormat = "{0}. Now Playing: {1}";
+
     private SettingsTab _tab = SettingsTab.General;
     private SettingsManager _settings;
     private LocalizationManager _localization;
     private UIPanel _panel;
+    private BgmPlayer _bgmPlayer;
+    private TMP_Text _bgmCaption; // 닫힌 배경음악 드롭다운의 글자
 
     private void OnEnable() => SetTab(_tab); // 다시 열릴 때 현재 탭으로 복원
 
@@ -145,13 +190,21 @@ public sealed class SettingsPanelContentController : MonoBehaviour
     private void Start()
     {
         // 드롭다운 옵션은 LocalizedText를 붙일 수 없는 곳이라 여기서 채운다. 언어 드롭다운은 번역하지 않는다.
-        RefreshCountVisibilityLabels();
+        RefreshOptionLabels();
         _localization = LocalizationManager.Instance;
         if (_localization != null)
-            _localization.LanguageChanged += RefreshCountVisibilityLabels;
+            _localization.LanguageChanged += RefreshOptionLabels;
+        if (_readyGlowRowLabel != null)
+            _readyGlowLabelColor = _readyGlowRowLabel.color;
+        if (_readyGlowDropdown != null)
+            _readyGlowCaptionColor = _readyGlowDropdown.captionText.color;
 
         // 첫 RefreshControls보다 먼저 만들어야 저장된 곡 위치가 옵션 수에 잘리지 않는다.
         BuildBgmTrackOptions();
+        // 프리팹은 씬의 재생기를 참조할 수 없어 한 번만 찾는다.
+        _bgmPlayer = FindFirstObjectByType<BgmPlayer>();
+        if (_bgmPlayer != null)
+            _bgmPlayer.NowPlayingChanged += RefreshBgmCaption;
 
         // 저장하지 않은 그래픽 변경이 있으면 X·ESC·메뉴 버튼 어느 쪽으로 닫든 먼저 묻는다(UIManager.Close가 이 질문을 거친다).
         _panel = GetComponentInParent<UIPanel>();
@@ -171,6 +224,7 @@ public sealed class SettingsPanelContentController : MonoBehaviour
             return;
         }
 
+        TakeOverBgmCaption();
         RefreshControls();
         _settings.Changed += RefreshControls;
     }
@@ -186,13 +240,16 @@ public sealed class SettingsPanelContentController : MonoBehaviour
         if (_settings != null)
             _settings.Changed -= RefreshControls;
         if (_localization != null)
-            _localization.LanguageChanged -= RefreshCountVisibilityLabels;
+            _localization.LanguageChanged -= RefreshOptionLabels;
+        if (_bgmPlayer != null)
+            _bgmPlayer.NowPlayingChanged -= RefreshBgmCaption;
     }
 
-    private void RefreshCountVisibilityLabels()
+    private void RefreshOptionLabels()
     {
         SetOptionLabels(_spawnerCountVisibilityDropdown, CountVisibilityOptionIds);
         SetOptionLabels(_affinityVisibilityDropdown, CountVisibilityOptionIds);
+        SetOptionLabels(_readyGlowDropdown, ReadyGlowOptionIds);
     }
 
     /// <summary>
@@ -276,6 +333,12 @@ public sealed class SettingsPanelContentController : MonoBehaviour
             _settings.AffinityVisibility = (CountVisibility)index;
     }
 
+    public void OnReadyGlowChanged(int index)
+    {
+        if (_settings != null)
+            _settings.ReadyGlowMode = (ReadyGlowMode)index;
+    }
+
     public void OnAutoStartChanged(bool on)
     {
         if (_settings != null)
@@ -295,13 +358,15 @@ public sealed class SettingsPanelContentController : MonoBehaviour
     }
 
     // 켜는 순간에만 먼저 묻는다(Figma "'On'을 클릭하면 바뀌기 전 '소녀 변신 금지 팝업'이 먼저 뜸").
+    // 화면에 소녀가 없으면 바뀔 것이 없으므로 묻지 않는다(Figma "화면 내 변신한 소녀가 한명이라도 있을 때에만 뜨도록").
     // 판단은 매니저 값과의 차이로 한다 — RefreshControls가 저장값을 밀어넣거나, 취소로 토글을 되돌릴 때 다시 불려도
     // 매니저 값과 같으므로 팝업이 뜨지 않는다.
     public void OnGirlTransformBannedChanged(bool on)
     {
         if (_settings == null || on == _settings.GirlTransformBanned)
             return;
-        if (!on || ConfirmPopup.Instance == null)
+        bool turnsGirlsBack = CharacterManager.Instance != null && CharacterManager.Instance.HasGirlOnField();
+        if (!on || !turnsGirlsBack || ConfirmPopup.Instance == null)
         {
             _settings.GirlTransformBanned = on;
             return;
@@ -319,9 +384,14 @@ public sealed class SettingsPanelContentController : MonoBehaviour
         );
     }
 
-    // ===== 일반 탭 아래 버튼. OnClick()에 인스펙터로 건다. [버그&피드백]·[크레딧]은 데모에서 볼 수 없다는 안내만 띄운다. =====
+    public void OnParticleEffectsChanged(bool on)
+    {
+        if (_settings != null)
+            _settings.ParticleEffects = on;
+    }
 
-    // 두 버튼을 하나로 합치지 않는다 — 정식판에서 구글 폼·엔딩 크레딧으로 갈라질 때 프리팹을 다시 고치지 않게.
+    // ===== 일반 탭 아래 버튼. OnClick()에 인스펙터로 건다. [버그&피드백]은 데모에서 볼 수 없다는 안내만 띄운다. =====
+
     public void OnFeedbackClicked()
     {
         if (ConfirmPopup.Instance != null)
@@ -330,8 +400,8 @@ public sealed class SettingsPanelContentController : MonoBehaviour
 
     public void OnCreditClicked()
     {
-        if (ConfirmPopup.Instance != null)
-            ConfirmPopup.Instance.ShowNotice(DemoLockedMessageId);
+        if (CreditsPanel.Instance != null)
+            CreditsPanel.Instance.Show();
     }
 
     public void OnQuitClicked()
@@ -419,6 +489,9 @@ public sealed class SettingsPanelContentController : MonoBehaviour
             _administratorModeToggle.isOn = _settings.AdministratorMode;
         if (_girlTransformBannedToggle != null)
             _girlTransformBannedToggle.isOn = _settings.GirlTransformBanned;
+        if (_particleEffectsToggle != null)
+            _particleEffectsToggle.isOn = _settings.ParticleEffects;
+        RefreshReadyGlowRow();
 
         // 슬라이더 값 대입이 되돌려 보내는 SetVolume은 같은 값이라 무시된다(dirty가 생기지 않는다).
         if (_masterVolumeSlider != null)
@@ -435,6 +508,48 @@ public sealed class SettingsPanelContentController : MonoBehaviour
             if (index >= 0 && index < _bgmTrackDropdown.options.Count)
                 _bgmTrackDropdown.value = index;
         }
+        RefreshBgmCaption();
+    }
+
+    // 소녀 변신을 금지하면 반짝일 일이 없으므로 그 줄을 고를 수 없게 흐린다(Figma). 고른 값은 그대로 남는다.
+    private void RefreshReadyGlowRow()
+    {
+        if (_readyGlowDropdown == null)
+            return;
+        _readyGlowDropdown.value = (int)_settings.ReadyGlowMode;
+        bool usable = !_settings.GirlTransformBanned;
+        _readyGlowDropdown.interactable = usable;
+        _readyGlowDropdown.captionText.color = usable ? _readyGlowCaptionColor : DisabledCaptionText;
+        if (_readyGlowRowLabel != null)
+            _readyGlowRowLabel.color = usable ? _readyGlowLabelColor : DisabledRowText;
+    }
+
+    // 닫힌 드롭다운의 글자를 드롭다운에서 떼어 여기서만 쓴다. 드롭다운은 처음 켜질 때와 값이 바뀔 때 고른 항목 이름으로
+    // 되돌려 놓아서, 그대로 두면 소리 탭을 처음 열 때 지금 나오는 곡이 지워진다.
+    private void TakeOverBgmCaption()
+    {
+        if (_bgmTrackDropdown == null)
+            return;
+        _bgmCaption = _bgmTrackDropdown.captionText;
+        _bgmTrackDropdown.captionText = null;
+    }
+
+    // 무작위를 골랐으면 닫힌 드롭다운에 지금 나오는 곡까지 보인다. 펼친 목록의 항목은 options의 글자라 그대로다.
+    // 길어서 칸을 넘는 글자는 캡션에 붙은 MarqueeText가 흘린다.
+    private void RefreshBgmCaption()
+    {
+        if (_settings == null || _bgmCatalog == null || _bgmCaption == null)
+            return;
+        var selected = _bgmCatalog.Resolve(_settings.BgmTrackId);
+        if (selected == null)
+            return;
+
+        string caption = selected.displayName;
+        if (selected.id == BgmCatalog.RandomId && _bgmPlayer != null && _bgmPlayer.NowPlaying != null)
+            caption = string.Format(NowPlayingFormat, caption, _bgmPlayer.NowPlaying.displayName);
+        // 같은 글자를 다시 넣지 않는다. 새 문자열이 들어가면 흐르던 글자가 처음으로 돌아간다.
+        if (_bgmCaption.text != caption)
+            _bgmCaption.text = caption;
     }
 
     // 탭 버튼의 OnClick()에 인스펙터로 거는 진입점. 인스펙터는 enum 인자를 넘길 수 없어 버튼별로 나눈다.
@@ -475,6 +590,12 @@ public sealed class SettingsPanelContentController : MonoBehaviour
             _soundRoot.SetActive(tab == SettingsTab.Sound);
         if (_graphicsFooter != null)
             _graphicsFooter.SetActive(tab == SettingsTab.Graphics);
+        if (_generalTabOpening != null)
+            _generalTabOpening.SetActive(tab == SettingsTab.General);
+        if (_graphicsTabOpening != null)
+            _graphicsTabOpening.SetActive(tab == SettingsTab.Graphics);
+        if (_soundTabOpening != null)
+            _soundTabOpening.SetActive(tab == SettingsTab.Sound);
         UpdateTabVisuals();
     }
 

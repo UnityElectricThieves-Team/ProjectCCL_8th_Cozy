@@ -360,6 +360,7 @@ MonoBehaviour:
   _listContent: {fileID: 1689966258016648017}
   _slotPrefab: {fileID: 3003207509031744296, guid: 5d1f938aafc1566419178ebdf902188b, type: 3}
   _illustration: {fileID: 7292002313862938986}
+  _animalIllustration: {fileID: 1919472604157124077}
   _nameText: {fileID: 3392517324357873093}
   _infoText: {fileID: 2993405501947953474}
   _affinityText: {fileID: 6332374699693209096}
@@ -480,6 +481,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6499226407721103276, guid: fcbcbb0b8a358c44fb716d7332c77405, type: 3}
   m_PrefabInstance: {fileID: 6154804852276227867}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1919472604157124077 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5749148727627969270, guid: fcbcbb0b8a358c44fb716d7332c77405, type: 3}
+  m_PrefabInstance: {fileID: 6154804852276227867}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &1941600341812748125 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5736373568145518662, guid: fcbcbb0b8a358c44fb716d7332c77405, type: 3}

@@ -84,6 +84,7 @@ public class CharacterOwnership : MonoBehaviour
         public string id;
         public BaseCharacterController controller;
         public Action<int> onAffinityChanged;
+        public Action onBecameGirl;
 
         // 실제로 스폰한 프리팹(대응표 것이든 튜토리얼이 넘긴 것이든). 저장하지 않는다 —
         // EnsureSpawnedWithPrefab이 "이미 그 프리팹 판이면 아무것도 안 함"을 가리는 데만 쓴다.
@@ -161,8 +162,14 @@ public class CharacterOwnership : MonoBehaviour
         {
             var owned = _characters[i];
             if (owned.controller != null)
-                owned.controller.Affinity.AffinityChanged -= owned.onAffinityChanged;
+                Unsubscribe(owned);
         }
+    }
+
+    private static void Unsubscribe(OwnedCharacter owned)
+    {
+        owned.controller.Affinity.AffinityChanged -= owned.onAffinityChanged;
+        owned.controller.BecameGirl -= owned.onBecameGirl;
     }
 
     private bool IsViewportReady =>
@@ -285,7 +292,7 @@ public class CharacterOwnership : MonoBehaviour
             return true;
 
         var go = owned.controller.gameObject;
-        owned.controller.Affinity.AffinityChanged -= owned.onAffinityChanged;
+        Unsubscribe(owned);
         CharacterManager.Instance.Unregister(go);
         _characters.Remove(owned);
         Destroy(go);
@@ -455,16 +462,50 @@ public class CharacterOwnership : MonoBehaviour
             RecordChanged?.Invoke(id);
         };
         affinity.AffinityChanged += onChanged;
+        Action onBecameGirl = () => MarkGirlRevealed(record);
+        controller.BecameGirl += onBecameGirl;
         _characters.Add(
             new OwnedCharacter
             {
                 id = id,
                 controller = controller,
                 onAffinityChanged = onChanged,
+                onBecameGirl = onBecameGirl,
                 prefab = prefab,
             }
         );
         return controller;
+    }
+
+    // 처음 소녀가 된 순간에만 도감 알림을 켠다. 두 번째 변신부터는 알릴 새 내용이 없다.
+    private void MarkGirlRevealed(CharacterRecord record)
+    {
+        if (record.girlRevealed)
+            return;
+        record.girlRevealed = true;
+        record.girlNoticePending = true;
+        Save();
+        RecordChanged?.Invoke(record.id);
+    }
+
+    /// <summary>처음 소녀가 됐는데 도감에서 아직 보지 않은 캐릭터의 id. 여럿이면 먼저 해금한 캐릭터, 없으면 null.</summary>
+    public string FindPendingGirlNotice()
+    {
+        for (int i = 0; i < _data.records.Count; i++)
+            if (_data.records[i].girlNoticePending)
+                return _data.records[i].id;
+        return null;
+    }
+
+    /// <summary>도감에서 이 캐릭터를 봤을 때 부른다. 알림이 없으면 아무 일도 하지 않는다.</summary>
+    public void ClearGirlNotice(string id)
+    {
+        var record = FindRecord(id);
+        if (record == null || !record.girlNoticePending)
+            return;
+        record.girlNoticePending = false;
+        Save();
+        RecordChanged?.Invoke(id);
     }
 
     /// <summary>지금 누적 스폰 기운으로 해금할 수 있는데 아직 보유하지 않은 캐릭터가 있는가.
