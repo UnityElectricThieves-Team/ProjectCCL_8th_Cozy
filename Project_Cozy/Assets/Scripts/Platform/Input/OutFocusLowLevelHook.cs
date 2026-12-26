@@ -7,8 +7,8 @@ using UnityEngine;
 /// <summary>
 /// OutFocus(게임 창이 포커스를 잃은 상태) 전용 저수준 OS 훅의 공통 배관.
 /// <c>WH_KEYBOARD_LL</c> / <c>WH_MOUSE_LL</c> 훅을 전용 스레드에서 설치하고 OS 메시지 루프를 유지하며,
-/// 콜백이 큐에 적재한 입력을 메인 스레드 <see cref="Update"/>에서 <see cref="Application.isFocused"/>가
-/// false일 때만 보고한다.
+/// 콜백이 큐에 적재한 입력을 메인 스레드 <see cref="Update"/>에서 게임 창이 앞에 없을 때만
+/// 보고한다(<see cref="IsOutOfFocus"/>).
 ///
 /// 키/마우스 두 훅의 차이는 (1) 설치할 훅 ID (2) 콜백 필터링 (3) dequeue 시 타입 캐스팅뿐이라,
 /// 그 3가지만 추상 멤버(<see cref="HookId"/> / <see cref="OnHookMessage"/> / <see cref="OnDequeued"/>)로
@@ -86,6 +86,15 @@ public abstract class OutFocusLowLevelHook : MonoBehaviour
     [DllImport("kernel32.dll")]
     static extern uint GetCurrentThreadId();
 
+    [DllImport("user32.dll")]
+    static extern IntPtr GetForegroundWindow();
+
+    [DllImport("user32.dll")]
+    static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint processId);
+
+    [DllImport("kernel32.dll")]
+    static extern uint GetCurrentProcessId();
+
     // OS에 함수 포인터로 넘기는 콜백 — GC 수거를 막으려면 보관해야 한다.
     // *인스턴스* 필드인 이유: 이 베이스를 키/마우스 두 서브클래스가 상속하므로 static이면 두 서브클래스가
     // 같은 저장소를 공유해 한쪽이 다른 쪽 델리게이트를 덮어쓴다(덮인 델리게이트는 GC → 콜백 시 액세스 위반).
@@ -132,13 +141,36 @@ public abstract class OutFocusLowLevelHook : MonoBehaviour
     [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     void Update()
     {
+        if (_queue.IsEmpty)
+            return;
+
         // OutFocus일 때만 보고 — 큐는 InFocus여도 비워준다(누적 방지).
-        bool outOfFocus = !Application.isFocused;
+        bool outOfFocus = IsOutOfFocus();
         while (_queue.TryDequeue(out int code))
         {
             if (outOfFocus)
                 OnDequeued(code);
         }
+    }
+
+    // 켜진 뒤 한 번도 앞에 나온 적이 없는 창은 isFocused가 true로 남는다(자동 실행 등).
+    // 그래서 true일 때는 실제로 앞에 있는 창이 이 프로세스의 것인지 OS에 한 번 더 묻는다.
+    static bool IsOutOfFocus()
+    {
+        if (!Application.isFocused)
+            return true;
+
+#if UNITY_EDITOR
+        return false;
+#else
+        // 앞 창이 바뀌는 순간에는 비어 있을 수 있다. 그때는 isFocused를 따른다.
+        IntPtr foreground = GetForegroundWindow();
+        if (foreground == IntPtr.Zero)
+            return false;
+
+        GetWindowThreadProcessId(foreground, out uint processId);
+        return processId != GetCurrentProcessId();
+#endif
     }
 
 #if !UNITY_EDITOR

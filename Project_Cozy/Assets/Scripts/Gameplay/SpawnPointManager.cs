@@ -17,7 +17,7 @@ using UnityEngine.InputSystem.Utilities; // .Call() extension method
 ///   <item>OutFocus 마우스 : <see cref="OutFocusMouseHook"/>.ButtonPressed</item>
 /// </list>
 ///
-/// 중복 카운트 안전: InputSystem은 창 비활성 시 자체적으로 fire 안 하고, OutFocus 훅은 <c>Application.isFocused</c>로 게이트 → 두 경로가 자연 배타적.
+/// 중복 카운트 안전: InputSystem은 창 비활성 시 자체적으로 fire 안 하고, OutFocus 훅은 게임 창이 앞에 없을 때만 보고 → 두 경로가 자연 배타적.
 ///
 /// OutFocus 두 채널은 유저 설정 '관리자 모드'와 상관없이 늘 센다. 관리자 모드는 관리자 권한으로 도는 프로그램이 앞에 있을 때도
 /// 훅이 입력을 받게 할 뿐이다(<see cref="DesktopIntegrationApplier"/>).
