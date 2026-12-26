@@ -135,6 +135,7 @@ ProjectSettings의 게임 버전 한 줄은 Claude가 고칩니다. 플레이어
 2. 고친 뒤 `unity recompile`로 에셋을 다시 읽히고, `PlayerSettings.bundleVersion`을 `script eval`로 읽어 새 버전인지 확인합니다. Unity가 켜진 채 밖에서 바뀐 ProjectSettings를 다시 읽지 않을 수 있기 때문입니다.
 3. 안 보이면 Unity가 옛 값을 들고 있는 것이니, 사용자가 Player Settings에 직접 입력합니다.
 4. 커밋은 새 버전을 확인한 뒤에 하고, [project-settings.md](project-settings.md)대로 다른 작업과 분리합니다.
+5. 팀이나 플레이어에게 줄 빌드면 확인한 뒤 `main`에 합치고 태그를 답니다. 순서는 [git.md](../git.md)의 "버전을 `main`에 기록할 때" 절에 있습니다.
 
 ## `unity` CLI로 열린 에디터 다루기
 
