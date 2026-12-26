@@ -203,11 +203,17 @@ public sealed class VisualModule
         return _girlRequest.asset as AnimatorOverrideController;
     }
 
+    /// <summary>이 상태를 Animator의 어느 State로 그리는가. 대부분은 같은 이름이고, 변신만 대기로 그린다.
+    /// 소녀 클립 세트에는 변신 그림이 없다. 빈 칸을 재생하면 Animator가 프리팹의 처음 그림(동물)으로 되돌려,
+    /// 소녀 차례인데 고양이가 보인다. 전용 변신 그림이 생기면 여기를 함께 고친다.</summary>
+    private static CharacterState AnimatorStateOf(CharacterState state) =>
+        state == CharacterState.Transform ? CharacterState.Idle : state;
+
     private void ApplyState(CharacterState state)
     {
         CurrentState = state;
         if (_animator != null)
-            _animator.SetInteger(_stateHash, (int)state);
+            _animator.SetInteger(_stateHash, (int)AnimatorStateOf(state));
         StateChanged?.Invoke(state);
     }
 
@@ -231,6 +237,6 @@ public sealed class VisualModule
         ApplyFacing();
         // 같은 base를 공유하는 오버라이드 간 교체라 파라미터가 유지될 수도 있으나,
         // 혹시 리셋되는 경우를 대비해 현재 시각 상태를 새 컨트롤러에 다시 적용(보험).
-        _animator.SetInteger(_stateHash, (int)CurrentState);
+        _animator.SetInteger(_stateHash, (int)AnimatorStateOf(CurrentState));
     }
 }
