@@ -152,6 +152,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   _stringId: 
+  _outlineStyle: {fileID: 0}
+  _lineHeightRatio: 0.82
 --- !u!114 &735915078638635181
 MonoBehaviour:
   m_ObjectHideFlags: 0

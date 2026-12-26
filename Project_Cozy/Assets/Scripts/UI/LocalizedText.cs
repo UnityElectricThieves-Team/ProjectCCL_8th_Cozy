@@ -23,6 +23,11 @@ public sealed class LocalizedText : MonoBehaviour
     [SerializeField]
     private Material _outlineStyle;
 
+    [Tooltip("여러 줄이 될 때 줄 사이를 폰트 기본 간격의 몇 배로 할지. 1이면 건드리지 않는다.")]
+    [Range(0.5f, 1f)]
+    [SerializeField]
+    private float _lineHeightRatio = 1f;
+
     // 폰트마다 글자 그림이 달라 재질을 함께 쓸 수 없다. 폰트와 견본 한 쌍에 하나만 만들어 나눠 쓴다.
     private static readonly Dictionary<(TMP_FontAsset font, Material style), Material> s_outlineMaterials = new();
 
@@ -57,7 +62,17 @@ public sealed class LocalizedText : MonoBehaviour
         LocalizationManager.ApplyFont(_text);
         if (_outlineStyle != null)
             _text.fontSharedMaterial = OutlineMaterialFor(_text.font, _outlineStyle);
+        if (_lineHeightRatio < 1f)
+            _text.lineSpacing = LineSpacingFor(_text.font, _lineHeightRatio);
         _text.text = _localization.Get(_stringId);
+    }
+
+    // 폰트마다 기본 줄 간격이 크게 달라 고정값을 쓰면 어떤 언어는 겹치고 어떤 언어는 벌어진다.
+    // lineSpacing의 단위는 글자 크기의 1/100이다.
+    private static float LineSpacingFor(TMP_FontAsset font, float ratio)
+    {
+        var face = font.faceInfo;
+        return (ratio - 1f) * 100f * face.scale * face.lineHeight / face.pointSize;
     }
 
     private static Material OutlineMaterialFor(TMP_FontAsset font, Material style)
