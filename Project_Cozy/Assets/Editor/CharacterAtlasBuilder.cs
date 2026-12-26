@@ -30,13 +30,11 @@ public static class CharacterAtlasBuilder
     private const string SheetFolderName = "Image";
 
     // 담긴 그림은 쓰든 안 쓰든 빌드에 들어가므로, 게임이 쓰지 않는 그림은 뺀다.
-    // 도감에 넣는 그림(썸네일과 collection_으로 시작하는 것)은 이름으로, 애니메이션이 쓰지 않는 시트는 아래 목록으로 거른다.
+    // 도감에 넣는 그림(썸네일과 collection_으로 시작하는 것)은 이름으로 거르고, 안 쓰는 시트는 Art/Old로 옮긴다.
     private const string AnimalSheetPrefix = "animal_";
     private const string AnimalAtlasSuffix = "_Animal";
     private const string ThumbnailSuffix = "thumbnail";
     private const string CollectionPicturePrefix = "collection_";
-
-    private static readonly string[] UnusedSheets = { "Assets/Art/Hera/Image/special_idle_spare.png" };
 
     // 아틀라스 한 장(페이지)의 최대 변. 넘치면 페이지가 늘어난다.
     // 8192로 두면 치즈가 8192x8192 한 장에 들어가 62%가 빈칸이었다(2의 거듭제곱 정사각으로 키우기 때문).
@@ -46,11 +44,6 @@ public static class CharacterAtlasBuilder
     [MenuItem("Cozy/Art/캐릭터 아틀라스 갱신")]
     public static void UpdateAll()
     {
-        // 폴더나 파일 이름이 바뀌면 제외가 풀려 안 쓰는 시트가 빌드에 들어가므로 알린다
-        foreach (string unused in UnusedSheets)
-            if (!File.Exists(unused))
-                Debug.LogWarning($"[{nameof(CharacterAtlasBuilder)}] 제외 목록의 시트가 없다: {unused}");
-
         foreach (string characterFolder in AssetDatabase.GetSubFolders(ArtRoot))
         {
             string sheetFolder = $"{characterFolder}/{SheetFolderName}";
@@ -73,7 +66,6 @@ public static class CharacterAtlasBuilder
             .Select(path => path.Replace('\\', '/'))
             .Where(path => !Path.GetFileNameWithoutExtension(path).EndsWith(ThumbnailSuffix))
             .Where(path => !Path.GetFileName(path).StartsWith(CollectionPicturePrefix))
-            .Where(path => !UnusedSheets.Contains(path))
             .OrderBy(path => path, System.StringComparer.Ordinal)
             .ToList();
     }

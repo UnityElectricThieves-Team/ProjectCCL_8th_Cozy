@@ -1,14 +1,6 @@
 # Characters/
 
-**본편 캐릭터는 이 폴더에 있지 않다.** 지금 여기 남은 것은 `_test/rabbit/` 하나이고, 아트 파이프라인 표준을 거치지 않은 임시 픽스처라 통째로 삭제해도 된다.
-
-```
-Characters/
-└── _test/
-    └── rabbit/
-        ├── rabbit.prefab
-        └── sprites/
-```
+**본편 캐릭터는 이 폴더에 있지 않다.** 이 폴더에는 캐릭터를 만들 때 읽는 이 안내 문서만 있다. 옛 테스트용 토끼는 `Assets/Art/Old/rabbit/`으로 옮겼다([art-assets.md](../../../.claude/rules/unity/art-assets.md)).
 
 ## 본편 캐릭터는 세 곳에 나뉘어 있다
 
