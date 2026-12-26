@@ -111,9 +111,11 @@ public sealed class ShopItemSlot : MonoBehaviour
             return;
         int count = ShopSystem.Instance != null ? ShopSystem.Instance.GetCount(_item.id) : 0;
         if (count > 0)
-            LocalizationManager.SetText(
+            // 글자 설정은 상품 이름의 것을 쓴다 — 사는 순간 이름의 크기나 자간이 달라지지 않게.
+            LocalizationManager.SetTextStyledBy(
                 _nameText,
                 "UIShop.item_count",
+                styleId: _item.NameKey,
                 ("NAME", LocalizationManager.Localize(_item.NameKey)),
                 ("ITEM_COUNT", count)
             );

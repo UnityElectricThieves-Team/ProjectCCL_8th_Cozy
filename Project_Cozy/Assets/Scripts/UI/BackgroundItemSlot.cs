@@ -110,7 +110,7 @@ public sealed class BackgroundItemSlot : MonoBehaviour
         if (!owned)
         {
             bool affordable = hearts >= _item.CurrentPrice;
-            SetLabel(_item.CurrentPrice.ToString(), affordable ? AffordableColor : UnaffordableColor);
+            SetPriceLabel(_item.CurrentPrice, affordable ? AffordableColor : UnaffordableColor);
             if (_heartIcon != null)
                 _heartIcon.SetActive(true);
             if (_buttonImage != null && (_buyableSprite != null || _notBuyableSprite != null))
@@ -118,10 +118,7 @@ public sealed class BackgroundItemSlot : MonoBehaviour
         }
         else
         {
-            SetLabel(
-                LocalizationManager.Localize(active ? "UIShop.button.unuse" : "UIShop.button.use"),
-                active ? InUseColor : AffordableColor
-            );
+            SetUseLabel(active ? "UIShop.button.unuse" : "UIShop.button.use", active ? InUseColor : AffordableColor);
             if (_heartIcon != null)
                 _heartIcon.SetActive(false);
             var sprite = active ? _inUseSprite : _buyableSprite;
@@ -136,13 +133,21 @@ public sealed class BackgroundItemSlot : MonoBehaviour
             LocalizationManager.SetText(_nameText, _item.NameKey);
     }
 
-    private void SetLabel(string text, Color color)
+    private void SetUseLabel(string id, Color color)
     {
         if (_buttonLabel == null)
             return;
-        // 같은 라벨이 가격과 "사용" 문구를 오가므로, 가격일 때도 언어 폰트에 맞춰 둔다.
+        LocalizationManager.SetText(_buttonLabel, id);
+        _buttonLabel.color = color;
+    }
+
+    private void SetPriceLabel(int price, Color color)
+    {
+        if (_buttonLabel == null)
+            return;
+        // 같은 라벨이 가격과 "사용" 문구를 오가므로, 가격일 때도 언어 폰트에 맞추고 문구의 글자 설정은 되돌린다.
         LocalizationManager.ApplyFont(_buttonLabel);
-        _buttonLabel.text = text;
+        _buttonLabel.text = price.ToString();
         _buttonLabel.color = color;
     }
 

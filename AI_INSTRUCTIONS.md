@@ -69,7 +69,7 @@
 
 **새 배경음악은 `Assets/Audio/BGM/`에, 효과음은 `Assets/Audio/SFX/`에 넣습니다** — 배경음악 폴더에만 Streaming 임포트 프리셋이 자동으로 걸려서, 배경음악을 다른 곳에 넣으면 곡 전체가 메모리에 풀려 상주합니다. 짧은 효과음은 일부러 기본 임포트를 씁니다. **새로 만드는 버튼(새 프리팹이든 기존 프리팹에 더하는 버튼이든)에는 `ButtonClickSfx`를 달고, Navigation은 None, Selected Color는 흰색으로 둡니다**(기본값이면 누른 뒤 어두운 색이 남습니다 — [ui-panels.md](.claude/rules/unity/ui-panels.md)). `ButtonClickSfx`를 달지 않는 버튼의 기준(확정음을 코드가 내는 버튼 등)과 이유, 곡 목록 규약은 [.claude/rules/unity/audio.md](.claude/rules/unity/audio.md)에 있고, 새 음원이나 새 버튼을 만드는 순간에는 발화하지 않아 여기 한 줄 둡니다.
 
-**새 TMP 폰트 에셋은 Multi Atlas Textures를 켭니다** — Dynamic 아틀라스가 한 장뿐이면 꽉 찬 뒤 처음 나오는 글자가 네모(□)가 되고, 한글 UI는 빌드에서도 한 번 실행 중에 한계를 넘습니다. 이유와 메모리 비용은 [.claude/rules/unity/localization.md](.claude/rules/unity/localization.md)의 폰트 절에 있고, 새 에셋을 만드는 순간에는 발화하지 않아 여기 한 줄 둡니다.
+**새 TMP 폰트 에셋은 Multi Atlas Textures를 켭니다** — Dynamic 아틀라스가 한 장뿐이면 꽉 찬 뒤 처음 나오는 글자가 네모(□)가 되고, 한글 UI는 빌드에서도 한 번 실행 중에 한계를 넘습니다. 언어의 대표 폰트로 쓰면 `Strings.json`의 `fonts`에도 배율·자간·행간 줄을 넣습니다. 이유와 메모리 비용은 [.claude/rules/unity/localization.md](.claude/rules/unity/localization.md)의 폰트 절에 있고, 새 에셋을 만드는 순간에는 발화하지 않아 여기 한 줄 둡니다.
 
 **Unity 파일은 고장 날 가능성으로 나눠 다룹니다** — 프리팹의 크기·위치·정렬·Raycast 같은 이미 있는 값은 사전작업 확인 뒤 Claude가 고칩니다. 구조·참조·씬·새 에셋·에셋 옮기기도 Claude가 고치되, YAML을 손으로 쓰지 않고 `unity` CLI로 열린 에디터 안에서만 고칩니다(옮기기 전에 경로에 기대는 곳을 찾아 알림). 어떤 경로로 고쳐도 깨지는 값(참조가 있는 그림의 스프라이트 모드, 키·id 글자, 그리는 순서, Animator, ProjectSettings 등)은 사용자가 Unity에서 고칩니다. C# 파일은 `.meta`와 함께 옮기되 Editor·Plugins 폴더 경계를 넘기지 않습니다. 등급표에 없는 Unity 파일 종류는 사용자가 고치는 쪽으로 봅니다. 정본은 [.claude/rules/unity/asset-editing.md](.claude/rules/unity/asset-editing.md)이고, 새로 만들기·옮기기처럼 파일을 열지 않는 순간에는 발화하지 않아 여기 한 줄 둡니다.
 
@@ -139,7 +139,7 @@
 - `unity/audio.md` — 오디오 규약(음원은 Assets에·StreamingAssets 아님, `Assets/Audio/BGM/`의 Streaming 프리셋, 곡 목록 `BgmCatalog`가 드롭다운 이름·순서의 정본, 믹서 구성, 볼륨만 손 뗄 때 저장하는 이유, 효과음 — `Assets/Audio/SFX/`의 기본 임포트·`SfxPlayer` 한 곳·`ButtonClickSfx`와 달지 않는 버튼·확정음은 결과를 아는 코드가·월드 효과음의 조건). 오디오 폴더·오디오 스크립트·설정 스크립트·Preset Manager 설정·`ButtonClickSfx`·`SfxPlayer` 프리팹을 열 때
 - `unity/settings.md` — 유저 설정 규약(값의 주인은 SettingsManager 하나·적용하는 쪽은 그것만 구독, 바뀐 값만 다시 건다, 기본값을 바꿀 때는 저장 키 이름도 바꾼다, OS 설정은 Gameplay 적용자가 Platform을 부른다). 설정 매니저·저장 형식·설정 UI 스크립트·설정 패널 프리팹·시작 프로그램 등록 코드를 열 때
 - `unity/tutorial.md` — 첫 실행 튜토리얼 규약(기존 시스템은 입구로만, 첫 실행 판정과 옛 플레이어 보호, 배선 누락과 진행 중 실패의 다른 처리, 튜토리얼 치즈는 치즈의 배리언트·대응표 밖, 안내 그림은 콜라이더 없는 월드 자식, 월드 딤과 메뉴 바 딤, 대사창·전면 클릭 판, 튜토리얼 패널은 글자만 살아 있는 고정 안내판, 초기화 뒤 다음 실행에 시작). 튜토리얼 스크립트·튜토리얼 프리팹을 열 때
-- `unity/localization.md` — 다중 언어 규약(지원 언어 5개와 BCP 47 태그 저장, 번역 원본은 구글 시트 `Cozy_Localization`, 키 기반 문자열·변수 이름 규칙, 번역 대상 범위, 미지원 언어 안내). UI·Contents 스크립트, 설정 스크립트, UI 패널 프리팹, 폰트를 열 때
+- `unity/localization.md` — 다중 언어 규약(지원 언어 5개와 BCP 47 태그 저장, 번역 원본은 구글 시트 `Cozy_Localization`, 키 기반 문자열·변수 이름 규칙, 글자 설정 — 폰트별 배율·자간·행간 기본값과 stringID별 예외·안 맞을 때 고치는 순서, 번역 대상 범위, 미지원 언어 안내). UI·Contents 스크립트, 설정 스크립트, UI 패널 프리팹, 폰트를 열 때
 
 ---
 

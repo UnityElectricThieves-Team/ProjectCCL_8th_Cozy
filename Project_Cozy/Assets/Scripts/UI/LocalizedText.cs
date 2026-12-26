@@ -3,10 +3,10 @@ using TMPro;
 using UnityEngine;
 
 /// <summary>
-/// 같은 GameObject의 TMP 텍스트를 stringID의 현재 언어 문장과 그 언어의 대표 폰트로 채운다.
+/// 같은 GameObject의 TMP 텍스트를 stringID의 현재 언어 문장과 그 언어의 대표 폰트, 글자 설정으로 채운다.
 /// 하트 숫자처럼 언어와 무관하게 폰트를 유지할 텍스트에는 붙이지 않는다.
 /// 프리팹에 고정된 문구(탭 이름, 버튼 글자 등)에 붙인다. 코드가 글자를 채우는 텍스트에는 붙이지 않는다 —
-/// 그런 곳은 채우는 코드가 <see cref="LocalizationManager.Get"/>을 직접 부르고 언어 변경을 구독한다.
+/// 그런 곳은 채우는 코드가 <c>LocalizationManager.SetText</c>를 직접 부르고 언어 변경을 구독한다.
 ///
 /// 패널은 CanvasGroup으로 숨기고 꺼지지 않으므로, 구독은 Start에서 걸어 파괴될 때까지 유지한다.
 /// 탭 내용처럼 꺼진 채 시작하는 텍스트는 처음 켜질 때 Start가 돌며 현재 언어로 채워진다.
@@ -23,7 +23,7 @@ public sealed class LocalizedText : MonoBehaviour
     [SerializeField]
     private Material _outlineStyle;
 
-    [Tooltip("여러 줄이 될 때 줄 사이를 폰트 기본 간격의 몇 배로 할지. 1이면 건드리지 않는다.")]
+    [Tooltip("여러 줄이 될 때 줄 사이 전체 간격(폰트 기본 간격 + 행간)에 곱하는 비율. 1이면 그대로 둔다.")]
     [Range(0.5f, 1f)]
     [SerializeField]
     private float _lineHeightRatio = 1f;
@@ -59,20 +59,10 @@ public sealed class LocalizedText : MonoBehaviour
 
     private void Refresh()
     {
-        LocalizationManager.ApplyFont(_text);
+        LocalizationManager.SetText(_text, _stringId, _lineHeightRatio);
+        // 폰트가 바뀌면 재질도 그 폰트의 것으로 돌아가므로, 테두리는 폰트를 정한 뒤에 넣는다.
         if (_outlineStyle != null)
             _text.fontSharedMaterial = OutlineMaterialFor(_text.font, _outlineStyle);
-        if (_lineHeightRatio < 1f)
-            _text.lineSpacing = LineSpacingFor(_text.font, _lineHeightRatio);
-        _text.text = _localization.Get(_stringId);
-    }
-
-    // 폰트마다 기본 줄 간격이 크게 달라 고정값을 쓰면 어떤 언어는 겹치고 어떤 언어는 벌어진다.
-    // lineSpacing의 단위는 글자 크기의 1/100이다.
-    private static float LineSpacingFor(TMP_FontAsset font, float ratio)
-    {
-        var face = font.faceInfo;
-        return (ratio - 1f) * 100f * face.scale * face.lineHeight / face.pointSize;
     }
 
     private static Material OutlineMaterialFor(TMP_FontAsset font, Material style)

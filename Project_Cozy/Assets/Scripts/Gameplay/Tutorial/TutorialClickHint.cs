@@ -71,8 +71,7 @@ public sealed class TutorialClickHint : MonoBehaviour
     {
         if (_label == null || _localization == null)
             return;
-        LocalizationManager.ApplyFont(_label);
-        _label.text = _localization.Get(_rightClick ? RightClickLabelId : LeftClickLabelId);
+        LocalizationManager.SetText(_label, _rightClick ? RightClickLabelId : LeftClickLabelId);
     }
 
     // 프리팹에 저장한 부채꼴 위치(좌클릭)를 기억해 둔다. 우클릭은 커서 그림 기준으로 이 자리를 좌우로 뒤집는다.

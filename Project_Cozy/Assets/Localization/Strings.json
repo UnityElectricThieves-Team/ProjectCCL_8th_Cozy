@@ -1,4 +1,13 @@
 {
+  "fonts": {
+    "Hakgyoansim Nadeuri TTF L SDF": { "scale": 1, "characterSpacing": 0, "boldSpacing": 7, "lineHeight": 1.02 },
+    "Hakgyoansim Nadeuri TTF B SDF": { "scale": 1, "characterSpacing": 0, "boldSpacing": 7, "lineHeight": 1.02 },
+    "NotoSansCJKkr-Regular SDF": { "scale": 0.85, "characterSpacing": 0, "boldSpacing": 0, "lineHeight": 1.2 },
+    "NotoSansJP-Regular SDF": { "scale": 0.8, "characterSpacing": 0, "boldSpacing": 0, "lineHeight": 1.275 },
+    "NotoSansSC-Regular SDF": { "scale": 0.8, "characterSpacing": 0, "boldSpacing": 0, "lineHeight": 1.275 },
+    "NotoSansTC-Regular SDF": { "scale": 0.8, "characterSpacing": 0, "boldSpacing": 0, "lineHeight": 1.275 }
+  },
+  "strings": {
   "UISettings.title": { "ko-KR": "옵션", "en-US": "Options", "ja-JP": "オプション", "zh-Hans": "选项", "zh-Hant": "選項" },
   "UISettings.tab.general": { "ko-KR": "일반", "en-US": "General", "ja-JP": "一般", "zh-Hans": "一般", "zh-Hant": "一般" },
   "UISettings.tab.graphics": { "ko-KR": "그래픽", "en-US": "Graphics", "ja-JP": "グラフィック", "zh-Hans": "画面", "zh-Hant": "繪圖" },
@@ -12,7 +21,7 @@
   "UISettings.button.save": { "ko-KR": "저장", "en-US": "Save", "ja-JP": "保存", "zh-Hans": "保存", "zh-Hant": "儲存" },
   "UISettings.button.reset": { "ko-KR": "초기화", "en-US": "Reset", "ja-JP": "リセット", "zh-Hans": "重置", "zh-Hant": "重設" },
   "UISettings.popup.graphics_unsaved": { "ko-KR": "그래픽 설정에서 나갈까요?\n변경된 내용이 저장되지 않아요.", "en-US": "Leave graphics settings?\nUnsaved changes will be lost.", "ja-JP": "グラフィック設定を閉じますか？\n未保存の変更は失われます。", "zh-Hans": "退出画面设置吗？\n未保存的更改将丢失。", "zh-Hant": "要離開繪圖設定嗎？\n未儲存的變更將會遺失。" },
-  "UISettings.popup.girl_transform_ban": { "ko-KR": "소녀 변신을 금지할까요?\n화면의 소녀들은 모두 고양이로 돌아가요.", "en-US": "Disable girl transformation?\nAll girls on screen will turn back into cats.", "ja-JP": "少女への変身を禁止しますか？\n画面上の少女はみんな猫に戻ります。", "zh-Hans": "禁止猫咪变成少女吗？\n画面上的少女都会变回猫咪。", "zh-Hant": "要禁止貓咪變成少女嗎？\n畫面上的少女都會變回貓咪。" },
+  "UISettings.popup.girl_transform_ban": { "ko-KR": "소녀 변신을 금지할까요?\n화면의 소녀들은 모두 고양이로 돌아가요.", "en-US": { "text": "Disable girl transformation?\nAll girls on screen will turn back into cats.", "scale": 0.73 }, "ja-JP": "少女への変身を禁止しますか？\n画面上の少女はみんな猫に戻ります。", "zh-Hans": "禁止猫咪变成少女吗？\n画面上的少女都会变回猫咪。", "zh-Hant": "要禁止貓咪變成少女嗎？\n畫面上的少女都會變回貓咪。" },
   "UISettings.popup.graphics_reset": { "ko-KR": "정말 모든 그래픽 설정을\n기본값으로 초기화할까요?", "en-US": "Reset all graphics settings\nto their defaults?", "ja-JP": "グラフィック設定をすべて\n初期状態に戻しますか？", "zh-Hans": "确定将所有画面设置\n恢复为默认值吗？", "zh-Hant": "確定要將所有繪圖設定\n還原為預設值嗎？" },
   "UISettings.popup.graphics_recall": { "ko-KR": "화면 밖 장식들이 모두\n인벤토리로 들어갑니다.\n진행할까요?", "en-US": "Decorations outside the screen\nwill return to your Inventory.\nContinue?", "ja-JP": "画面の外にある装飾は\nすべてインベントリに戻ります。\n続けますか？", "zh-Hans": "画面外的装饰\n将全部收回物品栏。\n要继续吗？", "zh-Hant": "畫面外的裝飾\n會全部收回物品欄。\n要繼續嗎？" },
   "UISettings.row.always_on_top": { "ko-KR": "항상 위", "en-US": "Always on Top", "ja-JP": "常に最前面", "zh-Hans": "始终置顶", "zh-Hant": "最上層顯示" },
@@ -52,7 +61,7 @@
   "UISettings.button.credit": { "ko-KR": "크레딧", "en-US": "Credits", "ja-JP": "クレジット", "zh-Hans": "制作人员", "zh-Hant": "製作群" },
   "UISettings.button.reset_game": { "ko-KR": "게임 초기화", "en-US": "Reset Game", "ja-JP": "データを初期化", "zh-Hans": "重置游戏", "zh-Hant": "重設遊戲" },
   "UISettings.popup.quit": { "ko-KR": "게임을 종료할까요?", "en-US": "Quit the game?", "ja-JP": "ゲームを終了しますか？", "zh-Hans": "要退出游戏吗？", "zh-Hant": "要結束遊戲嗎？" },
-  "UISettings.popup.reset_game": { "ko-KR": "정말 게임을 초기화할까요?\n하트·캐릭터·구매 기록이 모두 사라져요.", "en-US": "Reset the game?\nYou'll lose all Hearts, characters, and purchase history.", "ja-JP": "本当にゲームデータを初期化しますか？\nハート、キャラ、購入履歴がすべて消えます。", "zh-Hans": "确定要重置游戏吗？\n所有爱心、角色和购买记录都会消失。", "zh-Hant": "確定要重設遊戲嗎？\n所有愛心、角色和購買紀錄都會消失。" },
+  "UISettings.popup.reset_game": { "ko-KR": "정말 게임을 초기화할까요?\n하트·캐릭터·구매 기록이 모두 사라져요.", "en-US": "Reset the game?\nYou'll lose all Hearts, characters, and purchase history.", "ja-JP": { "text": "本当にゲームデータを初期化しますか？\nハート、キャラ、購入履歴がすべて消えます。", "scale": 0.72, "characterSpacing": -4 }, "zh-Hans": "确定要重置游戏吗？\n所有爱心、角色和购买记录都会消失。", "zh-Hant": "確定要重設遊戲嗎？\n所有愛心、角色和購買紀錄都會消失。" },
   "UISettings.popup.admin_mode_off": { "ko-KR": "다음 실행부터 일반 권한으로 켜져요.", "en-US": "The game will launch without admin rights from now on.", "ja-JP": "次回から通常の権限で起動します。", "zh-Hans": "下次启动时将改用普通权限。", "zh-Hant": "下次啟動時會改用一般權限。" },
   "UIShop.title": { "ko-KR": "상점", "en-US": "Shop", "ja-JP": "ショップ", "zh-Hans": "商店", "zh-Hant": "商店" },
   "UIShop.tab.decoration": { "ko-KR": "장식", "en-US": "Decoration", "ja-JP": "装飾", "zh-Hans": "装饰", "zh-Hant": "裝飾" },
@@ -111,13 +120,13 @@
   "UIInventory.tooltip.retrieve": { "ko-KR": "배치된 장식들을 인벤토리로 회수할 수 있어요.", "en-US": "Put decorations back in your inventory.", "ja-JP": "置いた装飾をインベントリに片付けられます。", "zh-Hans": "把已摆放的装饰收回物品栏。", "zh-Hant": "將已擺放的裝飾收回物品欄。" },
   "UIInventory.tooltip.remove": { "ko-KR": "장식을 클릭하여 제거할 수 있어요. * 주의: 제거된 장식은 하트를 돌려주지 않습니다.", "en-US": "Click a decoration to discard it. * Careful! You won't get your Hearts back.", "ja-JP": "装飾をクリックして処分します。※ハートは戻りません。", "zh-Hans": "点击装饰即可丢弃。* 注意！爱心不会退还。", "zh-Hant": "點選裝飾即可丟棄。* 注意！愛心不會退還。" },
   "UICollection.title": { "ko-KR": "도감", "en-US": "Collection", "ja-JP": "図鑑", "zh-Hans": "图鉴", "zh-Hant": "圖鑑" },
-  "UICollection.button.photobook": { "ko-KR": "앨범", "en-US": "Album", "ja-JP": "アルバム", "zh-Hans": "相册", "zh-Hant": "相簿" },
-  "UICollection.button.return": { "ko-KR": "귀환", "en-US": "Send Back", "ja-JP": "戻す", "zh-Hans": "送回", "zh-Hant": "送回" },
-  "UICollection.button.summon": { "ko-KR": "소환", "en-US": "Summon", "ja-JP": "召喚", "zh-Hans": "召唤", "zh-Hant": "召喚" },
+  "UICollection.button.photobook": { "ko-KR": "앨범", "en-US": { "text": "Album", "scale": 0.73 }, "ja-JP": "アルバム", "zh-Hans": "相册", "zh-Hant": "相簿" },
+  "UICollection.button.return": { "ko-KR": "귀환", "en-US": { "text": "Send Back", "scale": 0.73 }, "ja-JP": "戻す", "zh-Hans": "送回", "zh-Hant": "送回" },
+  "UICollection.button.summon": { "ko-KR": "소환", "en-US": { "text": "Summon", "scale": 0.73 }, "ja-JP": "召喚", "zh-Hans": "召唤", "zh-Hant": "召喚" },
   "UICollection.tooltip.return": { "ko-KR": "캐릭터를 도감으로 귀환시킵니다.", "en-US": "Sends this character back to the Collection.", "ja-JP": "このキャラを図鑑に戻します。", "zh-Hans": "将该角色送回图鉴。", "zh-Hant": "將此角色送回圖鑑。" },
   "UICollection.tooltip.summon": { "ko-KR": "캐릭터를 화면에 배치합니다.", "en-US": "Bring this character to your desktop.", "ja-JP": "このキャラをデスクトップに召喚します。", "zh-Hans": "将该角色召唤到桌面上。", "zh-Hant": "將此角色召喚到桌面上。" },
-  "UICollection.button.memory": { "ko-KR": "회상", "en-US": "Memories", "ja-JP": "回想", "zh-Hans": "回忆", "zh-Hant": "回憶" },
-  "UICollection.button.wardrobe": { "ko-KR": "옷장", "en-US": "Wardrobe", "ja-JP": "クローゼット", "zh-Hans": "衣柜", "zh-Hant": "衣櫃" },
+  "UICollection.button.memory": { "ko-KR": "회상", "en-US": { "text": "Memories", "scale": 0.73 }, "ja-JP": "回想", "zh-Hans": "回忆", "zh-Hant": "回憶" },
+  "UICollection.button.wardrobe": { "ko-KR": "옷장", "en-US": { "text": "Wardrobe", "scale": 0.73 }, "ja-JP": { "text": "クローゼット", "scale": 0.64 }, "zh-Hans": "衣柜", "zh-Hant": "衣櫃" },
   "UICollection.affinity_empty": { "ko-KR": "친밀도: -", "en-US": "Affinity: -", "ja-JP": "親密度：-", "zh-Hans": "亲密度：-", "zh-Hant": "親密度：-" },
   "UICollection.affinity_value": { "ko-KR": "친밀도: {AFFINITY}", "en-US": "Affinity: {AFFINITY}", "ja-JP": "親密度：{AFFINITY}", "zh-Hans": "亲密度：{AFFINITY}", "zh-Hant": "親密度：{AFFINITY}" },
   "UICollection.locked_hint": { "ko-KR": "냥발바닥 구름에 기운을 더 모아주세요!\n필요한 기운: {ENERGY}", "en-US": "Gather more energy in the cloud!\nEnergy needed: {ENERGY}", "ja-JP": "肉球雲にもっとエネルギーを！\n必要なエネルギー：{ENERGY}", "zh-Hans": "再给猫爪云攒些能量吧！\n所需能量：{ENERGY}", "zh-Hant": "幫貓掌雲再集點能量吧！\n所需能量：{ENERGY}" },
@@ -146,7 +155,7 @@
   "UITutorial.heading.befriend": { "ko-KR": "소녀와 친해지기", "en-US": "Get to Know the Girls", "ja-JP": "少女と仲良くなる", "zh-Hans": "和少女交朋友", "zh-Hant": "和少女交朋友" },
   "UITutorial.heading.decorate": { "ko-KR": "공간 꾸미기", "en-US": "Decorate Your Space", "ja-JP": "お部屋を飾る", "zh-Hans": "装扮空间", "zh-Hant": "佈置空間" },
   "UITutorial.rescue.title": { "ko-KR": "구출하기", "en-US": "Rescue a Girl", "ja-JP": "少女を助ける", "zh-Hans": "救出少女", "zh-Hant": "救出少女" },
-  "UITutorial.rescue.body": { "ko-KR": "키를 누르거나 어디든 클릭해 구름에 기운을 모아요.\n다른 창에서도 모으려면 ‘<color=#385E29>관리자 모드</color>’를 켜요.\n기운이 다 차면 구름이 반짝여요.\n이때 <color=#385E29>구름을 좌클릭</color>해 소녀를 구출해요!", "en-US": "Press a key or click anywhere to fill the cloud.\nEnable <color=#385E29>Admin Mode</color> for other windows.\nThe cloud glows at full energy.\n<color=#385E29>Left-click the cloud</color> to rescue a girl!", "ja-JP": "キー入力やクリックで、雲にエネルギーをためます。\n他のアプリでもためるには「<color=#385E29>管理者モード</color>」をオンに。\nエネルギーが満タンになると雲が光ります。\n<color=#385E29>雲を左クリック</color>して少女を助けましょう！", "zh-Hans": "按任意键或点击任意位置，为云朵充能。\n开启「<color=#385E29>管理员模式</color>」，在其他窗口也能充能。\n能量满时，云朵会闪烁。\n<color=#385E29>左键点击云朵</color>，救出少女吧！", "zh-Hant": "按任意鍵或點選任意位置，幫雲朵集能量。\n開啟「<color=#385E29>管理員模式</color>」，在其他視窗也能累積。\n能量集滿時，雲朵會閃爍。\n<color=#385E29>用左鍵點選雲朵</color>，救出少女吧！" },
+  "UITutorial.rescue.body": { "ko-KR": "키를 누르거나 어디든 클릭해 구름에 기운을 모아요.\n다른 창에서도 모으려면 ‘<color=#385E29>관리자 모드</color>’를 켜요.\n기운이 다 차면 구름이 반짝여요.\n이때 <color=#385E29>구름을 좌클릭</color>해 소녀를 구출해요!", "en-US": { "text": "Press a key or click anywhere to fill the cloud.\nEnable <color=#385E29>Admin Mode</color> for other windows.\nThe cloud glows at full energy.\n<color=#385E29>Left-click the cloud</color> to rescue a girl!", "scale": 0.73 }, "ja-JP": { "text": "キー入力やクリックで、雲にエネルギーをためます。\n他のアプリでもためるには「<color=#385E29>管理者モード</color>」をオンに。\nエネルギーが満タンになると雲が光ります。\n<color=#385E29>雲を左クリック</color>して少女を助けましょう！", "scale": 0.65, "characterSpacing": -5.5 }, "zh-Hans": { "text": "按任意键或点击任意位置，为云朵充能。\n开启「<color=#385E29>管理员模式</color>」，在其他窗口也能充能。\n能量满时，云朵会闪烁。\n<color=#385E29>左键点击云朵</color>，救出少女吧！", "scale": 0.765 }, "zh-Hant": { "text": "按任意鍵或點選任意位置，幫雲朵集能量。\n開啟「<color=#385E29>管理員模式</color>」，在其他視窗也能累積。\n能量集滿時，雲朵會閃爍。\n<color=#385E29>用左鍵點選雲朵</color>，救出少女吧！", "scale": 0.765 } },
   "UITutorial.care.title": { "ko-KR": "고양이 돌보기", "en-US": "Care for Your Cat", "ja-JP": "猫のお世話", "zh-Hans": "照顾猫咪", "zh-Hant": "照顧貓咪" },
   "UITutorial.care.body": { "ko-KR": "고양이를 쓰다듬으면 친밀도가 오르고\n하트를 얻어요.", "en-US": "Pet your cat to raise her Affinity\nand earn Hearts.", "ja-JP": "猫をなでると親密度が上がり、\nハートがもらえます。", "zh-Hans": "抚摸猫咪就能提升亲密度，\n还能获得爱心。", "zh-Hant": "撫摸貓咪就能提升親密度，\n還能獲得愛心。" },
   "UITutorial.care.pet": { "ko-KR": "쓰다듬기", "en-US": "Pet", "ja-JP": "なでる", "zh-Hans": "抚摸", "zh-Hant": "撫摸" },
@@ -199,4 +208,5 @@
   "UICollection.hobby.character_sickly": { "ko-KR": "인형 수집", "en-US": "Collecting dolls", "ja-JP": "お人形集め", "zh-Hans": "收集玩偶", "zh-Hant": "收集玩偶" },
   "UICollection.hobby.character_maid": { "ko-KR": "차 우리기, 인형 뽑기, 눈싸움 (현재 무패)", "en-US": "Brewing tea, claw machines, staring contests (undefeated)", "ja-JP": "お茶を淹れること、クレーンゲーム、にらめっこ（無敗）", "zh-Hans": "泡茶、抓娃娃、对视比赛（至今不败）", "zh-Hant": "泡茶、夾娃娃、對看比賽（至今不敗）" },
   "UICollection.hobby.character_hera": { "ko-KR": "SNS 염탐", "en-US": "Snooping on social media", "ja-JP": "SNSをこっそりのぞくこと", "zh-Hans": "偷看别人的动态", "zh-Hant": "偷看別人的動態" }
+}
 }
