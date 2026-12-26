@@ -57,6 +57,8 @@
 
 **월드의 px 값(뷰포트·배경 높이·최소 크기 등)은 마스터 캔버스 기준 px이고, 화면에서는 작업 영역 폭 비율로 줄어듭니다** — UI의 CanvasScaler와 같은 배율입니다. 그래픽 탭의 전체 크기(줌)를 바꾸면 월드에만 그 배율이 더 곱해지고, UI는 따라가지 않습니다. 새로 px 크기 필드를 갖는 소비자를 만들 때는 [.claude/rules/unity/viewport-coordinates.md](.claude/rules/unity/viewport-coordinates.md)를 봅니다. 새 파일에는 발화할 규칙이 없어 여기 한 줄 둡니다. 프리팹의 월드 위치값은 ×100 하면 마스터 캔버스 px입니다.
 
+**새 그림은 `Assets/Art/` 아래 쓰는 시스템의 폴더(UI·Characters·Decorations·Backgrounds·World)에 두고, 인스펙터로 직접 참조합니다** — 경로로 읽는 것은 소녀 클립 세트뿐입니다. 안 쓰게 된 그림은 지우지 않고 `Art/Old/`로 옮기며, `Old`의 그림은 새 작업에서 참조하지 않습니다. 새 상품은 프리팹을 `Prefabs/Decorations/`나 `Prefabs/Backgrounds/`에, 썸네일을 `Art/Decorations/Thumbnails/`나 `Art/Backgrounds/Thumbnails/`에 같은 상품 이름으로 둡니다. 이유와 이름 규칙은 [.claude/rules/unity/art-assets.md](.claude/rules/unity/art-assets.md)에 있고, 새 그림을 넣는 순간에는 발화하지 않아 여기 한 줄 둡니다.
+
 **새 그림은 임포트 PPU를 Unity 기본값(100)으로 두고, 시트의 긴 변이 Max Size를 넘지 않게 합니다** — 월드 PPU가 코드 상수 100이라 그대로 두면 그림 1px = 마스터 캔버스 1px가 됩니다. 크기가 안 맞으면 PPU가 아니라 그림을 고칩니다. 지금은 캐릭터만 예외로, 베이스 프리팹 배율로 임시로 줄여 씁니다([character-ground.md](.claude/rules/unity/character-ground.md)). 새 그림을 임포트하는 순간에도 발화할 규칙이 없어 여기 한 줄 둡니다. 이유는 같은 viewport-coordinates.md에 있습니다.
 
 **캐릭터 시트를 더하거나 빼면 메뉴 `Cozy/Art/캐릭터 아틀라스 갱신`을 누릅니다** — 빠뜨려도 그림은 정상으로 나오고 메모리만 더 쓰기 때문에 알아채기 어렵습니다. 캐릭터의 `Image` 폴더에는 애니메이션 시트만 넣고, 도감 툴에 올리는 원본은 `Collection` 폴더에 둡니다(`Image`의 그림은 모두 빌드에 들어갑니다). 이유와 나머지 아틀라스 규약은 [.claude/rules/unity/interaction-hit.md](.claude/rules/unity/interaction-hit.md)에 있고, 새 그림을 넣는 순간에는 발화하지 않아 여기 한 줄 둡니다.
