@@ -111,6 +111,29 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
     public SpriteRenderer SpriteRenderer => _spriteRenderer;
     public Collider2D VisualCollider => _visualCollider;
 
+    /// <summary>눈에 보이는 몸의 가운데(월드). 그림 칸은 투명 여백이 한쪽에 몰려 있어 <c>bounds.center</c>가 몸에서 벗어난다.
+    /// 그래서 그림 메시의 범위에서 구한다. 메시를 읽을 때 배열을 만들므로 매 프레임 부르지 않는다.</summary>
+    public Vector3 VisualCenter
+    {
+        get
+        {
+            Sprite sprite = _spriteRenderer.sprite;
+            if (sprite == null)
+                return transform.position;
+
+            Vector2[] vertices = sprite.vertices;
+            Vector2 min = vertices[0];
+            Vector2 max = vertices[0];
+            foreach (Vector2 v in vertices)
+            {
+                min = Vector2.Min(min, v);
+                max = Vector2.Max(max, v);
+            }
+            Vector2 center = SpriteFlip.Apply((min + max) * 0.5f, _spriteRenderer.flipX, _spriteRenderer.flipY);
+            return _spriteRenderer.transform.TransformPoint(center);
+        }
+    }
+
     public StateModule State => _state;
     public VisualModule Visual => _visual;
     public AffinityModule Affinity => _affinity;
@@ -367,12 +390,13 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
     /// 뷰포트에서 환산해 걸어주는 것은 <c>Gameplay/Viewport/ViewportLivingAreaBinder</c>다.
     ///
     /// 발이 지금 밖에 있으면 영역 안의 랜덤한 가로 위치 지면으로 옮긴다(뷰포트를 캐릭터 밑에서 줄인 경우).
-    /// 기획이 "새 화면 안에 랜덤 재배치"로 정했다. 파괴·재생성이 아니라 위치만 옮기므로 친밀도 등 상태는 그대로다.
+    /// 기획이 "펑 연출 후 새 화면 안에 랜덤 재배치"로 정했다. 파괴·재생성이 아니라 위치만 옮기므로 친밀도 등 상태는 그대로다.
     /// </summary>
     public void SetLivingArea(Rect worldArea)
     {
         _livingArea = worldArea;
         _hasLivingArea = true;
+        bool relocated = false;
 
         Vector3 p = transform.position;
         if (p.x < _livingArea.xMin || p.x > _livingArea.xMax)
@@ -381,6 +405,7 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
             p.x = Random.Range(minX, maxX);
             p.y = _livingArea.yMin;
             transform.position = p;
+            relocated = true;
         }
         else
         {
@@ -391,6 +416,9 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
         // 다음 Update까지 미루지 않고 여기서 부른다. 미루면 뷰포트가 바뀐 그 프레임 동안
         // 발이 지면에서 떨어진 채로 렌더된다.
         _state.EnforceFloor();
+
+        if (relocated)
+            WorldEffectPlayer.Play(WorldEffect.Poof, VisualCenter);
     }
 
     /// <summary>걸어갈 목적지를 뽑을 가로 범위. 거주 영역이 아직 안 들어왔으면 false.

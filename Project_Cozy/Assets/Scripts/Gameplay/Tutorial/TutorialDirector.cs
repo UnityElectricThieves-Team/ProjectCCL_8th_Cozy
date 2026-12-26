@@ -345,8 +345,10 @@ public sealed class TutorialDirector : MonoBehaviour
             return;
         _cloudClicks++;
         _cloudHint.SetCounter(_cloudClicks, target);
-        if (_cloudClicks >= target)
-            _cloudHint.ShowRightClick();
+        if (_cloudClicks < target)
+            return;
+        WorldEffectPlayer.Play(WorldEffect.Burst, _cloud.VisualCenter);
+        _cloudHint.ShowRightClick();
     }
 
     private void OnCloudRightClick()
@@ -471,6 +473,7 @@ public sealed class TutorialDirector : MonoBehaviour
         // 시작값에서 10만 올랐으므로 변신 조건("동물이 된 뒤 쌓인 양")에 닿지 않는다. 여기서 채운다. 누적값은 바뀌지 않는다.
         _cheese.MarkHumanTransformReady();
         _transformReadyMarked = true;
+        WorldEffectPlayer.Play(WorldEffect.Burst, _cheese.VisualCenter);
         if (_cheeseHint != null)
             _cheeseHint.ShowRightClick();
     }

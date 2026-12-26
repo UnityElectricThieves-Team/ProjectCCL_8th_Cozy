@@ -21,7 +21,7 @@ using UnityEngine.Serialization;
 ///
 /// 구름은 뷰포트 안에서만 산다. 확정 뷰포트(<see cref="ViewportScreenSettings.ViewportConfirmed"/>)를 받을 때마다
 /// 그림이 온전히 들어가는 범위를 다시 구해, 드래그는 그 경계에서 멈추게 하고, 이미 밖에 있으면 안쪽 랜덤 위치로 옮긴다.
-/// 기획이 "구름 스폰: 새 화면 안에 랜덤 재배치"로 정했다. 편집 중 프리뷰에는 따라가지 않고 [완료] 때 옮긴다(캐릭터와 같은 판단) —
+/// 기획이 "구름 스폰: 펑 연출 후 새 화면 안에 랜덤 재배치"로 정했다. 편집 중 프리뷰에는 따라가지 않고 [완료] 때 옮긴다(캐릭터와 같은 판단) —
 /// 프리뷰마다 확정 신호를 울리면 끄는 동안 매 프레임 재배치된다. 배경·장식은 그림이라 프리뷰를 따로 듣는다.
 /// </summary>
 public sealed class CloudController : MonoBehaviour, IClickable, IRightClickable, IHoverable
@@ -60,6 +60,7 @@ public sealed class CloudController : MonoBehaviour, IClickable, IRightClickable
 
     private ViewportScreenSettings _viewportSettings;
     private BaseSpaceCameraFitter _cameraFitter;
+    private bool _placedOnce;
 
     private void Awake()
     {
@@ -113,7 +114,11 @@ public sealed class CloudController : MonoBehaviour, IClickable, IRightClickable
             p.x = Random.Range(allowed.xMin, allowed.xMax);
             p.y = Random.Range(allowed.yMin, allowed.yMax);
             transform.position = p;
+            // 켜면서 처음 자리를 잡는 것은 재배치가 아니라 연출을 내지 않는다.
+            if (_placedOnce)
+                WorldEffectPlayer.Play(WorldEffect.Poof, VisualCenter);
         }
+        _placedOnce = true;
 
         if (_draggable != null)
             _draggable.SetBounds(allowed);
@@ -184,6 +189,9 @@ public sealed class CloudController : MonoBehaviour, IClickable, IRightClickable
     /// 튜토리얼이 건다 — 튜토리얼 클릭으로 쌓인 스폰 기운이 해금 기운에 닿아도 평소 해금이 일어나지 않게.
     /// </summary>
     public void SetForcedIdle(bool forced) => _forcedIdle = forced;
+
+    /// <summary>보이는 구름 그림의 가운데(월드). 연출을 구름 위에 낼 때 쓴다.</summary>
+    public Vector3 VisualCenter => _renderer != null ? _renderer.bounds.center : transform.position;
 
     /// <summary>현재 Activated(해금 가능) 상태인가. 디버그 표시 등 외부 노출용.</summary>
     public bool IsActivated => IsReady();

@@ -336,9 +336,18 @@ public class CharacterOwnership : MonoBehaviour
     /// <summary>
     /// 보유했지만 화면에 없는 캐릭터를 화면에 내보낸다(도감 [소환]). 이미 나와 있으면 아무 일도 하지 않는다 — 같은 캐릭터가 두 마리가 되지 않게.
     /// 화면에 나온 캐릭터의 동시 상한에 걸리면 기록을 바꾸지 않고 거절한다 — 기록과 화면이 어긋나지 않게.
+    /// 나타나는 자리에 '펑' 연출을 낸다(Figma). 해금은 떨어지며 등장하는 것이라 내지 않는다.
     /// 바뀌었으면 true.
     /// </summary>
-    public bool Summon(string id) => Summon(id, null);
+    public bool Summon(string id)
+    {
+        if (!Summon(id, null))
+            return false;
+        // 뷰포트가 아직이거나 스폰이 실패했으면 화면에 캐릭터가 없다.
+        if (TryGetController(id, out var controller) && controller.gameObject.activeInHierarchy)
+            WorldEffectPlayer.Play(WorldEffect.Poof, controller.VisualCenter);
+        return true;
+    }
 
     // prefabIfMissing: 오브젝트가 없어 새로 만들 때 쓸 프리팹(null이면 대응표). 숨긴 오브젝트가 있으면 그것을 켤 뿐 쓰지 않는다.
     private bool Summon(string id, GameObject prefabIfMissing)
