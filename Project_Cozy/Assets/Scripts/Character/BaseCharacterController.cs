@@ -75,10 +75,7 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
     private bool _girlTransformBanned;
 
     // 변신 가능 반짝임을 언제 보일지. 밖에서 SetReadyGlowMode로 주입한다.
-    private ReadyGlowMode _readyGlowMode = ReadyGlowMode.UntilClicked;
-
-    // 변신할 수 있게 된 뒤 좌클릭했는가. 동물로 돌아와 변신 조건을 다시 세기 시작하면 풀린다.
-    private bool _readyGlowDismissed;
+    private ReadyGlowMode _readyGlowMode = ReadyGlowMode.UntilTransformed;
 
     /// <summary>소녀가 된 직후 울린다. 도감 알림처럼 "처음 소녀가 된 순간"을 기록하는 쪽이 듣는다.</summary>
     public event System.Action BecameGirl;
@@ -259,9 +256,6 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
     /// 쓰담은 모션이 끝나면 스스로 Idle로 돌아가므로 짝이 되는 "종료" 메서드가 없다.</summary>
     public void OnPetInput()
     {
-        // 친밀도를 올리기 전에 본다 — 이 클릭으로 막 변신할 수 있게 됐으면, 반짝임은 그 다음 클릭에 멈춰야 한다.
-        if (IsReadyForGirl)
-            _readyGlowDismissed = true;
         _affinity.AddOnPet();
         // 친밀도가 상한에 닿아도 낸다 — 클릭에 대한 반응이라, 조용해지면 고장처럼 보인다(audio.md).
         SfxPlayer.Play(SfxCue.Pet);
@@ -316,7 +310,7 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
         IsReadyForGirl
         && _readyGlowMode switch
         {
-            ReadyGlowMode.UntilClicked => !_readyGlowDismissed,
+            ReadyGlowMode.UntilTransformed => true,
             ReadyGlowMode.OnHover => IsPointerOnSelf,
             _ => false,
         };
@@ -480,14 +474,7 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
             BecameGirl?.Invoke();
         }
         if (form == CharacterForm.Animal && _visual.CurrentForm == CharacterForm.Animal)
-            RestartTransformCount();
-    }
-
-    // 변신 조건을 다시 세기 시작하면 반짝임도 새로 시작한다.
-    private void RestartTransformCount()
-    {
-        _affinity.RestartTransformCount();
-        _readyGlowDismissed = false;
+            _affinity.RestartTransformCount();
     }
 
     /// <summary>
@@ -501,7 +488,7 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
         if (banned && _visual.CurrentForm == CharacterForm.Girl)
         {
             _visual.SetForm(CharacterForm.Animal);
-            RestartTransformCount();
+            _affinity.RestartTransformCount();
         }
     }
 

@@ -161,7 +161,7 @@ public sealed class SettingsPanelContentController : MonoBehaviour
     // 변신 가능 반짝임 드롭다운의 옵션 문구. ReadyGlowMode 순서와 같아야 한다.
     private static readonly string[] ReadyGlowOptionIds =
     {
-        "UISettings.option.ready_glow_until_click",
+        "UISettings.option.ready_glow_until_transform",
         "UISettings.option.ready_glow_hover",
         "UISettings.option.ready_glow_off",
     };

@@ -43,7 +43,7 @@
   "UISettings.option.count_always": { "ko-KR": "항상 표시", "en-US": "Always Show", "ja-JP": "常に表示", "zh-Hans": "始终显示", "zh-Hant": "一律顯示" },
   "UISettings.option.count_autohide": { "ko-KR": "자동 숨기기", "en-US": "Auto-Hide", "ja-JP": "自動で隠す", "zh-Hans": "自动隐藏", "zh-Hant": "自動隱藏" },
   "UISettings.option.count_hidden": { "ko-KR": "표시 안 함", "en-US": "Never Show", "ja-JP": "表示しない", "zh-Hans": "不显示", "zh-Hant": "不顯示" },
-  "UISettings.option.ready_glow_until_click": { "ko-KR": "좌클릭할 때까지 반짝이기", "en-US": "Until Left-Clicked", "ja-JP": "左クリックするまで光る", "zh-Hans": "闪烁至左键点击", "zh-Hant": "閃爍至點擊左鍵" },
+  "UISettings.option.ready_glow_until_transform": { "ko-KR": "변신할 때까지 반짝이기", "en-US": "Until Transformed", "ja-JP": "変身するまで光る", "zh-Hans": "闪烁至变身", "zh-Hant": "閃爍至變身" },
   "UISettings.option.ready_glow_hover": { "ko-KR": "마우스를 올릴 때만", "en-US": "Only on Hover", "ja-JP": "マウスを乗せた時だけ", "zh-Hans": "仅鼠标悬停时", "zh-Hant": "僅滑鼠懸停時" },
   "UISettings.option.ready_glow_off": { "ko-KR": "반짝이지 않기", "en-US": "Never Glow", "ja-JP": "光らせない", "zh-Hans": "不闪烁", "zh-Hant": "不閃爍" },
   "UISettings.option.monitor": { "ko-KR": "모니터{NUMBER} ({WIDTH}×{HEIGHT})", "en-US": "Monitor {NUMBER} ({WIDTH}×{HEIGHT})", "ja-JP": "モニター{NUMBER} ({WIDTH}×{HEIGHT})", "zh-Hans": "显示器{NUMBER} ({WIDTH}×{HEIGHT})", "zh-Hant": "螢幕{NUMBER} ({WIDTH}×{HEIGHT})" },
