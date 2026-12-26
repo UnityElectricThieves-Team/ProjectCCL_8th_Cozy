@@ -7,6 +7,7 @@ paths:
   - "Project_Cozy/Assets/Localization/**"
   - "Project_Cozy/Assets/Prefabs/UIPanels/**/*.prefab"
   - "Project_Cozy/Assets/Fonts/**"
+  - "Project_Cozy/Assets/StreamingAssets/FontLicenses/**"
   - "Tool/FontSubset/**"
 ---
 
@@ -157,6 +158,12 @@ TMP 폰트 에셋은 Dynamic 모드라, 화면에 처음 나오는 글자를 그
 대가는 메모리입니다. 한 장이 차서 새 장이 생길 때마다 아틀라스 텍스처 한 장만큼 메모리가 늘어납니다. 그래도 글자가 깨지는 것보다 낫다고 판단했습니다. 아틀라스 크기·포인트 크기·여백을 줄여 한 장에 더 많이 넣는 방법은 글자 품질과 맞바꾸는 일이라 이번에는 고르지 않았습니다.
 
 에디터에서 Play할 때 추가된 글자는 폰트 에셋 파일에 그대로 쌓입니다. 이 변경은 커밋하지 않고 되돌립니다. 설정을 바꿀 때도, 커밋된 옛 글자 데이터가 그 설정 아래서 그대로 유효하면 그 설정만 커밋합니다. 배율·자간·행간은 Play가 `Strings.json`의 값을 에셋에 써 넣은 것이라 함께 되돌립니다. 되돌리는 허락과 순서, 이 예외의 범위는 [asset-editing.md](asset-editing.md)의 되돌리기 절에 있습니다.
+
+### 폰트를 넣으면 라이선스 전문도 넣습니다
+
+OFL 라이선스인 폰트를 게임에 넣을 때는 저작권 표시와 라이선스 전문을 `Assets/StreamingAssets/FontLicenses/`에 폰트마다 한 파일씩 둡니다. OFL은 배포할 때 이 글을 함께 싣는 것이 조건이고, StreamingAssets에 두면 빌드 폴더에 그대로 들어갑니다. 받은 전문에 저작권 줄이 없으면 폰트 파일 안의 저작권 표시를 맨 위에 옮겨 적습니다. 폰트를 게임에서 빼면 그 파일도 지웁니다. 다른 라이선스의 폰트는 그 조건을 먼저 확인합니다.
+
+간체 폰트의 이름이 `Cozy Yuan SC`인 것도 라이선스 때문입니다. 원본(LXGW 975 Yuan SC)은 글자를 덜어 낸 판에 원래 이름을 쓰지 못하게 합니다. 폰트 안의 이름과 파일 이름을 모두 바꿨으니 원래 이름으로 되돌리지 않습니다.
 
 ### 폰트의 비용
 
