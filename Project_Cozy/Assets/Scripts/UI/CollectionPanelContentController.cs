@@ -322,7 +322,10 @@ public sealed class CollectionPanelContentController : MonoBehaviour
         ShowFieldButton(entry);
 
         if (_nameText != null)
-            _nameText.text = entry.Name;
+        {
+            LocalizationManager.ApplyFont(_nameText);
+            _nameText.text = LocalizeProfile(entry, "name", entry.Name);
+        }
         if (_infoText != null)
         {
             LocalizationManager.ApplyFont(_infoText);
@@ -380,6 +383,16 @@ public sealed class CollectionPanelContentController : MonoBehaviour
             _fieldButtonTooltip.SetStringId(placed ? RecallTooltipKey : SummonTooltipKey);
     }
 
+    // 이름·품종·취미는 번역 표에서 캐릭터 id로 찾는다. 툴에 적은 한국어는 빈 칸인지 볼 때와, id가 없는 항목을 보여 줄 때만 쓴다.
+    private static string LocalizeProfile(CollectionData entry, string section, string toolText)
+    {
+        if (string.IsNullOrEmpty(toolText))
+            return "-";
+        return string.IsNullOrEmpty(entry.CharacterId)
+            ? toolText
+            : LocalizationManager.Localize($"UICollection.{section}.{entry.CharacterId}");
+    }
+
     // 단위와 날짜 표기도 언어마다 달라서 조각마다 번역 표의 문장을 쓴다. 값이 없으면 "-".
     private static string BuildInfo(CollectionData entry)
     {
@@ -396,8 +409,8 @@ public sealed class CollectionPanelContentController : MonoBehaviour
                     ("MONTH", entry.Birthday.Month),
                     ("DAY", entry.Birthday.Day)
                 );
-        var breed = string.IsNullOrEmpty(entry.Breed) ? "-" : entry.Breed;
-        var hobby = string.IsNullOrEmpty(entry.Hobby) ? "-" : entry.Hobby;
+        var breed = LocalizeProfile(entry, "breed", entry.Breed);
+        var hobby = LocalizeProfile(entry, "hobby", entry.Hobby);
 
         return LocalizationManager.Localize(
             "UICollection.profile",
