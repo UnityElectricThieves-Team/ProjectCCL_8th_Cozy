@@ -91,8 +91,6 @@ MonoBehaviour:
     _idleActionProbability: 0.1
     _idleActionDuration: 1.2
     _petDuration: 1.2
-    _wakeUpDuration: 0.6
-    _landDuration: 0.4
     _transformDuration: 0.8
     _walkSpeed: 0.4
     _runSpeed: 0.6
