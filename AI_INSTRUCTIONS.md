@@ -126,7 +126,7 @@
 - `docs-conventions.md` — 문서·`AI_INSTRUCTIONS.md`·`CLAUDE.md`·`AGENTS.md`·rules를 쓸 때
 - `unity/csharp.md`, `unity/scenes.md`, `unity/prefabs.md`, `unity/ui-panels.md`, `unity/platform.md`, `unity/project-settings.md` — 해당 파일을 열 때
 - `unity/asset-editing.md` — 누가 어떤 Unity 파일을 고치는가(고장 날 가능성 기준의 세 등급, 사전작업 확인, 저장·에셋이 기대는 C# 바꾸기, 파일 옮기기, git 되돌리기, 게임 버전·TMP 폰트 예외, 캐릭터·장식 아틀라스는 갱신 메서드로만, `unity` CLI로 열린 에디터의 확인·편집 범위). Assets 아래 YAML 에셋·`.meta`, ProjectSettings를 열 때
-- `unity/art-assets.md` — 그림을 두는 곳과 참조하는 방식(그림은 `Assets/Art` 한 곳에, 인스펙터 직접 참조와 예외 둘, 안 쓰는 그림은 지우지 않고 `Art/Old`로·새 작업에서 참조하지 않음). UI·월드 그림을 열 때
+- `unity/art-assets.md` — 그림을 두는 곳과 참조하는 방식(그림은 `Assets/Art` 한 곳에, 인스펙터 직접 참조와 예외 둘, 안 쓰는 그림은 지우지 않고 `Art/Old`로·새 작업에서 참조하지 않음, 상품 하나의 프리팹·썸네일은 같은 이름). UI·월드·장식·배경 그림, 장식·배경 프리팹을 열 때
 - `unity/character-ground.md` — 캐릭터 지면·발 규약. Character 스크립트·캐릭터 프리팹·캐릭터 스프라이트 임포트 설정을 열 때
 - `unity/character-ownership.md` — 캐릭터 보유·배치 기록 규약(캐릭터는 씬에 두지 않음, 보유한 캐릭터는 모두 만들고 귀환은 숨기기, id는 저장 키라 불변, 첫 실행은 캐릭터 없이 튜토리얼로 시작, 등장은 뷰포트 확정 후, 해금은 구름 클릭·기준은 도감 정의(튜토리얼 해금만 예외), 도감은 `CharacterId`로 기록을 읽고, 귀환·소환은 `CharacterOwnership`의 메서드로만, 튜토리얼 동안 소녀 변신 금지를 잠시 푸는 정본). `CharacterOwnership`·`CharacterManager`·`CloudController`, 도감 컨트롤러·도감 데이터 모델, GameScene, 캐릭터·구름 프리팹을 열 때
 - `unity/character-affinity.md` — 캐릭터 친밀도 규약(누적값 하나·줄지 않음, 오르는 경로의 정본 — 튜토리얼의 시작값·올리기 포함, 저장은 CharacterOwnership이 오를 때마다, 복원은 이벤트 없이, 하트는 저장된 친밀도 기준). 친밀도 모듈·하트 지급·캐릭터 기록·상태 글자 스크립트를 열 때

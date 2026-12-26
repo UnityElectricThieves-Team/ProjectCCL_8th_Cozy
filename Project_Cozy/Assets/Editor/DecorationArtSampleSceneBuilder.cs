@@ -12,7 +12,7 @@ using UnityEngine.SceneManagement;
 public static class DecorationArtSampleSceneBuilder
 {
     private const string ComparisonMenu = "Cozy/Art/장식과 캐릭터 크기 비교 테스트 씬 만들기";
-    private const string DecorationRoot = "Assets/Resources/Decorations";
+    private const string DecorationRoot = "Assets/Prefabs/Decorations";
     private const string SceneFolder = "Assets/Scenes/ArtSample";
     private const float GapPixels = 80f;
     private const float PixelsPerUnit = 100f;
@@ -84,7 +84,7 @@ public static class DecorationArtSampleSceneBuilder
         FrameSceneView(camera);
     }
 
-    private static string DecorationName(string path) => Path.GetFileName(Path.GetDirectoryName(path));
+    private static string DecorationName(string path) => Path.GetFileNameWithoutExtension(path);
 
     private static string Theme(string path)
     {
@@ -150,9 +150,7 @@ public static class DecorationArtSampleSceneBuilder
         var paths = new List<string>();
         foreach (string guid in AssetDatabase.FindAssets("t:Prefab", new[] { DecorationRoot }))
         {
-            string path = AssetDatabase.GUIDToAssetPath(guid);
-            if (Path.GetFileName(path) == "decoration.prefab")
-                paths.Add(path);
+            paths.Add(AssetDatabase.GUIDToAssetPath(guid));
         }
         paths.Sort(StringComparer.Ordinal);
         return paths;

@@ -162,7 +162,7 @@ ProjectSettings의 게임 버전 한 줄은 Claude가 고칩니다. 플레이어
 - **1등급 파일**(C#, 문서, Strings.json 등)은 Claude가 `.meta`와 함께 옮깁니다. 경로 문자열로 기대는 곳은 grep으로 찾아 함께 고칩니다. C# 파일은 Editor·Plugins 경계를 넘기지 않습니다.
 - **Unity 에셋**(프리팹, ScriptableObject, 그림·오디오, 씬, Animator, 설정 에셋 등, 그 에셋이 든 폴더 포함)은 Claude가 CLI의 `asset move`·`asset rename`으로 옮기거나, 사용자가 Unity의 Project 창에서 옮깁니다. 둘 다 Unity가 `.meta`(guid)와 빌드 목록을 함께 챙깁니다. 셸이나 파일 도구로 옮기지는 않습니다.
   - 옮기기 전에 Claude가 그 경로·파일 이름·폴더 이름에 기대는 곳을 grep으로 찾아 알립니다. Unity가 옮겨도 이런 문자열은 따라오지 않습니다. 대상은 코드, `.claude/rules`의 paths와 `AI_INSTRUCTIONS.md`·`AGENTS.md`·CLAUDE.md 링크(경로가 바뀌면 그 규칙이 오류 없이 더는 로드되지 않습니다), ProjectSettings의 경로 문자열(예: Preset Manager의 BGM 폴더 필터 — 고치는 일은 3등급이라 값만 안내), 폰트 에셋이면 `Strings.json`의 `fonts` 키와 stringID의 `font`입니다.
-  - 예: 상품 생성 메뉴는 장식·배경 폴더와 상품 목록 에셋의 경로, 폴더 안 파일 이름을 상수로 들고 있습니다. 목록 에셋을 옮기면 메뉴가 옛 경로에 두 번째 목록을 새로 만들고, 씬은 옮긴 목록을 계속 가리켜, 이후 새 상품이 상점에서 조용히 빠집니다.
+  - 예: 상품 생성 메뉴는 장식·배경의 프리팹 폴더와 썸네일 폴더, 상품 목록 에셋의 경로를 상수로 들고 있습니다. 목록 에셋을 옮기면 메뉴가 옛 경로에 두 번째 목록을 새로 만들고, 씬은 옮긴 목록을 계속 가리켜, 이후 새 상품이 상점에서 조용히 빠집니다.
   - 기대는 코드는 1등급이라 Claude가 함께 고치고, 저장 키가 바뀌는 경우가 생기면 위의 "살릴지 버릴지"를 따릅니다.
   - 오디오를 BGM 폴더로 옮겨도 Streaming 프리셋은 처음 임포트할 때만 걸립니다(audio.md).
 
