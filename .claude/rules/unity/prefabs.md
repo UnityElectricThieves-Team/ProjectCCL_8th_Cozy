@@ -28,7 +28,7 @@ Assets/Prefabs/
         └── PillToggle.prefab
 ```
 
-**에셋과 프리팹을 같은 폴더에 모으지 않는다.** 씬이 실제로 참조하는 프리팹은 `Assets/Prefabs/`에 모여 있어야 어디를 봐야 할지 헷갈리지 않는다. 캐릭터도 시트·클립(아트), 오버라이드(개발), 프리팹(개발)을 세 곳에 나눠 둔다 — 위치 표는 [Characters/CLAUDE.md](../../../Project_Cozy/Assets/Characters/CLAUDE.md)에 있다.
+**에셋과 프리팹을 같은 폴더에 모으지 않는다.** 씬이 실제로 참조하는 프리팹은 `Assets/Prefabs/`에 모여 있어야 어디를 봐야 할지 헷갈리지 않는다. 캐릭터도 시트·클립(아트), 오버라이드(개발), 프리팹(개발)을 세 곳에 나눠 둔다 — 위치 표는 [Art/Characters/CLAUDE.md](../../../Project_Cozy/Assets/Art/Characters/CLAUDE.md)에 있다.
 
 > 이 규칙은 프리팹을 **새로 만들 때** 필요한데, 이 파일은 기존 `.prefab`을 열 때만 로드된다. 그래서 배치 규칙 요약이 루트 [AI_INSTRUCTIONS.md](../../../AI_INSTRUCTIONS.md) §2에도 한 줄 있다.
 

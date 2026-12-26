@@ -48,7 +48,7 @@ paths:
 
 ## 튜토리얼 치즈는 치즈의 배리언트이고, 대응표에 넣지 않습니다
 
-좌클릭 안내 그림을 치즈에 붙이려고 `Character_Cheese_Tutorial.prefab`을 따로 둡니다(국기님 결정 2026-11-22). 새 캐릭터가 아니라 치즈의 튜토리얼 판이라 **`Character_Cheese`의 배리언트**입니다. 다른 캐릭터는 `Character.prefab`의 배리언트로 만든다는 규칙([Characters/CLAUDE.md](../../../Project_Cozy/Assets/Characters/CLAUDE.md))의 예외입니다. 치즈를 고치면 그대로 따라와야 해서, 안내 그림 자식을 더한 것 말고는 덮어쓰는 값이 없습니다.
+좌클릭 안내 그림을 치즈에 붙이려고 `Character_Cheese_Tutorial.prefab`을 따로 둡니다(국기님 결정 2026-11-22). 새 캐릭터가 아니라 치즈의 튜토리얼 판이라 **`Character_Cheese`의 배리언트**입니다. 다른 캐릭터는 `Character.prefab`의 배리언트로 만든다는 규칙([Art/Characters/CLAUDE.md](../../../Project_Cozy/Assets/Art/Characters/CLAUDE.md))의 예외입니다. 치즈를 고치면 그대로 따라와야 해서, 안내 그림 자식을 더한 것 말고는 덮어쓰는 값이 없습니다.
 
 - **이름의 `Cheese_Tutorial`은 대응표 id가 아닙니다.**
 - **대응표에 넣지 않습니다.** 기록은 id로만 남으므로 다음 실행부터는 보통 치즈 프리팹으로 나옵니다. 같은 실행 안에서는 튜토리얼이 끝난 뒤에도 튜토리얼 치즈가 남는데, 안내 그림을 끄면 보통 치즈와 똑같습니다.

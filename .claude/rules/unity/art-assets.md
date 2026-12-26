@@ -4,6 +4,7 @@ paths:
   - "Project_Cozy/Assets/Art/World/**"
   - "Project_Cozy/Assets/Art/Decorations/**"
   - "Project_Cozy/Assets/Art/Backgrounds/**"
+  - "Project_Cozy/Assets/Art/Characters/**"
   - "Project_Cozy/Assets/Prefabs/Decorations/**"
   - "Project_Cozy/Assets/Prefabs/Backgrounds/**"
 ---
@@ -17,6 +18,7 @@ paths:
 예전에는 그림이 `Art/`, `Resources/`, `Assets/Assets/*_from_figma` 등에 흩어져 있었습니다. 같은 종류의 그림이 여러 폴더에 있어 어디를 봐야 할지, 새 그림을 어디에 넣을지가 매번 갈렸습니다. 그래서 `Assets/Art` 한 곳에 모으고, 그 안을 쓰는 시스템별로 나누기로 했습니다(2026-12-27). 새 폴더를 만들지 않고 `Art/`를 고른 것은 그림 대부분과 아트의 작업이 이미 그곳에 있었기 때문입니다.
 
 - **`UI/`** 는 화면 UI에 쓰는 그림입니다. 안을 나누는 기준은 [figma.md](../figma.md)의 "아트 리소스 내려받기"에 있습니다.
+- **`Characters/`** 는 캐릭터마다 폴더 하나입니다. 안의 구성과 이름 규칙은 [Art/Characters/CLAUDE.md](../../../Project_Cozy/Assets/Art/Characters/CLAUDE.md)에 있습니다.
 - **`World/`** 는 캐릭터·장식·배경을 뺀 나머지 월드 그림입니다(구름, 이펙트, 클릭 안내 등). 세 가지는 그림이 많고 규약이 따로 있어 자기 폴더를 둡니다.
 - **`Decorations/`, `Backgrounds/`** 는 상점에서 파는 장식과 배경의 그림입니다. 이름 규칙은 아래 절에 있습니다.
 

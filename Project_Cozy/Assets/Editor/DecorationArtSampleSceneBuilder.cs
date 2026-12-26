@@ -24,7 +24,7 @@ public static class DecorationArtSampleSceneBuilder
         if (paths.Count == 0)
             throw new InvalidOperationException("장식 프리팹이 없습니다.");
         var pose = AssetDatabase
-            .LoadAllAssetsAtPath("Assets/Art/CheeseCat/Image/idle.png")
+            .LoadAllAssetsAtPath("Assets/Art/Characters/Cheese/Image/idle.png")
             .OfType<Sprite>()
             .Single(s => s.name == "idle_0");
         var character = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Characters/Character.prefab");

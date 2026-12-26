@@ -7,7 +7,7 @@
 - 한 캐릭터의 *상태 머신*과 *내부 수치*를 관리한다 — Idle/IdleAction/Walk 자율 행동 루프, Sleep 정책, 친밀도 누적, 폼(Animal/Girl) 변신.
 - **단일 컴포넌트 부착 원칙** — GameObject에 사용자 정의 컴포넌트는 `BaseCharacterController` 하나만. 세부 책임은 4개 module(`StateModule`/`VisualModule`/`AffinityModule`/`ScaleModule`)이 nested로 분담.
 - 마우스/키 입력 자체는 다루지 않는다 — 마우스 라우팅은 [Interaction/CLAUDE.md](../Interaction/CLAUDE.md)의 인터페이스(`IHoverable` 등)를 통해, OS-wide 입력은 [Platform/Input/](../Platform/Input/)의 컴포넌트를 *구독*해서 받는다.
-- 캐릭터 *에셋*(스프라이트·애니메이션·프리팹) 자체는 [Characters/](../../Characters/CLAUDE.md)에. 이 폴더는 *코드만*.
+- 캐릭터 *에셋*(스프라이트·애니메이션·프리팹) 자체는 [Art/Characters/](../../Art/Characters/CLAUDE.md)에. 이 폴더는 *코드만*.
 - 자율 거동·상호작용 규칙은 [AILogic.md](../../../../Docs/Planning/AILogic.md), 액션 명세는 [AnimationList.md](../../../../Docs/Planning/AnimationList.md) 참조.
 
 ## 아키텍처
