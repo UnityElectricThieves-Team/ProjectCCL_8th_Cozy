@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 998ed175a0295454eb7d748c7dfeedb5
+guid: e852fb184e95239448b093fdebe4aff9
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - Noto Sans SC
+  - GenSenRounded2 TW
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0
