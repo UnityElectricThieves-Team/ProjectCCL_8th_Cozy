@@ -36,7 +36,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 710, y: -25}
-  m_SizeDelta: {x: 140, y: 50}
+  m_SizeDelta: {x: 100, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &539718216146761420
 CanvasRenderer:
@@ -69,14 +69,14 @@ MonoBehaviour:
   m_text: "\uCDE8\uC18C"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a589948ac1718674883f0a8d894798c7, type: 2}
-  m_sharedMaterial: {fileID: 3497757726360816456, guid: a589948ac1718674883f0a8d894798c7, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 4d828a8ecd08f1e4da63d785a9e20623, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4290897910
+  m_fontColor: {r: 0.9647059, g: 0.90588236, b: 0.75686276, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -110,7 +110,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -151,6 +151,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   _stringId: UIPlacement.guide.remove
+  _outlineStyle: {fileID: 2100000, guid: 4d828a8ecd08f1e4da63d785a9e20623, type: 2}
 --- !u!1 &471295115403536693
 GameObject:
   m_ObjectHideFlags: 0
@@ -187,7 +188,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 140, y: 50}
+  m_SizeDelta: {x: 132, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &9161698278851892
 CanvasRenderer:
@@ -220,14 +221,14 @@ MonoBehaviour:
   m_text: "\uCDE8\uC18C"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a589948ac1718674883f0a8d894798c7, type: 2}
-  m_sharedMaterial: {fileID: 3497757726360816456, guid: a589948ac1718674883f0a8d894798c7, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 4d828a8ecd08f1e4da63d785a9e20623, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4290897910
+  m_fontColor: {r: 0.9647059, g: 0.90588236, b: 0.75686276, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -251,7 +252,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 4
+  m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -261,7 +262,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -302,6 +303,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   _stringId: UIPlacement.guide.cancel
+  _outlineStyle: {fileID: 2100000, guid: 4d828a8ecd08f1e4da63d785a9e20623, type: 2}
 --- !u!1 &2535284001290023278
 GameObject:
   m_ObjectHideFlags: 0
@@ -338,7 +340,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 550, y: -25}
-  m_SizeDelta: {x: 140, y: 50}
+  m_SizeDelta: {x: 100, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6688158135210934934
 CanvasRenderer:
@@ -371,14 +373,14 @@ MonoBehaviour:
   m_text: "\uCDE8\uC18C"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a589948ac1718674883f0a8d894798c7, type: 2}
-  m_sharedMaterial: {fileID: 3497757726360816456, guid: a589948ac1718674883f0a8d894798c7, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 4d828a8ecd08f1e4da63d785a9e20623, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4290897910
+  m_fontColor: {r: 0.9647059, g: 0.90588236, b: 0.75686276, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -412,7 +414,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -453,6 +455,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   _stringId: UIPlacement.guide.recall
+  _outlineStyle: {fileID: 2100000, guid: 4d828a8ecd08f1e4da63d785a9e20623, type: 2}
 --- !u!1 &3076857582759865647
 GameObject:
   m_ObjectHideFlags: 0
@@ -489,7 +492,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 140, y: 50}
+  m_SizeDelta: {x: 100, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6330894016580907601
 CanvasRenderer:
@@ -522,14 +525,14 @@ MonoBehaviour:
   m_text: "\uC124\uCE58"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a589948ac1718674883f0a8d894798c7, type: 2}
-  m_sharedMaterial: {fileID: 3497757726360816456, guid: a589948ac1718674883f0a8d894798c7, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 4d828a8ecd08f1e4da63d785a9e20623, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4290897910
+  m_fontColor: {r: 0.9647059, g: 0.90588236, b: 0.75686276, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -553,7 +556,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
+  m_HorizontalAlignment: 4
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -563,7 +566,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -604,6 +607,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   _stringId: UIPlacement.guide.install
+  _outlineStyle: {fileID: 2100000, guid: 4d828a8ecd08f1e4da63d785a9e20623, type: 2}
 --- !u!1 &5120000000000000001
 GameObject:
   m_ObjectHideFlags: 0
@@ -736,7 +740,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 390, y: -25}
-  m_SizeDelta: {x: 140, y: 50}
+  m_SizeDelta: {x: 100, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2926334343808692235
 CanvasRenderer:
@@ -769,14 +773,14 @@ MonoBehaviour:
   m_text: "\uCDE8\uC18C"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a589948ac1718674883f0a8d894798c7, type: 2}
-  m_sharedMaterial: {fileID: 3497757726360816456, guid: a589948ac1718674883f0a8d894798c7, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 4d828a8ecd08f1e4da63d785a9e20623, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4290897910
+  m_fontColor: {r: 0.9647059, g: 0.90588236, b: 0.75686276, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -810,7 +814,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -851,6 +855,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   _stringId: UIPlacement.guide.move
+  _outlineStyle: {fileID: 2100000, guid: 4d828a8ecd08f1e4da63d785a9e20623, type: 2}
 --- !u!1 &8700464318461402402
 GameObject:
   m_ObjectHideFlags: 0
@@ -941,7 +946,7 @@ MonoBehaviour:
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 0
-  m_Spacing: 20
+  m_Spacing: 68
   m_ChildForceExpandWidth: 0
   m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 0

@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemDefinition
   id: deco_oldfashionedtheater_starframe
   icon: {fileID: 21300000, guid: 23e30e9a27998854196746f28a9cd11d, type: 3}
-  price: 10
+  price: 400
   backgroundPrefab: {fileID: 0}
   decorationPrefab: {fileID: 4235633573460212412, guid: 938bac3d2af37b540a0cdb5c26fdafdd, type: 3}
-  placementKind: 0
+  placementKind: 1
+  supportRole: 0
+  surfaceInsetPx: 0

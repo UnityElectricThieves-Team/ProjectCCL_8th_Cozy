@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemDefinition
   id: deco_toyshop_patchworkbunny
   icon: {fileID: 21300000, guid: 5abee06bc9335994fb5ac6720a6312c6, type: 3}
-  price: 10
+  price: 800
   backgroundPrefab: {fileID: 0}
   decorationPrefab: {fileID: 6843709297405096003, guid: bdc3fc0347e168744b603fde29639bdf, type: 3}
   placementKind: 0
+  supportRole: 1
+  surfaceInsetPx: 0

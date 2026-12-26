@@ -17,15 +17,18 @@ using UnityEngine;
 public sealed class GameCursor : MonoBehaviour
 {
     [Tooltip("1x(4K 기준) 커서 그림. 임포트 Texture Type은 Cursor여야 한다(Read/Write가 켜진 무압축 RGBA).")]
-    [SerializeField] private Texture2D _texture;
+    [SerializeField]
+    private Texture2D _texture;
 
     [Tooltip("클릭 지점. 1x 그림의 왼쪽 위에서 잰 px. 화면 배율에 맞춰 함께 줄어든다.")]
-    [SerializeField] private Vector2 _hotspot = new Vector2(20f, 22f);
+    [SerializeField]
+    private Vector2 _hotspot = new Vector2(20f, 22f);
 
-    [SerializeField] private ViewportScreenSettings _viewportSettings;
+    [SerializeField]
+    private ViewportScreenSettings _viewportSettings;
 
-    private Texture2D _scaled;          // 코드로 만든 축소본. 배율 1이면 원본을 그대로 쓰므로 null이다.
-    private Vector2Int _appliedSize;    // 지금 걸린 커서 크기 — 같으면 다시 만들지 않는다
+    private Texture2D _scaled; // 코드로 만든 축소본. 배율 1이면 원본을 그대로 쓰므로 null이다.
+    private Vector2Int _appliedSize; // 지금 걸린 커서 크기 — 같으면 다시 만들지 않는다
 
     private void Start()
     {
@@ -37,12 +40,16 @@ public sealed class GameCursor : MonoBehaviour
         }
         if (!_texture.isReadable)
         {
-            Debug.LogError($"[{nameof(GameCursor)}] '{_texture.name}'을 읽을 수 없음 — 임포트 Texture Type을 Cursor로 바꿔 주세요.", this);
+            Debug.LogError(
+                $"[{nameof(GameCursor)}] '{_texture.name}'을 읽을 수 없음 — 임포트 Texture Type을 Cursor로 바꿔 주세요.",
+                this
+            );
             enabled = false;
             return;
         }
 
-        if (_viewportSettings == null) _viewportSettings = FindFirstObjectByType<ViewportScreenSettings>();
+        if (_viewportSettings == null)
+            _viewportSettings = FindFirstObjectByType<ViewportScreenSettings>();
         if (_viewportSettings == null)
         {
             Debug.LogWarning($"[{nameof(GameCursor)}] ViewportScreenSettings 없음 — 커서를 1x 그대로 겁니다.", this);
@@ -53,14 +60,18 @@ public sealed class GameCursor : MonoBehaviour
         _viewportSettings.ViewportConfirmed += OnViewportConfirmed;
 
         // 첫 확정 신호가 이미 지나갔을 수 있다(다시 오지 않는다).
-        if (_viewportSettings.IsReady) Apply(_viewportSettings.ScreenPxPerBasePx);
+        if (_viewportSettings.IsReady)
+            Apply(_viewportSettings.ScreenPxPerBasePx);
     }
 
     private void OnDestroy()
     {
-        if (_viewportSettings != null) _viewportSettings.ViewportConfirmed -= OnViewportConfirmed;
-        if (_appliedSize != Vector2Int.zero) Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
-        if (_scaled != null) Destroy(_scaled); // 코드로 만든 텍스처는 씬과 함께 정리되지 않는다
+        if (_viewportSettings != null)
+            _viewportSettings.ViewportConfirmed -= OnViewportConfirmed;
+        if (_appliedSize != Vector2Int.zero)
+            Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
+        if (_scaled != null)
+            Destroy(_scaled); // 코드로 만든 텍스처는 씬과 함께 정리되지 않는다
     }
 
     private void OnViewportConfirmed(RectInt _) => Apply(_viewportSettings.ScreenPxPerBasePx);
@@ -69,8 +80,10 @@ public sealed class GameCursor : MonoBehaviour
     {
         var size = new Vector2Int(
             Mathf.Max(1, Mathf.RoundToInt(_texture.width * scale)),
-            Mathf.Max(1, Mathf.RoundToInt(_texture.height * scale)));
-        if (size == _appliedSize) return;
+            Mathf.Max(1, Mathf.RoundToInt(_texture.height * scale))
+        );
+        if (size == _appliedSize)
+            return;
 
         Texture2D previous = _scaled;
         bool isOriginalSize = size.x == _texture.width && size.y == _texture.height;
@@ -80,20 +93,23 @@ public sealed class GameCursor : MonoBehaviour
         float sy = size.y / (float)_texture.height;
         var hotspot = new Vector2(
             Mathf.Clamp(Mathf.Round(_hotspot.x * sx), 0f, size.x - 1),
-            Mathf.Clamp(Mathf.Round(_hotspot.y * sy), 0f, size.y - 1));
+            Mathf.Clamp(Mathf.Round(_hotspot.y * sy), 0f, size.y - 1)
+        );
 
         Cursor.SetCursor(_scaled != null ? _scaled : _texture, hotspot, CursorMode.Auto);
         _appliedSize = size;
 
         // 새 커서를 건 다음에 옛 축소본을 지운다.
-        if (previous != null) Destroy(previous);
+        if (previous != null)
+            Destroy(previous);
     }
 
     // 넓이 평균으로 줄인다. 투명한 가장자리 색이 섞여 테두리가 어두워지지 않게 알파를 곱한 값으로 평균한다.
     // 시작할 때와 해상도가 바뀔 때만 도는 일이라 할당을 신경 쓰지 않는다.
     private static Texture2D Resample(Texture2D source, Vector2Int size)
     {
-        int sw = source.width, sh = source.height;
+        int sw = source.width,
+            sh = source.height;
         Color32[] src = source.GetPixels32();
         var dst = new Color32[size.x * size.y];
         float fx = sw / (float)size.x;
@@ -101,11 +117,17 @@ public sealed class GameCursor : MonoBehaviour
 
         for (int dy = 0; dy < size.y; dy++)
         {
-            float y0 = dy * fy, y1 = y0 + fy;
+            float y0 = dy * fy,
+                y1 = y0 + fy;
             for (int dx = 0; dx < size.x; dx++)
             {
-                float x0 = dx * fx, x1 = x0 + fx;
-                float r = 0f, g = 0f, b = 0f, a = 0f, area = 0f;
+                float x0 = dx * fx,
+                    x1 = x0 + fx;
+                float r = 0f,
+                    g = 0f,
+                    b = 0f,
+                    a = 0f,
+                    area = 0f;
 
                 for (int y = (int)y0; y < Mathf.Min(sh, Mathf.CeilToInt(y1)); y++)
                 {
@@ -115,16 +137,23 @@ public sealed class GameCursor : MonoBehaviour
                         float w = wy * (Mathf.Min(x + 1, x1) - Mathf.Max(x, x0));
                         Color32 c = src[y * sw + x];
                         float wa = w * c.a;
-                        r += c.r * wa; g += c.g * wa; b += c.b * wa;
+                        r += c.r * wa;
+                        g += c.g * wa;
+                        b += c.b * wa;
                         a += wa;
                         area += w;
                     }
                 }
 
-                dst[dy * size.x + dx] = a <= 0f
-                    ? new Color32(0, 0, 0, 0)
-                    : new Color32((byte)Mathf.RoundToInt(r / a), (byte)Mathf.RoundToInt(g / a),
-                                  (byte)Mathf.RoundToInt(b / a), (byte)Mathf.RoundToInt(a / area));
+                dst[dy * size.x + dx] =
+                    a <= 0f
+                        ? new Color32(0, 0, 0, 0)
+                        : new Color32(
+                            (byte)Mathf.RoundToInt(r / a),
+                            (byte)Mathf.RoundToInt(g / a),
+                            (byte)Mathf.RoundToInt(b / a),
+                            (byte)Mathf.RoundToInt(a / area)
+                        );
             }
         }
 

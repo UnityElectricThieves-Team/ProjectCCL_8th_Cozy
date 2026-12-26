@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemDefinition
   id: deco_flowervase
   icon: {fileID: 21300000, guid: 674848da273df484f9fe7befdd9a51db, type: 3}
-  price: 10
+  price: 1000
   backgroundPrefab: {fileID: 0}
   decorationPrefab: {fileID: 7183578934633078786, guid: 8a0ea10ac0846084aab3121b1b7d9f8a, type: 3}
   placementKind: 0
+  supportRole: 1
+  surfaceInsetPx: 0

@@ -5,18 +5,18 @@
 /// </summary>
 public enum CharacterState
 {
-    Idle        = 0,
-    Walk        = 1,
-    Run         = 2,
-    Sleep       = 3,
-    WakeUp      = 4,
-    Pet         = 5,
-    Grabbed     = 6,
-    Fall        = 7,
-    Land        = 8,
-    Transform   = 9,
-    Interact    = 10,
-    IdleAction  = 11,
+    Idle = 0,
+    Walk = 1,
+    Run = 2,
+    Sleep = 3,
+    WakeUp = 4,
+    Pet = 5,
+    Grabbed = 6,
+    Fall = 7,
+    Land = 8,
+    Transform = 9,
+    Interact = 10,
+    IdleAction = 11,
 }
 
 /// <summary>캐릭터 폼. <see cref="UnityEngine.AnimatorOverrideController"/> 교체로 표현. Phase 8에서 본격 활용.</summary>

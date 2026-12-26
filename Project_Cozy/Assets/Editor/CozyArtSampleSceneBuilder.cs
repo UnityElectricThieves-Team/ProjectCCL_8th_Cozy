@@ -106,7 +106,7 @@ public static class CozyArtSampleSceneBuilder
                 rect = slice.ToBottomLeftRect(texture.height),
                 alignment = SpriteAlignment.Custom,
                 pivot = slice.Pivot,
-                spriteID = GUID.Generate()
+                spriteID = GUID.Generate(),
             };
         }
 
@@ -228,85 +228,89 @@ public static class CozyArtSampleSceneBuilder
         AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceUpdate);
     }
 
-    private static Slice[] Type21Slices() => new[]
-    {
-        new Slice("Type2A_Fireplace", 63, 97, 187, 230, 2),
-        new Slice("Type2A_Armchair", 276, 158, 182, 170, 3),
-        new Slice("Type2A_Sofa", 480, 163, 258, 165, 2),
-        new Slice("Type2A_Cabinet", 755, 169, 107, 158, 2),
-        new Slice("Type2A_Bookcase", 882, 148, 104, 179, 2),
-        new Slice("Type2A_Vanity", 1016, 150, 106, 178, 2),
-        new Slice("Type2A_Window", 1153, 156, 164, 171),
-        new Slice("Type2A_Door", 74, 427, 151, 203, 2),
-        new Slice("Type2A_CoatRack", 254, 421, 131, 210, 2),
-        new Slice("Type2A_FloorLamp", 428, 431, 92, 199, 2),
-        new Slice("Type2A_WallShelf", 555, 456, 148, 83),
-        new Slice("Type2A_PetBed", 708, 475, 120, 158, 3),
-        new Slice("Type2A_GiftStack", 847, 488, 123, 141, 2),
-        new Slice("Type2A_Chest", 993, 519, 130, 110, 2),
-        new Slice("Type2A_Rug", 1137, 536, 190, 92, 4)
-    };
+    private static Slice[] Type21Slices() =>
+        new[]
+        {
+            new Slice("Type2A_Fireplace", 63, 97, 187, 230, 2),
+            new Slice("Type2A_Armchair", 276, 158, 182, 170, 3),
+            new Slice("Type2A_Sofa", 480, 163, 258, 165, 2),
+            new Slice("Type2A_Cabinet", 755, 169, 107, 158, 2),
+            new Slice("Type2A_Bookcase", 882, 148, 104, 179, 2),
+            new Slice("Type2A_Vanity", 1016, 150, 106, 178, 2),
+            new Slice("Type2A_Window", 1153, 156, 164, 171),
+            new Slice("Type2A_Door", 74, 427, 151, 203, 2),
+            new Slice("Type2A_CoatRack", 254, 421, 131, 210, 2),
+            new Slice("Type2A_FloorLamp", 428, 431, 92, 199, 2),
+            new Slice("Type2A_WallShelf", 555, 456, 148, 83),
+            new Slice("Type2A_PetBed", 708, 475, 120, 158, 3),
+            new Slice("Type2A_GiftStack", 847, 488, 123, 141, 2),
+            new Slice("Type2A_Chest", 993, 519, 130, 110, 2),
+            new Slice("Type2A_Rug", 1137, 536, 190, 92, 4),
+        };
 
-    private static Slice[] Type22Slices() => new[]
-    {
-        new Slice("Type2B_Fireplace", 52, 28, 148, 180, 2),
-        new Slice("Type2B_Armchair", 220, 63, 169, 145, 2),
-        new Slice("Type2B_Sofa", 399, 76, 211, 133, 3),
-        new Slice("Type2B_Cabinet", 630, 75, 113, 134, 3),
-        new Slice("Type2B_Bookcase", 776, 50, 132, 159, 2),
-        new Slice("Type2B_SideTable", 938, 74, 106, 134, 2),
-        new Slice("Type2B_Clock", 1078, 45, 92, 110),
-        new Slice("Type2B_Window", 1204, 40, 135, 169),
-        new Slice("Type2B_Door", 56, 271, 141, 207, 2),
-        new Slice("Type2B_CoatRack", 260, 277, 83, 201, 2),
-        new Slice("Type2B_FloorLamp", 415, 288, 73, 189, 2),
-        new Slice("Type2B_WallShelf", 540, 314, 143, 113),
-        new Slice("Type2B_Tree", 711, 268, 132, 211, 2),
-        new Slice("Type2B_GiftStack", 866, 335, 145, 142, 2),
-        new Slice("Type2B_Ottoman", 1035, 378, 137, 97, 3),
-        new Slice("Type2B_RockingChair", 1184, 302, 146, 175, 3),
-        new Slice("Type2B_ExtraGifts", 52, 552, 163, 154, 2)
-    };
+    private static Slice[] Type22Slices() =>
+        new[]
+        {
+            new Slice("Type2B_Fireplace", 52, 28, 148, 180, 2),
+            new Slice("Type2B_Armchair", 220, 63, 169, 145, 2),
+            new Slice("Type2B_Sofa", 399, 76, 211, 133, 3),
+            new Slice("Type2B_Cabinet", 630, 75, 113, 134, 3),
+            new Slice("Type2B_Bookcase", 776, 50, 132, 159, 2),
+            new Slice("Type2B_SideTable", 938, 74, 106, 134, 2),
+            new Slice("Type2B_Clock", 1078, 45, 92, 110),
+            new Slice("Type2B_Window", 1204, 40, 135, 169),
+            new Slice("Type2B_Door", 56, 271, 141, 207, 2),
+            new Slice("Type2B_CoatRack", 260, 277, 83, 201, 2),
+            new Slice("Type2B_FloorLamp", 415, 288, 73, 189, 2),
+            new Slice("Type2B_WallShelf", 540, 314, 143, 113),
+            new Slice("Type2B_Tree", 711, 268, 132, 211, 2),
+            new Slice("Type2B_GiftStack", 866, 335, 145, 142, 2),
+            new Slice("Type2B_Ottoman", 1035, 378, 137, 97, 3),
+            new Slice("Type2B_RockingChair", 1184, 302, 146, 175, 3),
+            new Slice("Type2B_ExtraGifts", 52, 552, 163, 154, 2),
+        };
 
-    private static Placement[] Type21Placements() => new[]
-    {
-        Placement.Floor("type2-1.png", "Type2A_Fireplace", -17.8f, 12),
-        Placement.Floor("type2-1.png", "Type2A_Armchair", -15.1f, 13),
-        Placement.Floor("type2-1.png", "Type2A_Sofa", -12.25f, 13),
-        Placement.Floor("type2-1.png", "Type2A_Cabinet", -9.55f, 12),
-        Placement.Floor("type2-1.png", "Type2A_Bookcase", -7.55f, 11),
-        Placement.Floor("type2-1.png", "Type2A_Vanity", -5.55f, 12),
-        Placement.Wall("type2-1.png", "Type2A_Window", -3.3f, -0.05f, 1),
-        Placement.Floor("type2-1.png", "Type2A_Door", -0.85f, 10),
-        Placement.Floor("type2-1.png", "Type2A_CoatRack", 1.65f, 13),
-        Placement.Floor("type2-1.png", "Type2A_FloorLamp", 3.9f, 13),
-        Placement.Wall("type2-1.png", "Type2A_WallShelf", 6.1f, 0.62f, 3),
-        Placement.Floor("type2-1.png", "Type2A_PetBed", 8.25f, 13, 1.05f),
-        Placement.Floor("type2-1.png", "Type2A_GiftStack", 10.55f, 15),
-        Placement.Floor("type2-1.png", "Type2A_Chest", 13.1f, 13),
-        Placement.Floor("type2-1.png", "Type2A_Rug", 16.55f, 2)
-    };
+    private static Placement[] Type21Placements() =>
+        new[]
+        {
+            Placement.Floor("type2-1.png", "Type2A_Fireplace", -17.8f, 12),
+            Placement.Floor("type2-1.png", "Type2A_Armchair", -15.1f, 13),
+            Placement.Floor("type2-1.png", "Type2A_Sofa", -12.25f, 13),
+            Placement.Floor("type2-1.png", "Type2A_Cabinet", -9.55f, 12),
+            Placement.Floor("type2-1.png", "Type2A_Bookcase", -7.55f, 11),
+            Placement.Floor("type2-1.png", "Type2A_Vanity", -5.55f, 12),
+            Placement.Wall("type2-1.png", "Type2A_Window", -3.3f, -0.05f, 1),
+            Placement.Floor("type2-1.png", "Type2A_Door", -0.85f, 10),
+            Placement.Floor("type2-1.png", "Type2A_CoatRack", 1.65f, 13),
+            Placement.Floor("type2-1.png", "Type2A_FloorLamp", 3.9f, 13),
+            Placement.Wall("type2-1.png", "Type2A_WallShelf", 6.1f, 0.62f, 3),
+            Placement.Floor("type2-1.png", "Type2A_PetBed", 8.25f, 13, 1.05f),
+            Placement.Floor("type2-1.png", "Type2A_GiftStack", 10.55f, 15),
+            Placement.Floor("type2-1.png", "Type2A_Chest", 13.1f, 13),
+            Placement.Floor("type2-1.png", "Type2A_Rug", 16.55f, 2),
+        };
 
-    private static Placement[] Type22Placements() => new[]
-    {
-        Placement.Floor("type2-2.png", "Type2B_Fireplace", -17.8f, 12),
-        Placement.Floor("type2-2.png", "Type2B_Armchair", -15.25f, 13),
-        Placement.Floor("type2-2.png", "Type2B_Sofa", -12.4f, 13),
-        Placement.Floor("type2-2.png", "Type2B_Cabinet", -9.65f, 12),
-        Placement.Floor("type2-2.png", "Type2B_Bookcase", -7.55f, 11),
-        Placement.Floor("type2-2.png", "Type2B_SideTable", -5.25f, 13),
-        Placement.Wall("type2-2.png", "Type2B_Clock", -3.75f, 0.54f, 3),
-        Placement.Wall("type2-2.png", "Type2B_Window", -1.8f, -0.06f, 1),
-        Placement.Floor("type2-2.png", "Type2B_Door", 0.45f, 10),
-        Placement.Floor("type2-2.png", "Type2B_CoatRack", 2.7f, 13),
-        Placement.Floor("type2-2.png", "Type2B_FloorLamp", 4.8f, 13),
-        Placement.Wall("type2-2.png", "Type2B_WallShelf", 6.9f, 0.5f, 3),
-        Placement.Floor("type2-2.png", "Type2B_Tree", 9.0f, 13),
-        Placement.Floor("type2-2.png", "Type2B_GiftStack", 11.2f, 15),
-        Placement.Floor("type2-2.png", "Type2B_Ottoman", 13.2f, 13),
-        Placement.Floor("type2-2.png", "Type2B_RockingChair", 15.2f, 13),
-        Placement.Floor("type2-2.png", "Type2B_ExtraGifts", 17.75f, 15)
-    };
+    private static Placement[] Type22Placements() =>
+        new[]
+        {
+            Placement.Floor("type2-2.png", "Type2B_Fireplace", -17.8f, 12),
+            Placement.Floor("type2-2.png", "Type2B_Armchair", -15.25f, 13),
+            Placement.Floor("type2-2.png", "Type2B_Sofa", -12.4f, 13),
+            Placement.Floor("type2-2.png", "Type2B_Cabinet", -9.65f, 12),
+            Placement.Floor("type2-2.png", "Type2B_Bookcase", -7.55f, 11),
+            Placement.Floor("type2-2.png", "Type2B_SideTable", -5.25f, 13),
+            Placement.Wall("type2-2.png", "Type2B_Clock", -3.75f, 0.54f, 3),
+            Placement.Wall("type2-2.png", "Type2B_Window", -1.8f, -0.06f, 1),
+            Placement.Floor("type2-2.png", "Type2B_Door", 0.45f, 10),
+            Placement.Floor("type2-2.png", "Type2B_CoatRack", 2.7f, 13),
+            Placement.Floor("type2-2.png", "Type2B_FloorLamp", 4.8f, 13),
+            Placement.Wall("type2-2.png", "Type2B_WallShelf", 6.9f, 0.5f, 3),
+            Placement.Floor("type2-2.png", "Type2B_Tree", 9.0f, 13),
+            Placement.Floor("type2-2.png", "Type2B_GiftStack", 11.2f, 15),
+            Placement.Floor("type2-2.png", "Type2B_Ottoman", 13.2f, 13),
+            Placement.Floor("type2-2.png", "Type2B_RockingChair", 15.2f, 13),
+            Placement.Floor("type2-2.png", "Type2B_ExtraGifts", 17.75f, 15),
+        };
 
     private readonly struct Slice
     {
@@ -343,7 +347,8 @@ public static class CozyArtSampleSceneBuilder
             float y,
             int sortingOrder,
             float scale,
-            bool isWallDecoration)
+            bool isWallDecoration
+        )
         {
             Sheet = sheet;
             SpriteName = spriteName;
@@ -362,12 +367,7 @@ public static class CozyArtSampleSceneBuilder
         public float Scale { get; }
         public bool IsWallDecoration { get; }
 
-        public static Placement Floor(
-            string sheet,
-            string spriteName,
-            float x,
-            int sortingOrder,
-            float scale = 1f)
+        public static Placement Floor(string sheet, string spriteName, float x, int sortingOrder, float scale = 1f)
         {
             return new Placement(sheet, spriteName, x, GroundY, sortingOrder, scale, false);
         }
@@ -378,7 +378,8 @@ public static class CozyArtSampleSceneBuilder
             float x,
             float y,
             int sortingOrder,
-            float scale = 1f)
+            float scale = 1f
+        )
         {
             return new Placement(sheet, spriteName, x, y, sortingOrder, scale, true);
         }

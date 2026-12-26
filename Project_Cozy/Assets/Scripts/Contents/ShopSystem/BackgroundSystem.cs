@@ -24,7 +24,8 @@ public sealed class BackgroundSystem : MonoBehaviour
     public static BackgroundSystem Instance { get; private set; }
 
     [Tooltip("게임에 존재하는 모든 상품 목록. 배경은 이 목록의 backgrounds를 쓴다.")]
-    [SerializeField] private ShopCatalog _catalog;
+    [SerializeField]
+    private ShopCatalog _catalog;
 
     /// <summary>
     /// 게임에 존재하는 모든 배경 목록. 상점이 이걸 받아 자기 규칙대로 정렬해 진열한다.
@@ -61,12 +62,14 @@ public sealed class BackgroundSystem : MonoBehaviour
 
         // 소유하지 않은 배경이 활성으로 남아 있으면 지운다. 그 상태가 되면 해당 슬롯이 상점에 없어
         // 사용 취소를 누를 방법이 없고, 빠져나올 수 없는 상태가 된다. activeId가 null인 경우도 여기서 걸린다.
-        if (!_data.ownedIds.Contains(_data.activeId)) _data.activeId = string.Empty;
+        if (!_data.ownedIds.Contains(_data.activeId))
+            _data.activeId = string.Empty;
     }
 
     private void OnDestroy()
     {
-        if (Instance == this) Instance = null;
+        if (Instance == this)
+            Instance = null;
     }
 
     /// <summary>이 배경을 이미 샀는가.</summary>
@@ -83,12 +86,14 @@ public sealed class BackgroundSystem : MonoBehaviour
     {
         get
         {
-            if (string.IsNullOrEmpty(_data.activeId)) return null;
+            if (string.IsNullOrEmpty(_data.activeId))
+                return null;
             var backgrounds = AvailableBackgrounds;
             for (int i = 0; i < backgrounds.Count; i++)
             {
                 var item = backgrounds[i];
-                if (item != null && item.id == _data.activeId) return item;
+                if (item != null && item.id == _data.activeId)
+                    return item;
             }
             return null;
         }
@@ -100,8 +105,10 @@ public sealed class BackgroundSystem : MonoBehaviour
     /// </summary>
     public bool TryBuy(ShopItemDefinition item)
     {
-        if (item == null || _data.ownedIds.Contains(item.id)) return false;
-        if (HeartSystem.Instance == null || !HeartSystem.Instance.TrySpend(item.price)) return false;
+        if (item == null || _data.ownedIds.Contains(item.id))
+            return false;
+        if (HeartSystem.Instance == null || !HeartSystem.Instance.TrySpend(item.CurrentPrice))
+            return false;
 
         _data.ownedIds.Add(item.id);
         Save();
@@ -112,7 +119,8 @@ public sealed class BackgroundSystem : MonoBehaviour
     /// <summary>이 배경을 사용 상태로 만든다(이전 활성 배경은 자동으로 해제된다). 안 산 배경이면 무시.</summary>
     public void Use(string id)
     {
-        if (!IsOwned(id) || _data.activeId == id) return;
+        if (!IsOwned(id) || _data.activeId == id)
+            return;
         _data.activeId = id;
         Save();
         ActiveBackgroundChanged?.Invoke(_data.activeId);
@@ -121,7 +129,8 @@ public sealed class BackgroundSystem : MonoBehaviour
     /// <summary>이 배경의 사용을 취소해 기본으로 되돌린다. 지금 활성이 아니면 무시.</summary>
     public void CancelUse(string id)
     {
-        if (_data.activeId != id) return;
+        if (_data.activeId != id)
+            return;
         _data.activeId = string.Empty;
         Save();
         ActiveBackgroundChanged?.Invoke(_data.activeId);
@@ -140,7 +149,7 @@ public sealed class BackgroundSystem : MonoBehaviour
     }
 
     /// <summary>
-    /// 현재 소유와 활성 배경을 파일에 기록한다. 쓰기 실패는 로그만 남기고 삼킨다 —
+    /// 현재 소유와 활성 배경을 파일에 기록한다. 쓰기 실패는 로그를 남기고 잠시 뒤 다시 쓴다(<see cref="UserDataSaveIO.RetrySeconds"/>) —
     /// 저장이 안 됐다고 구매나 사용 자체를 취소하면 이미 차감된 하트를 되돌릴 방법이 없어 더 이상해진다.
     /// </summary>
     private void Save()
@@ -148,10 +157,20 @@ public sealed class BackgroundSystem : MonoBehaviour
         try
         {
             UserDataSaveIO.Save(GameDataPaths.Backgrounds, _data);
+            CancelInvoke(nameof(Save));
         }
         catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
         {
             Debug.LogError($"[{nameof(BackgroundSystem)}] 배경 저장 실패: {e.Message}", this);
+            CancelInvoke(nameof(Save));
+            Invoke(nameof(Save), UserDataSaveIO.RetrySeconds);
         }
+    }
+
+    // 실패한 저장이 재시도를 기다리는 중에 게임을 끄면 마지막으로 한 번 더 쓴다.
+    private void OnApplicationQuit()
+    {
+        if (IsInvoking(nameof(Save)))
+            Save();
     }
 }

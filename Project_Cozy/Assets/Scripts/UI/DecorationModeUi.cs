@@ -10,10 +10,10 @@ public static class DecorationModeUi
     /// 이 모드 동안 "장식 이동·회수·제거 중에도 보임"(<see cref="UIPanel.VisibleDuringInventoryModes"/>)이 켜진 패널을 남기는가.
     /// 이동·회수·제거는 인벤토리 창에서 시작하고 그 창을 계속 쓴다(Figma 이동/회수/제거 모드). 설치는 전부 숨긴다.
     /// </summary>
-    public static bool KeepsMarkedPanelsVisible(DecorationMode mode)
-        => mode == DecorationMode.Move || mode == DecorationMode.Recall || mode == DecorationMode.Remove;
+    public static bool KeepsMarkedPanelsVisible(DecorationMode mode) =>
+        mode == DecorationMode.Move || mode == DecorationMode.Recall || mode == DecorationMode.Remove;
 
     /// <summary>이 모드에서 인벤토리 슬롯을 눌러 대상으로 삼는가. 이동(꺼내 놓기)과 제거만 그렇다 — 회수는 놓인 장식만 대상이다.</summary>
-    public static bool TargetsInventorySlots(DecorationMode mode)
-        => mode == DecorationMode.Move || mode == DecorationMode.Remove;
+    public static bool TargetsInventorySlots(DecorationMode mode) =>
+        mode == DecorationMode.Move || mode == DecorationMode.Remove;
 }

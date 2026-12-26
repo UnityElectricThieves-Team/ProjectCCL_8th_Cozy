@@ -32,8 +32,12 @@ public class WindowMoveResizeGuide : MonoBehaviour
     [Header("시각")]
     [SerializeField, Tooltip("ViewportEditHandles와 동일한 주황색을 사용한다.")]
     private Color _accent = new Color(1f, 0.58f, 0.10f, 1f);
-    [SerializeField, Range(0f, 1f)] private float _idleAlpha = 0.28f;
-    [SerializeField, Range(0f, 1f)] private float _hoverAlpha = 0.85f;
+
+    [SerializeField, Range(0f, 1f)]
+    private float _idleAlpha = 0.28f;
+
+    [SerializeField, Range(0f, 1f)]
+    private float _hoverAlpha = 0.85f;
 
     private GUIStyle _gripLabel;
 
@@ -46,7 +50,8 @@ public class WindowMoveResizeGuide : MonoBehaviour
     {
         if (_viewportSettings == null)
             _viewportSettings = FindFirstObjectByType<ViewportScreenSettings>();
-        if (_windowManager == null) _windowManager = FindFirstObjectByType<WindowManager>();
+        if (_windowManager == null)
+            _windowManager = FindFirstObjectByType<WindowManager>();
 
         if (_windowManager == null)
         {
@@ -66,19 +71,17 @@ public class WindowMoveResizeGuide : MonoBehaviour
 
     private void OnGUI()
     {
-        if (_windowManager == null) return; // 런타임 파괴 대비
-        if (_viewportSettings != null && _viewportSettings.IsEditing) return;
+        if (_windowManager == null)
+            return; // 런타임 파괴 대비
+        if (_viewportSettings != null && _viewportSettings.IsEditing)
+            return;
         EnsureAssets();
 
         int captionWidthPx = _windowManager.CaptionWidthPx;
         int captionHeightPx = _windowManager.CaptionHeightPx;
 
         float width = Screen.width;
-        Rect grip = new Rect(
-            (width - captionWidthPx) / 2f,
-            0f,
-            captionWidthPx,
-            captionHeightPx);
+        Rect grip = new Rect((width - captionWidthPx) / 2f, 0f, captionWidthPx, captionHeightPx);
 
         bool hover = grip.Contains(Event.current.mousePosition);
         float alpha = hover ? _hoverAlpha : _idleAlpha;
@@ -111,7 +114,8 @@ public class WindowMoveResizeGuide : MonoBehaviour
 
     private void EnsureAssets()
     {
-        if (_gripLabel != null) return;
+        if (_gripLabel != null)
+            return;
 
         _gripLabel = new GUIStyle(GUI.skin.label)
         {

@@ -43,14 +43,17 @@ public class HeartSystem : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (Instance == this) Instance = null;
+        if (Instance == this)
+            Instance = null;
     }
 
     /// <summary>하트 적립. 0 이하는 무시하고, <see cref="MaxHearts"/>에서 멈춘다(적립은 실패 시나리오가 없어 반환값 없음).</summary>
     public void Add(int amount)
     {
-        if (amount <= 0) return;
-        if (CurrentHearts >= MaxHearts) return;
+        if (amount <= 0)
+            return;
+        if (CurrentHearts >= MaxHearts)
+            return;
         // long으로 더한다 — int끼리 더하면 상한 근처에서 넘쳐 음수가 된다.
         CurrentHearts = (int)Math.Min((long)CurrentHearts + amount, MaxHearts);
         HeartsChanged?.Invoke(CurrentHearts);
@@ -60,8 +63,10 @@ public class HeartSystem : MonoBehaviour
     /// <summary>하트 소비. 잔액이 부족하면 아무것도 하지 않고 false, 성공 시 true.</summary>
     public bool TrySpend(int amount)
     {
-        if (amount <= 0) return false;
-        if (CurrentHearts < amount) return false;
+        if (amount <= 0)
+            return false;
+        if (CurrentHearts < amount)
+            return false;
         CurrentHearts -= amount;
         HeartsChanged?.Invoke(CurrentHearts);
         Save();
@@ -77,7 +82,7 @@ public class HeartSystem : MonoBehaviour
     }
 
     /// <summary>
-    /// 현재 보유량을 파일에 기록한다. 쓰기 실패(디스크 잠금 등)는 로그만 남기고 삼킨다 —
+    /// 현재 보유량을 파일에 기록한다. 쓰기 실패(디스크 잠금 등)는 로그를 남기고 잠시 뒤 다시 쓴다(<see cref="UserDataSaveIO.RetrySeconds"/>) —
     /// 저장이 안 됐다고 하트 적립·소비 자체가 취소되면 게임이 더 이상하게 동작한다.
     /// </summary>
     private void Save()
@@ -85,10 +90,20 @@ public class HeartSystem : MonoBehaviour
         try
         {
             UserDataSaveIO.Save(GameDataPaths.Hearts, new HeartFileFormat { hearts = CurrentHearts });
+            CancelInvoke(nameof(Save));
         }
         catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
         {
             Debug.LogError($"[{nameof(HeartSystem)}] 하트 저장 실패: {e.Message}", this);
+            CancelInvoke(nameof(Save));
+            Invoke(nameof(Save), UserDataSaveIO.RetrySeconds);
         }
+    }
+
+    // 실패한 저장이 재시도를 기다리는 중에 게임을 끄면 마지막으로 한 번 더 쓴다.
+    private void OnApplicationQuit()
+    {
+        if (IsInvoking(nameof(Save)))
+            Save();
     }
 }

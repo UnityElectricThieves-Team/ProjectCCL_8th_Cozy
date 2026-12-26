@@ -6,6 +6,5 @@ using Assets.Scripts.Contents.CollectionSystem.Model;
 /// </summary>
 public static class CollectionDataRuntime
 {
-    public static CollectionBoolData Load() =>
-        CollectionDataStorage.LoadEncrypted(GameDataPaths.CollectionData);
+    public static CollectionBoolData Load() => CollectionDataStorage.LoadEncrypted(GameDataPaths.CollectionData);
 }

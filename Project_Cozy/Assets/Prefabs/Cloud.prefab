@@ -236,7 +236,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 1.6}
+  m_AnchoredPosition: {x: 0, y: 1.05}
   m_SizeDelta: {x: 6, y: 0.8}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &3971738411214137930
@@ -311,14 +311,14 @@ MonoBehaviour:
   m_text: Star
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a589948ac1718674883f0a8d894798c7, type: 2}
-  m_sharedMaterial: {fileID: 3497757726360816456, guid: a589948ac1718674883f0a8d894798c7, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 4d828a8ecd08f1e4da63d785a9e20623, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4290897910
+  m_fontColor: {r: 0.9647059, g: 0.90588236, b: 0.75686276, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -397,6 +397,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CountLabel
   _source: 0
   _label: {fileID: 5915856496749809437}
+  _girlExtraHeight: 2.5
 --- !u!1 &8430567564375317691
 GameObject:
   m_ObjectHideFlags: 0
@@ -431,6 +432,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 178298454589100548}
   - {fileID: 6436597858934938835}
   - {fileID: 8435888222691874152}
   m_Father: {fileID: 0}
@@ -543,3 +545,65 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpritePhysicsShapeSync
   _spriteRenderer: {fileID: 2433029550177745075}
+--- !u!1001 &3857898291474807641
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1220948977446733458}
+    m_Modifications:
+    - target: {fileID: 4031693023467923805, guid: 2675f34436990874db42387485ae609d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031693023467923805, guid: 2675f34436990874db42387485ae609d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031693023467923805, guid: 2675f34436990874db42387485ae609d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031693023467923805, guid: 2675f34436990874db42387485ae609d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031693023467923805, guid: 2675f34436990874db42387485ae609d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031693023467923805, guid: 2675f34436990874db42387485ae609d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031693023467923805, guid: 2675f34436990874db42387485ae609d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031693023467923805, guid: 2675f34436990874db42387485ae609d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031693023467923805, guid: 2675f34436990874db42387485ae609d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031693023467923805, guid: 2675f34436990874db42387485ae609d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4463981744967729999, guid: 2675f34436990874db42387485ae609d, type: 3}
+      propertyPath: m_Name
+      value: TutorialClickHint
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2675f34436990874db42387485ae609d, type: 3}
+--- !u!4 &178298454589100548 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4031693023467923805, guid: 2675f34436990874db42387485ae609d, type: 3}
+  m_PrefabInstance: {fileID: 3857898291474807641}
+  m_PrefabAsset: {fileID: 0}

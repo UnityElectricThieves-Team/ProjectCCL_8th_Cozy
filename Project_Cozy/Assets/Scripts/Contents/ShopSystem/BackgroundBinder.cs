@@ -25,7 +25,10 @@ public sealed class BackgroundBinder : MonoBehaviour
         _system = BackgroundSystem.Instance;
         if (_system == null)
         {
-            Debug.LogWarning($"[{nameof(BackgroundBinder)}] 씬에 {nameof(BackgroundSystem)}이 없어 배경을 연결하지 못했습니다.", this);
+            Debug.LogWarning(
+                $"[{nameof(BackgroundBinder)}] 씬에 {nameof(BackgroundSystem)}이 없어 배경을 연결하지 못했습니다.",
+                this
+            );
             enabled = false;
             return;
         }
@@ -36,7 +39,8 @@ public sealed class BackgroundBinder : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (_system != null) _system.ActiveBackgroundChanged -= OnActiveBackgroundChanged;
+        if (_system != null)
+            _system.ActiveBackgroundChanged -= OnActiveBackgroundChanged;
     }
 
     // 이벤트 인자(id)는 쓰지 않고 현재 상태를 다시 읽는다. 부팅 복원과 같은 경로를 타게 하기 위해서다.

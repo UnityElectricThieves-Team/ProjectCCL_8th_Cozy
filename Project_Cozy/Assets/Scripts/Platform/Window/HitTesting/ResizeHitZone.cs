@@ -34,31 +34,41 @@ public static class ResizeHitZoneExtensions
 {
     // === Win32 NCHITTEST 반환 코드 (winuser.h) ===
     // OS 정의값이라 변경 불가. 우리는 단순히 매핑만 한다.
-    public const int HTCLIENT      = 1;
-    public const int HTCAPTION     = 2;
-    public const int HTLEFT        = 10;
-    public const int HTRIGHT       = 11;
-    public const int HTTOP         = 12;
-    public const int HTTOPLEFT     = 13;
-    public const int HTTOPRIGHT    = 14;
-    public const int HTBOTTOM      = 15;
-    public const int HTBOTTOMLEFT  = 16;
+    public const int HTCLIENT = 1;
+    public const int HTCAPTION = 2;
+    public const int HTLEFT = 10;
+    public const int HTRIGHT = 11;
+    public const int HTTOP = 12;
+    public const int HTTOPLEFT = 13;
+    public const int HTTOPRIGHT = 14;
+    public const int HTBOTTOM = 15;
+    public const int HTBOTTOMLEFT = 16;
     public const int HTBOTTOMRIGHT = 17;
 
     public static int ToHitTestCode(this ResizeHitZone zone)
     {
         switch (zone)
         {
-            case ResizeHitZone.Left:        return HTLEFT;
-            case ResizeHitZone.Right:       return HTRIGHT;
-            case ResizeHitZone.Top:         return HTTOP;
-            case ResizeHitZone.Bottom:      return HTBOTTOM;
-            case ResizeHitZone.TopLeft:     return HTTOPLEFT;
-            case ResizeHitZone.TopRight:    return HTTOPRIGHT;
-            case ResizeHitZone.BottomLeft:  return HTBOTTOMLEFT;
-            case ResizeHitZone.BottomRight: return HTBOTTOMRIGHT;
-            case ResizeHitZone.Caption:     return HTCAPTION;
-            default:                        return HTCLIENT;
+            case ResizeHitZone.Left:
+                return HTLEFT;
+            case ResizeHitZone.Right:
+                return HTRIGHT;
+            case ResizeHitZone.Top:
+                return HTTOP;
+            case ResizeHitZone.Bottom:
+                return HTBOTTOM;
+            case ResizeHitZone.TopLeft:
+                return HTTOPLEFT;
+            case ResizeHitZone.TopRight:
+                return HTTOPRIGHT;
+            case ResizeHitZone.BottomLeft:
+                return HTBOTTOMLEFT;
+            case ResizeHitZone.BottomRight:
+                return HTBOTTOMRIGHT;
+            case ResizeHitZone.Caption:
+                return HTCAPTION;
+            default:
+                return HTCLIENT;
         }
     }
 }

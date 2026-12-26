@@ -64,7 +64,7 @@ MonoBehaviour:
     m_FamilyName: Noto Sans JP
     m_StyleName: Regular
     m_PointSize: 90
-    m_Scale: 1
+    m_Scale: 0.8
     m_UnitsPerEM: 1000
     m_LineHeight: 130.32
     m_AscentLine: 104.4

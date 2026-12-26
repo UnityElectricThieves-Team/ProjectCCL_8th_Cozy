@@ -1,0 +1,46 @@
+#!/bin/sh
+# 커밋할 C# 파일의 모양을 CSharpier로 검사한다. 고치지는 않고, 맞지 않으면 커밋을 막는다.
+# - 작업 폴더가 아니라 커밋할 내용(인덱스)을 검사한다. 파일 일부만 골라 커밋할 때는 둘이 다르기 때문이다.
+#   git이 넘겨 준 GIT_INDEX_FILE을 그대로 쓰므로 임시 인덱스로 하는 커밋도 그 내용을 본다.
+# - 포맷 범위의 정본은 아래 SCOPES 한 곳이다. 문서는 이 파일을 가리키기만 한다.
+# - Windows(Git Bash) 기준이다. 설치는 Docs/Development/DeveloperOnboarding.md, 이유는 .claude/rules/git.md.
+
+SCOPES="Project_Cozy/Assets/Scripts Project_Cozy/Assets/Editor"
+
+top=$(git rev-parse --show-toplevel) || exit 1
+cd "$top" || exit 1
+
+# :(top)을 붙여 어느 폴더에서 실행해도 저장소 최상위 기준으로 고른다. 지운 파일은 빼고 고른다.
+specs=""
+for s in $SCOPES; do
+  specs="$specs :(top)$s/*.cs"
+done
+# shellcheck disable=SC2086
+files=$(git diff --cached --name-only --diff-filter=ACMR -- $specs)
+[ -z "$files" ] && exit 0
+
+if ! dotnet csharpier --version >/dev/null 2>&1; then
+  echo "[pre-commit] CSharpier를 찾지 못했습니다. 저장소 최상위에서 'dotnet tool restore'를 실행한 뒤 다시 커밋하세요."
+  exit 1
+fi
+
+tmp=$(mktemp -d) || exit 1
+# Git Bash의 /tmp 경로를 Windows 경로로 바꿔 git과 dotnet에 같은 경로를 넘긴다.
+tmpw=$(cygpath -m "$tmp" 2>/dev/null || echo "$tmp")
+trap 'rm -rf "$tmp"' EXIT
+
+# 인덱스에 있는 내용을 임시 폴더로 꺼낸다(경로 구조 그대로). 파일 이름에 공백이 없다고 가정한다.
+# shellcheck disable=SC2086
+git checkout-index --prefix="$tmpw/" -- $files || exit 1
+
+# 임시 폴더는 저장소 밖이라 설정 파일을 스스로 찾지 못하므로 직접 넘긴다.
+out=$(dotnet csharpier check --config-path .csharpierrc.json "$tmpw" 2>&1)
+status=$?
+if [ $status -ne 0 ]; then
+  echo "[pre-commit] CSharpier 모양이 맞지 않는 C# 파일이 있어 커밋을 막았습니다."
+  # CSharpier가 임시 폴더 뒤를 \로 이어 출력하므로, 임시 폴더와 그 뒤 구분자 한 글자를 함께 지우고 \를 /로 바꾼다.
+  echo "$out" | grep -E "^(Error|Warning)" | sed "s#$tmpw.##g; s#$tmp.##g" | tr '\\' '/'
+  echo "고치는 법: dotnet csharpier format <파일> 로 맞춘 뒤 다시 스테이징하세요."
+  exit 1
+fi
+exit 0

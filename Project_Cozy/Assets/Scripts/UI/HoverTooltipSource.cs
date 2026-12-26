@@ -19,10 +19,12 @@ using UnityEngine.EventSystems;
 public sealed class HoverTooltipSource : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [Tooltip("말풍선 문구의 번역 키. 예: UISettings.tooltip.auto_start. 비우면 말풍선을 띄우지 않는다.")]
-    [SerializeField] private string _stringId;
+    [SerializeField]
+    private string _stringId;
 
     [Tooltip("말풍선을 이 사각형 바로 위에 띄운다. 비우면 이 오브젝트 자신. 설정 행은 이름 글자(Label)를 넣는다.")]
-    [SerializeField] private RectTransform _anchor;
+    [SerializeField]
+    private RectTransform _anchor;
 
     private RectTransform _rect;
     private UIPanel _panel;
@@ -42,15 +44,18 @@ public sealed class HoverTooltipSource : MonoBehaviour, IPointerEnterHandler, IP
     private void Awake()
     {
         _rect = (RectTransform)transform;
-        if (_anchor == null) _anchor = _rect;
+        if (_anchor == null)
+            _anchor = _rect;
         _panel = GetComponentInParent<UIPanel>(true);
     }
 
     public void OnPointerEnter(PointerEventData eventData)
     {
         _hovered = true;
-        if (string.IsNullOrEmpty(_stringId)) return;
-        if (HoverTooltip.Instance != null) HoverTooltip.Instance.Show(this);
+        if (string.IsNullOrEmpty(_stringId))
+            return;
+        if (HoverTooltip.Instance != null)
+            HoverTooltip.Instance.Show(this);
     }
 
     public void OnPointerExit(PointerEventData eventData)
@@ -71,13 +76,16 @@ public sealed class HoverTooltipSource : MonoBehaviour, IPointerEnterHandler, IP
     /// </summary>
     public void SetStringId(string id)
     {
-        if (_stringId == id) return;
+        if (_stringId == id)
+            return;
         _stringId = id;
-        if (_hovered && HoverTooltip.Instance != null) HoverTooltip.Instance.Show(this);
+        if (_hovered && HoverTooltip.Instance != null)
+            HoverTooltip.Instance.Show(this);
     }
 
     private void RequestHide()
     {
-        if (HoverTooltip.Instance != null) HoverTooltip.Instance.Hide(this);
+        if (HoverTooltip.Instance != null)
+            HoverTooltip.Instance.Hide(this);
     }
 }

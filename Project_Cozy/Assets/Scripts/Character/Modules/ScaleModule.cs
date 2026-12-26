@@ -12,7 +12,8 @@ using UnityEngine;
 public sealed class ScaleModule
 {
     [Tooltip("캐릭터별 자연 크기. 디자이너가 인스펙터에서 명시. 디폴트 (1,1,1).")]
-    [SerializeField] private Vector3 _baseScale = Vector3.one;
+    [SerializeField]
+    private Vector3 _baseScale = Vector3.one;
 
     private BaseCharacterController _owner;
     private float _user = 1f;
@@ -24,7 +25,8 @@ public sealed class ScaleModule
         get => _user;
         set
         {
-            if (Mathf.Approximately(_user, value)) return;
+            if (Mathf.Approximately(_user, value))
+                return;
             _user = value;
             Apply();
         }
@@ -51,7 +53,8 @@ public sealed class ScaleModule
 
     private void Apply()
     {
-        if (_owner == null) return;
+        if (_owner == null)
+            return;
         _owner.transform.localScale = _baseScale * _user * _extra;
     }
 }

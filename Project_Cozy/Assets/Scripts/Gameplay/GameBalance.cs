@@ -54,9 +54,9 @@ public static class GameBalance
     public const float IdleSecondsMin = UsesTestValues ? 5f : 10f;
     public const float IdleSecondsMax = UsesTestValues ? 6f : 12f;
 
-    /// <summary>캐릭터를 좌클릭한 채 이 시간(초)이 지나면 잡힌다. 그 전에 떼면 쓰담으로 끝난다. 기획 2초.
-    /// 테스트는 잡기까지가 답답하지 않게 줄였다. 2초가 맞는지는 기획에 다시 묻는 중이다(2026-11-08).</summary>
-    public const float GrabHoldSeconds = UsesTestValues ? 0.25f : 2f;
+    /// <summary>캐릭터를 좌클릭한 채 이 시간(초)이 지나면 잡힌다. 그 전에 떼면 쓰담으로 끝난다.
+    /// 처음 기획은 2초였는데, 테스트 값으로 써 보던 0.25초로 기획과 합의해 바꿨다(2026-11-30). 테스트도 같은 값이다.</summary>
+    public const float GrabHoldSeconds = 0.25f;
 
     /// <summary>이 시간(초) 동안 아무 입력이 없으면 잠든다. 기획 30분. 테스트는 30분을 기다려서는 수면을 시험할 수 없어
     /// 1분으로 줄였다 — 대가로 에디터에서 1분만 손을 떼도 캐릭터가 잠든다.</summary>
@@ -70,4 +70,24 @@ public static class GameBalance
     /// (기획 20 / 1,000 / 3,000 / 7,000 / 15,000).
     /// </summary>
     public static readonly int[] TestUnlockEnergy = UsesTestValues ? new[] { 20, 100, 150, 200, 250 } : null;
+
+    // ===== 상점 =====
+
+    /// <summary>
+    /// 테스트 때 모든 상품에 똑같이 쓰는 가격(하트). 상점을 빨리 시험하려고 낮췄다.
+    /// 출시 때는 null이고 상품 정의(<see cref="ShopItemDefinition.price"/>)의 값을 그대로 쓴다 —
+    /// 상품마다 다른 값이라 해금 기운처럼 정의 쪽에 둔다.
+    /// </summary>
+    public static readonly int? TestShopPrice = UsesTestValues ? 10 : null;
+
+    // ===== 튜토리얼 =====
+
+    /// <summary>튜토리얼에서 구름을 이만큼 좌클릭하면 우클릭 안내로 넘어간다. 기획 10번.
+    /// 테스트도 같은 값이다 — 스폰 기운이 아니라 튜토리얼 클릭 수로 세므로 테스트 해금 기운과 무관하고, 10번은 금방 끝난다.</summary>
+    public const int TutorialCloudClicks = 10;
+
+    /// <summary>튜토리얼로 해금한 첫 캐릭터의 시작 친밀도. 기획 90(쓰담 10번으로 변신 임계 100에 닿는다).
+    /// 테스트도 같은 값이다 — 테스트는 쓰담 증가량이 커서 한두 번에 닿는데, 그것으로 충분히 빠르다.
+    /// 하트를 주지 않는 출발점이다(character-affinity.md).</summary>
+    public const int TutorialStartAffinity = 90;
 }

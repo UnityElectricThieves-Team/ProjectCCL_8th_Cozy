@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemDefinition
   id: deco_toyshop_pullduck
   icon: {fileID: 21300000, guid: 3deeaf60c6664bc4faa997941dfbfd58, type: 3}
-  price: 10
+  price: 800
   backgroundPrefab: {fileID: 0}
   decorationPrefab: {fileID: 5519468410810021252, guid: 747b74e94c1df0a4cacad496a4f695b5, type: 3}
   placementKind: 0
+  supportRole: 1
+  surfaceInsetPx: 0

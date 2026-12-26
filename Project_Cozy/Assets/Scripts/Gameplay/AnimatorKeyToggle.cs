@@ -10,33 +10,45 @@ using UnityEngine.Serialization;
 public class AnimatorKeyToggle : MonoBehaviour
 {
     [FormerlySerializedAs("_hook")]
-    [SerializeField] private GlobalKeyInput _keyInput;
-    [SerializeField] private SpriteAnimator _animator;
+    [SerializeField]
+    private GlobalKeyInput _keyInput;
+
+    [SerializeField]
+    private SpriteAnimator _animator;
+
     [Tooltip("이 키가 눌릴 때마다 애니메이션 재생/정지 토글")]
-    [SerializeField] private Key _toggleKey = Key.Space;
+    [SerializeField]
+    private Key _toggleKey = Key.Space;
 
     private void Awake()
     {
         // 같은 GameObject에 GlobalKeyInput이 있으면 자동 연결, 없으면 인스펙터에서 지정해야 한다.
-        if (_keyInput == null) _keyInput = GetComponent<GlobalKeyInput>();
+        if (_keyInput == null)
+            _keyInput = GetComponent<GlobalKeyInput>();
     }
 
     private void OnEnable()
     {
-        if (_keyInput != null) _keyInput.KeyPressed += OnKeyPressed;
-        else Debug.LogError($"[{nameof(AnimatorKeyToggle)}] GlobalKeyInput 참조가 없습니다.", this);
+        if (_keyInput != null)
+            _keyInput.KeyPressed += OnKeyPressed;
+        else
+            Debug.LogError($"[{nameof(AnimatorKeyToggle)}] GlobalKeyInput 참조가 없습니다.", this);
     }
 
     private void OnDisable()
     {
-        if (_keyInput != null) _keyInput.KeyPressed -= OnKeyPressed;
+        if (_keyInput != null)
+            _keyInput.KeyPressed -= OnKeyPressed;
     }
 
     private void OnKeyPressed(Key key)
     {
-        if (key != _toggleKey) return;
+        if (key != _toggleKey)
+            return;
 
-        if (_animator != null) _animator.Toggle();
-        else Debug.LogError($"[{nameof(AnimatorKeyToggle)}] SpriteAnimator 참조가 없습니다.", this);
+        if (_animator != null)
+            _animator.Toggle();
+        else
+            Debug.LogError($"[{nameof(AnimatorKeyToggle)}] SpriteAnimator 참조가 없습니다.", this);
     }
 }

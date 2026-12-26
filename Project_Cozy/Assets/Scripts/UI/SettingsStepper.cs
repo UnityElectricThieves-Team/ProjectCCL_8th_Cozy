@@ -12,8 +12,12 @@ using UnityEngine.Events;
 [DisallowMultipleComponent]
 public sealed class SettingsStepper : MonoBehaviour
 {
-    [SerializeField] private GameObject _previousButton;
-    [SerializeField] private GameObject _nextButton;
+    [SerializeField]
+    private GameObject _previousButton;
+
+    [SerializeField]
+    private GameObject _nextButton;
+
     [SerializeField, Tooltip("단계가 바뀌면 새 단계 번호(0부터)를 넘긴다. Setup으로 바꿀 때는 울리지 않는다.")]
     private UnityEvent<int> _valueChanged;
 
@@ -32,12 +36,14 @@ public sealed class SettingsStepper : MonoBehaviour
 
     // − / + 버튼의 OnClick()에 인스펙터로 거는 진입점.
     public void Previous() => Step(-1);
+
     public void Next() => Step(+1);
 
     private void Step(int delta)
     {
         int next = Mathf.Clamp(_index + delta, 0, _stepCount - 1);
-        if (next == _index) return;
+        if (next == _index)
+            return;
         _index = next;
         RefreshButtons();
         _valueChanged?.Invoke(_index);
@@ -45,7 +51,9 @@ public sealed class SettingsStepper : MonoBehaviour
 
     private void RefreshButtons()
     {
-        if (_previousButton != null) _previousButton.SetActive(_index > 0);
-        if (_nextButton != null) _nextButton.SetActive(_index < _stepCount - 1);
+        if (_previousButton != null)
+            _previousButton.SetActive(_index > 0);
+        if (_nextButton != null)
+            _nextButton.SetActive(_index < _stepCount - 1);
     }
 }

@@ -3,7 +3,7 @@ using System.Collections.Concurrent;
 using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.Controls;  // KeyControl
+using UnityEngine.InputSystem.Controls; // KeyControl
 using UnityEngine.InputSystem.Utilities; // .Call() extension method
 using UnityEngine.Scripting.APIUpdating;
 
@@ -28,14 +28,13 @@ using UnityEngine.Scripting.APIUpdating;
 public class GlobalKeyInput : MonoBehaviour
 {
     const int WH_KEYBOARD_LL = 13;
-    const int WM_KEYDOWN     = 0x0100;
-    const int WM_SYSKEYDOWN  = 0x0104;
+    const int WM_KEYDOWN = 0x0100;
+    const int WM_SYSKEYDOWN = 0x0104;
 
     delegate IntPtr LowLevelKeyboardProc(int nCode, IntPtr wParam, IntPtr lParam);
 
     [DllImport("user32.dll", SetLastError = true)]
-    static extern IntPtr SetWindowsHookEx(int idHook, LowLevelKeyboardProc lpfn,
-        IntPtr hMod, uint dwThreadId);
+    static extern IntPtr SetWindowsHookEx(int idHook, LowLevelKeyboardProc lpfn, IntPtr hMod, uint dwThreadId);
 
     [DllImport("user32.dll", SetLastError = true)]
     static extern bool UnhookWindowsHookEx(IntPtr hhk);
@@ -65,11 +64,8 @@ public class GlobalKeyInput : MonoBehaviour
     {
         // 두 입력 경로(LL 훅 + InputSystem)를 모두 OnEnable에서 켜고 OnDisable에서 끈다 — lifecycle 일관성.
 #if !UNITY_EDITOR
-        _proc   = HookCallback;
+        _proc = HookCallback;
         _hookId = SetHook(_proc);
-        Debug.Log("[GlobalKeyInput] LL 훅 등록 완료. hookId=" + _hookId);
-#else
-        Debug.Log("[GlobalKeyInput] Editor 모드: LL 훅 스킵 (Input System 경로는 Editor에서도 동작)");
 #endif
 
         // InputSystem.onAnyButtonPress.Call(action)은 IDisposable을 반환한다.
@@ -89,6 +85,7 @@ public class GlobalKeyInput : MonoBehaviour
         Unhook();
     }
 
+    [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     void Update()
     {
         // 두 경로(LL 훅 / InputSystem.onAnyButtonPress)가 모두 _keyQueue에 enqueue.
@@ -97,7 +94,8 @@ public class GlobalKeyInput : MonoBehaviour
             KeyPressed?.Invoke((Key)keyCode);
     }
 
-    void OnDestroy()   => Unhook();
+    void OnDestroy() => Unhook();
+
     void OnApplicationQuit() => Unhook();
 
     void Unhook()
@@ -107,7 +105,6 @@ public class GlobalKeyInput : MonoBehaviour
         {
             UnhookWindowsHookEx(_hookId);
             _hookId = IntPtr.Zero;
-            Debug.Log("[GlobalKeyInput] 훅 해제 완료");
         }
 #endif
     }
@@ -115,7 +112,7 @@ public class GlobalKeyInput : MonoBehaviour
     static IntPtr SetHook(LowLevelKeyboardProc proc)
     {
         var process = System.Diagnostics.Process.GetCurrentProcess();
-        var module  = process.MainModule;
+        var module = process.MainModule;
         return SetWindowsHookEx(WH_KEYBOARD_LL, proc, GetModuleHandle(module.ModuleName), 0);
     }
 

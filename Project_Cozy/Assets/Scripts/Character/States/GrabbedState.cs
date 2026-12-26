@@ -35,7 +35,8 @@ public sealed class GrabbedState : BaseCharacterState
     public override void Tick(IStateOwner owner, float dt)
     {
         var mouse = Mouse.current;
-        if (mouse == null || !TryGetMouseWorld(out var world)) return;
+        if (mouse == null || !TryGetMouseWorld(out var world))
+            return;
 
         owner.SetWorldPosition(world + _grabOffset);
 
@@ -49,7 +50,8 @@ public sealed class GrabbedState : BaseCharacterState
     {
         world = Vector2.zero;
         var mouse = Mouse.current;
-        if (mouse == null || _camera == null) return false;
+        if (mouse == null || _camera == null)
+            return false;
 
         var screen = mouse.position.ReadValue();
         var p = _camera.ScreenToWorldPoint(new Vector3(screen.x, screen.y, 0f));

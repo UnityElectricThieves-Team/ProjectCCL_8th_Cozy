@@ -7,7 +7,8 @@ public static class WindowServiceRegistryBinary
 
     public static byte[] Serialize(WindowServiceRegistryData data)
     {
-        if (data == null) data = new WindowServiceRegistryData();
+        if (data == null)
+            data = new WindowServiceRegistryData();
 
         using (var ms = new MemoryStream())
         using (var writer = new BinaryWriter(ms))
@@ -107,7 +108,8 @@ public static class WindowServiceRegistryBinary
     private static void WriteStringList(BinaryWriter writer, System.Collections.Generic.List<string> list)
     {
         writer.Write(list != null ? list.Count : 0);
-        if (list == null) return;
+        if (list == null)
+            return;
 
         for (int i = 0; i < list.Count; i++)
             writer.Write(list[i] ?? string.Empty);

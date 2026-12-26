@@ -18,7 +18,8 @@ public class MenuButtonBar : MonoBehaviour
         public UIPanel panel;
     }
 
-    [SerializeField] private Entry[] _entries;
+    [SerializeField]
+    private Entry[] _entries;
 
     private void Awake()
     {
@@ -30,7 +31,8 @@ public class MenuButtonBar : MonoBehaviour
 #if UNITY_EDITOR
     private void OnValidate() // 셋업 실수(빈 배선) 조기 발견 — 코드베이스 컨벤션
     {
-        if (_entries == null) return;
+        if (_entries == null)
+            return;
         foreach (var e in _entries)
             if (e.button == null || e.panel == null)
                 Debug.LogWarning($"[MenuButtonBar] Entry에 빈 참조가 있습니다 ({name}).", this);

@@ -51,5 +51,11 @@ public interface IStateOwner
     CharacterForm CurrentForm { get; }
     void SetForm(CharacterForm form);
 
+    /// <summary>이 폼의 그림을 불러오기 시작한다. 소녀 그림은 변신할 때만 메모리에 올린다.</summary>
+    void PrepareForm(CharacterForm form);
+
+    /// <summary>이 폼으로 멈춤 없이 바꿀 수 있는가(그림을 다 불러왔는가).</summary>
+    bool IsFormReady(CharacterForm form);
+
     void ChangeState(CharacterState nextId);
 }

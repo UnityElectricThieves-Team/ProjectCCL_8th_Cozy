@@ -80,7 +80,7 @@ public class WindowServiceRegistryEditorWindow : EditorWindow
         EditorGUILayout.EndScrollView();
 
         EditorGUILayout.Space(8);
-        if (GUILayout.Button("ÀúÀå (Resources ¹ÙÀÌ³Ê¸®)", GUILayout.Height(32)))
+        if (GUILayout.Button("ï¿½ï¿½ï¿½ï¿½ (Resources ï¿½ï¿½ï¿½Ì³Ê¸ï¿½)", GUILayout.Height(32)))
             SaveBinary();
     }
 
@@ -91,8 +91,10 @@ public class WindowServiceRegistryEditorWindow : EditorWindow
         _assetPath = EditorGUILayout.TextField(_assetPath);
 
         EditorGUILayout.BeginHorizontal();
-        if (GUILayout.Button("ºÒ·¯¿À±â")) LoadOrCreate();
-        if (GUILayout.Button("»õ·Î ¸¸µé±â")) _data = new RegistryData();
+        if (GUILayout.Button("ï¿½Ò·ï¿½ï¿½ï¿½ï¿½ï¿½"))
+            LoadOrCreate();
+        if (GUILayout.Button("ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½"))
+            _data = new RegistryData();
         EditorGUILayout.EndHorizontal();
         EditorGUILayout.EndVertical();
     }
@@ -102,14 +104,14 @@ public class WindowServiceRegistryEditorWindow : EditorWindow
         EnsureData();
 
         EditorGUILayout.BeginVertical("box");
-        EditorGUILayout.LabelField("1) ÀüÃ¼ ¾À °øÅë ¼­ºñ½º", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField("1) ï¿½ï¿½Ã¼ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½", EditorStyles.boldLabel);
 
         _scriptToAdd = (MonoScript)EditorGUILayout.ObjectField("Script", _scriptToAdd, typeof(MonoScript), false);
 
         EditorGUILayout.BeginHorizontal();
-        if (GUILayout.Button("°øÅë MonoBehaviour Ãß°¡"))
+        if (GUILayout.Button("ï¿½ï¿½ï¿½ï¿½ MonoBehaviour ï¿½ß°ï¿½"))
             TryAddScriptToGlobal(isMonoBehaviour: true);
-        if (GUILayout.Button("°øÅë Plain Class Ãß°¡"))
+        if (GUILayout.Button("ï¿½ï¿½ï¿½ï¿½ Plain Class ï¿½ß°ï¿½"))
             TryAddScriptToGlobal(isMonoBehaviour: false);
         EditorGUILayout.EndHorizontal();
 
@@ -123,20 +125,23 @@ public class WindowServiceRegistryEditorWindow : EditorWindow
         EnsureData();
 
         EditorGUILayout.BeginVertical("box");
-        EditorGUILayout.LabelField("2) ¾Àº° ¼­ºñ½º", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField("2) ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½", EditorStyles.boldLabel);
 
         DrawSceneSelector();
 
         _scriptToAdd = (MonoScript)EditorGUILayout.ObjectField("Script", _scriptToAdd, typeof(MonoScript), false);
         EditorGUILayout.BeginHorizontal();
-        if (GUILayout.Button("¼±ÅÃ ¾À MonoBehaviour Ãß°¡"))
+        if (GUILayout.Button("ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ MonoBehaviour ï¿½ß°ï¿½"))
             TryAddScriptToScene(isMonoBehaviour: true);
-        if (GUILayout.Button("¼±ÅÃ ¾À Plain Class Ãß°¡"))
+        if (GUILayout.Button("ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ Plain Class ï¿½ß°ï¿½"))
             TryAddScriptToScene(isMonoBehaviour: false);
         EditorGUILayout.EndHorizontal();
 
         var entry = GetOrCreateSceneEntry(_selectedScenePath);
-        DrawTypeList($"Scene Enabled Bindings ({Path.GetFileNameWithoutExtension(_selectedScenePath)})", entry.EnabledBindingKeys);
+        DrawTypeList(
+            $"Scene Enabled Bindings ({Path.GetFileNameWithoutExtension(_selectedScenePath)})",
+            entry.EnabledBindingKeys
+        );
 
         EditorGUILayout.EndVertical();
     }
@@ -146,7 +151,7 @@ public class WindowServiceRegistryEditorWindow : EditorWindow
         var scenes = GetKnownScenePaths();
         if (scenes.Count == 0)
         {
-            EditorGUILayout.HelpBox("¾À °æ·Î¸¦ Ã£Áö ¸øÇß½À´Ï´Ù. ¾ÀÀ» ÇÑ ¹ø ÀúÀåÇÏ¼¼¿ä.", MessageType.Info);
+            EditorGUILayout.HelpBox("ï¿½ï¿½ ï¿½ï¿½Î¸ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½. ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï¼ï¿½ï¿½ï¿½.", MessageType.Info);
             return;
         }
 
@@ -175,7 +180,7 @@ public class WindowServiceRegistryEditorWindow : EditorWindow
         {
             EditorGUILayout.BeginHorizontal();
             EditorGUILayout.SelectableLabel(typeNames[i], GUILayout.Height(16));
-            if (GUILayout.Button("»èÁ¦", GUILayout.Width(56)))
+            if (GUILayout.Button("ï¿½ï¿½ï¿½ï¿½", GUILayout.Width(56)))
             {
                 typeNames.RemoveAt(i);
                 GUIUtility.ExitGUI();
@@ -189,15 +194,15 @@ public class WindowServiceRegistryEditorWindow : EditorWindow
         EnsureData();
 
         EditorGUILayout.BeginVertical("box");
-        EditorGUILayout.LabelField("3) È¯°æº° ¼­ºñ½º", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField("3) È¯ï¿½æº° ï¿½ï¿½ï¿½ï¿½", EditorStyles.boldLabel);
 
         _selectedEnvironmentKey = EditorGUILayout.TextField("Environment Key", _selectedEnvironmentKey);
 
         _scriptToAdd = (MonoScript)EditorGUILayout.ObjectField("Script", _scriptToAdd, typeof(MonoScript), false);
         EditorGUILayout.BeginHorizontal();
-        if (GUILayout.Button("È¯°æ MonoBehaviour Ãß°¡"))
+        if (GUILayout.Button("È¯ï¿½ï¿½ MonoBehaviour ï¿½ß°ï¿½"))
             TryAddScriptToEnvironment(isMonoBehaviour: true);
-        if (GUILayout.Button("È¯°æ Plain Class Ãß°¡"))
+        if (GUILayout.Button("È¯ï¿½ï¿½ Plain Class ï¿½ß°ï¿½"))
             TryAddScriptToEnvironment(isMonoBehaviour: false);
         EditorGUILayout.EndHorizontal();
 
@@ -219,7 +224,7 @@ public class WindowServiceRegistryEditorWindow : EditorWindow
     {
         if (string.IsNullOrEmpty(_selectedScenePath))
         {
-            ShowNotification(new GUIContent("¾ÀÀ» ¸ÕÀú ¼±ÅÃÇÏ¼¼¿ä."));
+            ShowNotification(new GUIContent("ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï¼ï¿½ï¿½ï¿½."));
             return;
         }
 
@@ -234,7 +239,7 @@ public class WindowServiceRegistryEditorWindow : EditorWindow
     {
         if (string.IsNullOrWhiteSpace(_selectedEnvironmentKey))
         {
-            ShowNotification(new GUIContent("È¯°æ Å°¸¦ ÀÔ·ÂÇÏ¼¼¿ä."));
+            ShowNotification(new GUIContent("È¯ï¿½ï¿½ Å°ï¿½ï¿½ ï¿½Ô·ï¿½ï¿½Ï¼ï¿½ï¿½ï¿½."));
             return;
         }
 
@@ -251,35 +256,37 @@ public class WindowServiceRegistryEditorWindow : EditorWindow
 
         if (script == null)
         {
-            ShowNotification(new GUIContent("½ºÅ©¸³Æ®¸¦ ¼±ÅÃÇÏ¼¼¿ä."));
+            ShowNotification(new GUIContent("ï¿½ï¿½Å©ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï¼ï¿½ï¿½ï¿½."));
             return false;
         }
 
         var type = script.GetClass();
         if (type == null)
         {
-            ShowNotification(new GUIContent("À¯È¿ÇÑ Å¸ÀÔÀ» Ã£À» ¼ö ¾ø½À´Ï´Ù."));
+            ShowNotification(new GUIContent("ï¿½ï¿½È¿ï¿½ï¿½ Å¸ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½."));
             return false;
         }
 
         bool isMbType = typeof(MonoBehaviour).IsAssignableFrom(type);
         if (isMonoBehaviour != isMbType)
         {
-            ShowNotification(new GUIContent(isMonoBehaviour
-                ? "MonoBehaviour Å¸ÀÔ¸¸ Ãß°¡ÇÒ ¼ö ÀÖ½À´Ï´Ù."
-                : "Plain Class Å¸ÀÔ¸¸ Ãß°¡ÇÒ ¼ö ÀÖ½À´Ï´Ù."));
+            ShowNotification(
+                new GUIContent(
+                    isMonoBehaviour ? "MonoBehaviour Å¸ï¿½Ô¸ï¿½ ï¿½ß°ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½." : "Plain Class Å¸ï¿½Ô¸ï¿½ ï¿½ß°ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½."
+                )
+            );
             return false;
         }
 
         if (!BindingKeyByTypeFullName.TryGetValue(type.FullName ?? type.Name, out bindingKey))
         {
-            ShowNotification(new GUIContent("ÄÚµå ¹ÙÀÎµù¿¡ µî·ÏµÈ ±¸Çö Å¸ÀÔ¸¸ Ãß°¡ÇÒ ¼ö ÀÖ½À´Ï´Ù."));
+            ShowNotification(new GUIContent("ï¿½Úµï¿½ ï¿½ï¿½ï¿½Îµï¿½ï¿½ï¿½ ï¿½ï¿½Ïµï¿½ ï¿½ï¿½ï¿½ï¿½ Å¸ï¿½Ô¸ï¿½ ï¿½ß°ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½."));
             return false;
         }
 
         if (!isMbType && type.GetConstructor(Type.EmptyTypes) == null)
         {
-            ShowNotification(new GUIContent("Plain Class´Â ±âº» »ý¼ºÀÚ°¡ ÇÊ¿äÇÕ´Ï´Ù."));
+            ShowNotification(new GUIContent("Plain Classï¿½ï¿½ ï¿½âº» ï¿½ï¿½ï¿½ï¿½ï¿½Ú°ï¿½ ï¿½Ê¿ï¿½ï¿½Õ´Ï´ï¿½."));
             return false;
         }
 
@@ -302,7 +309,7 @@ public class WindowServiceRegistryEditorWindow : EditorWindow
         AssetDatabase.ImportAsset(_assetPath);
         AssetDatabase.Refresh();
 
-        ShowNotification(new GUIContent($"ÀúÀå ¿Ï·á: {_assetPath}"));
+        ShowNotification(new GUIContent($"ï¿½ï¿½ï¿½ï¿½ ï¿½Ï·ï¿½: {_assetPath}"));
     }
 
     private void LoadOrCreate()
@@ -325,7 +332,7 @@ public class WindowServiceRegistryEditorWindow : EditorWindow
         catch (Exception ex)
         {
             _data = new RegistryData();
-            Debug.LogWarning($"[WindowServiceRegistryEditorWindow] ·¹Áö½ºÆ®¸® ·Îµå ½ÇÆÐ: {ex.Message}");
+            Debug.LogWarning($"[WindowServiceRegistryEditorWindow] ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½Îµï¿½ ï¿½ï¿½ï¿½ï¿½: {ex.Message}");
         }
     }
 
@@ -395,7 +402,10 @@ public class WindowServiceRegistryEditorWindow : EditorWindow
         for (int i = 0; i < _data.EnvironmentEntries.Count; i++)
         {
             var entry = _data.EnvironmentEntries[i];
-            if (entry != null && string.Equals(entry.EnvironmentKey, environmentKey, StringComparison.OrdinalIgnoreCase))
+            if (
+                entry != null
+                && string.Equals(entry.EnvironmentKey, environmentKey, StringComparison.OrdinalIgnoreCase)
+            )
                 return entry;
         }
 

@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemDefinition
   id: deco_liddedbasket
   icon: {fileID: 21300000, guid: 23bfe94f3dadd544cba4386a221166e8, type: 3}
-  price: 10
+  price: 400
   backgroundPrefab: {fileID: 0}
   decorationPrefab: {fileID: 3199094128146583264, guid: cbe3af95672f0414897716ea9fb2e010, type: 3}
   placementKind: 0
+  supportRole: 0
+  surfaceInsetPx: 0

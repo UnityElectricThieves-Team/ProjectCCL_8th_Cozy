@@ -18,15 +18,16 @@ public static class LanguageCodes
 
     /// <summary>OS 언어에 맞는 지원 언어. 지원하지 않는 언어는 영어(Figma 옵션 - 일반 설명).
     /// <see cref="SystemLanguage.Chinese"/>는 간체·번체를 가리지 않는 옛 값이라 간체로 본다.</summary>
-    public static string FromSystemLanguage(SystemLanguage language) => language switch
-    {
-        SystemLanguage.Korean => Korean,
-        SystemLanguage.ChineseSimplified => ChineseSimplified,
-        SystemLanguage.Chinese => ChineseSimplified,
-        SystemLanguage.ChineseTraditional => ChineseTraditional,
-        SystemLanguage.Japanese => Japanese,
-        _ => English,
-    };
+    public static string FromSystemLanguage(SystemLanguage language) =>
+        language switch
+        {
+            SystemLanguage.Korean => Korean,
+            SystemLanguage.ChineseSimplified => ChineseSimplified,
+            SystemLanguage.Chinese => ChineseSimplified,
+            SystemLanguage.ChineseTraditional => ChineseTraditional,
+            SystemLanguage.Japanese => Japanese,
+            _ => English,
+        };
 }
 
 /// <summary>카운트(스폰 기운·친밀도) 표기 방식. 설정 패널 드롭다운의 옵션 순서와 같아야 한다.</summary>
@@ -34,10 +35,25 @@ public enum CountVisibility
 {
     /// <summary>항상 표시.</summary>
     Always,
+
     /// <summary>자동 숨기기 — 평소엔 숨기고 호버 시에만 표시(UserSettings.md §2.2).</summary>
     AutoHide,
+
     /// <summary>표시 안함.</summary>
     Hidden,
+}
+
+/// <summary>소녀로 변신할 수 있는 고양이를 언제 반짝이게 할지. 설정 패널 드롭다운의 옵션 순서와 같아야 한다.</summary>
+public enum ReadyGlowMode
+{
+    /// <summary>변신할 수 있게 되면 소녀로 변신할 때까지 반짝인다. 좌클릭해도 멈추지 않는다.</summary>
+    UntilTransformed,
+
+    /// <summary>변신할 수 있는 고양이에 마우스를 올린 동안만 반짝인다. 좌클릭해도 멈추지 않는다.</summary>
+    OnHover,
+
+    /// <summary>반짝이지 않는다.</summary>
+    Off,
 }
 
 /// <summary>
@@ -55,30 +71,42 @@ public class SettingsFileFormat
     /// 하지 않았는데도, 저장이 모든 필드를 쓰는 탓에 사용자가 고른 적 없는 false가 옛 파일에 남아 있다.
     /// 같은 키로 기본값만 바꾸면 그 false가 이겨 업데이트 직후 창이 맨 위에서 내려온다. 규약은 .claude/rules/unity/settings.md.</summary>
     public bool topmost = true;
+
     /// <summary>표시 언어의 BCP 47 태그(<see cref="LanguageCodes"/>). 예외로 이 항목만 첫 실행(파일 없음) 때
     /// <see cref="SettingsManager"/>가 OS 언어로 덮는다. 여기 값은 파일이 깨졌을 때의 기본값이다.</summary>
     public string language = LanguageCodes.English;
+
     /// <summary>스폰 지점의 스폰 기운 카운트 표기. 패널의 '구름 수치'.</summary>
     public CountVisibility spawnerCountVisibility = CountVisibility.AutoHide;
+
     /// <summary>캐릭터 친밀도 카운트 표기. 패널의 '친밀도 표기'.</summary>
     public CountVisibility affinityVisibility = CountVisibility.AutoHide;
     public bool autoStart = false;
     public bool administratorMode = false;
     public bool girlTransformBanned = false;
+    public bool particleEffects = true;
 
-    // ===== 소리 탭. 볼륨은 0~1 슬라이더 값 그대로(데시벨 변환은 BgmPlayer가 한다). =====
+    /// <summary>변신 가능 반짝임. 패널의 '소녀 변신 가능 시 반짝임'.</summary>
+    public ReadyGlowMode readyGlowMode = ReadyGlowMode.UntilTransformed;
+
+    // ===== 소리 탭. 볼륨은 0~1 슬라이더 값 그대로(데시벨 변환은 AudioVolumeApplier가 한다). =====
     public float masterVolume = 1f;
     public float musicVolume = 1f;
     public float sfxVolume = 1f;
+
     /// <summary>볼륨과 따로 둔다 — 음소거를 풀면 저장된 볼륨으로 돌아간다.</summary>
     public bool muted = false;
+
     /// <summary><see cref="BgmCatalog"/>의 곡 id. 빈 문자열이면 목록의 첫 곡.</summary>
     public string bgmTrackId = "";
 
     // ===== 그래픽 탭. 배율이 아니라 단계 번호를 저장한다 — 대응은 GraphicsScaleSteps. =====
     public int characterScaleStep = GraphicsScaleSteps.Character.DefaultIndex;
     public int uiScaleStep = GraphicsScaleSteps.UI.DefaultIndex;
-    public int worldZoomStep = GraphicsScaleSteps.WorldZoom.DefaultIndex;
+
+    /// <summary>전체 크기. 이 항목만 단계 번호가 아니라 1.0배에서 떨어진 단계 수다(-2 = 0.8배, 0 = 1.0배).
+    /// 하한이 1.0배이던 때의 단계 번호(0 = 1.0배)와 값이 같아서, 하한을 내린 뒤에도 옛 파일이 같은 배율로 읽힌다.</summary>
+    public int worldZoomStep = 0;
 
     // 그래픽 탭의 모니터. 장치 이름과 모니터 rect를 함께 들어, 한쪽이 바뀌어도 다시 찾을 수 있게 한다
     // (Docs/Development/MultiMonitorPreparation.md D3). 장치 이름이 비어 있으면 주 모니터 — 옛 파일도 저절로 주 모니터가 된다.
@@ -107,7 +135,9 @@ public readonly struct MonitorSelection : IEquatable<MonitorSelection>
     public bool IsPrimary => string.IsNullOrEmpty(DeviceName);
 
     public bool Equals(MonitorSelection other) => DeviceName == other.DeviceName && Bounds.Equals(other.Bounds);
+
     public override bool Equals(object obj) => obj is MonitorSelection other && Equals(other);
+
     public override int GetHashCode() => HashCode.Combine(DeviceName, Bounds);
 }
 

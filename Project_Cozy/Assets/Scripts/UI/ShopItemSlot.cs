@@ -14,24 +14,40 @@ using UnityEngine.UI;
 public sealed class ShopItemSlot : MonoBehaviour
 {
     [FormerlySerializedAs("_icon")]
-    [SerializeField] private Image _preview;
-    [SerializeField] private TMP_Text _nameText;
-    [FormerlySerializedAs("_buyButton")]
-    [SerializeField] private Button _button;
-    [Tooltip("구매 버튼 배경 이미지. 살 수 있는지에 따라 스프라이트를 바꾼다.")]
-    [SerializeField] private Image _buttonImage;
-    [FormerlySerializedAs("_priceText")]
-    [SerializeField] private TMP_Text _buttonLabel;
-    [Tooltip("가격 옆 하트 아이콘. 장식은 항상 표시한다(참조만).")]
-    [SerializeField] private GameObject _heartIcon;
-    [Tooltip("살 수 있을 때 버튼 스프라이트.")]
-    [SerializeField] private Sprite _buyableSprite;
-    [Tooltip("잔액이 모자랄 때 버튼 스프라이트.")]
-    [SerializeField] private Sprite _notBuyableSprite;
+    [SerializeField]
+    private Image _preview;
 
-    // Figma: 구매 가능=진한 글씨, 구매 불가능=회색(#898989).
-    private static readonly Color AffordableColor = new(0.1f, 0.1f, 0.1f);
-    private static readonly Color UnaffordableColor = new(0.537f, 0.537f, 0.537f);
+    [SerializeField]
+    private TMP_Text _nameText;
+
+    [FormerlySerializedAs("_buyButton")]
+    [SerializeField]
+    private Button _button;
+
+    [Tooltip("구매 버튼 배경 이미지. 살 수 있는지에 따라 스프라이트를 바꾼다.")]
+    [SerializeField]
+    private Image _buttonImage;
+
+    [FormerlySerializedAs("_priceText")]
+    [SerializeField]
+    private TMP_Text _buttonLabel;
+
+    [Tooltip("가격 옆 하트 아이콘. 장식은 항상 표시한다(참조만).")]
+    [SerializeField]
+    private GameObject _heartIcon;
+
+    [Tooltip("살 수 있을 때 버튼 스프라이트.")]
+    [SerializeField]
+    private Sprite _buyableSprite;
+
+    [Tooltip("잔액이 모자랄 때 버튼 스프라이트.")]
+    [SerializeField]
+    private Sprite _notBuyableSprite;
+
+    // Figma 가격 글자: 연두(#EAFFDC). 살 수 없을 때는 같은 색 70%를 꺼진 버튼 바탕(#A8C47C)에 미리 섞은
+    // 불투명 색이다 — 반투명은 빌드에서 바탕화면이 비친다.
+    private static readonly Color AffordableColor = new Color32(0xEA, 0xFF, 0xDC, 0xFF);
+    private static readonly Color UnaffordableColor = new Color32(0xD6, 0xED, 0xBF, 0xFF);
 
     private ShopItemDefinition _item;
     private Action<ShopItemDefinition> _onBuy;
@@ -41,12 +57,14 @@ public sealed class ShopItemSlot : MonoBehaviour
     private void Awake()
     {
         _localization = LocalizationManager.Instance;
-        if (_localization != null) _localization.LanguageChanged += RefreshOwned;
+        if (_localization != null)
+            _localization.LanguageChanged += RefreshOwned;
     }
 
     private void OnDestroy()
     {
-        if (_localization != null) _localization.LanguageChanged -= RefreshOwned;
+        if (_localization != null)
+            _localization.LanguageChanged -= RefreshOwned;
     }
 
     /// <summary>슬롯을 상품 하나로 채운다. 구매 버튼을 누르면 onBuy(item)을 부른다.</summary>
@@ -56,8 +74,10 @@ public sealed class ShopItemSlot : MonoBehaviour
         _onBuy = onBuy;
 
         RefreshOwned();
-        if (_buttonLabel != null) _buttonLabel.text = item.price.ToString();
-        if (_preview != null && item.icon != null) _preview.sprite = item.icon;
+        if (_buttonLabel != null)
+            _buttonLabel.text = item.CurrentPrice.ToString();
+        if (_preview != null && item.icon != null)
+            _preview.sprite = item.icon;
 
         if (_button != null)
         {
@@ -69,7 +89,8 @@ public sealed class ShopItemSlot : MonoBehaviour
     /// <summary>구매 가능 여부에 따라 가격 글씨색과 버튼 스프라이트(구매가능/불가)를 바꾼다.</summary>
     public void SetAffordable(bool affordable)
     {
-        if (_buttonLabel != null) _buttonLabel.color = affordable ? AffordableColor : UnaffordableColor;
+        if (_buttonLabel != null)
+            _buttonLabel.color = affordable ? AffordableColor : UnaffordableColor;
         if (_buttonImage != null && (_buyableSprite != null || _notBuyableSprite != null))
             _buttonImage.sprite = affordable ? _buyableSprite : _notBuyableSprite;
     }
@@ -86,17 +107,24 @@ public sealed class ShopItemSlot : MonoBehaviour
     /// </summary>
     public void RefreshOwned()
     {
-        if (_nameText == null || _item == null) return;
+        if (_nameText == null || _item == null)
+            return;
         int count = ShopSystem.Instance != null ? ShopSystem.Instance.GetCount(_item.id) : 0;
         if (count > 0)
-            LocalizationManager.SetText(_nameText, "UIShop.item_count",
-                ("NAME", LocalizationManager.Localize(_item.NameKey)), ("ITEM_COUNT", count));
+            // 글자 설정은 상품 이름의 것을 쓴다 — 사는 순간 이름의 크기나 자간이 달라지지 않게.
+            LocalizationManager.SetTextStyledBy(
+                _nameText,
+                "UIShop.item_count",
+                styleId: _item.NameKey,
+                ("NAME", LocalizationManager.Localize(_item.NameKey)),
+                ("ITEM_COUNT", count)
+            );
         else
             LocalizationManager.SetText(_nameText, _item.NameKey);
     }
 
     /// <summary>이 슬롯이 표시 중인 상품 가격(컨트롤러가 구매 가능 여부 계산에 쓴다).</summary>
-    public int Price => _item != null ? _item.price : 0;
+    public int Price => _item != null ? _item.CurrentPrice : 0;
 
     private void HandleBuyClicked() => _onBuy?.Invoke(_item);
 

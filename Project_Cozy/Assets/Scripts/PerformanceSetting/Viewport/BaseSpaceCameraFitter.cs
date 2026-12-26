@@ -13,7 +13,7 @@ using UnityEngine;
 /// 프레이밍 영역의 높이(베이스 px)를 orthoSize에 맞추면, 화면 높이가 작업 영역 높이이므로
 /// 베이스 px 하나는 자동으로 (작업 영역 폭 / 프레이밍 영역 폭) 화면 px가 된다. camera.rect/aspect를 만질
 /// 필요가 없다. 정적 창 모델에서는 **창 = 작업 영역, 프레이밍 영역 = 보이는 영역**이다
-/// (ViewportScreenSettings.VisibleRect — 줌 1이면 베이스 공간 전체, 줌 z면 그 오른쪽 아래 1/z).
+/// (ViewportScreenSettings.VisibleRect — 줌 1이면 베이스 공간 전체, 줌 z면 오른쪽 아래 기준으로 그 1/z배).
 ///
 /// 그래서 이 클래스가 보증하는 것은 정확히 이것이다 —
 /// **화면상 위치·크기는 작업 영역의 우하단 모서리에 고정되고, 작업 영역 폭에 비례해 줄어든다.**
@@ -48,22 +48,23 @@ public class BaseSpaceCameraFitter : MonoBehaviour
     /// </summary>
     public Rect BaseRectToWorld(RectInt basePx, Vector2Int baseSpaceSize)
     {
-        float baseLeft   = _masterCanvasBottomRight.x - baseSpaceSize.x / PIXELS_PER_UNIT;
+        float baseLeft = _masterCanvasBottomRight.x - baseSpaceSize.x / PIXELS_PER_UNIT;
         float baseBottom = _masterCanvasBottomRight.y;
         return new Rect(
-            baseLeft   + basePx.x / PIXELS_PER_UNIT,
+            baseLeft + basePx.x / PIXELS_PER_UNIT,
             baseBottom + basePx.y / PIXELS_PER_UNIT,
-            basePx.width  / PIXELS_PER_UNIT,
-            basePx.height / PIXELS_PER_UNIT);
+            basePx.width / PIXELS_PER_UNIT,
+            basePx.height / PIXELS_PER_UNIT
+        );
     }
 
     /// <summary>베이스 공간 px의 가로 위치 하나를 월드 x로 바꾼다. <see cref="BaseRectToWorld"/>와 같은 앵커 식.</summary>
-    public float BaseXToWorldX(float baseX, Vector2Int baseSpaceSize)
-        => _masterCanvasBottomRight.x - baseSpaceSize.x / PIXELS_PER_UNIT + baseX / PIXELS_PER_UNIT;
+    public float BaseXToWorldX(float baseX, Vector2Int baseSpaceSize) =>
+        _masterCanvasBottomRight.x - baseSpaceSize.x / PIXELS_PER_UNIT + baseX / PIXELS_PER_UNIT;
 
     /// <summary>월드 x를 베이스 공간 px의 가로 위치로 바꾼다. <see cref="BaseXToWorldX"/>의 역변환 — 저장할 값을 만들 때 쓴다.</summary>
-    public float WorldXToBaseX(float worldX, Vector2Int baseSpaceSize)
-        => (worldX - (_masterCanvasBottomRight.x - baseSpaceSize.x / PIXELS_PER_UNIT)) * PIXELS_PER_UNIT;
+    public float WorldXToBaseX(float worldX, Vector2Int baseSpaceSize) =>
+        (worldX - (_masterCanvasBottomRight.x - baseSpaceSize.x / PIXELS_PER_UNIT)) * PIXELS_PER_UNIT;
 
     /// <summary>
     /// 베이스 공간 내 픽셀 rect(원점=베이스 공간 좌하단, Y 위 방향)를 화면에 꽉 차게 프레이밍.
@@ -71,7 +72,8 @@ public class BaseSpaceCameraFitter : MonoBehaviour
     /// </summary>
     public void Frame(RectInt viewportPx, Vector2Int baseSpaceSize)
     {
-        if (_camera == null) _camera = GetComponent<Camera>();
+        if (_camera == null)
+            _camera = GetComponent<Camera>();
 
         if (!_camera.orthographic)
         {
@@ -86,13 +88,13 @@ public class BaseSpaceCameraFitter : MonoBehaviour
         }
 
         // 베이스 공간은 마스터 캔버스 우하단 크롭 → 좌하단 월드 좌표는 앵커에서 모니터 폭만큼 왼쪽.
-        float baseLeft   = _masterCanvasBottomRight.x - baseSpaceSize.x / PIXELS_PER_UNIT;
+        float baseLeft = _masterCanvasBottomRight.x - baseSpaceSize.x / PIXELS_PER_UNIT;
         float baseBottom = _masterCanvasBottomRight.y;
 
         _camera.orthographicSize = viewportPx.height / PIXELS_PER_UNIT * 0.5f;
 
         var pos = transform.position;
-        pos.x = baseLeft   + (viewportPx.x + viewportPx.width  * 0.5f) / PIXELS_PER_UNIT;
+        pos.x = baseLeft + (viewportPx.x + viewportPx.width * 0.5f) / PIXELS_PER_UNIT;
         pos.y = baseBottom + (viewportPx.y + viewportPx.height * 0.5f) / PIXELS_PER_UNIT;
         transform.position = pos;
     }

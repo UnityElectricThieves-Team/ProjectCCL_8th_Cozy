@@ -109,7 +109,6 @@ Platform이 게임 설정을 모르고, Gameplay 적용자가 Platform을 부르
 - `SettingsManager`가 `DefaultExecutionOrder(-100)`의 `Awake`에서 저장값을 읽고, `MonitorApplier.Start`가 첫 `Apply`로
   목표 작업 영역을 넣습니다. `ViewportScreenSettings.Start`는 10프레임 뒤에 첫 배치를 하므로, 처음부터 고른 모니터에
   놓입니다. 순서 숫자를 새로 박지 않았습니다(실행 순서 하드코딩 정리 TODO와 별개).
-- 부팅 진단 로그(`ViewportScreenSettings.Start`)가 작업 영역·화면 크기·베이스 공간·배율을 `Player.log`에 한 번 찍습니다.
 
 ### 2.6 "화면 다시 맞추기"
 
@@ -142,8 +141,7 @@ Platform이 게임 설정을 모르고, Gameplay 적용자가 Platform을 부르
 - `TryGetWorkAreaRect`(`MonitorFromWindow` 기반)는 이제 목표를 받은 적이 없을 때(에디터 등)의 대체 경로로만 쓰입니다.
 - `TryGetMonitorRect`는 여전히 호출자가 없습니다. 모니터 rect는 `MonitorList`가 줍니다.
 - `TryGetWindowRect`는 `VerifyWindowRect`가 옮긴 뒤 창 크기를 확인하는 데 씁니다.
-- GameScene의 `WindowManager`는 `_resizable: 0`이라 WndProc가 설치되지 않습니다. 모니터 기능은 WndProc 없이 동작합니다(§5).
-- 옛 `WindowAspectFitter`·`BorderlessWindow`는 같은 HWND를 만지므로 함께 켜지 않습니다.
+- GameScene의 `WindowManager`는 `_resizable: 0`이라 WndProc가 창 크기·이동을 처리하지 않습니다(2026-12-23부터 WndProc 자체는 PC 종료 신호를 받으려고 설치됩니다). 모니터 기능은 WndProc 없이 동작합니다(§5).
 
 ### 3.3 ViewportScreenSettings
 
@@ -244,13 +242,13 @@ Windows가 글자와 창을 1.5배 크게 그립니다. 모니터마다 따로 �
 ## 5. 실행 중 모니터 분리·재연결 (D9 — 감지하지 않음)
 
 **Windows는 알림을 보냅니다.** 모니터를 꽂거나 뽑거나 해상도를 바꾸면 Windows가 모든 최상위 창에 `WM_DISPLAYCHANGE`를
-보냅니다. 받으려면 창 메시지 처리기(WndProc)를 설치해야 하는데, 지금 GameScene에서는 설치되지 않습니다.
+보냅니다. 받으려면 창 메시지 처리기(WndProc)가 있어야 하는데, 조사할 때 GameScene에서는 설치되지 않았습니다(2026-12-23부터는 설치되지만 이 메시지는 받지 않습니다).
 
 **그래도 감지하지 않기로 했습니다 (2026-11-03).** 실행 중에 모니터를 뽑는 일은 드물고, 받으려면 비용이 있습니다.
 
 | 방법 | 걸리는 것 |
 |---|---|
-| WndProc에서 `WM_DISPLAYCHANGE` 받기 | WndProc 설치가 지금 리사이즈 기능에 묶여 있어 떼어내야 한다(`WindowManager`의 `wantResizable` 분기). 떼면 `WM_GETMINMAXINFO`가 창 최대 크기를 `_maxSize`(1920×1080)로 묶는 것도 같이 풀어야 한다 — 안 그러면 4K 모니터에서 창이 1920×1080에 갇힌다. WndProc는 종료 시 크래시 이력이 있는 경로다(`UninstallWndProc` 주석) |
+| WndProc에서 `WM_DISPLAYCHANGE` 받기 | 2026-12-23에 PC 종료 신호를 받으려고 WndProc 설치를 리사이즈 기능에서 떼어냈다. 창 크기 처리는 `_resizable`이 켜졌을 때만 하므로 창이 `_maxSize`(1920×1080)에 갇히지 않는다. 남은 일은 메시지를 받아 다시 맞추는 부분이다. WndProc는 종료 시 크래시 이력이 있는 경로다(`UninstallWndProc` 주석) |
 | 1초에 한 번 모니터 목록 확인 | viewport-coordinates.md가 피하기로 한 "상주 확인" 그 자체다 |
 
 **그래서 지금 동작은 이렇습니다.**
@@ -292,8 +290,8 @@ Windows가 글자와 창을 1.5배 크게 그립니다. 모니터마다 따로 �
 | 모니터 목록은 Win32 열거로 읽고 주 모니터가 0번이다 | 코드 확인 | `MonitorList.cs` |
 | 선택은 장치 이름 + rect로 저장하고, 못 찾아도 저장값을 덮지 않는다 | 코드 확인 | `MonitorApplier.IndexOf`, `SettingsManager.CommitGraphics` |
 | 그래픽 [초기화]는 모니터를 되돌리지 않는다 | 코드 확인 — 기획 답변 대기 | `SettingsManager.ResetGraphicsToDefaults` |
-| 실행 중 모니터 분리·재연결을 감지하는 코드가 없다 | 코드 확인 (D9 결정대로) | `MonitorApplier` 주석, WndProc 미설치 |
-| GameScene에서 WndProc가 설치되지 않는다 | 디스크 확인 (2026-11-01) | `GameScene.unity`의 `WindowManager` `_resizable: 0` |
+| 실행 중 모니터 분리·재연결을 감지하는 코드가 없다 | 코드 확인 (D9 결정대로) | `MonitorApplier` 주석 |
+| GameScene에서 WndProc가 설치되지 않는다 (2026-12-23부터는 설치되고, 창 크기·이동만 처리하지 않는다) | 디스크 확인 (2026-11-01) | `GameScene.unity`의 `WindowManager` `_resizable: 0` |
 | 번호 정렬에 EditMode 테스트가 없다 | 코드 확인 | 정렬이 `MonitorList` 안의 private 함수다. 조사 단계에서는 테스트를 붙이려 했지만 구현에서 빠졌다 |
 | Unity 플레이어가 Per-Monitor v2로 선언되어 있다 | 파일 확인 (2026-11-01) | 6000.3.10f1 `WindowsPlayer.exe` 매니페스트 |
 | Unity가 DPI 변화 때 창 rect를 다시 계산하는 코드를 갖고 있다 | 파일 확인 + 이슈 트래커 정황 — 실제로 크기를 바꾸는지는 미확인 | `UnityPlayer.dll`, 실험 E2'·E2 |

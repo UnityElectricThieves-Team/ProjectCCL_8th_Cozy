@@ -1,0 +1,639 @@
+fileFormatVersion: 2
+guid: c62f9674d6d5b6440bff59fd62525868
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8196342865316417590
+    second: animal_falling_loop_0
+  - first:
+      213: -6580514385960633802
+    second: animal_falling_loop_1
+  - first:
+      213: 8113024479834872758
+    second: animal_falling_loop_2
+  - first:
+      213: 2312954424634086877
+    second: animal_falling_loop_3
+  - first:
+      213: -1630356798624744319
+    second: animal_falling_loop_4
+  - first:
+      213: 7415512406428062882
+    second: animal_falling_loop_5
+  - first:
+      213: -232553325877780469
+    second: animal_falling_loop_6
+  - first:
+      213: 8857378412012554954
+    second: animal_falling_loop_7
+  - first:
+      213: 9219493390921996776
+    second: animal_falling_loop_8
+  - first:
+      213: -3377352690576195308
+    second: animal_falling_loop_9
+  - first:
+      213: 3783356837953021904
+    second: animal_falling_loop_10
+  - first:
+      213: -1078212368165778297
+    second: animal_falling_loop_11
+  - first:
+      213: 8197253924827253209
+    second: animal_falling_loop_12
+  - first:
+      213: -4578674578917293541
+    second: animal_falling_loop_13
+  - first:
+      213: -595553864005215434
+    second: animal_falling_loop_14
+  - first:
+      213: 1796191394552032469
+    second: animal_falling_loop_15
+  - first:
+      213: -4555454148182862605
+    second: animal_falling_loop_16
+  - first:
+      213: 4762033537028076562
+    second: animal_falling_loop_17
+  - first:
+      213: 2385517510049290331
+    second: animal_falling_loop_18
+  - first:
+      213: 1635102496676818551
+    second: animal_falling_loop_19
+  - first:
+      213: 8245829221909769628
+    second: animal_falling_loop_20
+  - first:
+      213: -2317446250251941577
+    second: animal_falling_loop_21
+  - first:
+      213: -2454194252298632521
+    second: animal_falling_loop_22
+  - first:
+      213: -3025453973397007796
+    second: animal_falling_loop_23
+  - first:
+      213: -7483590162126322532
+    second: animal_falling_loop_24
+  - first:
+      213: 8534544150746272422
+    second: animal_falling_loop_25
+  - first:
+      213: -1095408367790755646
+    second: animal_falling_loop_26
+  - first:
+      213: 4459362923889457183
+    second: animal_falling_loop_27
+  - first:
+      213: 7243209274859144490
+    second: animal_falling_loop_28
+  - first:
+      213: 1163752012634612241
+    second: animal_falling_loop_29
+  - first:
+      213: 2886497570892414505
+    second: animal_falling_loop_30
+  - first:
+      213: 4329074388751799754
+    second: animal_falling_loop_31
+  - first:
+      213: 3582328700366756592
+    second: animal_falling_loop_32
+  - first:
+      213: 4449880290790287644
+    second: animal_falling_loop_33
+  - first:
+      213: 5201836846185462670
+    second: animal_falling_loop_34
+  - first:
+      213: -4369118081673691305
+    second: animal_falling_loop_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: animal_falling_loop_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 680
+        width: 304
+        height: 340
+      alignment: 9
+      pivot: {x: 0.40789473, y: 0.41769412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 919fe3043858c7d42b7d9bb4cbdbc61e
+      internalID: -8196342865316417590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_falling_loop_1
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 680
+        width: 304
+        height: 340
+      alignment: 9
+      pivot: {x: 0.40789473, y: 0.41769412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adab98f2fe71b8d4b84abb67446c531e
+      internalID: -6580514385960633802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_falling_loop_2
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 680
+        width: 304
+        height: 340
+      alignment: 9
+      pivot: {x: 0.40789473, y: 0.41769412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b78d876a0b7f373459e127a6b6a95567
+      internalID: 8113024479834872758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_falling_loop_3
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 680
+        width: 304
+        height: 340
+      alignment: 9
+      pivot: {x: 0.40789473, y: 0.41769412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b704b5accde6bd24d850475ed2d9ef98
+      internalID: 2312954424634086877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_falling_loop_4
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 680
+        width: 304
+        height: 340
+      alignment: 9
+      pivot: {x: 0.40789473, y: 0.41769412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad6deb0928bd28c43afb5aea9d9ca9f6
+      internalID: -1630356798624744319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_falling_loop_5
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 680
+        width: 304
+        height: 340
+      alignment: 9
+      pivot: {x: 0.40789473, y: 0.41769412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a648bb01a99f3148ace7d2d3a2d08e5
+      internalID: 7415512406428062882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_falling_loop_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 340
+        width: 304
+        height: 340
+      alignment: 9
+      pivot: {x: 0.40789473, y: 0.41769412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89dc8fc1b40a6eb48828d3e0e08ea66a
+      internalID: -232553325877780469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_falling_loop_7
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 340
+        width: 304
+        height: 340
+      alignment: 9
+      pivot: {x: 0.40789473, y: 0.41769412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52224deb8bec6dc43a7097f960f87a8c
+      internalID: 8857378412012554954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_falling_loop_8
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 340
+        width: 304
+        height: 340
+      alignment: 9
+      pivot: {x: 0.40789473, y: 0.41769412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bccfcb30e5e68a4a9bc4fa0fe0e4608
+      internalID: 9219493390921996776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_falling_loop_9
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 340
+        width: 304
+        height: 340
+      alignment: 9
+      pivot: {x: 0.40789473, y: 0.41769412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08d7b1ee99635d742868c80741fdda1c
+      internalID: -3377352690576195308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_falling_loop_10
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 340
+        width: 304
+        height: 340
+      alignment: 9
+      pivot: {x: 0.40789473, y: 0.41769412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45eb7adaac92968408abe69115c493e7
+      internalID: 3783356837953021904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_falling_loop_11
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 340
+        width: 304
+        height: 340
+      alignment: 9
+      pivot: {x: 0.40789473, y: 0.41769412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed9dd3e89b9bb6241b88312a0018c54b
+      internalID: -1078212368165778297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_falling_loop_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 304
+        height: 340
+      alignment: 9
+      pivot: {x: 0.40789473, y: 0.41769412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c96f43687545084284df74520323aeb
+      internalID: 8197253924827253209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_falling_loop_13
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 0
+        width: 304
+        height: 340
+      alignment: 9
+      pivot: {x: 0.40789473, y: 0.41769412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e23f2738a70c8444bc168227d60af1d
+      internalID: -4578674578917293541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_falling_loop_14
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 0
+        width: 304
+        height: 340
+      alignment: 9
+      pivot: {x: 0.40789473, y: 0.41769412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1889472b66135e4ba262f9b9ac913ce
+      internalID: -595553864005215434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_falling_loop_15
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 0
+        width: 304
+        height: 340
+      alignment: 9
+      pivot: {x: 0.40789473, y: 0.41769412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8055136c3fcedb7408d87b6bc914f397
+      internalID: 1796191394552032469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_falling_loop_16
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 0
+        width: 304
+        height: 340
+      alignment: 9
+      pivot: {x: 0.40789473, y: 0.41769412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ebd1a47c852abf48a20ba72b1840adb
+      internalID: -4555454148182862605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_falling_loop_17
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 0
+        width: 304
+        height: 340
+      alignment: 9
+      pivot: {x: 0.40789473, y: 0.41769412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0823011d12ee7324ab50941e5a9de3e5
+      internalID: 4762033537028076562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4bf6bfa913481fe4580895d0282ae902
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      animal_falling_loop_0: -8196342865316417590
+      animal_falling_loop_1: -6580514385960633802
+      animal_falling_loop_10: 3783356837953021904
+      animal_falling_loop_11: -1078212368165778297
+      animal_falling_loop_12: 8197253924827253209
+      animal_falling_loop_13: -4578674578917293541
+      animal_falling_loop_14: -595553864005215434
+      animal_falling_loop_15: 1796191394552032469
+      animal_falling_loop_16: -4555454148182862605
+      animal_falling_loop_17: 4762033537028076562
+      animal_falling_loop_2: 8113024479834872758
+      animal_falling_loop_3: 2312954424634086877
+      animal_falling_loop_4: -1630356798624744319
+      animal_falling_loop_5: 7415512406428062882
+      animal_falling_loop_6: -232553325877780469
+      animal_falling_loop_7: 8857378412012554954
+      animal_falling_loop_8: 9219493390921996776
+      animal_falling_loop_9: -3377352690576195308
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

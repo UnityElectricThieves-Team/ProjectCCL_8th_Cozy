@@ -12,7 +12,8 @@ using UnityEngine.UI;
 public sealed class BackgroundItemRow : MonoBehaviour
 {
     [Tooltip("이 행이 담을 수 있는 슬롯 최대 개수. 배경은 Figma 기준 2.")]
-    [SerializeField, Min(1)] private int _capacity = 2;
+    [SerializeField, Min(1)]
+    private int _capacity = 2;
 
     private readonly List<BackgroundItemSlot> _slots = new();
 

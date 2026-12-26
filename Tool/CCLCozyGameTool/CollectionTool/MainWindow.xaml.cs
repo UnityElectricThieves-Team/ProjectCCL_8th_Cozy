@@ -135,6 +135,7 @@ namespace CollectionTool
             SetPreview(SubHiddenImage, _selected.ProfilePictureBase64_Sub_Hidden);
             SetPreview(MainImage, _selected.ProfilePictureBase64_Main);
             SetPreview(SubImage, _selected.ProfilePictureBase64_Sub);
+            SetPreview(AnimalImage, _selected.ProfilePictureBase64_Animal);
 
             UpdateSaveButtonState();
         }
@@ -234,11 +235,13 @@ namespace CollectionTool
         private void UploadSubHidden_Click(object sender, RoutedEventArgs e) => UploadInto(p => _selected!.ProfilePictureBase64_Sub_Hidden = p, SubHiddenImage);
         private void UploadMain_Click(object sender, RoutedEventArgs e) => UploadInto(p => _selected!.ProfilePictureBase64_Main = p, MainImage);
         private void UploadSub_Click(object sender, RoutedEventArgs e) => UploadInto(p => _selected!.ProfilePictureBase64_Sub = p, SubImage);
+        private void UploadAnimal_Click(object sender, RoutedEventArgs e) => UploadInto(p => _selected!.ProfilePictureBase64_Animal = p, AnimalImage);
 
         private void ClearMainHidden_Click(object sender, RoutedEventArgs e) => ClearPhoto(() => _selected!.ProfilePictureBase64_Main_Hidden = null!, MainHiddenImage);
         private void ClearSubHidden_Click(object sender, RoutedEventArgs e) => ClearPhoto(() => _selected!.ProfilePictureBase64_Sub_Hidden = null!, SubHiddenImage);
         private void ClearMain_Click(object sender, RoutedEventArgs e) => ClearPhoto(() => _selected!.ProfilePictureBase64_Main = null!, MainImage);
         private void ClearSub_Click(object sender, RoutedEventArgs e) => ClearPhoto(() => _selected!.ProfilePictureBase64_Sub = null!, SubImage);
+        private void ClearAnimal_Click(object sender, RoutedEventArgs e) => ClearPhoto(() => _selected!.ProfilePictureBase64_Animal = null!, AnimalImage);
 
         private void UploadInto(Action<PhotoData> setter, Image previewImage)
         {

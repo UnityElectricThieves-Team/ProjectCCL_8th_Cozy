@@ -11,6 +11,13 @@ using Newtonsoft.Json;
 /// </summary>
 public static class UserDataSaveIO
 {
+    /// <summary>
+    /// 즉시 저장하는 시스템(하트·장식·배경·캐릭터)이 쓰기에 실패했을 때 다시 쓰기까지 기다리는 시간(초).
+    /// 하트와 산 물건은 서로 다른 파일이라, 한쪽만 실패한 채로 두면 재시작 뒤 하트만 빠지고 물건이 사라진다.
+    /// 백신·백업 프로그램이 파일을 잠깐 잡는 정도의 실패는 몇 초 뒤면 풀린다.
+    /// </summary>
+    public const float RetrySeconds = 3f;
+
     public static void Save<T>(string filePath, T data)
     {
 #if UNITY_EDITOR
@@ -20,7 +27,8 @@ public static class UserDataSaveIO
 #endif
     }
 
-    public static T Load<T>(string filePath) where T : new()
+    public static T Load<T>(string filePath)
+        where T : new()
     {
 #if UNITY_EDITOR
         return GameDataIO.LoadPlain<T>(filePath);
@@ -31,9 +39,18 @@ public static class UserDataSaveIO
         {
             return GameDataIO.LoadEncrypted<T>(filePath);
         }
-        catch (CryptographicException) { return new T(); }
-        catch (JsonException) { return new T(); }
-        catch (InvalidDataException) { return new T(); }
+        catch (CryptographicException)
+        {
+            return new T();
+        }
+        catch (JsonException)
+        {
+            return new T();
+        }
+        catch (InvalidDataException)
+        {
+            return new T();
+        }
 #endif
     }
 }

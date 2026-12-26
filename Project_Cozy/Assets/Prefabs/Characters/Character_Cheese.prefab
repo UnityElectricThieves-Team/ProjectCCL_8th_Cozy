@@ -55,30 +55,46 @@ PrefabInstance:
     - target: {fileID: 5591664294296824350, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 8793639957104055765, guid: c35b1c3359e5dc24c9357b19ed512b5f, type: 3}
+      objectReference: {fileID: 6690722049564105806, guid: 9b1042ed198910b419900d67b5001fee, type: 3}
     - target: {fileID: 5591664294296824350, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
       propertyPath: m_SortingOrder
       value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 5990119214145366604, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
-      propertyPath: _visual._startForm
-      value: 1
+      propertyPath: _girlHalfWidth
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 5990119214145366604, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
-      propertyPath: _visual._girlOverride
+      propertyPath: _state._petDuration
+      value: 2.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5990119214145366604, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
+      propertyPath: _visual._animalOverride
       value: 
-      objectReference: {fileID: 22100000, guid: 70b06847be45b2542b8c42620b68796b, type: 2}
+      objectReference: {fileID: 22100000, guid: a5b3e0f03ca8d0d4aa86c4fa9d217601, type: 2}
+    - target: {fileID: 5990119214145366604, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
+      propertyPath: _visual._girlOverridePath
+      value: GirlForms/Cheese_Override
+      objectReference: {fileID: 0}
+    - target: {fileID: 5990119214145366604, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
+      propertyPath: _state._idleActionDuration
+      value: 2.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8019377413400777602, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
+      propertyPath: m_SpriteTilingProperty.pivot.x
+      value: 0.30666667
+      objectReference: {fileID: 0}
     - target: {fileID: 8019377413400777602, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
       propertyPath: m_SpriteTilingProperty.pivot.y
-      value: 0.3569
+      value: 0.3958889
       objectReference: {fileID: 0}
     - target: {fileID: 8019377413400777602, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
-      value: 12.8
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8019377413400777602, guid: 849fe04031dc1614db2d8615373d2b58, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.y
-      value: 7.2
+      value: 2.88
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

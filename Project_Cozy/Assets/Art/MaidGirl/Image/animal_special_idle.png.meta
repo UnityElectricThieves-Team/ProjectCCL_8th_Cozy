@@ -1,0 +1,570 @@
+fileFormatVersion: 2
+guid: 2f47b56d0de9b2d44bb832d8d03c3428
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4042088029904219149
+    second: animal_special_idle_0
+  - first:
+      213: 8141743688999299301
+    second: animal_special_idle_1
+  - first:
+      213: -3531002924148539151
+    second: animal_special_idle_2
+  - first:
+      213: -5930247300077441245
+    second: animal_special_idle_3
+  - first:
+      213: 2972190008209235331
+    second: animal_special_idle_4
+  - first:
+      213: -6747457089583704107
+    second: animal_special_idle_5
+  - first:
+      213: -8488817278366810147
+    second: animal_special_idle_6
+  - first:
+      213: -30882747264723756
+    second: animal_special_idle_7
+  - first:
+      213: -19154064105660803
+    second: animal_special_idle_8
+  - first:
+      213: -4224429434315564169
+    second: animal_special_idle_9
+  - first:
+      213: 8436654701918064319
+    second: animal_special_idle_10
+  - first:
+      213: -1299070797425084744
+    second: animal_special_idle_11
+  - first:
+      213: -7752894170147803735
+    second: animal_special_idle_12
+  - first:
+      213: 4820956383934568051
+    second: animal_special_idle_13
+  - first:
+      213: -6494282748191995349
+    second: animal_special_idle_14
+  - first:
+      213: 867197474987840839
+    second: animal_special_idle_15
+  - first:
+      213: -613494176368304352
+    second: animal_special_idle_16
+  - first:
+      213: -6774217590728752425
+    second: animal_special_idle_17
+  - first:
+      213: -9182270677483758223
+    second: animal_special_idle_18
+  - first:
+      213: -196364740061341390
+    second: animal_special_idle_19
+  - first:
+      213: -1158169422414552067
+    second: animal_special_idle_20
+  - first:
+      213: -1171193661725690865
+    second: animal_special_idle_21
+  - first:
+      213: 622117057839124195
+    second: animal_special_idle_22
+  - first:
+      213: -8106467242365554139
+    second: animal_special_idle_23
+  - first:
+      213: 8945808263835684961
+    second: animal_special_idle_24
+  - first:
+      213: -5554227108358519165
+    second: animal_special_idle_25
+  - first:
+      213: -8570309277880223211
+    second: animal_special_idle_26
+  - first:
+      213: 425961108354490730
+    second: animal_special_idle_27
+  - first:
+      213: -4214874625081208231
+    second: animal_special_idle_28
+  - first:
+      213: -2006736512201546070
+    second: animal_special_idle_29
+  - first:
+      213: 8749982236906404940
+    second: animal_special_idle_30
+  - first:
+      213: 296538660432410917
+    second: animal_special_idle_31
+  - first:
+      213: -6750421422593294594
+    second: animal_special_idle_32
+  - first:
+      213: 6537005669937574312
+    second: animal_special_idle_33
+  - first:
+      213: 4854841896833889990
+    second: animal_special_idle_34
+  - first:
+      213: -4222532007607513196
+    second: animal_special_idle_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: animal_special_idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 236
+        height: 288
+      alignment: 9
+      pivot: {x: 0.4915254, y: 0.3958889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32c31290f1196b54f8fd1a5a30a78099
+      internalID: 4042088029904219149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_special_idle_1
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 576
+        width: 236
+        height: 288
+      alignment: 9
+      pivot: {x: 0.4915254, y: 0.3958889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 214babe498c7c714b95730056a352ebe
+      internalID: 8141743688999299301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_special_idle_2
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 576
+        width: 236
+        height: 288
+      alignment: 9
+      pivot: {x: 0.4915254, y: 0.3958889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8682c903d46a0e4c91e3fb6fa100761
+      internalID: -3531002924148539151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_special_idle_3
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 576
+        width: 236
+        height: 288
+      alignment: 9
+      pivot: {x: 0.4915254, y: 0.3958889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0ae0267a0401db44b19a942ddffe07f
+      internalID: -5930247300077441245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_special_idle_4
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 576
+        width: 236
+        height: 288
+      alignment: 9
+      pivot: {x: 0.4915254, y: 0.3958889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb96b0f4ea7de4a46b874ec880429539
+      internalID: 2972190008209235331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_special_idle_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 236
+        height: 288
+      alignment: 9
+      pivot: {x: 0.4915254, y: 0.3958889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ed75db6bea3dba46a2bd7f8676541c4
+      internalID: -6747457089583704107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_special_idle_6
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 288
+        width: 236
+        height: 288
+      alignment: 9
+      pivot: {x: 0.4915254, y: 0.3958889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 302a3b56cdfb0b14790e25b47a685c7a
+      internalID: -8488817278366810147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_special_idle_7
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 288
+        width: 236
+        height: 288
+      alignment: 9
+      pivot: {x: 0.4915254, y: 0.3958889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46a8d5b6ed7e6fc4dbfc18eb72183a2d
+      internalID: -30882747264723756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_special_idle_8
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 288
+        width: 236
+        height: 288
+      alignment: 9
+      pivot: {x: 0.4915254, y: 0.3958889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c3894b6236641a4ea72b35701695baf
+      internalID: -19154064105660803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_special_idle_9
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 288
+        width: 236
+        height: 288
+      alignment: 9
+      pivot: {x: 0.4915254, y: 0.3958889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65511bdcc1573be459ea9c10dbe16e94
+      internalID: -4224429434315564169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_special_idle_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 236
+        height: 288
+      alignment: 9
+      pivot: {x: 0.4915254, y: 0.3958889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4511e0462ee45884080c7a4167837270
+      internalID: 8436654701918064319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_special_idle_11
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 0
+        width: 236
+        height: 288
+      alignment: 9
+      pivot: {x: 0.4915254, y: 0.3958889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a87e8089c2bfadd4fab34bea0fb0f12d
+      internalID: -1299070797425084744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_special_idle_12
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 0
+        width: 236
+        height: 288
+      alignment: 9
+      pivot: {x: 0.4915254, y: 0.3958889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a016183e3ac0e8e47b4ec5d99154fcc9
+      internalID: -7752894170147803735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_special_idle_13
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 0
+        width: 236
+        height: 288
+      alignment: 9
+      pivot: {x: 0.4915254, y: 0.3958889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17fea53a0451466438529e4b3af4265b
+      internalID: 4820956383934568051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_special_idle_14
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 0
+        width: 236
+        height: 288
+      alignment: 9
+      pivot: {x: 0.4915254, y: 0.3958889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a5d6304668a4aa41984f9401814e04c
+      internalID: -6494282748191995349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: dcdab82b5b1970f408dd59b4c7e461f2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      animal_special_idle_0: 4042088029904219149
+      animal_special_idle_1: 8141743688999299301
+      animal_special_idle_10: 8436654701918064319
+      animal_special_idle_11: -1299070797425084744
+      animal_special_idle_12: -7752894170147803735
+      animal_special_idle_13: 4820956383934568051
+      animal_special_idle_14: -6494282748191995349
+      animal_special_idle_2: -3531002924148539151
+      animal_special_idle_3: -5930247300077441245
+      animal_special_idle_4: 2972190008209235331
+      animal_special_idle_5: -6747457089583704107
+      animal_special_idle_6: -8488817278366810147
+      animal_special_idle_7: -30882747264723756
+      animal_special_idle_8: -19154064105660803
+      animal_special_idle_9: -4224429434315564169
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

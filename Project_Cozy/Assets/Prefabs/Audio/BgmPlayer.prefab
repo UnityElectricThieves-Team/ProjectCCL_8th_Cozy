@@ -142,5 +142,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a451eb35cbd9ae45a5bdec56dc49c66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BgmPlayer
-  _mixer: {fileID: 24100000, guid: c9a6739e81d477c4c842869cdded2a9c, type: 2}
   _catalog: {fileID: 11400000, guid: 1261dd49c983ffa45996fb3688387b1c, type: 2}

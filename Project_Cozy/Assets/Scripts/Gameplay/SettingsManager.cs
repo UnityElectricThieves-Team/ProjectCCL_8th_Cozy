@@ -18,10 +18,10 @@ using UnityEngine;
 ///
 /// 설정 패널과 이 매니저 사이의 일치, 그리고 저장·복원까지만 책임진다.
 /// 실제 적용은 각 소비자가 여기 값을 읽어 처리한다. 지금 연결된 소비자:
-/// 언어(<see cref="LocalizationManager"/>), 소녀 변신 금지·캐릭터 크기(<see cref="CharacterManager"/>가 캐릭터에 건다),
-/// 소리 탭(<see cref="BgmPlayer"/>), 항상 위·자동 실행(<see cref="DesktopIntegrationApplier"/>),
-/// 관리자 모드(<see cref="SpawnPointManager"/>가 다른 앱 입력을 셀지 정한다), 전체 크기(<see cref="WorldZoomApplier"/>), UI 크기(<see cref="UIScaleApplier"/>),
-/// 모니터(<see cref="MonitorApplier"/>), 구름·캐릭터 수치(<see cref="CountLabel"/>).
+/// 언어(<see cref="LocalizationManager"/>), 소녀 변신 금지·변신 가능 반짝임·캐릭터 크기(<see cref="CharacterManager"/>가 캐릭터에 건다),
+/// 볼륨·음소거(<see cref="AudioVolumeApplier"/>), 배경음악 곡(<see cref="BgmPlayer"/>), 항상 위·자동 실행(<see cref="DesktopIntegrationApplier"/>),
+/// 관리자 모드(<see cref="DesktopIntegrationApplier"/>가 관리자 권한으로 다시 실행한다), 전체 크기(<see cref="WorldZoomApplier"/>), UI 크기(<see cref="UIScaleApplier"/>),
+/// 모니터(<see cref="MonitorApplier"/>), 파티클 효과(<see cref="BackgroundStage"/>·<see cref="WorldEffectPlayer"/>), 구름·캐릭터 수치(<see cref="CountLabel"/>).
 ///
 /// 씬 단일 인스턴스(Singleton). <see cref="HeartSystem"/>과 같은 패턴.
 /// </summary>
@@ -66,15 +66,24 @@ public sealed class SettingsManager : MonoBehaviour
 
     /// <summary>그래픽 탭에 저장하지 않은 변경이 있는가. 바꿨다가 원래 값으로 돌려 놓으면 false다.</summary>
     public bool HasUnsavedGraphics =>
-        _characterScaleStep != _data.characterScaleStep || _uiScaleStep != _data.uiScaleStep
-        || _worldZoomStep != _data.worldZoomStep || !_monitor.Equals(SavedMonitor);
+        _characterScaleStep != _data.characterScaleStep
+        || _uiScaleStep != _data.uiScaleStep
+        || _worldZoomStep != SavedWorldZoomStep
+        || !_monitor.Equals(SavedMonitor);
 
-    private MonitorSelection SavedMonitor => new MonitorSelection(_data.monitorDevice,
-        new RectInt(_data.monitorX, _data.monitorY, _data.monitorWidth, _data.monitorHeight));
+    // 파일에는 1.0배에서 떨어진 단계 수로 들어 있다(SettingsFileFormat).
+    private int SavedWorldZoomStep => GraphicsScaleSteps.WorldZoom.FromOffset(_data.worldZoomStep);
+
+    private MonitorSelection SavedMonitor =>
+        new MonitorSelection(
+            _data.monitorDevice,
+            new RectInt(_data.monitorX, _data.monitorY, _data.monitorWidth, _data.monitorHeight)
+        );
 
     public void SetMonitor(MonitorSelection monitor)
     {
-        if (_monitor.Equals(monitor)) return;
+        if (_monitor.Equals(monitor))
+            return;
         _monitor = monitor;
         GraphicsChanged?.Invoke();
     }
@@ -82,7 +91,8 @@ public sealed class SettingsManager : MonoBehaviour
     public void SetCharacterScaleStep(int step)
     {
         step = GraphicsScaleSteps.Character.Clamp(step);
-        if (_characterScaleStep == step) return;
+        if (_characterScaleStep == step)
+            return;
         _characterScaleStep = step;
         GraphicsChanged?.Invoke();
     }
@@ -90,7 +100,8 @@ public sealed class SettingsManager : MonoBehaviour
     public void SetUIScaleStep(int step)
     {
         step = GraphicsScaleSteps.UI.Clamp(step);
-        if (_uiScaleStep == step) return;
+        if (_uiScaleStep == step)
+            return;
         _uiScaleStep = step;
         GraphicsChanged?.Invoke();
     }
@@ -98,7 +109,8 @@ public sealed class SettingsManager : MonoBehaviour
     public void SetWorldZoomStep(int step)
     {
         step = GraphicsScaleSteps.WorldZoom.Clamp(step);
-        if (_worldZoomStep == step) return;
+        if (_worldZoomStep == step)
+            return;
         _worldZoomStep = step;
         GraphicsChanged?.Invoke();
     }
@@ -106,10 +118,11 @@ public sealed class SettingsManager : MonoBehaviour
     /// <summary>그래픽 탭의 지금 값을 확정해 파일에 쓴다. 그래픽 [저장] 버튼.</summary>
     public void CommitGraphics()
     {
-        if (!HasUnsavedGraphics) return;
+        if (!HasUnsavedGraphics)
+            return;
         _data.characterScaleStep = _characterScaleStep;
         _data.uiScaleStep = _uiScaleStep;
-        _data.worldZoomStep = _worldZoomStep;
+        _data.worldZoomStep = GraphicsScaleSteps.WorldZoom.ToOffset(_worldZoomStep);
         _data.monitorDevice = _monitor.DeviceName;
         _data.monitorX = _monitor.Bounds.x;
         _data.monitorY = _monitor.Bounds.y;
@@ -122,10 +135,11 @@ public sealed class SettingsManager : MonoBehaviour
     /// <summary>저장하지 않은 그래픽 변경을 버리고 마지막으로 저장한 값으로 돌아간다.</summary>
     public void RevertGraphics()
     {
-        if (!HasUnsavedGraphics) return;
+        if (!HasUnsavedGraphics)
+            return;
         _characterScaleStep = _data.characterScaleStep;
         _uiScaleStep = _data.uiScaleStep;
-        _worldZoomStep = _data.worldZoomStep;
+        _worldZoomStep = SavedWorldZoomStep;
         _monitor = SavedMonitor;
         GraphicsChanged?.Invoke();
     }
@@ -141,65 +155,148 @@ public sealed class SettingsManager : MonoBehaviour
     public bool AlwaysOnTop
     {
         get => _data.topmost;
-        set { if (_data.topmost == value) return; _data.topmost = value; Commit(); }
+        set
+        {
+            if (_data.topmost == value)
+                return;
+            _data.topmost = value;
+            Commit();
+        }
     }
 
     /// <summary>표시 언어의 BCP 47 태그(<see cref="LanguageCodes"/>).</summary>
     public string Language
     {
         get => _data.language;
-        set { if (_data.language == value) return; _data.language = value; Commit(); }
+        set
+        {
+            if (_data.language == value)
+                return;
+            _data.language = value;
+            Commit();
+        }
     }
 
     public CountVisibility SpawnerCountVisibility
     {
         get => _data.spawnerCountVisibility;
-        set { if (_data.spawnerCountVisibility == value) return; _data.spawnerCountVisibility = value; Commit(); }
+        set
+        {
+            if (_data.spawnerCountVisibility == value)
+                return;
+            _data.spawnerCountVisibility = value;
+            Commit();
+        }
     }
 
     public CountVisibility AffinityVisibility
     {
         get => _data.affinityVisibility;
-        set { if (_data.affinityVisibility == value) return; _data.affinityVisibility = value; Commit(); }
+        set
+        {
+            if (_data.affinityVisibility == value)
+                return;
+            _data.affinityVisibility = value;
+            Commit();
+        }
     }
 
     public bool AutoStart
     {
         get => _data.autoStart;
-        set { if (_data.autoStart == value) return; _data.autoStart = value; Commit(); }
+        set
+        {
+            if (_data.autoStart == value)
+                return;
+            _data.autoStart = value;
+            Commit();
+        }
     }
 
     public bool AdministratorMode
     {
         get => _data.administratorMode;
-        set { if (_data.administratorMode == value) return; _data.administratorMode = value; Commit(); }
+        set
+        {
+            if (_data.administratorMode == value)
+                return;
+            _data.administratorMode = value;
+            Commit();
+        }
     }
 
     public bool GirlTransformBanned
     {
         get => _data.girlTransformBanned;
-        set { if (_data.girlTransformBanned == value) return; _data.girlTransformBanned = value; Commit(); }
+        set
+        {
+            if (_data.girlTransformBanned == value)
+                return;
+            _data.girlTransformBanned = value;
+            Commit();
+        }
+    }
+
+    /// <summary>파티클을 보일지. 적용하는 쪽은 배경의 별똥별 등이 <see cref="BackgroundStage"/>, '펑' 같은 순간 연출이
+    /// <see cref="WorldEffectPlayer"/>.</summary>
+    public bool ParticleEffects
+    {
+        get => _data.particleEffects;
+        set
+        {
+            if (_data.particleEffects == value)
+                return;
+            _data.particleEffects = value;
+            Commit();
+        }
+    }
+
+    /// <summary>소녀로 변신할 수 있는 고양이를 언제 반짝이게 할지. 적용하는 쪽은 <see cref="CharacterManager"/>.</summary>
+    public ReadyGlowMode ReadyGlowMode
+    {
+        get => _data.readyGlowMode;
+        set
+        {
+            if (_data.readyGlowMode == value)
+                return;
+            _data.readyGlowMode = value;
+            Commit();
+        }
     }
 
     public bool Muted
     {
         get => _data.muted;
-        set { if (_data.muted == value) return; _data.muted = value; Commit(); }
+        set
+        {
+            if (_data.muted == value)
+                return;
+            _data.muted = value;
+            Commit();
+        }
     }
 
-    /// <summary><see cref="BgmCatalog"/>의 곡 id. 빈 문자열이면 목록의 첫 곡.</summary>
+    /// <summary><see cref="BgmCatalog"/>의 곡 id. 빈 문자열이면 목록의 첫 곡, <see cref="BgmCatalog.RandomId"/>면 무작위 재생.</summary>
     public string BgmTrackId
     {
         get => _data.bgmTrackId;
-        set { value ??= ""; if (_data.bgmTrackId == value) return; _data.bgmTrackId = value; Commit(); }
+        set
+        {
+            value ??= "";
+            if (_data.bgmTrackId == value)
+                return;
+            _data.bgmTrackId = value;
+            Commit();
+        }
     }
 
-    public float GetVolume(VolumeChannel channel) => channel switch
-    {
-        VolumeChannel.Music => _data.musicVolume,
-        VolumeChannel.Sfx => _data.sfxVolume,
-        _ => _data.masterVolume,
-    };
+    public float GetVolume(VolumeChannel channel) =>
+        channel switch
+        {
+            VolumeChannel.Music => _data.musicVolume,
+            VolumeChannel.Sfx => _data.sfxVolume,
+            _ => _data.masterVolume,
+        };
 
     /// <summary>
     /// 볼륨을 바꾸고 <see cref="VolumeChanged"/>를 울린다. **파일에는 쓰지 않는다** — 손을 뗄 때 <see cref="CommitVolume"/>을 부른다.
@@ -208,12 +305,19 @@ public sealed class SettingsManager : MonoBehaviour
     public void SetVolume(VolumeChannel channel, float value)
     {
         value = Mathf.Clamp01(value);
-        if (GetVolume(channel) == value) return;
+        if (GetVolume(channel) == value)
+            return;
         switch (channel)
         {
-            case VolumeChannel.Music: _data.musicVolume = value; break;
-            case VolumeChannel.Sfx: _data.sfxVolume = value; break;
-            default: _data.masterVolume = value; break;
+            case VolumeChannel.Music:
+                _data.musicVolume = value;
+                break;
+            case VolumeChannel.Sfx:
+                _data.sfxVolume = value;
+                break;
+            default:
+                _data.masterVolume = value;
+                break;
         }
         _volumeDirty = true;
         VolumeChanged?.Invoke();
@@ -222,7 +326,8 @@ public sealed class SettingsManager : MonoBehaviour
     /// <summary>아직 파일에 쓰지 않은 볼륨 변경이 있으면 저장한다.</summary>
     public void CommitVolume()
     {
-        if (_volumeDirty) Save();
+        if (_volumeDirty)
+            Save();
     }
 
     private void Awake()
@@ -242,7 +347,7 @@ public sealed class SettingsManager : MonoBehaviour
         Sanitize();
         _characterScaleStep = _data.characterScaleStep;
         _uiScaleStep = _data.uiScaleStep;
-        _worldZoomStep = _data.worldZoomStep;
+        _worldZoomStep = SavedWorldZoomStep;
         _monitor = SavedMonitor;
 
         // 첫 실행만 OS 언어를 따른다. 바로 저장해 두어야 다음 실행부터는 사용자가 고른 언어(또는 이 값)를 그대로 쓴다.
@@ -256,7 +361,8 @@ public sealed class SettingsManager : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (Instance == this) Instance = null;
+        if (Instance == this)
+            Instance = null;
     }
 
     // 슬라이더 손 뗌이 Unity에 오지 않는 경우(드래그 중 투명 영역으로 나가 클릭 통과된 경우, 키보드 조작)의 마지막 대비.
@@ -270,11 +376,18 @@ public sealed class SettingsManager : MonoBehaviour
     private void Sanitize()
     {
         var defaults = new SettingsFileFormat();
-        if (Array.IndexOf(LanguageCodes.All, _data.language) < 0) _data.language = defaults.language;
-        if (!Enum.IsDefined(typeof(CountVisibility), _data.spawnerCountVisibility)) _data.spawnerCountVisibility = defaults.spawnerCountVisibility;
-        if (!Enum.IsDefined(typeof(CountVisibility), _data.affinityVisibility)) _data.affinityVisibility = defaults.affinityVisibility;
+        if (Array.IndexOf(LanguageCodes.All, _data.language) < 0)
+            _data.language = defaults.language;
+        if (!Enum.IsDefined(typeof(CountVisibility), _data.spawnerCountVisibility))
+            _data.spawnerCountVisibility = defaults.spawnerCountVisibility;
+        if (!Enum.IsDefined(typeof(CountVisibility), _data.affinityVisibility))
+            _data.affinityVisibility = defaults.affinityVisibility;
+        if (!Enum.IsDefined(typeof(ReadyGlowMode), _data.readyGlowMode))
+            _data.readyGlowMode = defaults.readyGlowMode;
         // Clamp01은 NaN을 그대로 돌려주므로 NaN은 따로 기본값으로 되돌린다. 그대로 두면 믹서에 NaN이 들어간다.
-        _data.masterVolume = float.IsNaN(_data.masterVolume) ? defaults.masterVolume : Mathf.Clamp01(_data.masterVolume);
+        _data.masterVolume = float.IsNaN(_data.masterVolume)
+            ? defaults.masterVolume
+            : Mathf.Clamp01(_data.masterVolume);
         _data.musicVolume = float.IsNaN(_data.musicVolume) ? defaults.musicVolume : Mathf.Clamp01(_data.musicVolume);
         _data.sfxVolume = float.IsNaN(_data.sfxVolume) ? defaults.sfxVolume : Mathf.Clamp01(_data.sfxVolume);
         _data.bgmTrackId ??= defaults.bgmTrackId;
@@ -282,7 +395,7 @@ public sealed class SettingsManager : MonoBehaviour
         // 단계 수를 줄이면 옛 파일의 단계 번호가 범위를 넘을 수 있다. 끝 단계로 자른다.
         _data.characterScaleStep = GraphicsScaleSteps.Character.Clamp(_data.characterScaleStep);
         _data.uiScaleStep = GraphicsScaleSteps.UI.Clamp(_data.uiScaleStep);
-        _data.worldZoomStep = GraphicsScaleSteps.WorldZoom.Clamp(_data.worldZoomStep);
+        _data.worldZoomStep = GraphicsScaleSteps.WorldZoom.ToOffset(SavedWorldZoomStep);
     }
 
     /// <summary>값이 바뀐 직후. 저장하고 방송한다.</summary>

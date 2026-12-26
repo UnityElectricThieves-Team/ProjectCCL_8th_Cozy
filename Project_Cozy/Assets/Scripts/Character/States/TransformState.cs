@@ -5,6 +5,8 @@ using UnityEngine;
 /// 이미 포함되어 진행 중 외부 Request*가 무시된다(모션 캔슬 방지).
 /// <see cref="IStateOwner.TransformDuration"/> 동안 Transform 이펙트가 재생되고, 중간 지점에서 폼을 스왑
 /// (파티클이 가리는 동안)한 뒤 Idle로 복귀한다.
+/// 소녀 그림은 들어오는 순간 불러오기 시작한다. 중간 지점까지 다 못 불러왔으면 이펙트를 이어 가며 기다렸다가 스왑하고,
+/// 스왑한 뒤 남은 절반을 마저 보여 준다.
 /// </summary>
 public sealed class TransformState : BaseCharacterState
 {
@@ -14,25 +16,30 @@ public sealed class TransformState : BaseCharacterState
     private float _endsAt;
     private float _swapAt;
     private bool _swapped;
+    private float _halfDuration;
+    private CharacterForm _nextForm;
 
     public override void OnEnter(IStateOwner owner)
     {
         var dur = owner.TransformDuration;
         _endsAt = Time.time + dur;
-        _swapAt = Time.time + dur * 0.5f; // 이펙트 중간에 폼 스왑
+        _halfDuration = dur * 0.5f;
+        _swapAt = Time.time + _halfDuration; // 이펙트 중간에 폼 스왑
         _swapped = false;
+        _nextForm = owner.CurrentForm == CharacterForm.Animal ? CharacterForm.Girl : CharacterForm.Animal;
+        owner.PrepareForm(_nextForm);
     }
 
     public override void Tick(IStateOwner owner, float dt)
     {
-        if (!_swapped && Time.time >= _swapAt)
+        if (!_swapped && Time.time >= _swapAt && owner.IsFormReady(_nextForm))
         {
-            var next = owner.CurrentForm == CharacterForm.Animal ? CharacterForm.Girl : CharacterForm.Animal;
-            owner.SetForm(next);
+            owner.SetForm(_nextForm);
             _swapped = true;
+            _endsAt = Time.time + _halfDuration;
         }
 
-        if (Time.time >= _endsAt)
+        if (_swapped && Time.time >= _endsAt)
             owner.ChangeState(CharacterState.Idle);
     }
 }

@@ -11,10 +11,15 @@ using UnityEngine;
 [RequireComponent(typeof(SpriteRenderer))]
 public class SpriteAnimator : MonoBehaviour
 {
-    [SerializeField] private Sprite[] _frames;
-    [SerializeField] private float _fps = 12f;
+    [SerializeField]
+    private Sprite[] _frames;
+
+    [SerializeField]
+    private float _fps = 12f;
+
     [Tooltip("활성화될 때 자동으로 재생을 시작할지")]
-    [SerializeField] private bool _playOnEnable = false;
+    [SerializeField]
+    private bool _playOnEnable = false;
 
     private SpriteRenderer _renderer;
     private Coroutine _loop;
@@ -26,12 +31,14 @@ public class SpriteAnimator : MonoBehaviour
     private void Awake()
     {
         _renderer = GetComponent<SpriteRenderer>();
-        if (_frames != null && _frames.Length > 0) _renderer.sprite = _frames[0];
+        if (_frames != null && _frames.Length > 0)
+            _renderer.sprite = _frames[0];
     }
 
     private void OnEnable()
     {
-        if (_playOnEnable) Play();
+        if (_playOnEnable)
+            Play();
     }
 
     private void OnDisable()
@@ -41,7 +48,8 @@ public class SpriteAnimator : MonoBehaviour
 
     public void Play()
     {
-        if (_loop != null) return;
+        if (_loop != null)
+            return;
         if (_frames == null || _frames.Length == 0)
         {
             Debug.LogWarning($"[{nameof(SpriteAnimator)}] 재생할 프레임이 없습니다.", this);
@@ -52,7 +60,8 @@ public class SpriteAnimator : MonoBehaviour
 
     public void Stop()
     {
-        if (_loop == null) return;
+        if (_loop == null)
+            return;
         StopCoroutine(_loop);
         _loop = null;
     }
@@ -60,8 +69,10 @@ public class SpriteAnimator : MonoBehaviour
     /// <summary>재생 중이면 정지, 정지 중이면 재생. 정지 후 다시 재생하면 멈췄던 프레임에서 이어진다.</summary>
     public void Toggle()
     {
-        if (IsPlaying) Stop();
-        else Play();
+        if (IsPlaying)
+            Stop();
+        else
+            Play();
     }
 
     private IEnumerator Loop()

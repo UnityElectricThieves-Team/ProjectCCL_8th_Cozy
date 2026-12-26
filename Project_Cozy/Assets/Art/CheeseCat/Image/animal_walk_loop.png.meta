@@ -1,0 +1,501 @@
+fileFormatVersion: 2
+guid: 10ae06c52e809a54ea7db62782a071a5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1685338273983139622
+    second: animal_walk_loop_0
+  - first:
+      213: 660864570660803129
+    second: animal_walk_loop_1
+  - first:
+      213: -4659646102845995449
+    second: animal_walk_loop_2
+  - first:
+      213: -160996441754902949
+    second: animal_walk_loop_3
+  - first:
+      213: 3108938023018726695
+    second: animal_walk_loop_4
+  - first:
+      213: 8476155868326164930
+    second: animal_walk_loop_5
+  - first:
+      213: 4866874005870501596
+    second: animal_walk_loop_6
+  - first:
+      213: 2117793666619293522
+    second: animal_walk_loop_7
+  - first:
+      213: -1063195971832953560
+    second: animal_walk_loop_8
+  - first:
+      213: 6913100181867390981
+    second: animal_walk_loop_9
+  - first:
+      213: 7987736373302748024
+    second: animal_walk_loop_10
+  - first:
+      213: -730409925663783907
+    second: animal_walk_loop_11
+  - first:
+      213: 765574848695857375
+    second: animal_walk_loop_12
+  - first:
+      213: -8016431400108664651
+    second: animal_walk_loop_13
+  - first:
+      213: -4498693227410803817
+    second: animal_walk_loop_14
+  - first:
+      213: 3338782407218171123
+    second: animal_walk_loop_15
+  - first:
+      213: 4115316356712450076
+    second: animal_walk_loop_16
+  - first:
+      213: -4239221907283736631
+    second: animal_walk_loop_17
+  - first:
+      213: -6102870040490743645
+    second: animal_walk_loop_18
+  - first:
+      213: -6932965590202855573
+    second: animal_walk_loop_19
+  - first:
+      213: -3137171252385653048
+    second: animal_walk_loop_20
+  - first:
+      213: -7720776046447155935
+    second: animal_walk_loop_21
+  - first:
+      213: -7182771700903447451
+    second: animal_walk_loop_22
+  - first:
+      213: 2984091730687818585
+    second: animal_walk_loop_23
+  - first:
+      213: -1748977954414670950
+    second: animal_walk_loop_24
+  - first:
+      213: 6083773772845990346
+    second: animal_walk_loop_25
+  - first:
+      213: -1973847653775018807
+    second: animal_walk_loop_26
+  - first:
+      213: 301042112243137557
+    second: animal_walk_loop_27
+  - first:
+      213: -2106337621747203646
+    second: animal_walk_loop_28
+  - first:
+      213: 6225271369232159904
+    second: animal_walk_loop_29
+  - first:
+      213: 8394334615346913693
+    second: animal_walk_loop_30
+  - first:
+      213: 141971529806774058
+    second: animal_walk_loop_31
+  - first:
+      213: -7937962197343825516
+    second: animal_walk_loop_32
+  - first:
+      213: 5470883007278151898
+    second: animal_walk_loop_33
+  - first:
+      213: 773868291657624828
+    second: animal_walk_loop_34
+  - first:
+      213: -2912924334703231884
+    second: animal_walk_loop_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: animal_walk_loop_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 224
+        height: 288
+      alignment: 9
+      pivot: {x: 0.44642857, y: 0.3958889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73d0ad0e9f6902941b83feea65f69d1e
+      internalID: -1685338273983139622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_walk_loop_1
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 576
+        width: 224
+        height: 288
+      alignment: 9
+      pivot: {x: 0.44642857, y: 0.3958889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fccd9e5f1072b664096604ac5cd0717c
+      internalID: 660864570660803129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_walk_loop_2
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 576
+        width: 224
+        height: 288
+      alignment: 9
+      pivot: {x: 0.44642857, y: 0.3958889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d214bd5a6e3cde4a9bd164197009d80
+      internalID: -4659646102845995449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_walk_loop_3
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 576
+        width: 224
+        height: 288
+      alignment: 9
+      pivot: {x: 0.44642857, y: 0.3958889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3049225ce67728f428aeb480d6428f8d
+      internalID: -160996441754902949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_walk_loop_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 224
+        height: 288
+      alignment: 9
+      pivot: {x: 0.44642857, y: 0.3958889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7ea3bc613a006547969c83774e66d04
+      internalID: 3108938023018726695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_walk_loop_5
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 288
+        width: 224
+        height: 288
+      alignment: 9
+      pivot: {x: 0.44642857, y: 0.3958889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cb5f85419f12314091e7597df88ae1b
+      internalID: 8476155868326164930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_walk_loop_6
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 288
+        width: 224
+        height: 288
+      alignment: 9
+      pivot: {x: 0.44642857, y: 0.3958889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 280957ba6a995dc4d919379c81729edc
+      internalID: 4866874005870501596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_walk_loop_7
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 288
+        width: 224
+        height: 288
+      alignment: 9
+      pivot: {x: 0.44642857, y: 0.3958889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97b8617dec128e147a7d777545df649c
+      internalID: 2117793666619293522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_walk_loop_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 224
+        height: 288
+      alignment: 9
+      pivot: {x: 0.44642857, y: 0.3958889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9b9673ca69896e4f97635895b259544
+      internalID: -1063195971832953560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_walk_loop_9
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 0
+        width: 224
+        height: 288
+      alignment: 9
+      pivot: {x: 0.44642857, y: 0.3958889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb0fc361def9c994e9def508e2049c8f
+      internalID: 6913100181867390981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_walk_loop_10
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 224
+        height: 288
+      alignment: 9
+      pivot: {x: 0.44642857, y: 0.3958889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed34b0b37cf018541900a5c8eff12622
+      internalID: 7987736373302748024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_walk_loop_11
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 0
+        width: 224
+        height: 288
+      alignment: 9
+      pivot: {x: 0.44642857, y: 0.3958889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09de42a4731c02848a2db1cd30b65037
+      internalID: -730409925663783907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c0ca2a2b4a13a2440b9da8d882509aab
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      animal_walk_loop_0: -1685338273983139622
+      animal_walk_loop_1: 660864570660803129
+      animal_walk_loop_10: 7987736373302748024
+      animal_walk_loop_11: -730409925663783907
+      animal_walk_loop_2: -4659646102845995449
+      animal_walk_loop_3: -160996441754902949
+      animal_walk_loop_4: 3108938023018726695
+      animal_walk_loop_5: 8476155868326164930
+      animal_walk_loop_6: 4866874005870501596
+      animal_walk_loop_7: 2117793666619293522
+      animal_walk_loop_8: -1063195971832953560
+      animal_walk_loop_9: 6913100181867390981
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

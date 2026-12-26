@@ -2,10 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Window ¼­ºñ½º ¿¬°á ÁöÁ¡.
-/// ¸®»çÀÌÁî ¼­ºñ½º Á¦°Å ÈÄ È®Àå Æ÷ÀÎÆ®·Î¸¸ À¯ÁöÇÑ´Ù.
+/// Window ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½.
+/// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ È®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½Î¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ñ´ï¿½.
 /// </summary>
 [DisallowMultipleComponent]
-public class WindowServicesBootstrap : MonoBehaviour
-{
-}
+public class WindowServicesBootstrap : MonoBehaviour { }

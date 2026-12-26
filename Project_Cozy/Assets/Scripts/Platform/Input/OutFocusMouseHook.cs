@@ -29,11 +29,12 @@ public class OutFocusMouseHook : OutFocusLowLevelHook
 
     protected override void OnDestroy()
     {
-        if (_instance == this) _instance = null;
+        if (_instance == this)
+            _instance = null;
         base.OnDestroy();
     }
 
-    const int WH_MOUSE_LL    = 14;
+    const int WH_MOUSE_LL = 14;
     const int WM_LBUTTONDOWN = 0x0201;
     const int WM_RBUTTONDOWN = 0x0204;
     const int WM_MBUTTONDOWN = 0x0207;
@@ -57,9 +58,15 @@ public class OutFocusMouseHook : OutFocusLowLevelHook
     {
         switch (wParam.ToInt32())
         {
-            case WM_LBUTTONDOWN: Enqueue((int)MouseButton.Left);   break;
-            case WM_RBUTTONDOWN: Enqueue((int)MouseButton.Right);  break;
-            case WM_MBUTTONDOWN: Enqueue((int)MouseButton.Middle); break;
+            case WM_LBUTTONDOWN:
+                Enqueue((int)MouseButton.Left);
+                break;
+            case WM_RBUTTONDOWN:
+                Enqueue((int)MouseButton.Right);
+                break;
+            case WM_MBUTTONDOWN:
+                Enqueue((int)MouseButton.Middle);
+                break;
             // 이동/휠/up/xbutton은 무시.
         }
     }

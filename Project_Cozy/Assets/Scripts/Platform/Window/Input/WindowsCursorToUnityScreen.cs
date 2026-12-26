@@ -30,9 +30,11 @@ public class WindowsCursorToUnityScreen : MonoBehaviour
 
     private void Awake()
     {
-        if (_windowManager == null) _windowManager = FindFirstObjectByType<WindowManager>();
+        if (_windowManager == null)
+            _windowManager = FindFirstObjectByType<WindowManager>();
     }
 
+    [Roslyn.Utilities.PerformanceSensitive("per-frame")]
     private void Update()
     {
 #if !UNITY_EDITOR
@@ -45,6 +47,7 @@ public class WindowsCursorToUnityScreen : MonoBehaviour
 #endif
         // 에디터, 또는 빌드에서 HWND 미준비 시 — Mouse.current 폴백 (한 곳에서만)
         var mouse = Mouse.current;
-        if (mouse != null) UnityScreenPosition = mouse.position.ReadValue();
+        if (mouse != null)
+            UnityScreenPosition = mouse.position.ReadValue();
     }
 }

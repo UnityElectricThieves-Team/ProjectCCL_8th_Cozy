@@ -24,7 +24,14 @@ public static class StartupRegistration
     private static readonly IntPtr HKEY_CURRENT_USER = new IntPtr(unchecked((int)0x80000001));
 
     [DllImport("advapi32.dll", CharSet = CharSet.Unicode)]
-    private static extern int RegSetKeyValue(IntPtr hKey, string subKey, string valueName, uint type, string data, uint dataBytes);
+    private static extern int RegSetKeyValue(
+        IntPtr hKey,
+        string subKey,
+        string valueName,
+        uint type,
+        string data,
+        uint dataBytes
+    );
 
     [DllImport("advapi32.dll", CharSet = CharSet.Unicode)]
     private static extern int RegDeleteKeyValue(IntPtr hKey, string subKey, string valueName);
@@ -43,6 +50,7 @@ public static class StartupRegistration
         int result = RegSetKeyValue(HKEY_CURRENT_USER, RunKey, ValueName, REG_SZ, command, bytes);
         if (result != ERROR_SUCCESS)
             Debug.LogWarning($"[{nameof(StartupRegistration)}] 자동 실행 등록 실패 (오류 {result})");
+        Delete(GameDataPaths.LegacyProductName);
 #endif
     }
 
@@ -50,9 +58,18 @@ public static class StartupRegistration
     public static void Unregister()
     {
 #if !UNITY_EDITOR
-        int result = RegDeleteKeyValue(HKEY_CURRENT_USER, RunKey, ValueName);
-        if (result != ERROR_SUCCESS && result != ERROR_FILE_NOT_FOUND)
-            Debug.LogWarning($"[{nameof(StartupRegistration)}] 자동 실행 해제 실패 (오류 {result})");
+        Delete(ValueName);
+        // 옛 이름으로 등록한 것이 남으면 로그인 때 옛 빌드가 먼저 떠서 새 빌드가 물러난다.
+        Delete(GameDataPaths.LegacyProductName);
 #endif
     }
+
+#if !UNITY_EDITOR
+    private static void Delete(string valueName)
+    {
+        int result = RegDeleteKeyValue(HKEY_CURRENT_USER, RunKey, valueName);
+        if (result != ERROR_SUCCESS && result != ERROR_FILE_NOT_FOUND)
+            Debug.LogWarning($"[{nameof(StartupRegistration)}] 자동 실행 해제 실패 (오류 {result})");
+    }
+#endif
 }

@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemDefinition
   id: deco_oldfashionedtheater_singleseat
   icon: {fileID: 21300000, guid: 12b9ee29b3889d64e9c6ff3140a2d896, type: 3}
-  price: 10
+  price: 800
   backgroundPrefab: {fileID: 0}
   decorationPrefab: {fileID: 5032148995691030154, guid: 45053aada7a6039409a0a3393d726e14, type: 3}
   placementKind: 0
+  supportRole: 0
+  surfaceInsetPx: 0

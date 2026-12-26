@@ -1,0 +1,1053 @@
+fileFormatVersion: 2
+guid: 19b8c45c59355d14eb89851d15add224
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4032257791434414050
+    second: animal_petting_0
+  - first:
+      213: -1809524529997765484
+    second: animal_petting_1
+  - first:
+      213: -7437659866018500705
+    second: animal_petting_2
+  - first:
+      213: 2566054502294268085
+    second: animal_petting_3
+  - first:
+      213: -854598576376403602
+    second: animal_petting_4
+  - first:
+      213: 1530861679769961587
+    second: animal_petting_5
+  - first:
+      213: 7264541125333514181
+    second: animal_petting_6
+  - first:
+      213: -6448827616682501715
+    second: animal_petting_7
+  - first:
+      213: 6891250374504505922
+    second: animal_petting_8
+  - first:
+      213: 1135144402392585216
+    second: animal_petting_9
+  - first:
+      213: -146282710918117888
+    second: animal_petting_10
+  - first:
+      213: -6065813043467713190
+    second: animal_petting_11
+  - first:
+      213: -7618947819671852904
+    second: animal_petting_12
+  - first:
+      213: 1337078522689006498
+    second: animal_petting_13
+  - first:
+      213: 2477900989437512769
+    second: animal_petting_14
+  - first:
+      213: 1043778436571130780
+    second: animal_petting_15
+  - first:
+      213: 7488100470862098882
+    second: animal_petting_16
+  - first:
+      213: 5390641648546882117
+    second: animal_petting_17
+  - first:
+      213: 1680170671280934311
+    second: animal_petting_18
+  - first:
+      213: 3829132847144074765
+    second: animal_petting_19
+  - first:
+      213: 7391732365381100850
+    second: animal_petting_20
+  - first:
+      213: -8877188208568724299
+    second: animal_petting_21
+  - first:
+      213: -6504006530620040821
+    second: animal_petting_22
+  - first:
+      213: -2293903941935910193
+    second: animal_petting_23
+  - first:
+      213: 4118952122624133032
+    second: animal_petting_24
+  - first:
+      213: -4521094694746537834
+    second: animal_petting_25
+  - first:
+      213: 3912117074496927819
+    second: animal_petting_26
+  - first:
+      213: -8258765378836458720
+    second: animal_petting_27
+  - first:
+      213: 1828465831538649517
+    second: animal_petting_28
+  - first:
+      213: -8339755378785082521
+    second: animal_petting_29
+  - first:
+      213: 2786551085679498185
+    second: animal_petting_30
+  - first:
+      213: 7661159767076493977
+    second: animal_petting_31
+  - first:
+      213: 6626742950433366075
+    second: animal_petting_32
+  - first:
+      213: 3643406761447826332
+    second: animal_petting_33
+  - first:
+      213: 2826722983222960010
+    second: animal_petting_34
+  - first:
+      213: 501209128487473164
+    second: animal_petting_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: animal_petting_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1580
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9906f124140893e4b82d0742707057f8
+      internalID: -4032257791434414050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_1
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 1580
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 577899a3894c51945b2397135ec18269
+      internalID: -1809524529997765484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_2
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 1580
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0cb8fbcfaf1a1248bbc53d92975d88b
+      internalID: -7437659866018500705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_3
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 1580
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfb9162b664732a41a45489ec87074cd
+      internalID: 2566054502294268085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_4
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 1580
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffea457b9584ce540a1a80ca9502176f
+      internalID: -854598576376403602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_5
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 1580
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e669ac1b2f66b594a8727997c888983a
+      internalID: 1530861679769961587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1264
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47248546739c8a747be8bb06cf32429f
+      internalID: 7264541125333514181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_7
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 1264
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a62ca8859f35ce145ae248222d704386
+      internalID: -6448827616682501715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_8
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 1264
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be784fc875b8cda40bfc87e287acab80
+      internalID: 6891250374504505922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_9
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 1264
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d9c186df066f4e48849635390e9dad2
+      internalID: 1135144402392585216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_10
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 1264
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 332002b8d2eb6874d920ab06eb6a04a5
+      internalID: -146282710918117888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_11
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 1264
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b69b723193545de4db9cf7f4294b2fb2
+      internalID: -6065813043467713190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 948
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52782c3cf27bce8419c1960b7d14309b
+      internalID: -7618947819671852904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_13
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 948
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 879a69b72d4e83044bdd7463a7fe5974
+      internalID: 1337078522689006498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_14
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 948
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a4fd3bd551768b4bb7f3700eb79701b
+      internalID: 2477900989437512769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_15
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 948
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 761d44f57cfb7bf4c911b53d579c9e29
+      internalID: 1043778436571130780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_16
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 948
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aaf3c385e000902419ebae8ac7fc6160
+      internalID: 7488100470862098882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_17
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 948
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 373fb5e148a2575429e994f3a858e268
+      internalID: 5390641648546882117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 632
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4379efe6b9c03e547a539e00304133e1
+      internalID: 1680170671280934311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_19
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 632
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cc9c05e7a6850d44b2f609779d4c72a
+      internalID: 3829132847144074765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_20
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 632
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 783ffe3176e8e454895a7b0f4dc0f7cc
+      internalID: 7391732365381100850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_21
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 632
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85a32682e4adfda4c92fc5c72724c4b1
+      internalID: -8877188208568724299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_22
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 632
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a38f81cd088bc284f9867eb4d1db8602
+      internalID: -6504006530620040821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_23
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 632
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13e33735e78b78d48b21d03f9a20ca4a
+      internalID: -2293903941935910193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 316
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f81a50454d48c754f8bb10f62699ef67
+      internalID: 4118952122624133032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_25
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 316
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1315d35bc4637c40811d559c0a1f51d
+      internalID: -4521094694746537834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_26
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 316
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ceb3da0fc2213c94eade26825398837e
+      internalID: 3912117074496927819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_27
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 316
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6776ae09a4edd42469d1a1070f65aa23
+      internalID: -8258765378836458720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_28
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 316
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81d0e9c58cdc7c34095904ec7c04b2c6
+      internalID: 1828465831538649517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_29
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 316
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d50297cc849170341b6050b89f06ec9b
+      internalID: -8339755378785082521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7890b0a0ef16a89428ed37e0681712f0
+      internalID: 2786551085679498185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_31
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 0
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f5cefffee2f6ef4ca0dc8e47182c0a5
+      internalID: 7661159767076493977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_32
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 0
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dee2a355442a32b4ab7668495a08154b
+      internalID: 6626742950433366075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_33
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 0
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 030883b25adffb54eab8cb944e4addc0
+      internalID: 3643406761447826332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_34
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 0
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00613503f0bd67b47a1ecab9da9c9306
+      internalID: 2826722983222960010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: animal_petting_35
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 0
+        width: 328
+        height: 316
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.36081013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26875b6fefcabe9409bfb81526e6a775
+      internalID: 501209128487473164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 41dff1c7646e47746a71fa947b5251b8
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      animal_petting_0: -4032257791434414050
+      animal_petting_1: -1809524529997765484
+      animal_petting_10: -146282710918117888
+      animal_petting_11: -6065813043467713190
+      animal_petting_12: -7618947819671852904
+      animal_petting_13: 1337078522689006498
+      animal_petting_14: 2477900989437512769
+      animal_petting_15: 1043778436571130780
+      animal_petting_16: 7488100470862098882
+      animal_petting_17: 5390641648546882117
+      animal_petting_18: 1680170671280934311
+      animal_petting_19: 3829132847144074765
+      animal_petting_2: -7437659866018500705
+      animal_petting_20: 7391732365381100850
+      animal_petting_21: -8877188208568724299
+      animal_petting_22: -6504006530620040821
+      animal_petting_23: -2293903941935910193
+      animal_petting_24: 4118952122624133032
+      animal_petting_25: -4521094694746537834
+      animal_petting_26: 3912117074496927819
+      animal_petting_27: -8258765378836458720
+      animal_petting_28: 1828465831538649517
+      animal_petting_29: -8339755378785082521
+      animal_petting_3: 2566054502294268085
+      animal_petting_30: 2786551085679498185
+      animal_petting_31: 7661159767076493977
+      animal_petting_32: 6626742950433366075
+      animal_petting_33: 3643406761447826332
+      animal_petting_34: 2826722983222960010
+      animal_petting_35: 501209128487473164
+      animal_petting_4: -854598576376403602
+      animal_petting_5: 1530861679769961587
+      animal_petting_6: 7264541125333514181
+      animal_petting_7: -6448827616682501715
+      animal_petting_8: 6891250374504505922
+      animal_petting_9: 1135144402392585216
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

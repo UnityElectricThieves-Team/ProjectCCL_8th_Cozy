@@ -25,6 +25,7 @@ Claude 세션을 여러 개 동시에 돌릴 때는 **세션마다 워크트리�
 - **워크트리에서는 Unity를 열지 않아요.** `Library/` 캐시가 없어서 전체 리임포트가 돌아요. Unity 확인은 `develop`에 머지한 뒤 메인 폴더에서 해요.
 - **씬·프리팹은 한 번에 한 세션만 만져요.** 워크트리는 세션끼리 폴더를 뺏는 문제는 없애 주지만, 같은 `.unity`를 두 곳에서 고치면 머지할 때 손으로 푸는 충돌은 그대로 나요.
 - **끝나면 메인 폴더에서 `--no-ff`로 머지하고 워크트리와 브랜치를 지워요.** 워크트리 브랜치는 origin에 올릴 필요가 없어요. 올라가는 건 `develop`이에요.
+- **메인 폴더에서 YAML 에셋(프리팹·씬 등)을 바꾸는 git 명령 전에는 Unity 쪽 사전작업을 먼저 해요.** 머지, pull, 브랜치 전환, 되돌리기 같은 명령이 여기에 들어요. 이런 쓰기는 Unity가 붙은 디스크에 바로 닿아서, Unity가 들고 있던 판이 덮어쓸 수 있어요. 절차와 되돌려도 되는 파일은 [asset-editing.md](unity/asset-editing.md)에 있어요.
 
 ## 변경사항 전파 방향
 
@@ -33,7 +34,7 @@ Claude 세션을 여러 개 동시에 돌릴 때는 **세션마다 워크트리�
 | 변경 종류 | 시작점 | 흐름 |
 |---|---|---|
 | 코드 (기능/리팩터) | `develop`에서 직접, 또는 `feature/*`로 격리 | (`feature/*` →) `develop` → `main` |
-| 개발 문서 (`Docs/Development/`, `CLAUDE.md`, `.claude/rules/`) | 코드와 같이 `develop` | `develop` → `main` |
+| 개발 문서 (`Docs/Development/`, `AI_INSTRUCTIONS.md`, `CLAUDE.md`, `AGENTS.md`, `.claude/rules/`) | 코드와 같이 `develop` | `develop` → `main` |
 | 급한 수정 | `hotfix/*` | 상황에 맞게 빠르게 |
 
 **기획·디자인 문서는 저장소에서 다루지 않아요.** 기획은 Figma와 Notion에서 작업하고 그쪽이 정답이에요.
@@ -56,6 +57,8 @@ Claude 세션을 여러 개 동시에 돌릴 때는 **세션마다 워크트리�
 - Unity Console에 에러 없는지 확인.
 - `git status`에서 의도치 않은 `.meta`나 `Project_Cozy/ProjectSettings/*` 변경이 묻어오지 않았는지 확인.
 - 큰 바이너리(임시 빌드 산출물 등)가 섞이지 않았는지 확인.
+- C# 코드 모양은 git 훅(`.githooks/pre-commit`)이 CSharpier로 검사해, 맞지 않으면 커밋을 막아요. 그러면 `dotnet csharpier format <파일>`로 맞춘 뒤 다시 스테이징하면 돼요. `Editor/` 스크립트도 검사해요(범위는 훅 스크립트에 있어요). 훅은 파일을 고치지 않고 검사만 해요 — 파일 일부만 골라 커밋할 때 훅이 고치면 고르지 않은 부분까지 섞이기 때문이에요. 사람이 고치든 AI가 고치든 같은 결과가 나오게 하려고, AI 도구의 훅이 아니라 git 훅에 걸었어요. 설치(PC마다 한 번)는 [DeveloperOnboarding.md](../../Docs/Development/DeveloperOnboarding.md) 5절.
+- 워크트리는 자기 체크아웃의 `.githooks/`를 써서, 훅이 들어오기 전에 갈라진 워크트리에서는 검사가 돌지 않아요. 그런 브랜치는 `develop`에 머지할 때(`pre-merge-commit`) 검사돼요.
 
 ## 커밋 메시지 컨벤션
 

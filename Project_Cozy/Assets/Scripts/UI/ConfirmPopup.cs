@@ -11,7 +11,7 @@ using UnityEngine;
 /// <see cref="Confirm"/>/<see cref="Cancel"/>에 건다. 다만 "대답하면 무엇을 할지"는 부른 쪽마다 달라서 <see cref="Show"/>로
 /// 코드가 넘긴다 — 인스펙터 배선 규칙의 예외이고, 이유는 .claude/rules/unity/ui-panels.md.
 ///
-/// 대답 없이 닫히면(ESC, 헤더의 X) 취소로 친다. 그래야 질문(<see cref="Show"/>)이면 부른 쪽이 늘 둘 중 하나의 대답을 받는다.
+/// 대답 없이 닫히면(ESC) 취소로 친다. 그래야 질문(<see cref="Show"/>)이면 부른 쪽이 늘 둘 중 하나의 대답을 받는다.
 /// </summary>
 [RequireComponent(typeof(UIPanel))]
 [DisallowMultipleComponent]
@@ -44,8 +44,10 @@ public sealed class ConfirmPopup : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (_panel != null) _panel.Closed -= OnPanelClosed;
-        if (Instance == this) Instance = null;
+        if (_panel != null)
+            _panel.Closed -= OnPanelClosed;
+        if (Instance == this)
+            Instance = null;
     }
 
     /// <summary>
@@ -54,45 +56,53 @@ public sealed class ConfirmPopup : MonoBehaviour
     /// </summary>
     public void Show(string messageId, Action onConfirm, Action onCancel = null)
     {
-        if (_waiting) Answer(false);
+        if (_waiting)
+            Answer(false);
 
         // ShowNotice가 숨긴 [취소]를 질문에서 되살린다. 앞 질문의 취소 콜백이 다시 팝업을 띄울 수 있어 Answer 뒤에 둔다.
-        if (_cancelButton != null) _cancelButton.SetActive(true);
+        if (_cancelButton != null)
+            _cancelButton.SetActive(true);
 
         _onConfirm = onConfirm;
         _onCancel = onCancel;
         _waiting = true;
-        if (_message != null) LocalizationManager.SetText(_message, messageId);
+        if (_message != null)
+            LocalizationManager.SetText(_message, messageId);
         UIManager.Instance?.Open(_panel);
 
         // 패널을 잠시 숨기는 중(장식 설치 모드 등)이면 열리지 않는다. 대답을 영영 못 받게 두지 않고 취소로 돌려준다.
-        if (!_panel.IsOpen) Answer(false);
+        if (!_panel.IsOpen)
+            Answer(false);
     }
 
     /// <summary>
     /// 대답이 필요 없는 안내를 띄운다. [취소]를 숨기고 [확인]만 남긴다 — 버튼 배치는 프리팹의 레이아웃 그룹이 맞춘다.
-    /// [확인]·ESC·X 어느 쪽으로 닫혀도 할 일이 없다.
+    /// [확인]·ESC 어느 쪽으로 닫혀도 할 일이 없다.
     /// </summary>
     public void ShowNotice(string messageId)
     {
         Show(messageId, null);
-        if (_cancelButton != null) _cancelButton.SetActive(false);
+        if (_cancelButton != null)
+            _cancelButton.SetActive(false);
     }
 
     // [확인]·[취소] 버튼의 OnClick()에 인스펙터로 거는 진입점.
     public void Confirm() => Answer(true);
+
     public void Cancel() => Answer(false);
 
-    // 대답 없이 닫혔다(ESC, X). 버튼으로 대답해 닫힌 경우는 이미 _waiting이 꺼져 있다.
+    // 대답 없이 닫혔다(ESC). 버튼으로 대답해 닫힌 경우는 이미 _waiting이 꺼져 있다.
     private void OnPanelClosed()
     {
-        if (_waiting) Answer(false);
+        if (_waiting)
+            Answer(false);
     }
 
     /// <summary>팝업을 먼저 닫고 나서 콜백을 부른다. 콜백이 다른 패널을 닫거나 열 때 모달이 이미 사라져 있어야 해서다.</summary>
     private void Answer(bool confirmed)
     {
-        if (!_waiting) return;
+        if (!_waiting)
+            return;
         _waiting = false;
         Action callback = confirmed ? _onConfirm : _onCancel;
         _onConfirm = null;
@@ -107,10 +117,13 @@ public sealed class ConfirmPopup : MonoBehaviour
     [ContextMenu("테스트: 팝업 띄우기")]
     private void EditorShowTest()
     {
-        if (!Application.isPlaying) return;
-        Show("UISettings.save_notice",
+        if (!Application.isPlaying)
+            return;
+        Show(
+            "UISettings.save_notice",
             () => Debug.Log($"[{nameof(ConfirmPopup)}] 테스트 — 확인"),
-            () => Debug.Log($"[{nameof(ConfirmPopup)}] 테스트 — 취소"));
+            () => Debug.Log($"[{nameof(ConfirmPopup)}] 테스트 — 취소")
+        );
     }
 #endif
 }

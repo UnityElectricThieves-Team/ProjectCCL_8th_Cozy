@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemDefinition
   id: deco_ovalframe
   icon: {fileID: 21300000, guid: 7ff948ea495c88d4e8e1cb34b7ce1b9a, type: 3}
-  price: 10
+  price: 400
   backgroundPrefab: {fileID: 0}
   decorationPrefab: {fileID: 3283460601752827511, guid: fdf696e82fbe18649ad8209fbabaabd5, type: 3}
-  placementKind: 0
+  placementKind: 1
+  supportRole: 0
+  surfaceInsetPx: 0

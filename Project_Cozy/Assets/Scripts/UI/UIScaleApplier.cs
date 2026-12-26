@@ -18,7 +18,8 @@ using UnityEngine;
 public sealed class UIScaleApplier : MonoBehaviour
 {
     [Tooltip("UI 크기를 걸 대상. 패널들의 공통 부모와 메뉴 바.")]
-    [SerializeField] private RectTransform[] _targets;
+    [SerializeField]
+    private RectTransform[] _targets;
 
     private SettingsManager _settings;
     private DraggablePanel[] _draggables;
@@ -29,7 +30,10 @@ public sealed class UIScaleApplier : MonoBehaviour
         _settings = SettingsManager.Instance;
         if (_settings == null)
         {
-            Debug.LogWarning($"[{nameof(UIScaleApplier)}] SettingsManager 없음 — UI 크기 설정을 적용하지 않습니다.", this);
+            Debug.LogWarning(
+                $"[{nameof(UIScaleApplier)}] SettingsManager 없음 — UI 크기 설정을 적용하지 않습니다.",
+                this
+            );
             return;
         }
 
@@ -39,7 +43,8 @@ public sealed class UIScaleApplier : MonoBehaviour
         {
             foreach (RectTransform target in _targets)
             {
-                if (target != null) found.AddRange(target.GetComponentsInChildren<DraggablePanel>(true));
+                if (target != null)
+                    found.AddRange(target.GetComponentsInChildren<DraggablePanel>(true));
             }
         }
         _draggables = found.ToArray();
@@ -50,23 +55,27 @@ public sealed class UIScaleApplier : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (_settings != null) _settings.GraphicsChanged -= Apply;
+        if (_settings != null)
+            _settings.GraphicsChanged -= Apply;
     }
 
     // GraphicsChanged는 다른 그래픽 값이 바뀔 때도 울리므로, 배율이 같으면 아무 일도 하지 않는다.
     private void Apply()
     {
         float scale = GraphicsScaleSteps.UI.ToScale(_settings.UIScaleStep);
-        if (Mathf.Approximately(scale, _applied)) return;
+        if (Mathf.Approximately(scale, _applied))
+            return;
         _applied = scale;
 
         if (_targets != null)
         {
             foreach (RectTransform target in _targets)
             {
-                if (target != null) target.localScale = new Vector3(scale, scale, 1f);
+                if (target != null)
+                    target.localScale = new Vector3(scale, scale, 1f);
             }
         }
-        foreach (DraggablePanel draggable in _draggables) draggable.ClampIntoCanvas();
+        foreach (DraggablePanel draggable in _draggables)
+            draggable.ClampIntoCanvas();
     }
 }
