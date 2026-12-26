@@ -65,7 +65,7 @@
 
 **장식 상품을 더하거나 빼거나 장식 프리팹의 그림을 바꾸면 메뉴 `Cozy/Art/장식 아틀라스 갱신`을 누릅니다** — 그림을 바꾼 장식이 가구(Support)면 상품 정의의 윗면 높이도 다시 맞춥니다. 이유는 위와 같고, 규약은 [.claude/rules/unity/decoration-placement.md](.claude/rules/unity/decoration-placement.md)에 있습니다.
 
-**마우스 커서는 한 곳에서만 걸고, 그 그림은 Cursor 타입으로 임포트합니다. 클릭 통과 중인 곳에서 OS 화살표가 보이는 것은 클릭이 바탕화면으로 간다는 신호라 고치지 않습니다** — 지금 어디서 거는지와 이유는 [.claude/rules/unity/ui-panels.md](.claude/rules/unity/ui-panels.md)의 마우스 커서 절에 있고, 커서 그림·창 코드·새 커서 코드를 다룰 때는 발화하지 않아 여기 한 줄 둡니다.
+**마우스 커서는 한 곳에서만 걸고, 그 그림은 Cursor 타입으로 임포트합니다. 클릭 통과 중인 곳에서 OS 화살표가 보이는 것은 클릭이 바탕화면으로 간다는 신호라 고치지 않습니다** — 지금 어디서 거는지와 이유는 [.claude/rules/unity/ui-panels.md](.claude/rules/unity/ui-panels.md)의 마우스 커서 절에 있고, 새 커서 그림을 넣는 순간과 창 코드·새 커서 코드를 다룰 때는 발화하지 않아 여기 한 줄 둡니다.
 
 **새 배경음악은 `Assets/Audio/BGM/`에, 효과음은 `Assets/Audio/SFX/`에 넣습니다** — 배경음악 폴더에만 Streaming 임포트 프리셋이 자동으로 걸려서, 배경음악을 다른 곳에 넣으면 곡 전체가 메모리에 풀려 상주합니다. 짧은 효과음은 일부러 기본 임포트를 씁니다. **새로 만드는 버튼(새 프리팹이든 기존 프리팹에 더하는 버튼이든)에는 `ButtonClickSfx`를 달고, Navigation은 None, Selected Color는 흰색으로 둡니다**(기본값이면 누른 뒤 어두운 색이 남습니다 — [ui-panels.md](.claude/rules/unity/ui-panels.md)). `ButtonClickSfx`를 달지 않는 버튼의 기준(확정음을 코드가 내는 버튼 등)과 이유, 곡 목록 규약은 [.claude/rules/unity/audio.md](.claude/rules/unity/audio.md)에 있고, 새 음원이나 새 버튼을 만드는 순간에는 발화하지 않아 여기 한 줄 둡니다.
 
@@ -126,7 +126,7 @@
 - `docs-conventions.md` — 문서·`AI_INSTRUCTIONS.md`·`CLAUDE.md`·`AGENTS.md`·rules를 쓸 때
 - `unity/csharp.md`, `unity/scenes.md`, `unity/prefabs.md`, `unity/ui-panels.md`, `unity/platform.md`, `unity/project-settings.md` — 해당 파일을 열 때
 - `unity/asset-editing.md` — 누가 어떤 Unity 파일을 고치는가(고장 날 가능성 기준의 세 등급, 사전작업 확인, 저장·에셋이 기대는 C# 바꾸기, 파일 옮기기, git 되돌리기, 게임 버전·TMP 폰트 예외, 캐릭터·장식 아틀라스는 갱신 메서드로만, `unity` CLI로 열린 에디터의 확인·편집 범위). Assets 아래 YAML 에셋·`.meta`, ProjectSettings를 열 때
-- `unity/art-assets.md` — 그림을 두는 곳과 참조하는 방식(그림은 `Assets/Art` 한 곳에, 인스펙터 직접 참조와 예외 둘, 안 쓰는 그림은 지우지 않고 `Art/Old`로·새 작업에서 참조하지 않음). UI 그림을 열 때
+- `unity/art-assets.md` — 그림을 두는 곳과 참조하는 방식(그림은 `Assets/Art` 한 곳에, 인스펙터 직접 참조와 예외 둘, 안 쓰는 그림은 지우지 않고 `Art/Old`로·새 작업에서 참조하지 않음). UI·월드 그림을 열 때
 - `unity/character-ground.md` — 캐릭터 지면·발 규약. Character 스크립트·캐릭터 프리팹·캐릭터 스프라이트 임포트 설정을 열 때
 - `unity/character-ownership.md` — 캐릭터 보유·배치 기록 규약(캐릭터는 씬에 두지 않음, 보유한 캐릭터는 모두 만들고 귀환은 숨기기, id는 저장 키라 불변, 첫 실행은 캐릭터 없이 튜토리얼로 시작, 등장은 뷰포트 확정 후, 해금은 구름 클릭·기준은 도감 정의(튜토리얼 해금만 예외), 도감은 `CharacterId`로 기록을 읽고, 귀환·소환은 `CharacterOwnership`의 메서드로만, 튜토리얼 동안 소녀 변신 금지를 잠시 푸는 정본). `CharacterOwnership`·`CharacterManager`·`CloudController`, 도감 컨트롤러·도감 데이터 모델, GameScene, 캐릭터·구름 프리팹을 열 때
 - `unity/character-affinity.md` — 캐릭터 친밀도 규약(누적값 하나·줄지 않음, 오르는 경로의 정본 — 튜토리얼의 시작값·올리기 포함, 저장은 CharacterOwnership이 오를 때마다, 복원은 이벤트 없이, 하트는 저장된 친밀도 기준). 친밀도 모듈·하트 지급·캐릭터 기록·상태 글자 스크립트를 열 때
