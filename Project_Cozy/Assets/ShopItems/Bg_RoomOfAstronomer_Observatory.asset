@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemDefinition
   id: bg_roomofastronomer_observatory
   icon: {fileID: 21300000, guid: 40ab81ed1557ced43a9c86f2d3dbc5ef, type: 3}
-  price: 10
+  price: 3000
   backgroundPrefab: {fileID: 8016288945543615667, guid: 6032a78ed2d468148aba3e0f4b8e3000, type: 3}
   decorationPrefab: {fileID: 0}
   placementKind: 0

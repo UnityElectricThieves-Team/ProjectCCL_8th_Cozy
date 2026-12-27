@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemDefinition
   id: bg_toyshop
   icon: {fileID: 21300000, guid: 8aac8c97832383e4da775b919063de0d, type: 3}
-  price: 10
+  price: 3000
   backgroundPrefab: {fileID: 3833586345535173338, guid: 0164be56e920a8f438680a0cf2f22916, type: 3}
   decorationPrefab: {fileID: 0}
   placementKind: 0

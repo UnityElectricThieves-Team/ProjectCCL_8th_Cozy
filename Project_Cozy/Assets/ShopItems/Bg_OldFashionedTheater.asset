@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemDefinition
   id: bg_oldfashionedtheater
   icon: {fileID: 21300000, guid: a627a70339fad6e43a887202768da19d, type: 3}
-  price: 10
+  price: 3000
   backgroundPrefab: {fileID: 5858006979666983432, guid: f1c594da4289cbf468eb4144a9c8c3cc, type: 3}
   decorationPrefab: {fileID: 0}
   placementKind: 0
