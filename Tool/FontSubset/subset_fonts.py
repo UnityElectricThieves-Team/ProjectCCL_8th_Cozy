@@ -1,4 +1,4 @@
-"""일본어·중국어 폰트에서 상용 글자와 게임이 쓰는 글자만 남긴 판을 만들고, 원본과 대조한다.
+"""일본어·중국어 폰트와 전역 대체 폰트에서 상용 글자와 게임이 쓰는 글자만 남긴 판을 만들고, 원본과 대조한다.
 
 준비: pip install fonttools==4.69.1
 사용: python -I subset_fonts.py <원본 폴더> <결과 폴더> <LocalizedStrings.json>
@@ -27,14 +27,19 @@ class Source(NamedTuple):
     output: str
     new_name: Optional[tuple] = None  # (패밀리, 스타일). None이면 원래 이름을 둔다.
     aliases: dict = {}  # {없는 글자: 대신 그릴 글자}
+    keep_glyph_ids: bool = False  # 글자 번호를 원본 그대로 둘지
 
 
 GOOGLE = "https://raw.githubusercontent.com/google/fonts/main/ofl/zenmarugothic/"
 LXGW = "https://github.com/lxgw/975Yuan/releases/download/26.07.26/"
+NOTO = "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/OTF/Korean/"
 GENSEN = "https://raw.githubusercontent.com/ButTaiwan/gensen-font/HEAD/otf/TW/"
 
 # Zen Maru에는 전각 물결표(U+FF5E)가 없고, 모양이 같은 〜(U+301C)만 있다.
 WAVE_DASH = {0xFF5E: 0x301C}
+
+# 전역 대체 폰트. 어느 언어 화면에서든 쓰이므로 모든 언어의 글자를 남긴다.
+FALLBACK = "fallback"
 
 # LXGW는 라이선스(OFL의 예약 이름)상 고친 판에 원래 이름을 쓸 수 없어 이름을 바꾼다.
 SOURCES = [
@@ -56,6 +61,10 @@ SOURCES = [
     Source("zh-Hant", "GenSenRounded2TW-B.otf", GENSEN + "GenSenRounded2TW-B.otf",
            "050f9ebf394faab3c0ba59092ae3e4b6686b349eadb3018d76d385c5829a1267",
            "GenSenRounded2TW-B.otf"),
+    # 이미 만들어 둔 폰트 에셋이 글자 번호를 저장하고 있어, 번호가 바뀌면 에디터에서 다른 글자가 나온다.
+    Source(FALLBACK, "NotoSansCJKkr-Regular.otf", NOTO + "NotoSansCJKkr-Regular.otf",
+           "6bcb2a0703aa137e874fc2dffa85f6c21ba9a67fa329e81b8c801663af7e992a",
+           "NotoSansCJKkr-Regular.otf", keep_glyph_ids=True),
 ]
 
 # 설정의 언어 드롭다운에 적힌 이름. 번역 표가 아니라 UIPanel_Settings.prefab에 있고, 현재 언어의 폰트로 그려진다.
@@ -88,6 +97,8 @@ COMMON = {
     # Big5 상용 한자 + 기호
     "zh-Hant": double_byte_chars("cp950", range(0xA1, 0xC7), [*range(0x40, 0x7F), *range(0xA1, 0xFF)]),
 }
+# 위 세 언어의 글자 + KS X 1001의 한글과 기호
+COMMON[FALLBACK] = set().union(*COMMON.values(), double_byte_chars("euc_kr", range(0xA1, 0xC9), range(0xA1, 0xFF)))
 
 
 def game_chars(strings_path):
@@ -96,10 +107,12 @@ def game_chars(strings_path):
         rows = json.load(f)["strings"].values()
     used = {lang: {ord(c) for c in LANGUAGE_NAMES} for lang in COMMON}
     for row in rows:
-        for lang in used:
-            cell = row.get(lang) or ""
-            text = cell if isinstance(cell, str) else cell.get("text", "")
-            used[lang].update(ord(c) for c in text if c >= " ")
+        for lang, cell in row.items():
+            text = cell if isinstance(cell, str) else (cell or {}).get("text", "")
+            chars = {ord(c) for c in text if c >= " "}
+            used[FALLBACK] |= chars
+            if lang in used:
+                used[lang] |= chars
     return used
 
 
@@ -125,6 +138,7 @@ def make_subset(source, source_path, output_path, wanted):
     options.name_IDs = ["*"]
     options.name_languages = ["*"]
     options.notdef_outline = True
+    options.retain_gids = source.keep_glyph_ids
     font = subset.load_font(source_path, options)
     for table in font["cmap"].tables:
         if table.isUnicode():
@@ -156,6 +170,8 @@ def compare_with_source(source, source_path, output_path, wanted):
         if drawn(after, glyphs_after, name)
         != drawn(before, glyphs_before, cmap_before.get(c) or cmap_before[source.aliases[c]])
     ]
+    if source.keep_glyph_ids:
+        changed += [c for c in cmap_after if after.getGlyphID(cmap_after[c]) != before.getGlyphID(cmap_before[c])]
     return lost, changed
 
 
