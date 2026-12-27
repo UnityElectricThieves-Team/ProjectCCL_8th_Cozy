@@ -280,15 +280,9 @@ public class WindowManager : MonoBehaviour
         if (!TryAcquireHwnd())
             return;
 
-        if (_borderless)
-            ApplyBorderless();
-
-        // DWM 투명 배경 (고정 ON). Borderless 다음, AOT 이전에 적용.
-        ApplyTransparentBackground();
-        CutCornerPixel();
-
-        if (_alwaysOnTop)
-            ApplyAlwaysOnTop();
+        ApplyWindowLook();
+        if (Screen.fullScreenMode != FullScreenMode.Windowed)
+            StartCoroutine(ReturnToWindowed());
 
         // Maximize는 윈도우가 실제로 표시된 뒤 적용해야 안정적이라 코루틴으로 지연.
         // (즉시 호출하면 위치/크기가 잡히지 않는 경우가 있다.)
@@ -342,6 +336,39 @@ public class WindowManager : MonoBehaviour
     void OnDestroy() => UninstallWndProc();
 
     void OnApplicationQuit() => UninstallWndProc();
+
+    void ApplyWindowLook()
+    {
+        if (_borderless)
+            ApplyBorderless();
+
+        // DWM 투명 배경 (고정 ON). Borderless 다음, AOT 이전에 적용.
+        ApplyTransparentBackground();
+        CutCornerPixel();
+
+        if (_alwaysOnTop)
+            ApplyAlwaysOnTop();
+    }
+
+    /// <summary>
+    /// 전체 화면으로 켜졌으면 창 모드로 되돌린다. Unity는 전체 화면 여부를 PC에 저장해 두고 다음 실행에 다시 쓴다.
+    /// 예전 버전에서 Alt+Enter로 전체 화면이 된 PC는 단축키를 막은 지금 스스로 돌아올 길이 없다.
+    ///
+    /// 전환할 때 Unity가 창 스타일을 새로 쓰므로, 끝난 뒤 창 모습을 다시 건다.
+    /// 정책 레이어의 첫 배치(ViewportScreenSettings.Start)보다 먼저 끝나야 창이 작업 영역에 놓인다.
+    /// </summary>
+    IEnumerator ReturnToWindowed()
+    {
+        Screen.fullScreenMode = FullScreenMode.Windowed;
+        yield return null;
+        while (Screen.fullScreenMode != FullScreenMode.Windowed)
+            yield return null;
+        yield return null;
+
+        ApplyWindowLook();
+        // Unity가 클릭 통과 비트를 지웠을 수 있어 캐시를 실제 값에 맞춘다.
+        _isClickThroughOn = (GetWindowLong(_hwnd, GWL_EXSTYLE) & WS_EX_TRANSPARENT) != 0;
+    }
 
     // ===== Borderless =====
     void ApplyBorderless()
