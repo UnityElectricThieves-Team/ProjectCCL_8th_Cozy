@@ -310,6 +310,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   _stringId: UICredits.role.sound
+  _outlineStyle: {fileID: 0}
+  _lineHeightRatio: 1
 --- !u!114 &4497888103331384316
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -481,7 +483,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "Unity   \xB7   Suno (Music)\n\uD559\uAD50\uC548\uC2EC \uB098\uB4E4\uC774
-    \xA9 KERIS   \xB7   Noto Sans \xA9 Adobe (OFL 1.1)"
+    \xA9 KERIS   \xB7   Noto Sans \xA9 Adobe (OFL 1.1)\nBalsamiq Sans   \xB7   Zen
+    Maru Gothic (OFL 1.1)\nLXGW 975 Yuan SC   \xB7   GenSen Rounded (OFL 1.1)"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a589948ac1718674883f0a8d894798c7, type: 2}
   m_sharedMaterial: {fileID: 3497757726360816456, guid: a589948ac1718674883f0a8d894798c7, type: 2}
@@ -704,6 +707,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   _stringId: UICredits.tools
+  _outlineStyle: {fileID: 0}
+  _lineHeightRatio: 1
 --- !u!1 &1849640306955696886
 GameObject:
   m_ObjectHideFlags: 0
@@ -856,6 +861,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   _stringId: UICredits.role.environment_art
+  _outlineStyle: {fileID: 0}
+  _lineHeightRatio: 1
 --- !u!114 &5445723718058553373
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1028,6 +1035,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   _stringId: UICredits.role.character_art
+  _outlineStyle: {fileID: 0}
+  _lineHeightRatio: 1
 --- !u!114 &1688541934968790852
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1813,6 +1822,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   _stringId: UICredits.role.planning
+  _outlineStyle: {fileID: 0}
+  _lineHeightRatio: 1
 --- !u!114 &6534520550715201319
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2297,6 +2308,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   _stringId: UICredits.role.ui_art
+  _outlineStyle: {fileID: 0}
+  _lineHeightRatio: 1
 --- !u!114 &3214907411936810687
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2468,6 +2481,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   _stringId: UICredits.thanks
+  _outlineStyle: {fileID: 0}
+  _lineHeightRatio: 1
 --- !u!1 &7476851816678862334
 GameObject:
   m_ObjectHideFlags: 0
@@ -2620,6 +2635,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   _stringId: UICredits.role.development
+  _outlineStyle: {fileID: 0}
+  _lineHeightRatio: 1
 --- !u!114 &2245675159883566229
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3304,7 +3321,7 @@ MonoBehaviour:
     m_Top: 32
     m_Bottom: 32
   m_ChildAlignment: 4
-  m_Spacing: 12
+  m_Spacing: 10
   m_ChildForceExpandWidth: 1
   m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 1

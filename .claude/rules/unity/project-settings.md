@@ -28,3 +28,7 @@ ProjectSettings는 사용자가 Unity에서 고친다. 예외는 게임 버전 �
 - `ProjectSettings.asset` — Player Settings, Quality 등 변경 시
 - `URP*GraphicsSettings.asset` — 렌더 파이프라인 설정 변경 시
 - `InputManager.asset` — Input System과 무관한 레거시 입력 설정. New Input System 사용 중이므로 변경되면 의도된 건지 의심할 것.
+
+## 일부러 이렇게 둔 값
+
+- **Player의 Allow Fullscreen Switch는 끈다.** 켜 두면 Alt+Enter로 게임이 전체 화면이 된다. 실수로 누른 플레이어는 무엇을 눌렀는지 몰라 되돌리기 어렵다. 바탕화면에 떠 있는 게임이라 전체 화면으로 바꿀 일도 없다. Unity는 전체 화면 여부를 PC에 저장해 두고 다음 실행에 다시 쓰므로, 예전 버전에서 전체 화면이 된 PC는 게임을 켤 때 `WindowManager`가 창 모드로 되돌린다.

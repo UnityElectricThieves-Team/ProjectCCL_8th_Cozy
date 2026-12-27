@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: eb7b3f491acd0cd4388c0f7bbf7fb296
+guid: 4fbce6e8318d7c9449b8f53e349c555f
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - Noto Sans TC
+  - Balsamiq Sans
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0

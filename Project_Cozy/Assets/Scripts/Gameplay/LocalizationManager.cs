@@ -253,7 +253,7 @@ public sealed class LocalizationManager : MonoBehaviour
     // 텍스트들이 처음 그려지기 전에 폰트 기본값을 넣는다.
     private void ApplyFontDefaults()
     {
-        foreach (var font in LinkedFonts())
+        foreach (var font in StyledFonts())
         {
             if (_strings.TryGetFont(font.name, out var style))
                 LocalizationTextStyler.ApplyDefaults(font, style);
@@ -263,7 +263,7 @@ public sealed class LocalizationManager : MonoBehaviour
         foreach (var fontName in _strings.FontNames)
         {
             if (FindFont(fontName) == null)
-                Warn($"'fonts'의 '{fontName}'은 이 매니저에 연결된 폰트가 아님 — 쓰이지 않습니다.");
+                Warn($"'fonts'의 '{fontName}'은 언어별 폰트도 전역 대체 폰트도 아님 — 쓰이지 않습니다.");
         }
     }
 
@@ -271,7 +271,7 @@ public sealed class LocalizationManager : MonoBehaviour
     {
         if (fontName == null)
             return null;
-        foreach (var font in LinkedFonts())
+        foreach (var font in StyledFonts())
         {
             if (font.name == fontName)
                 return font;
@@ -279,8 +279,9 @@ public sealed class LocalizationManager : MonoBehaviour
         return null;
     }
 
-    // 언어별 대표 폰트와, 거기에 연결된 굵은 폰트. 굵은 글자는 그 폰트로 그려지므로 기본값도 따로 필요하다.
-    private IEnumerable<TMP_FontAsset> LinkedFonts()
+    // 'fonts' 기본값을 받는 폰트. 언어별 대표 폰트와 거기에 연결된 굵은 폰트, 그리고 TMP 전역 대체 폰트다.
+    // 굵은 글자와 대표 폰트에 없는 글자는 각각 그 폰트로 그려지므로 기본값도 따로 필요하다.
+    private IEnumerable<TMP_FontAsset> StyledFonts()
     {
         var seen = new HashSet<TMP_FontAsset>();
         foreach (
@@ -301,6 +302,13 @@ public sealed class LocalizationManager : MonoBehaviour
             var bold = font.fontWeightTable[BoldWeightIndex].regularTypeface;
             if (bold != null && seen.Add(bold))
                 yield return bold;
+        }
+        if (TMP_Settings.fallbackFontAssets == null)
+            yield break;
+        foreach (var fallback in TMP_Settings.fallbackFontAssets)
+        {
+            if (fallback != null && seen.Add(fallback))
+                yield return fallback;
         }
     }
 
