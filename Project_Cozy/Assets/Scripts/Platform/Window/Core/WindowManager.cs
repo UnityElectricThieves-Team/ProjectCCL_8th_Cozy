@@ -19,6 +19,7 @@ using UnityEngine.EventSystems;
 /// 고정 기능 (항상 ON):
 ///   - DWM 투명 배경 (WS_EX_LAYERED + DwmExtendFrameIntoClientArea)
 ///     ※ Unity 카메라 clear color가 검정(0,0,0)이어야 작동.
+///   - 창 모양에서 왼쪽 위 1픽셀 빼기 (뒤의 브라우저가 "가려졌다"고 보고 영상을 멈추지 않게)
 ///   - PC 종료·로그오프 신호 받기 (WndProc → <see cref="SessionEnding"/>)
 ///
 /// 토글 변경은 부팅 시 1회만 반영 (런타임 변경 미지원).
@@ -147,6 +148,11 @@ public class WindowManager : MonoBehaviour
     const uint WM_EXITSIZEMOVE = 0x0232;
     const uint WM_ENDSESSION = 0x0016;
 
+    const int RGN_DIFF = 4;
+
+    // 창 모양으로 쓸 네모의 한 변. 창보다 늘 커야 한다. 이보다 큰 창은 넘친 부분이 잘린다.
+    const int WindowShapeExtentPx = 20000;
+
     // ===== Win32 구조체 =====
     [StructLayout(LayoutKind.Sequential)]
     struct MARGINS
@@ -224,6 +230,18 @@ public class WindowManager : MonoBehaviour
     [DllImport("dwmapi.dll")]
     static extern int DwmExtendFrameIntoClientArea(IntPtr hwnd, ref MARGINS pMarInset);
 
+    [DllImport("user32.dll")]
+    static extern int SetWindowRgn(IntPtr hwnd, IntPtr hRgn, bool bRedraw);
+
+    [DllImport("gdi32.dll")]
+    static extern IntPtr CreateRectRgn(int left, int top, int right, int bottom);
+
+    [DllImport("gdi32.dll")]
+    static extern int CombineRgn(IntPtr hrgnDst, IntPtr hrgnSrc1, IntPtr hrgnSrc2, int iMode);
+
+    [DllImport("gdi32.dll")]
+    static extern bool DeleteObject(IntPtr hObject);
+
     // ===== WndProc 서브클래싱용 static 상태 =====
     // OS에 함수 포인터로 넘기는 델리게이트와 그 콜백이 접근하는 데이터는 static이어야 한다.
     // 인스턴스 필드만 두면 GC가 델리게이트를 수거한 뒤 OS가 호출할 때 액세스 위반.
@@ -267,6 +285,7 @@ public class WindowManager : MonoBehaviour
 
         // DWM 투명 배경 (고정 ON). Borderless 다음, AOT 이전에 적용.
         ApplyTransparentBackground();
+        CutCornerPixel();
 
         if (_alwaysOnTop)
             ApplyAlwaysOnTop();
@@ -354,6 +373,27 @@ public class WindowManager : MonoBehaviour
             cyBottomHeight = -1,
         };
         DwmExtendFrameIntoClientArea(_hwnd, ref m);
+    }
+
+    // ===== 창 모양 =====
+    /// <summary>
+    /// 창 모양(그려지고 클릭되는 범위)에서 왼쪽 위 1픽셀을 뺀다. ApplyRegion이 정하는 창의 위치·크기와는 다르다.
+    ///
+    /// 크롬 계열 브라우저는 네모난 큰 창이 앞에 있으면 투명해도 자기가 다 가려졌다고 보고 영상을 멈춘다.
+    /// 모양이 네모가 아니면 가리는 창으로 치지 않는다. 한 행을 통째로 빼면 다시 네모가 되어 소용없다.
+    ///
+    /// 모양의 좌표는 창의 왼쪽 위가 기준이라, 창을 옮기거나 크기를 바꿔도 다시 걸 필요가 없다.
+    /// </summary>
+    void CutCornerPixel()
+    {
+        IntPtr shape = CreateRectRgn(0, 0, WindowShapeExtentPx, WindowShapeExtentPx);
+        IntPtr corner = CreateRectRgn(0, 0, 1, 1);
+        CombineRgn(shape, shape, corner, RGN_DIFF);
+        DeleteObject(corner);
+
+        // 성공하면 Windows가 shape를 소유하므로 지우지 않는다.
+        if (SetWindowRgn(_hwnd, shape, true) == 0)
+            DeleteObject(shape);
     }
 
     // ===== Always On Top =====
