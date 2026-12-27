@@ -32,3 +32,4 @@ ProjectSettings는 사용자가 Unity에서 고친다. 예외는 게임 버전 �
 ## 일부러 이렇게 둔 값
 
 - **Player의 Allow Fullscreen Switch는 끈다.** 켜 두면 Alt+Enter로 게임이 전체 화면이 된다. 실수로 누른 플레이어는 무엇을 눌렀는지 몰라 되돌리기 어렵다. 바탕화면에 떠 있는 게임이라 전체 화면으로 바꿀 일도 없다. Unity는 전체 화면 여부를 PC에 저장해 두고 다음 실행에 다시 쓰므로, 예전 버전에서 전체 화면이 된 PC는 게임을 켤 때 `WindowManager`가 창 모드로 되돌린다.
+- **Company Name과 Product Name은 저장 폴더 경로에 들어간다.** 어느 쪽이든 바꾸면 이미 하던 사람의 진행이 처음으로 돌아가므로, `GameDataPaths`가 옛 이름의 폴더에서 이어받게 한 뒤에 바꾼다. 처음 이름은 `DefaultCompany`·`Project_Cozy`였다.

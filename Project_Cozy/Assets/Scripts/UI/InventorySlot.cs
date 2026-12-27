@@ -11,9 +11,9 @@ using UnityEngine.UI;
 /// 무엇을 할지는 받는 쪽(<see cref="InventoryModeController"/>)이 정하고, 슬롯은 판단하지 않는다.
 /// 루트 Button의 OnClick을 인스펙터로 <see cref="OnClicked"/>에 걸고, 알릴 곳은 <see cref="Bind"/>로 받는다(<see cref="ShopItemSlot"/>과 같은 방식).
 ///
-/// 모드 중 커서를 올리면 그림만 붉게 어두워진다(#640000 + 투명도 30%). 같은 그림을 그 색·알파로 위에 덮는 자식 Image(<see cref="_hoverTint"/>)다 —
-/// 불투명 픽셀 위의 알파 0.3 덮기는 0.3 비율 섞기와 같아 셰이더가 필요 없고, 슬롯 바탕이 불투명해 반투명이 옅게 나오는 문제도 없다.
-/// 색은 "포인터가 안에 있음 && 슬롯 입력 허용"으로 값이 바뀔 때마다 다시 계산한다. 포인터가 머문 채 모드가 끝나거나
+/// 모드 중 커서를 올리면 그림만 붉게 어두워진다(기획: #640000 + 투명도 30%). 같은 그림을 색·알파로 위에 덮는 자식 Image(<see cref="_hoverTint"/>)다.
+/// Image 색은 그림 색에 곱해지고 Linear로 섞여, 기획 수치를 그대로 넣으면 화면에 놓인 장식보다 옅으므로, 프리팹에는 비슷해 보이게 맞춘 색을 넣는다.
+/// 호버 색을 켤지는 "포인터가 안에 있음 && 슬롯 입력 허용"으로 값이 바뀔 때마다 다시 계산한다. 포인터가 머문 채 모드가 끝나거나
 /// 팝업이 뜨거나 칸이 재사용되면 enter/exit가 오지 않으므로, 들어올 때 한 번만 판단하면 색이 남거나 사라진다.
 /// 허용 여부는 슬롯 클릭을 받는 <see cref="InventoryModeController"/>가 정해 알린다.
 ///
@@ -29,7 +29,7 @@ public sealed class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointe
     [SerializeField]
     private TMP_Text _countText;
 
-    [Tooltip("모드 중 호버 색. ItemThumbnail 위에 같은 크기로 덮는 Image(색 #640000, 알파 0.3, Raycast Target 끔).")]
+    [Tooltip("모드 중 호버 색. ItemThumbnail 위에 같은 크기로 덮는 Image(Raycast Target 끔).")]
     [SerializeField]
     private Image _hoverTint;
 

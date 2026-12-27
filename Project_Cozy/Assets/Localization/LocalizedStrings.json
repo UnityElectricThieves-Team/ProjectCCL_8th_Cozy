@@ -380,11 +380,11 @@
       "zh-Hant": "不顯示"
     },
     "UISettings.option.ready_glow_until_transform": {
-      "ko-KR": "변신할 때까지 반짝이기",
-      "en-US": "Until Transformed",
-      "ja-JP": "変身するまで光る",
-      "zh-Hans": "闪烁至变身",
-      "zh-Hant": "閃爍至變身"
+      "ko-KR": "항상 반짝이기",
+      "en-US": "Always Glow",
+      "ja-JP": "常に光る",
+      "zh-Hans": "始终闪烁",
+      "zh-Hant": "持續閃爍"
     },
     "UISettings.option.ready_glow_hover": {
       "ko-KR": "마우스를 올릴 때만",
@@ -392,6 +392,13 @@
       "ja-JP": "マウスを乗せた時だけ",
       "zh-Hans": "仅鼠标悬停时",
       "zh-Hant": "僅滑鼠懸停時"
+    },
+    "UISettings.option.ready_glow_ten_seconds": {
+      "ko-KR": "10초간 반짝이다 멈춤",
+      "en-US": "Glow for 10 Seconds",
+      "ja-JP": "10秒間だけ光る",
+      "zh-Hans": "闪烁10秒后停止",
+      "zh-Hant": "閃爍10秒後停止"
     },
     "UISettings.option.ready_glow_off": {
       "ko-KR": "반짝이지 않기",
@@ -417,7 +424,7 @@
     "UISettings.button.feedback": {
       "ko-KR": "버그&피드백",
       "en-US": "Bugs &\nFeedback",
-      "ja-JP": "不具合報告・ご意見",
+      "ja-JP": "不具合報告・\nご意見",
       "zh-Hans": "Bug与反馈",
       "zh-Hant": "錯誤回報與建議"
     },

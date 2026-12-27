@@ -360,6 +360,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   _stringId: UISettings.button.reset_game
   _outlineStyle: {fileID: 0}
+  _lineHeightRatio: 1
 --- !u!1 &474618108156098621
 GameObject:
   m_ObjectHideFlags: 0
@@ -1599,6 +1600,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   _stringId: UISettings.button.quit
   _outlineStyle: {fileID: 0}
+  _lineHeightRatio: 1
 --- !u!1 &3369352038961383518
 GameObject:
   m_ObjectHideFlags: 0
@@ -1751,6 +1753,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   _stringId: UISettings.button.reset
   _outlineStyle: {fileID: 0}
+  _lineHeightRatio: 1
 --- !u!1 &3701363542655850711
 GameObject:
   m_ObjectHideFlags: 0
@@ -1904,6 +1907,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   _stringId: UISettings.save_notice
   _outlineStyle: {fileID: 0}
+  _lineHeightRatio: 1
 --- !u!114 &2478458463949142086
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2076,6 +2080,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   _stringId: UISettings.button.save
   _outlineStyle: {fileID: 0}
+  _lineHeightRatio: 1
 --- !u!1 &4522699666673774096
 GameObject:
   m_ObjectHideFlags: 0
@@ -2841,6 +2846,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   _stringId: UISettings.button.feedback
   _outlineStyle: {fileID: 0}
+  _lineHeightRatio: 1
 --- !u!1 &5708830595500689423
 GameObject:
   m_ObjectHideFlags: 0
@@ -3139,6 +3145,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   _stringId: UISettings.tab.graphics
   _outlineStyle: {fileID: 0}
+  _lineHeightRatio: 1
 --- !u!1 &6922508982938991911
 GameObject:
   m_ObjectHideFlags: 0
@@ -3291,6 +3298,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   _stringId: UISettings.tab.sound
   _outlineStyle: {fileID: 0}
+  _lineHeightRatio: 1
 --- !u!1 &7016411053273407432
 GameObject:
   m_ObjectHideFlags: 0
@@ -3443,6 +3451,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   _stringId: UISettings.button.credit
   _outlineStyle: {fileID: 0}
+  _lineHeightRatio: 1
 --- !u!1 &7060158596465744809
 GameObject:
   m_ObjectHideFlags: 0
@@ -3595,6 +3604,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   _stringId: UISettings.tab.general
   _outlineStyle: {fileID: 0}
+  _lineHeightRatio: 1
 --- !u!1 &7300567027924687433
 GameObject:
   m_ObjectHideFlags: 0
@@ -5085,8 +5095,12 @@ PrefabInstance:
       value: 0.86
       objectReference: {fileID: 0}
     - target: {fileID: 8821010863358326591, guid: ecf8c0a05abd6fd46bdf72af3c89037b, type: 3}
+      propertyPath: m_Options.m_Options.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8821010863358326591, guid: ecf8c0a05abd6fd46bdf72af3c89037b, type: 3}
       propertyPath: m_Options.m_Options.Array.data[0].m_Text
-      value: "\uC88C\uD074\uB9AD\uD560 \uB54C\uAE4C\uC9C0 \uBC18\uC9DD\uC774\uAE30"
+      value: "\uD56D\uC0C1 \uBC18\uC9DD\uC774\uAE30"
       objectReference: {fileID: 0}
     - target: {fileID: 8821010863358326591, guid: ecf8c0a05abd6fd46bdf72af3c89037b, type: 3}
       propertyPath: m_Options.m_Options.Array.data[1].m_Text
@@ -5094,7 +5108,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8821010863358326591, guid: ecf8c0a05abd6fd46bdf72af3c89037b, type: 3}
       propertyPath: m_Options.m_Options.Array.data[2].m_Text
+      value: "10\uCD08\uAC04 \uBC18\uC9DD\uC774\uB2E4 \uBA48\uCDA4"
+      objectReference: {fileID: 0}
+    - target: {fileID: 8821010863358326591, guid: ecf8c0a05abd6fd46bdf72af3c89037b, type: 3}
+      propertyPath: m_Options.m_Options.Array.data[3].m_Text
       value: "\uBC18\uC9DD\uC774\uC9C0 \uC54A\uAE30"
+      objectReference: {fileID: 0}
+    - target: {fileID: 8821010863358326591, guid: ecf8c0a05abd6fd46bdf72af3c89037b, type: 3}
+      propertyPath: m_Options.m_Options.Array.data[3].m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8821010863358326591, guid: ecf8c0a05abd6fd46bdf72af3c89037b, type: 3}
+      propertyPath: m_Options.m_Options.Array.data[3].m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8821010863358326591, guid: ecf8c0a05abd6fd46bdf72af3c89037b, type: 3}
+      propertyPath: m_Options.m_Options.Array.data[3].m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8821010863358326591, guid: ecf8c0a05abd6fd46bdf72af3c89037b, type: 3}
+      propertyPath: m_Options.m_Options.Array.data[3].m_Color.r
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8821010863358326591, guid: ecf8c0a05abd6fd46bdf72af3c89037b, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.size

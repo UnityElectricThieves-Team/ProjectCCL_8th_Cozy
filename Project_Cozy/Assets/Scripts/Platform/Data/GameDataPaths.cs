@@ -20,11 +20,14 @@ public static class GameDataPaths
     /// <summary>정식 이름을 정하기 전의 Product Name. 그때 만든 저장 폴더와 자동 실행 등록을 찾을 때만 쓴다.</summary>
     public const string LegacyProductName = "Project_Cozy";
 
+    // 정식 이름을 정하기 전의 Company Name(Unity 기본값). 그때 만든 저장 폴더를 찾을 때만 쓴다.
+    private const string LegacyCompanyName = "DefaultCompany";
+
     // ── 배포 데이터 (읽기 전용, 암호화) ──
     public static string CollectionData => StreamingAssetsPaths.GetPath("CollectionData/collection.dat");
 
     // ── 유저 데이터 (쓰기) ──
-    // persistentDataPath는 Product Name을 따라가므로, 이름을 바꾸면 저장 폴더도 바뀐다.
+    // persistentDataPath는 Company Name과 Product Name을 따라가므로, 둘 중 하나만 바꿔도 저장 폴더가 바뀐다.
     private static string _saveRoot;
     private static string SaveRoot => _saveRoot ??= PrepareSaveRoot();
 
@@ -47,9 +50,8 @@ public static class GameDataPaths
     private static string PrepareSaveRoot()
     {
         string root = Path.Combine(Application.persistentDataPath, "SaveData");
-        string companyRoot = Path.GetDirectoryName(Application.persistentDataPath);
-        string legacyRoot = Path.Combine(companyRoot, LegacyProductName, "SaveData");
-        if (Directory.Exists(root) || !Directory.Exists(legacyRoot))
+        string legacyRoot = Directory.Exists(root) ? null : FindLegacySaveRoot();
+        if (legacyRoot == null)
             return root;
 
         try
@@ -70,5 +72,22 @@ public static class GameDataPaths
             Debug.LogWarning($"[{nameof(GameDataPaths)}] 옛 저장을 옮기지 못해 옛 폴더를 씁니다: {e.Message}");
             return legacyRoot;
         }
+    }
+
+    // 옛 이름으로 만든 저장 폴더. 둘 다 남아 있으면 나중에 쓰던 쪽(제품 이름이 지금과 같은 폴더)을 고른다. 없으면 null.
+    private static string FindLegacySaveRoot()
+    {
+        // 제품 폴더 이름은 Unity가 금지 문자를 바꿔 쓴 것이라, Product Name 대신 지금 경로에서 가져온다.
+        string productFolder = Path.GetFileName(Application.persistentDataPath);
+        string companyParent = Path.GetDirectoryName(Path.GetDirectoryName(Application.persistentDataPath));
+        string legacyCompanyRoot = Path.Combine(companyParent, LegacyCompanyName);
+
+        foreach (string product in new[] { productFolder, LegacyProductName })
+        {
+            string candidate = Path.Combine(legacyCompanyRoot, product, "SaveData");
+            if (Directory.Exists(candidate))
+                return candidate;
+        }
+        return null;
     }
 }

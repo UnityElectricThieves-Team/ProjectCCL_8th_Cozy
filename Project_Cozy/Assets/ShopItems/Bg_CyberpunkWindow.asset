@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemDefinition
   id: bg_cyberpunkwindow
   icon: {fileID: 21300000, guid: c3ecb7245e2ed68429fdd4fed3069ce6, type: 3}
-  price: 10
+  price: 3000
   backgroundPrefab: {fileID: 4011469467177500995, guid: e0d5469646ba32f4db10fd1f3481a8fa, type: 3}
   decorationPrefab: {fileID: 0}
   placementKind: 0
