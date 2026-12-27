@@ -43,17 +43,23 @@ public enum CountVisibility
     Hidden,
 }
 
-/// <summary>소녀로 변신할 수 있는 고양이를 언제 반짝이게 할지. 설정 패널 드롭다운의 옵션 순서와 같아야 한다.</summary>
+/// <summary>
+/// 소녀로 변신할 수 있는 고양이를 언제 반짝이게 할지. 숫자가 그대로 저장되므로 바꾸거나 다시 쓰지 않는다.
+/// 드롭다운에 보이는 순서는 설정 패널(<see cref="SettingsPanelContentController"/>)이 따로 정한다.
+/// </summary>
 public enum ReadyGlowMode
 {
     /// <summary>변신할 수 있게 되면 소녀로 변신할 때까지 반짝인다. 좌클릭해도 멈추지 않는다.</summary>
-    UntilTransformed,
+    UntilTransformed = 0,
 
     /// <summary>변신할 수 있는 고양이에 마우스를 올린 동안만 반짝인다. 좌클릭해도 멈추지 않는다.</summary>
-    OnHover,
+    OnHover = 1,
 
     /// <summary>반짝이지 않는다.</summary>
-    Off,
+    Off = 2,
+
+    /// <summary>변신할 수 있게 된 뒤 10초 동안만 반짝인다.</summary>
+    ForTenSeconds = 3,
 }
 
 /// <summary>

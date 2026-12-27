@@ -77,6 +77,12 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
     // 변신 가능 반짝임을 언제 보일지. 밖에서 SetReadyGlowMode로 주입한다.
     private ReadyGlowMode _readyGlowMode = ReadyGlowMode.UntilTransformed;
 
+    // ReadyGlowMode.ForTenSeconds가 반짝이는 시간(초). 설정 화면의 선택지 문구가 "10초간"이라 문구와 함께 바꾼다.
+    private const float LimitedGlowSeconds = 10f;
+
+    // 변신할 수 있게 된 뒤 흐른 시간(초). 변신하거나 금지되어 조건이 풀리면 0으로 돌아간다.
+    private float _readySeconds;
+
     /// <summary>소녀가 된 직후 울린다. 도감 알림처럼 "처음 소녀가 된 순간"을 기록하는 쪽이 듣는다.</summary>
     public event System.Action BecameGirl;
 
@@ -225,6 +231,7 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
         _state.Tick(dt);
         _visual.Tick(dt);
         _affinity.TickAwake(dt, _state.CurrentStateId == CharacterState.Sleep);
+        _readySeconds = IsReadyForGirl ? _readySeconds + dt : 0f;
 
         // 소녀 유지 시간이 지나면 동물로 돌아간다(시간은 GameBalance). 요청이 거부되면(수면·낙하 등) 다음 프레임에
         // 다시 요청한다. 받아들여지면 변신 중 잠금으로 조용해지고, 폼이 동물로 바뀌는 순간 이 조건이 꺼진다.
@@ -333,6 +340,7 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
         {
             ReadyGlowMode.UntilTransformed => true,
             ReadyGlowMode.OnHover => IsPointerOnSelf,
+            ReadyGlowMode.ForTenSeconds => _readySeconds < LimitedGlowSeconds,
             _ => false,
         };
 
@@ -518,8 +526,16 @@ public class BaseCharacterController : MonoBehaviour, IStateOwner
         }
     }
 
-    /// <summary>변신 가능 반짝임을 언제 보일지 정한다. 유저 설정에서 값을 읽어 걸어주는 것은 <see cref="CharacterManager"/>다.</summary>
-    public void SetReadyGlowMode(ReadyGlowMode mode) => _readyGlowMode = mode;
+    /// <summary>변신 가능 반짝임을 언제 보일지 정한다. 유저 설정에서 값을 읽어 걸어주는 것은 <see cref="CharacterManager"/>다.
+    /// 값이 바뀌면 시간을 처음부터 센다 — 이미 변신할 수 있는 캐릭터에서도 방금 고른 "10초간"이 바로 보인다.</summary>
+    public void SetReadyGlowMode(ReadyGlowMode mode)
+    {
+        // 다른 설정을 바꿔도 불리므로, 값이 그대로면 세던 시간을 건드리지 않는다.
+        if (_readyGlowMode == mode)
+            return;
+        _readyGlowMode = mode;
+        _readySeconds = 0f;
+    }
 
     /// <summary>잡기(꾹 누르기)를 막거나 푼다. 쓰담은 그대로 받는다. 튜토리얼이 건다.</summary>
     public void SetGrabBlocked(bool blocked) => _grabBlocked = blocked;

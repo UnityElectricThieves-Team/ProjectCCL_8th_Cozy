@@ -158,11 +158,19 @@ public sealed class SettingsPanelContentController : MonoBehaviour
         "UISettings.option.count_hidden",
     };
 
-    // 변신 가능 반짝임 드롭다운의 옵션 문구. ReadyGlowMode 순서와 같아야 한다.
+    // 변신 가능 반짝임 드롭다운에 보이는 순서. 저장 번호(ReadyGlowMode)의 순서와 다르다. 아래 문구와 짝이 맞아야 한다.
+    private static readonly ReadyGlowMode[] ReadyGlowOptionModes =
+    {
+        ReadyGlowMode.UntilTransformed,
+        ReadyGlowMode.OnHover,
+        ReadyGlowMode.ForTenSeconds,
+        ReadyGlowMode.Off,
+    };
     private static readonly string[] ReadyGlowOptionIds =
     {
         "UISettings.option.ready_glow_until_transform",
         "UISettings.option.ready_glow_hover",
+        "UISettings.option.ready_glow_ten_seconds",
         "UISettings.option.ready_glow_off",
     };
 
@@ -335,8 +343,9 @@ public sealed class SettingsPanelContentController : MonoBehaviour
 
     public void OnReadyGlowChanged(int index)
     {
-        if (_settings != null)
-            _settings.ReadyGlowMode = (ReadyGlowMode)index;
+        // 드롭다운 옵션은 프리팹에, 순서는 코드에 있어 개수가 어긋날 수 있다. 범위 밖이면 무시한다.
+        if (_settings != null && index >= 0 && index < ReadyGlowOptionModes.Length)
+            _settings.ReadyGlowMode = ReadyGlowOptionModes[index];
     }
 
     public void OnAutoStartChanged(bool on)
@@ -516,7 +525,7 @@ public sealed class SettingsPanelContentController : MonoBehaviour
     {
         if (_readyGlowDropdown == null)
             return;
-        _readyGlowDropdown.value = (int)_settings.ReadyGlowMode;
+        _readyGlowDropdown.value = Array.IndexOf(ReadyGlowOptionModes, _settings.ReadyGlowMode);
         bool usable = !_settings.GirlTransformBanned;
         _readyGlowDropdown.interactable = usable;
         _readyGlowDropdown.captionText.color = usable ? _readyGlowCaptionColor : DisabledCaptionText;
