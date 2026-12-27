@@ -63,7 +63,7 @@ public static class ShopItemGenerator
 
     private const string ITEM_FOLDER = "Assets/ShopItems";
     private const string CATALOG_PATH = ITEM_FOLDER + "/ShopCatalog.asset";
-    private const string STRINGS_PATH = "Assets/Localization/Strings.json";
+    private const string STRINGS_PATH = "Assets/Localization/LocalizedStrings.json";
 
     // 기획이 가격을 정하기 전까지 쓰는 임시 출시 가격(하트).
     private const int TEMP_PRICE = 10;
