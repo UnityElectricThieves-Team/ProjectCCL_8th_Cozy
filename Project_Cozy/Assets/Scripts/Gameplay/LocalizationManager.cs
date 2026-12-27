@@ -27,7 +27,7 @@ public sealed class LocalizationManager : MonoBehaviour
 {
     public static LocalizationManager Instance { get; private set; }
 
-    [Tooltip("번역 표 JSON(Assets/Localization/Strings.json).")]
+    [Tooltip("번역 표 JSON(Assets/Localization/LocalizedStrings.json).")]
     [SerializeField]
     private TextAsset _table;
 

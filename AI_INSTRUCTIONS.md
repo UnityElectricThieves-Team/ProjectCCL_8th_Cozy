@@ -71,7 +71,7 @@
 
 **새 배경음악은 `Assets/Audio/BGM/`에, 효과음은 `Assets/Audio/SFX/`에 넣습니다** — 배경음악 폴더에만 Streaming 임포트 프리셋이 자동으로 걸려서, 배경음악을 다른 곳에 넣으면 곡 전체가 메모리에 풀려 상주합니다. 짧은 효과음은 일부러 기본 임포트를 씁니다. **새로 만드는 버튼(새 프리팹이든 기존 프리팹에 더하는 버튼이든)에는 `ButtonClickSfx`를 달고, Navigation은 None, Selected Color는 흰색으로 둡니다**(기본값이면 누른 뒤 어두운 색이 남습니다 — [ui-panels.md](.claude/rules/unity/ui-panels.md)). `ButtonClickSfx`를 달지 않는 버튼의 기준(확정음을 코드가 내는 버튼 등)과 이유, 곡 목록 규약은 [.claude/rules/unity/audio.md](.claude/rules/unity/audio.md)에 있고, 새 음원이나 새 버튼을 만드는 순간에는 발화하지 않아 여기 한 줄 둡니다.
 
-**새 TMP 폰트 에셋은 Multi Atlas Textures를 켭니다** — Dynamic 아틀라스가 한 장뿐이면 꽉 찬 뒤 처음 나오는 글자가 네모(□)가 되고, 한글 UI는 빌드에서도 한 번 실행 중에 한계를 넘습니다. 언어의 대표 폰트로 쓰면 `Strings.json`의 `fonts`에도 배율·자간·행간 줄을 넣습니다. OFL 폰트면 라이선스 전문도 `Assets/StreamingAssets/FontLicenses/`에 넣습니다. 이유와 메모리 비용은 [.claude/rules/unity/localization.md](.claude/rules/unity/localization.md)의 폰트 절에 있고, 새 에셋을 만드는 순간에는 발화하지 않아 여기 한 줄 둡니다.
+**새 TMP 폰트 에셋은 Multi Atlas Textures를 켭니다** — Dynamic 아틀라스가 한 장뿐이면 꽉 찬 뒤 처음 나오는 글자가 네모(□)가 되고, 한글 UI는 빌드에서도 한 번 실행 중에 한계를 넘습니다. 언어의 대표 폰트로 쓰면 `LocalizedStrings.json`의 `fonts`에도 배율·자간·행간 줄을 넣습니다. OFL 폰트면 라이선스 전문도 `Assets/StreamingAssets/FontLicenses/`에 넣습니다. 이유와 메모리 비용은 [.claude/rules/unity/localization.md](.claude/rules/unity/localization.md)의 폰트 절에 있고, 새 에셋을 만드는 순간에는 발화하지 않아 여기 한 줄 둡니다.
 
 **Unity 파일은 고장 날 가능성으로 나눠 다룹니다** — 프리팹의 크기·위치·정렬·Raycast 같은 이미 있는 값은 사전작업 확인 뒤 Claude가 고칩니다. 구조·참조·씬·새 에셋·에셋 옮기기도 Claude가 고치되, YAML을 손으로 쓰지 않고 `unity` CLI로 열린 에디터 안에서만 고칩니다(옮기기 전에 경로에 기대는 곳을 찾아 알림). 어떤 경로로 고쳐도 깨지는 값(참조가 있는 그림의 스프라이트 모드, 키·id 글자, 그리는 순서, Animator, ProjectSettings 등)은 사용자가 Unity에서 고칩니다. C# 파일은 `.meta`와 함께 옮기되 Editor·Plugins 폴더 경계를 넘기지 않습니다. 등급표에 없는 Unity 파일 종류는 사용자가 고치는 쪽으로 봅니다. 정본은 [.claude/rules/unity/asset-editing.md](.claude/rules/unity/asset-editing.md)이고, 새로 만들기·옮기기처럼 파일을 열지 않는 순간에는 발화하지 않아 여기 한 줄 둡니다.
 
@@ -93,7 +93,7 @@
 
 **화면에 보이는 문장은 프리팹·코드에 직접 넣지 않고 키로 찾아 씁니다** — 다섯 개 언어로 번역되기 때문입니다. 나머지 규약은 [.claude/rules/unity/localization.md](.claude/rules/unity/localization.md)에 있습니다. 새 UI 스크립트나 새 로컬라이제이션 코드를 만들 때는 그 파일이 발화하지 않을 수 있어 여기 한 줄 둡니다.
 
-**저장·에셋이 이름·순서·경로로 기대는 코드를 바꿀 때는 옛 데이터를 살릴지 버릴지 먼저 정합니다** — 직렬화 필드, 저장 형식 필드, enum 순서, UnityEvent가 부르는 메서드, Animator·셰이더·믹서와 글자가 같아야 하는 이름, 경로 상수, 번역 키가 여기에 듭니다. 그냥 바꾸면 컴파일은 통과하는데 프리팹 값이나 사용자 저장값이 조용히 사라집니다. 절차는 [.claude/rules/unity/asset-editing.md](.claude/rules/unity/asset-editing.md)의 C# 절에 있고, csharp.md는 Editor 스크립트와 Strings.json에서 발화하지 않아 여기 한 줄 둡니다.
+**저장·에셋이 이름·순서·경로로 기대는 코드를 바꿀 때는 옛 데이터를 살릴지 버릴지 먼저 정합니다** — 직렬화 필드, 저장 형식 필드, enum 순서, UnityEvent가 부르는 메서드, Animator·셰이더·믹서와 글자가 같아야 하는 이름, 경로 상수, 번역 키가 여기에 듭니다. 그냥 바꾸면 컴파일은 통과하는데 프리팹 값이나 사용자 저장값이 조용히 사라집니다. 절차는 [.claude/rules/unity/asset-editing.md](.claude/rules/unity/asset-editing.md)의 C# 절에 있고, csharp.md는 Editor 스크립트와 LocalizedStrings.json에서 발화하지 않아 여기 한 줄 둡니다.
 
 ---
 

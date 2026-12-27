@@ -4,7 +4,7 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
 /// <summary>
-/// 번역 표 JSON(<c>Strings.json</c>)을 읽어 문장과 글자 설정으로 들고 있는다. JSON의 모양을 아는 곳은 여기뿐이다.
+/// 번역 표 JSON(<c>LocalizedStrings.json</c>)을 읽어 문장과 글자 설정으로 들고 있는다. JSON의 모양을 아는 곳은 여기뿐이다.
 /// Unity를 모르므로 로그를 남기지 않고, 잘못된 곳은 <see cref="Problems"/>에 담아 부른 쪽이 알리게 한다.
 ///
 /// 잘못된 값은 그 값만 버리고 나머지는 계속 읽는다. 숫자 하나를 잘못 적었다고 모든 문장이 가짜 번역이 되지 않게 하기 위해서다.

@@ -1,7 +1,7 @@
 """일본어·중국어 폰트에서 상용 글자와 게임이 쓰는 글자만 남긴 판을 만들고, 원본과 대조한다.
 
 준비: pip install fonttools==4.69.1
-사용: python -I subset_fonts.py <원본 폴더> <결과 폴더> <Strings.json>
+사용: python -I subset_fonts.py <원본 폴더> <결과 폴더> <LocalizedStrings.json>
 
 - 원본은 SOURCES의 주소에서 받아 한 폴더에 둔다. sha256이 다르면 멈춘다.
 - 원본 폴더와 결과 폴더는 저장소 밖에 둔다. 결과 폴더는 새로 만들어지므로 미리 있으면 안 된다.
