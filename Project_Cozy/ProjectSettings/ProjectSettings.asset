@@ -12,7 +12,7 @@ PlayerSettings:
   targetDevice: 2
   useOnDemandResources: 0
   accelerometerFrequency: 60
-  companyName: DefaultCompany
+  companyName: "\uC548\uB155\uD558\uC138\uC694\uC720\uB2C8\uD2F0\uC785\uB2C8\uB2E4"
   productName: 'NYANOKO : Desktop Catgirls'
   defaultCursor: {fileID: 0}
   cursorHotspot: {x: 0, y: 0}
